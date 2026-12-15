@@ -75,10 +75,11 @@ def stage(build):
             d = os.path.join(ROOT, sc, sub)
             if not os.path.isdir(d):
                 continue
-            for f in sorted(os.listdir(d)):
-                p = os.path.join(d, f)
-                if os.path.isfile(p):
-                    place(p, os.path.join(build, f))
+            for dp, _, fs in os.walk(d):
+                rel = os.path.relpath(dp, d)
+                os.makedirs(os.path.join(build, rel), exist_ok=True)
+                for f in sorted(fs):
+                    place(os.path.join(dp, f), os.path.normpath(os.path.join(build, rel, f)))
     cl = os.path.join(build, 'clim')
     os.makedirs(cl, exist_ok=True)
     for sub in ('scripts', 'data'):
