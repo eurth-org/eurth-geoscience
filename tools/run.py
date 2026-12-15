@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Build the Eurth geoscience maps.
+
+The scripts were written to run side by side in one flat working folder, so this
+runner first *stages* a flat folder (``build/`` by default): it links every script
+and data file of the science folders into it and unpacks the gzip-compressed
+arrays. It then runs the pipeline of each requested map inside that folder.
+
+    python tools/run.py --list
+    python tools/run.py geology sediment
+    python tools/run.py all
+    python tools/run.py stage            # only prepare build/
+
+Outputs (sheet PNG, overlay PNG, layered PSDs) are written to ``build/``.
+"""
+import argparse, gzip, os, shutil, subprocess, sys, time
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IGS_SCIENCES = ['tectonics', 'volcanology', 'seismology', 'geothermics', 'geomagnetism',
+                'marine-geology', 'geology', 'crustal-geophysics', 'topography']
+
+def H(d, a, land=None):
+    return ('heat', d, a, land)          # make a semi-transparent copy of the map's colour field
+
+PIPELINES = {
+    # name: (steps, overlay PSD to flatten into a PNG or None, overlay PNG)
+    'tectonic': (['render_igs.py', 'render_igs_flat.py', 'flat_4000.py', 'overlay.py', 'make_layered.py',
+                  'sheet_layers.py', 'overlay_layers.py', 'build_psd.py'], None, None),
+    'volcanic': (['make_volc_layers.py', 'volcano_map.py', 'volc_sheet_layers.py', 'volc_overlay_layers.py',
+                  'build_volc_psd.py'], 'Eurth_Volcanic_Overlay.psd', 'eurth_volcanic_overlay.png'),
+    'seismic': (['seismic_map.py', 'make_sz_layers.py', 'sz_sheet_layers.py', 'sz_overlay_layers.py',
+                 H('layers_sz_overlay', 0.6), 'build_sz_psd.py'], 'Eurth_Seismic_Hazard_Overlay.psd', 'eurth_seismic_hazard_overlay.png'),
+    'tsunami': (['tsunami_map.py', 'make_tsu_layers.py', 'tsu_sheet_layers.py', 'tsu_overlay_layers.py',
+                 H('layers_tsu_overlay', 0.6), 'build_tsu_psd.py'], 'Eurth_Tsunami_Hazard_Overlay.psd', 'eurth_tsunami_hazard_overlay.png'),
+    'heatflow': (['heatflow_map.py', 'make_hf_layers.py', 'hf_sheet_layers.py', 'hf_overlay_layers.py',
+                  'build_hf_psd.py'], 'Eurth_Heat_Flow_Overlay.psd', 'eurth_heat_flow_overlay.png'),
+    'magnetic': (['mag_map.py', 'make_mag_layers.py', 'mag_sheet_layers.py', 'mag_overlay_layers.py',
+                  H('layers_mag_overlay', 0.7, 0.25), 'build_mag_psd.py'], 'Eurth_Magnetic_Anomaly_Overlay.psd', 'eurth_magnetic_anomaly_overlay.png'),
+    'oceanage': (['age_map.py', 'make_age_layers.py', 'age_sheet_layers.py', 'age_overlay_layers.py',
+                  H('layers_age_overlay', 0.7), 'build_age_psd.py'], 'Eurth_Ocean_Floor_Age_Overlay.psd', 'eurth_ocean_floor_age_overlay.png'),
+    'geology': (['geo_model.py', 'geology_map.py', 'make_geo_layers.py', 'geo_sheet_layers.py', 'geo_overlay_layers.py',
+                 ('units70', 'layers_geo_overlay'), 'build_geo_psd.py'], 'Eurth_Geologic_Overlay.psd', 'eurth_geologic_overlay.png'),
+    'provinces': (['geo_model.py', 'prov_model.py', 'provinces_map.py', 'make_prov_layers.py', 'prov_sheet_layers.py',
+                   'prov_overlay_layers.py', ('units70', 'layers_prov_overlay'), 'build_prov_psd.py'],
+                  'Eurth_Geologic_Provinces_Overlay.psd', 'eurth_geologic_provinces_overlay.png'),
+    'moho': (['moho_model.py', 'moho_map.py', 'make_moho_layers.py', 'moho_sheet_layers.py', 'moho_overlay_layers.py',
+              H('layers_moho_overlay', 0.7), 'build_moho_psd.py'], 'Eurth_Crustal_Thickness_Overlay.psd', 'eurth_crustal_thickness_overlay.png'),
+    'gravity': (['grav_model.py', 'grav_map.py', 'make_grav_layers.py', 'grav_sheet_layers.py', 'grav_overlay_layers.py',
+                 H('layers_grav_overlay', 0.7), 'build_grav_psd.py'], 'Eurth_Gravity_Anomaly_Overlay.psd', 'eurth_gravity_anomaly_overlay.png'),
+    'sediment': (['sed_model.py', 'sed_map.py', 'make_sed_layers.py', 'sed_sheet_layers.py', 'sed_overlay_layers.py',
+                  H('layers_sed_overlay', 0.7), 'build_sed_psd.py'], 'Eurth_Sediment_Thickness_Overlay.psd', 'eurth_sediment_thickness_overlay.png'),
+    'climate': ([('clim', 'build2.py'), ('clim', 'colo.py')], None, None),
+}
+ORDER = ['tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage',
+         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'climate']
+
+
+def place(src, dst):
+    if src.endswith('.gz'):
+        dst = dst[:-3]
+        if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+            with gzip.open(src, 'rb') as f, open(dst, 'wb') as g:
+                shutil.copyfileobj(f, g)
+    else:
+        if os.path.lexists(dst):
+            os.remove(dst)
+        os.symlink(src, dst)
+
+
+def stage(build):
+    os.makedirs(build, exist_ok=True)
+    for sc in IGS_SCIENCES:
+        for sub in ('scripts', 'data'):
+            d = os.path.join(ROOT, sc, sub)
+            if not os.path.isdir(d):
+                continue
+            for f in sorted(os.listdir(d)):
+                p = os.path.join(d, f)
+                if os.path.isfile(p):
+                    place(p, os.path.join(build, f))
+    cl = os.path.join(build, 'clim')
+    os.makedirs(cl, exist_ok=True)
+    for sub in ('scripts', 'data'):
+        d = os.path.join(ROOT, 'climatology', sub)
+        for f in sorted(os.listdir(d)):
+            place(os.path.join(d, f), os.path.join(cl, f))
+    print(f'staged {build}')
+
+
+def heat(build, d, a_sea, a_land=None):
+    from PIL import Image
+    im = np.array(Image.open(os.path.join(build, d, 'heat.png')).convert('RGBA'))
+    if a_land is None:
+        im[..., 3] = (im[..., 3] * a_sea).astype(np.uint8)
+    else:
+        land = np.load(os.path.join(build, 'clim', 'land.npy'))
+        if land.shape != im.shape[:2]:
+            land = np.array(Image.fromarray(land.astype(np.uint8) * 255).resize(im.shape[1::-1])) > 127
+        im[..., 3] = (im[..., 3] * np.where(land, a_land, a_sea)).astype(np.uint8)
+    Image.fromarray(im).save(os.path.join(build, d, 'heat_overlay.png'))
+
+
+def units70(build, d):
+    from PIL import Image
+    im = np.array(Image.open(os.path.join(build, d, 'units.png')).convert('RGBA'))
+    im[..., 3] = (im[..., 3] * 0.7).astype(np.uint8)
+    Image.fromarray(im).save(os.path.join(build, d, 'units_70.png'))
+
+
+def flatten(build, psd, png):
+    from psd_tools import PSDImage
+    PSDImage.pil_mode = property(lambda s: 'RGBA')
+    PSDImage.open(os.path.join(build, psd)).composite(force=True).save(os.path.join(build, png))
+
+
+def run(build, name):
+    steps, opsd, opng = PIPELINES[name]
+    for st in steps:
+        t = time.time()
+        if isinstance(st, str):
+            cmd, cwd, label = [sys.executable, st], build, st
+        elif st[0] == 'clim':
+            cmd, cwd, label = [sys.executable, st[1]], os.path.join(build, 'clim'), 'clim/' + st[1]
+        elif st[0] == 'heat':
+            heat(build, st[1], st[2], st[3]); print(f'  [{name}] heat overlay {st[1]}'); continue
+        elif st[0] == 'units70':
+            units70(build, st[1]); print(f'  [{name}] units 70% {st[1]}'); continue
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+        if r.returncode:
+            sys.stderr.write(r.stdout[-2000:] + r.stderr[-4000:])
+            raise SystemExit(f'[{name}] {label} failed')
+        print(f'  [{name}] {label}  ({time.time() - t:.0f} s)')
+    if opsd:
+        flatten(build, opsd, opng); print(f'  [{name}] {opng}')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('maps', nargs='*', help="map names, 'all' or 'stage'")
+    ap.add_argument('--build', default=os.path.join(ROOT, 'build'))
+    ap.add_argument('--list', action='store_true')
+    a = ap.parse_args()
+    if a.list or not a.maps:
+        print('available maps:', ' '.join(ORDER)); return
+    stage(a.build)
+    names = ORDER if 'all' in a.maps else [m for m in a.maps if m != 'stage']
+    for n in names:
+        if n not in PIPELINES:
+            raise SystemExit(f'unknown map: {n}')
+        print(f'== {n}'); run(a.build, n)
+
+
+if __name__ == '__main__':
+    main()
