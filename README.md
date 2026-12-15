@@ -1,1 +1,275 @@
-# eurth-geoscience
+# Eurth Geoscience
+
+**Python scripts and data that generate the geoscience maps of Eurth**: the
+*Ionian Geological Survey* (IGS) series on tectonics, volcanoes, hazards, geology
+and geophysics, together with the climate and topography data they build on.
+
+Eurth is a fictional planet developed by the [Eurth project](https://eurth.org/).
+Every map in this repository is produced by code, from a small set of model data
+(plate boundaries, Euler poles, volcano catalogue, topography, climate), so that the
+series stays internally consistent and can be regenerated after the world changes.
+
+---
+
+## Contents
+
+- [The IGS map series](#the-igs-map-series)
+- [Repository layout](#repository-layout)
+- [Quick start](#quick-start)
+- [How a map is built](#how-a-map-is-built)
+- [Sciences and data](#sciences-and-data)
+- [Conventions](#conventions)
+- [Updating the maps after the world changes](#updating-the-maps-after-the-world-changes)
+- [Credits and licence](#credits-and-licence)
+
+---
+
+## The IGS map series
+
+Each map is published as a **sheet** (4800 × 3400 px, with legend, tables, notes and
+title block), a transparent **overlay** (8000 × 4000 px, aligned with the Eurth base
+map) and a **layered PSD** for each of the two.
+
+| SIM | Map | Science folder | Pipeline |
+|---|---|---|---|
+| 2026–1 | Tectonic Map of Eurth | `tectonics/` | `tectonic` |
+| 2026–2 | Volcanic Activity Map of Eurth | `volcanology/` | `volcanic` |
+| 2026–3 | Heat Flow Map of Eurth | `geothermics/` | `heatflow` |
+| 2026–4 | Seismicity and Seismic Hazard Map of Eurth | `seismology/` | `seismic` |
+| 2026–5 | Age of the Ocean Floor of Eurth | `marine-geology/` | `oceanage` |
+| 2026–6 | Magnetic Anomaly Map of Eurth | `geomagnetism/` | `magnetic` |
+| 2026–7 | Tsunami Hazard Map of Eurth | `seismology/` | `tsunami` |
+| 2026–8 | Geologic Map of Eurth (surface lithology and age of rocks) | `geology/` | `geology` |
+| 2026–9 | Geologic Provinces of Eurth | `geology/` | `provinces` |
+| 2026–10 | Crustal Thickness of Eurth (depth to the Moho) | `crustal-geophysics/` | `moho` |
+| 2026–11 | Gravity Anomalies of Eurth (free-air) | `crustal-geophysics/` | `gravity` |
+| 2026–12 | Sediment Thickness of Eurth | `marine-geology/` | `sediment` |
+| — | Köppen climate map of Eurth | `climatology/` | `climate` |
+
+---
+
+## Repository layout
+
+The repository is organised by science. Every science folder has a `scripts/`
+folder and, where it owns model data, a `data/` folder.
+
+```
+eurth-geoscience/
+├── tectonics/            plates, boundaries, Euler poles, plate speeds; shared IGS sheet engine
+├── volcanology/          volcano catalogue, hotspots, large igneous provinces
+├── seismology/           earthquake catalogue, seismic hazard, tsunami sources and run-up
+├── geothermics/          surface heat flow
+├── geomagnetism/         magnetic anomalies and polarity epochs
+├── marine-geology/       ocean-floor age, sediment thickness
+├── geology/              geologic map units, geologic provinces
+├── crustal-geophysics/   Moho depth, free-air gravity anomaly
+├── climatology/          Köppen classification, altitude corrections, climate map PSD
+├── topography/           base map raster, rivers; relief and map-editing tools
+├── tools/
+│   └── run.py            stages a build folder and runs the map pipelines
+├── requirements.txt
+└── README.md
+```
+
+Arrays (`.npy`) and the climate PSD template are stored gzip-compressed (`.gz`);
+`tools/run.py` unpacks them automatically. No file in the repository is larger than
+about 40 MB, so Git LFS is not needed.
+
+---
+
+## Quick start
+
+Requirements: Python 3.10 or newer.
+
+```bash
+git clone https://github.com/eurth-org/eurth-geoscience.git
+cd eurth-geoscience
+python -m pip install -r requirements.txt
+
+python tools/run.py --list                 # show the available pipelines
+python tools/run.py geology                # one map
+python tools/run.py moho gravity sediment  # several maps
+python tools/run.py all                    # the whole series and the climate map
+```
+
+All outputs are written to `build/` (ignored by Git):
+
+| Output | Example |
+|---|---|
+| Sheet | `igs_geologic_map_eurth.png` |
+| Overlay | `eurth_geologic_overlay.png` |
+| Layered sheet PSD | `Eurth_Geologic_Map_IGS.psd` |
+| Layered overlay PSD | `Eurth_Geologic_Overlay.psd` |
+
+Most maps take a few minutes. The geology, provinces, Moho, gravity and sediment
+pipelines share one model chain and are the slowest.
+
+---
+
+## How a map is built
+
+The scripts were written to run side by side in a single flat working folder and
+refer to each other and to their data by file name. `tools/run.py` keeps that
+arrangement without mixing the sciences in the repository:
+
+1. **Stage.** Link every script and data file of the science folders into
+   `build/`, unpack the `.gz` arrays, and put the climate files in `build/clim/`.
+2. **Model** (where needed). Compute the map's field, for example
+   `geo_model.py → prov_model.py → moho_model.py → grav_model.py → sed_model.py`.
+3. **Sheet.** `<map>_map.py` draws the full sheet with Matplotlib on top of the
+   shared IGS sheet engine (`tectonics/scripts/render_igs_flat.py`: base map, plate
+   boundaries, frame, header).
+4. **Layers.** `make_<map>_layers.py` rewrites the sheet script into
+   `<map>_sheet_layers.py` and `<map>_overlay_layers.py`. Those draw each map
+   element (colour field, contours, boundaries, labels, tables, title block) into its
+   own transparent PNG.
+5. **PSD.** `build_<map>_psd.py` assembles those PNGs into named, grouped Photoshop
+   layers with `psd-tools`. The overlay PSD is then flattened into the overlay PNG.
+
+`<map>_sheet_layers.py` and `<map>_overlay_layers.py` are generated files and are
+therefore not stored in the repository.
+
+---
+
+## Sciences and data
+
+### Tectonics — `tectonics/`
+The plate model of Eurth: 13 plates, their boundaries classified as divergent,
+convergent (subduction or collision) or transform, Euler poles and plate speeds.
+
+| Step | Script | Output |
+|---|---|---|
+| Plate segmentation from the source drawing | `plates.py`, `seg.py`, `step2.py` | `pid.npy`, `fam.npy`, `land.npy`, `lab.npy`, `F.npy` |
+| Boundary extraction and classification | `analyze.py`, `classify.py` | `raw.pkl`, `cls.pkl` |
+| Euler poles and plate velocities | `euler.py`, `speeds.py` | `euler.pkl`, `cls_e.pkl`, `speeds.pkl`, `cls_v.pkl` |
+| Sheets | `render_igs.py` (relief), `render_igs_flat.py` (flat, also the shared engine), `flat_4000.py`, `overlay.py` | sheet, overlay |
+
+`F.npy` (plate id on a 4000 × 2000 grid) and `cls_e.pkl` (classified boundary
+segments with Euler-pole velocities) are used by nearly every other map.
+`render.py`, `render_e.py`, `render_e2.py` and `render_v.py` are the earlier draft
+tectonic maps, kept for reference.
+
+### Volcanology — `volcanology/`
+`volc.json` is the volcano catalogue: arc, rift, hotspot, plateau, caldera and
+intraplate volcanoes with activity levels, plus hotspot tracks, large igneous
+provinces, swells and intraplate rifts. `volc_data.py` generates the catalogue
+(including Mt Larun, Kalei). The Tazuaq plateau volcano was later appended directly
+to `volc.json`, so **do not re-run `volc_data.py`** unless you add that entry back
+or intend to rebuild the catalogue from scratch.
+
+### Seismology — `seismology/`
+`seismic_model.py` builds a synthetic earthquake catalogue (`quakes.npy`), seismic
+source zones (`seis_zones.json`) and peak ground acceleration hazard (`hazard.npy`).
+`tsunami_model.py` builds tsunami sources (`tsu_sources.json`), offshore amplitude
+(`tsu_amp.npy`) and coastal run-up (`tsu_runup.npy`). The 2025 Kagerou earthquake
+and tsunami are part of the catalogue.
+
+### Geothermics — `geothermics/`
+`heatflow_model.py` computes surface heat flow from the age of the oceanic crust
+(plate cooling), tectonic setting and volcanism. It also produces the ocean-floor
+age grid used by marine geology.
+
+### Geomagnetism — `geomagnetism/`
+`mag_model.py` computes magnetic anomalies: seafloor stripes from a polarity time
+scale (`igpts.json`) combined with crustal age, and continental anomalies.
+
+### Marine geology — `marine-geology/`
+- `oceanage.npy` and `oceanmask.npy`: age of the oceanic crust and the extent of
+  oceanic crust.
+- `ridges.json`: spreading ridges and their rates.
+- `sed_model.py`: total sediment thickness. On the ocean floor this is pelagic
+  sediment that grows with crustal age, plus passive and active margins, deep-sea
+  fans at the mouths of large rivers and trench fill. On land it follows the
+  geologic province.
+
+### Geology — `geology/`
+- `geo_model.py`: 21 surface lithology/age units, derived from plate boundaries,
+  distance to convergent and divergent margins, volcanoes and hotspots, relief,
+  rivers and climate. Ocean floor is coloured by the period of crustal age.
+- `prov_model.py`: groups the units into geologic provinces (shields, platforms,
+  orogens by age, rifts, basins, large igneous provinces, ocean basins by age) and
+  names the 40 largest after their host plate.
+
+### Crustal geophysics — `crustal-geophysics/`
+- `moho_model.py`: crustal thickness from Airy isostasy of the topography, corrected
+  by geologic province. Oceanic crust is 6–8 km, thickening under hotspots and
+  plateaus.
+- `grav_model.py`: free-air anomaly from bathymetry (plate cooling) and topography,
+  partly compensated regionally, plus trench–arc pairs, ridges, swells, rifts,
+  basins and post-glacial rebound.
+
+### Climatology — `climatology/`
+The Köppen–Geiger climate map of Eurth, with 30 classes.
+
+| File | Content |
+|---|---|
+| `classes.py` | Class codes, names and colours |
+| `classify.py` | Base classification from the source climate map |
+| `addclim.py` | Elevation, latitude and ocean-current rules (`ocean_currents.png`) |
+| `emod.py`, `topo_diff2.py`, `lapse.py` | Update after topographic edits (altitude effects) |
+| `build.py`, `build2.py` | Write the layered climate PSD from the template `src.psd` |
+| `colo.py` | Updates the colophon (date and link) |
+| `cls0.npy`, `cls1.npy`, `cls2.npy` | Base, rule-based and current class grids (8000 × 4000) |
+| `lv_new.npy` | Current topographic band of each pixel |
+| `land.npy`, `legmask.npy` | Land mask and legend area |
+
+`cls2.npy` and `lv_new.npy` are also read by the geology model.
+
+### Topography — `topography/`
+- `data/newmap_base.png`: physical base map (relief, sea floor, rivers) rendered
+  from the current Eurth political map. It is the background of every IGS sheet.
+- `data/geo_rivers8.npy`: river network at 8000 × 4000.
+- `scripts/relief/`: the relief pipeline used to refine the topography of the base
+  map (DEM construction, tectonic uplift, flow routing and river carving, band
+  layers).
+- `scripts/map-editing/`: tools used for specific edits to the layered political map
+  (regional restorations, plateaus, rivers, the biome layer, merging edits).
+
+The `topography/` scripts operate on the full layered political map (PSD), which is
+not part of this repository; they are kept as documentation of how the topography
+was edited.
+
+---
+
+## Conventions
+
+| Item | Convention |
+|---|---|
+| Projection | Equirectangular; sphere of radius 6 371 km |
+| Model grid | 4000 × 2000 cells, 0.09° (about 10 km at the equator) |
+| Map and overlay grid | 8000 × 4000 px, matching the Eurth base map |
+| Origin | Top-left at 180° W, 90° N |
+| Longitude of column *x* | `lon = (x + 0.5) / W × 360 − 180` |
+| Latitude of row *y* | `lat = 90 − (y + 0.5) / H × 180` |
+| Area statistics | Weighted by cos(latitude) |
+| Text on the sheets | English |
+| Survey | The *Ionian Geological Survey* and its authors and references are fictional, written in the style of a national geological survey |
+
+---
+
+## Updating the maps after the world changes
+
+When the base map is edited (coastline, relief, rivers):
+
+1. Render a new physical base, `topography/data/newmap_base.png`, from the layered
+   political map, showing only the topography, water and river layers.
+2. Update `topography/data/geo_rivers8.npy` and `climatology/data/lv_new.npy` from
+   the river and topography layers.
+3. Update the climate grid if the relief changed: run `climatology/scripts/emod.py`,
+   then `lapse.py`, to produce `cls2.npy`.
+4. Run `python tools/run.py all`.
+
+To add a volcano, append it to `volcanology/data/volc.json`. Use the same fields as
+the existing entries, with coordinates on the 4000 × 2000 grid. Then rebuild the
+`volcanic` map.
+
+---
+
+## Credits and licence
+
+Maps © Vogels & Ionio (Ulisse Wolf).
+
+The map sheets, overlays and data are published under
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+For the Eurth project, see [eurth.org](https://eurth.org/).

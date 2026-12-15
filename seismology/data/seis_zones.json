@@ -1,0 +1,346 @@
+[
+ {
+  "name": "Marenesia / Adlantic",
+  "type": "Subduction megathrust",
+  "v": 8.824046110883216,
+  "L": 5363.9567147528005,
+  "M": 9.5,
+  "zmax": 577.0820749897448
+ },
+ {
+  "name": "Alharun / Dolch-Adisi",
+  "type": "Subduction megathrust",
+  "v": 11.057342775175933,
+  "L": 3399.1451855383393,
+  "M": 9.5,
+  "zmax": 670.0
+ },
+ {
+  "name": "Europa / Adlantic",
+  "type": "Subduction megathrust",
+  "v": 6.029869115253941,
+  "L": 7525.923122847499,
+  "M": 9.412488093757911,
+  "zmax": 451.3441101864274
+ },
+ {
+  "name": "Aurelian / Dolch-Adisi",
+  "type": "Subduction megathrust",
+  "v": 7.65139345282045,
+  "L": 7127.948239693645,
+  "M": 9.346104855034843,
+  "zmax": 524.3127053769202
+ },
+ {
+  "name": "Tiauhain / Thalassa",
+  "type": "Subduction megathrust",
+  "v": 8.72907784375773,
+  "L": 3680.7978371672043,
+  "M": 9.233860481198068,
+  "zmax": 572.8085029690978
+ },
+ {
+  "name": "Aurelian / Thalassa",
+  "type": "Subduction megathrust",
+  "v": 5.774380433008637,
+  "L": 5682.909047377062,
+  "M": 9.1046962545141,
+  "zmax": 439.84711948538865
+ },
+ {
+  "name": "Argic / Dolch-Adisi",
+  "type": "Subduction megathrust",
+  "v": 5.262853950673314,
+  "L": 3158.819621983807,
+  "M": 8.981114818474152,
+  "zmax": 416.82842778029914
+ },
+ {
+  "name": "Adlantic / Antargic",
+  "type": "Subduction megathrust",
+  "v": 4.638676624410012,
+  "L": 4794.8184723285285,
+  "M": 8.905937228202623,
+  "zmax": 388.74044809845054
+ },
+ {
+  "name": "Marenesia / Antargic",
+  "type": "Subduction megathrust",
+  "v": 2.572977111178803,
+  "L": 4463.893280111872,
+  "M": 8.793499676240012,
+  "zmax": 295.78397000304614
+ },
+ {
+  "name": "Argic / Herenthem",
+  "type": "Subduction megathrust",
+  "v": 4.14477710457633,
+  "L": 1994.3533197624586,
+  "M": 8.667195142936265,
+  "zmax": 366.51496970593485
+ },
+ {
+  "name": "Aurelian / Alharun",
+  "type": "Subduction megathrust",
+  "v": 4.221676391832436,
+  "L": 1763.8982971993998,
+  "M": 8.628427353900188,
+  "zmax": 369.9754376324596
+ },
+ {
+  "name": "Paran / Thalassa",
+  "type": "Subduction megathrust",
+  "v": 4.41443627818077,
+  "L": 1406.124464836301,
+  "M": 8.562953741427602,
+  "zmax": 378.6496325181347
+ },
+ {
+  "name": "Antargic / Dolch-Adisi",
+  "type": "Subduction megathrust",
+  "v": 7.212845234896808,
+  "L": 500.0829579759444,
+  "M": 8.494679277454871,
+  "zmax": 504.5780355703564
+ },
+ {
+  "name": "Argic / Thalassa",
+  "type": "Subduction megathrust",
+  "v": 2.064378338575227,
+  "L": 2377.656721469016,
+  "M": 8.48625963810377,
+  "zmax": 272.8970252358852
+ },
+ {
+  "name": "Paran / Aurelian",
+  "type": "Continental collision",
+  "v": 1.3868920760928902,
+  "L": 3619.4120523093447,
+  "M": 8.448663617914342,
+  "zmax": 150
+ },
+ {
+  "name": "Aurelian / Tiauhain",
+  "type": "Subduction megathrust",
+  "v": 2.0843643310867552,
+  "L": 1787.6402088324242,
+  "M": 8.3771758228238,
+  "zmax": 273.796394898904
+ },
+ {
+  "name": "Helka / Dolch-Adisi",
+  "type": "Subduction megathrust",
+  "v": 5.886875291156947,
+  "L": 521.2542731415613,
+  "M": 8.351769700371435,
+  "zmax": 444.9093881020626
+ },
+ {
+  "name": "Paran / Argic",
+  "type": "Subduction megathrust",
+  "v": 1.7399704769618007,
+  "L": 1477.0393914531817,
+  "M": 8.261249327211406,
+  "zmax": 258.29867146328104
+ },
+ {
+  "name": "Argic / Adlantic",
+  "type": "Subduction megathrust",
+  "v": 5.143372612275866,
+  "L": 918.6766850626575,
+  "M": 8.220880379805312,
+  "zmax": 411.45176755241397
+ },
+ {
+  "name": "Argic / Alharun",
+  "type": "Continental collision",
+  "v": 4.877334198195137,
+  "L": 527.3075289309381,
+  "M": 8.204898696039947,
+  "zmax": 150
+ },
+ {
+  "name": "Thalassa / Tiauhain",
+  "type": "Transform fault",
+  "v": 10.004405444528754,
+  "L": 2740.307571509642,
+  "M": 8.2,
+  "zmax": 25
+ },
+ {
+  "name": "Thalassa / Marenesia",
+  "type": "Transform fault",
+  "v": 13.164058952868968,
+  "L": 958.8365467411166,
+  "M": 8.2,
+  "zmax": 25
+ },
+ {
+  "name": "Europa / Adlantic",
+  "type": "Transform fault",
+  "v": 8.453706691366584,
+  "L": 2632.339151259052,
+  "M": 8.2,
+  "zmax": 25
+ },
+ {
+  "name": "Europa / Marenesia",
+  "type": "Transform fault",
+  "v": 4.311900848000025,
+  "L": 6104.883668963379,
+  "M": 8.2,
+  "zmax": 25
+ },
+ {
+  "name": "Dolch-Adisi / Antargic",
+  "type": "Transform fault",
+  "v": 9.764388585535984,
+  "L": 2750.5307780041767,
+  "M": 8.2,
+  "zmax": 25
+ },
+ {
+  "name": "Dolch-Adisi / Aurelian",
+  "type": "Transform fault",
+  "v": 9.089479368913807,
+  "L": 1288.3556076168531,
+  "M": 8.193179800763701,
+  "zmax": 25
+ },
+ {
+  "name": "Thalassa / Antargic",
+  "type": "Transform fault",
+  "v": 7.58241579904495,
+  "L": 4084.42350723423,
+  "M": 8.168972208096008,
+  "zmax": 25
+ },
+ {
+  "name": "Thalassa / Europa",
+  "type": "Transform fault",
+  "v": 8.849431556277333,
+  "L": 1068.2320316423836,
+  "M": 8.125153882363183,
+  "zmax": 25
+ },
+ {
+  "name": "Adlantic / Argic",
+  "type": "Subduction megathrust",
+  "v": 4.602028542730677,
+  "L": 363.94583451030775,
+  "M": 8.05717650290818,
+  "zmax": 387.09128442288045
+ },
+ {
+  "name": "Paran / Herenthem",
+  "type": "Transform fault",
+  "v": 3.6661763706565202,
+  "L": 2616.5181541202296,
+  "M": 7.943928361056706,
+  "zmax": 25
+ },
+ {
+  "name": "Tiauhain / Aurelian",
+  "type": "Transform fault",
+  "v": 2.6825061773133916,
+  "L": 4272.201640639825,
+  "M": 7.939585304782558,
+  "zmax": 25
+ },
+ {
+  "name": "Alharun / Aurelian",
+  "type": "Transform fault",
+  "v": 4.799395588100922,
+  "L": 1645.3686220833883,
+  "M": 7.9137095735633824,
+  "zmax": 25
+ },
+ {
+  "name": "Thalassa / Aurelian",
+  "type": "Transform fault",
+  "v": 6.385442953974539,
+  "L": 2019.17262087396,
+  "M": 7.844932914550698,
+  "zmax": 25
+ },
+ {
+  "name": "Argic / Dolch-Adisi",
+  "type": "Transform fault",
+  "v": 5.513175907647031,
+  "L": 1001.3225255173414,
+  "M": 7.841398464249177,
+  "zmax": 25
+ },
+ {
+  "name": "Argic / Adlantic",
+  "type": "Transform fault",
+  "v": 6.464236289706367,
+  "L": 2327.7352043783553,
+  "M": 7.829499795290334,
+  "zmax": 25
+ },
+ {
+  "name": "Adlantic / Antargic",
+  "type": "Transform fault",
+  "v": 6.6713557640243755,
+  "L": 595.8907147263982,
+  "M": 7.798808432056796,
+  "zmax": 25
+ },
+ {
+  "name": "Argic / Herenthem",
+  "type": "Transform fault",
+  "v": 5.614099520276923,
+  "L": 732.3449855717421,
+  "M": 7.76795738897482,
+  "zmax": 25
+ },
+ {
+  "name": "Paran / Tiauhain",
+  "type": "Transform fault",
+  "v": 2.75013368169019,
+  "L": 2013.2346026757743,
+  "M": 7.713180086638811,
+  "zmax": 25
+ },
+ {
+  "name": "Aurelian / Helka",
+  "type": "Transform fault",
+  "v": 2.4880648394851237,
+  "L": 999.2391058696342,
+  "M": 7.598846840415522,
+  "zmax": 25
+ },
+ {
+  "name": "Antargic / Helka",
+  "type": "Transform fault",
+  "v": 3.674906331370736,
+  "L": 667.2584845233048,
+  "M": 7.588568969368579,
+  "zmax": 25
+ },
+ {
+  "name": "Aurelian / Antargic",
+  "type": "Transform fault",
+  "v": 4.558947420236494,
+  "L": 446.14786091650564,
+  "M": 7.554403082664082,
+  "zmax": 25
+ },
+ {
+  "name": "Argic / Thalassa",
+  "type": "Transform fault",
+  "v": 0.6510109634877225,
+  "L": 894.9396034299642,
+  "M": 7.423157113386671,
+  "zmax": 25
+ },
+ {
+  "name": "Argic / Europa",
+  "type": "Transform fault",
+  "v": 2.3559515547433043,
+  "L": 430.77227705995165,
+  "M": 7.369024771924808,
+  "zmax": 25
+ }
+]
