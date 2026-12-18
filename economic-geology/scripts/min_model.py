@@ -234,9 +234,16 @@ LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silve
           dict(x=673,y=882,type='OGD',cls=2,coms=['Au','Ag'],note='Esonice orogenic gold (Dec 2026)'),
           # Orioni: Paleozoic orogenic belt against Proterozoic basement between O'polis and the Kojoyi Canyon massif
           dict(x=3585,y=790,type='OGD',cls=3,coms=['Au','Ag'],note="Kojoyi Canyon orogenic gold, near O'polis (Orioni, Dec 2026)"),
-          dict(x=3603,y=770,type='OGD',cls=2,coms=['Au'],note='Kojoyi massif orogenic gold (Orioni, Dec 2026)')]
+          dict(x=3603,y=770,type='OGD',cls=2,coms=['Au'],note='Kojoyi massif orogenic gold (Orioni, Dec 2026)'),
+          # Kalei: two Proterozoic shields in a dry climate, like Western Australia's Pilbara and Yilgarn
+          dict(x=1030,y=645,type='BIF',cls=3,coms=['Fe'],note='Kalei western shield iron, Hamersley type (Dec 2026)'),
+          dict(x=1062,y=641,type='BIF',cls=2,coms=['Fe','Mn'],note='Kalei western shield iron (Dec 2026)'),
+          dict(x=1112,y=686,type='BIF',cls=3,coms=['Fe'],note='Kalei eastern shield iron (Dec 2026)'),
+          dict(x=1104,y=730,type='PEG',cls=3,coms=['Li','Ta','Sn'],note='Kalei southeast lithium pegmatite, Greenbushes type (Dec 2026)'),
+          dict(x=1094,y=719,type='CRB',cls=2,coms=['REE','Nb','P'],note='Kalei southeast rare-earth carbonatite, Mount Weld type (Dec 2026)')]
 # changes to existing deposits: (x, y, type) -> new fields
-LORE_MOD=[((698,875,'PCD'),dict(coms=['Cu','Au','Mo'],note='Esonice porphyry: gold raised (Dec 2026)'))]
+LORE_MOD=[((698,875,'PCD'),dict(coms=['Cu','Au','Mo'],note='Esonice porphyry: gold raised (Dec 2026)')),
+          ((1092,656,'MNS'),dict(cls=2,coms=['Mn','Fe','P'],note='Kalei river-basin sedimentary Mn with iron and phosphate (Dec 2026)'))]
 _bsm=(F(u('Pt','Ar'),4)*LANDF).astype(np.float32)
 T.append(dict(code='AGV',name='Silver veins in crystalline basement (Kongsberg type)',fav=_bsm,
               n=0,sp=40,coms=[('Ag',1),('Cu',.3)],prov=None))

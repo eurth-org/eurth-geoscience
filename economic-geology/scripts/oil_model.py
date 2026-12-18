@@ -242,6 +242,10 @@ for (x,y,fl,p2) in [(1582,490,'oil',1500.0),(1583,470,'gas',1100.0),(1580,512,'g
         oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation=nation(x,y),lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
         grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name='Kezanoi Basin',lore='Kezanoi'))
     FIELDS[-1]['off']=bool(OC[y,x])
+# Kalei (Dec 2026): its offshore basin is gas-prone, like Australia's North West Shelf: the larger oil fields are gas
+for f in FIELDS:
+    if (f['x'],f['y']) in [(1016,693),(1027,711),(1079,688),(1033,694)] and not f.get('lore'):
+        f['fluid']='gas'; o,gs=split(f); f['oil2']=f['p2']*o; f['gas2']=f['p2']*gs; f['api']=52.0; f['lore']='Kalei-gas'
 # Ayubi: one small field on the northern shelf of the island (the lore: not known for significant oil reserves)
 for (x,y) in [(3108,1062)]:
     p2=380.0; o,gs=split(dict(fluid='mixed')); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))

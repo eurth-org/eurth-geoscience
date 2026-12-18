@@ -104,6 +104,38 @@
       "status": "pending",
       "sheet": "SIM 2026-14b",
       "plan": "evaporites as seals of the Kezanoi Basin, shown with 14b; a larger potash deposit to be added to SIM 2026-13 at the same time (one small salt-potash-gypsum deposit today)"
+    },
+    {
+      "nation": "Kalei",
+      "place": "western and eastern shields",
+      "request": "iron in both shields",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "BIF world-class in each shield (Hamersley type) and a medium Fe-Mn one in the western shield"
+    },
+    {
+      "nation": "Kalei",
+      "place": "southeast (eastern shield)",
+      "request": "rare earths and/or lithium",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "PEG world-class Li-Ta-Sn (Greenbushes type); CRB medium REE-Nb-P (Mount Weld type)"
+    },
+    {
+      "nation": "Kalei",
+      "place": "largest river catchment",
+      "request": "more sedimentary resources in the manganese deposit",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "MNS raised to medium, Mn-Fe-P"
+    },
+    {
+      "nation": "Kalei",
+      "place": "Bahia del Trébol Basin",
+      "request": "less oil, more gas",
+      "status": "done",
+      "sheet": "SIM 2026-14a",
+      "result": "four oil/mixed fields turned to gas (North West Shelf-like); oil 1P 8.3 -> 2.2 Gbbl, gas 2P 2.2 -> 4.4 Tcm"
     }
   ]
 }
