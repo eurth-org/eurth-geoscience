@@ -153,6 +153,9 @@ LORE_U=[dict(x=3600,y=558,type='CAL',cls=2,note='Sunseong, Gimyong desert valley
         dict(x=2352,y=312,type='UNC',cls=3,note='Pentium, basement edge north of the foreland basin: unconformity uranium (Athabasca type)'),
         dict(x=2324,y=318,type='UNC',cls=2,note='Pentium, basement edge: unconformity uranium'),
         dict(x=2339,y=360,type='SST',cls=2,note='Pentium, Cenozoic sandstones of the foreland basin: roll-front uranium'),
+        # Tagmatium: smaller deposits in the granites of the Ourano-distrision Mountains, between Kalamanon and Myzithras
+        dict(x=2970,y=416,type='GRN',cls=1,note='Tagmatium, Ourano-distrision Mountains: granite-related uranium'),
+        dict(x=2964,y=440,type='GRN',cls=1,note='Tagmatium, Ourano-distrision Mountains: granite-related uranium'),
         # Tazuaq (prospective NPC, no outline yet): calcrete uranium in the Adjalay and Kheyako desert on the shield, and
         # granite-related uranium in the intrusions by its volcanic belt
         dict(x=1030,y=770,type='CAL',cls=2,nation='Tazuaq',note='Tazuaq, Adjalay and Kheyako desert: calcrete uranium (Yeelirrie type)'),

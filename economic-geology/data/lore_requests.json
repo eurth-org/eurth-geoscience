@@ -341,6 +341,22 @@
       "status": "done",
       "sheet": "SIM 2026-16",
       "result": "a high-productivity karst aquifer (Akiyoshidai type) with three large karst springs at its margin; thermal springs already on the sheet"
+    },
+    {
+      "nation": "Tagmatium",
+      "place": "western mountains, northern basement, Mesozoic limestones",
+      "request": "copper, mercury, iron oxides, silver, pyrite; iron in the north; karst bauxite",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "HGE medium mercury (new commodity Hg), SKN medium magnetite-copper, epithermal raised to medium Ag-Au-Hg, VMS with pyrite (S); BIF medium in the north; BAK two medium and one small at Adramittion, Europatorion and Tagmatka; copper already in four porphyries"
+    },
+    {
+      "nation": "Tagmatium",
+      "place": "Ourano-distrision Mountains (Kalamanon - Myzithras)",
+      "request": "uranium, smaller deposits",
+      "status": "done",
+      "sheet": "SIM 2026-14b",
+      "result": "two small granite-related deposits"
     }
   ]
 }
