@@ -255,6 +255,15 @@ if _m.sum()>=10:
     _kid=int(lab.max())+1; lab[_m]=_kid; STAT[_m]=1; _ys,_xs=np.nonzero(_m)
     BASINS.append(dict(id=_kid,name='Tavares Basin',area=float((cosl[_m]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
     BI[_kid]=BASINS[-1]
+# Baltica (Dec 2026): the shallow platforms of the Gulf of Kauni and Havenburg and the Keelpijp Strait side of its
+# waters (3-8 km of sediments along the Argic-Herenthem transform, like the Los Angeles or Vienna basins)
+_BA=NATN.index('Baltica')+1
+_b=np.zeros((H,W),bool); _b[520:590,1430:1545]=True
+_m=~LANDF&~ICE&_b&(NAT==_BA)&(SED>3.0)&(STAT!=1)
+if _m.sum()>=10:
+    _kid=int(lab.max())+1; lab[_m]=_kid; STAT[_m]=1; _ys,_xs=np.nonzero(_m)
+    BASINS.append(dict(id=_kid,name='Kauni-Havenburg Basin',area=float((cosl[_m]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
+    BI[_kid]=BASINS[-1]
 # ---------------------------------------------------------------- lore fields (requests of the community)
 _rl=np.random.default_rng(2612)   # own random stream: the lore fields do not shift the others
 # Chidama Sea (Esonice, Dec 2026): only its western half, the shelf off eastern Esonice, has 3-4.7 km of sediments
@@ -332,6 +341,17 @@ for (x,y,fl,p2,nm) in [(962,690,'oil',1300.0,'Catalina Strait'),(955,660,'mixed'
     FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.6)),basin=int(lab[y,x]),off=True,deep=False,
         oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Aurora',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
         grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'],lore='Aurora',lname=nm))
+# Baltica offshore: the Gulf of Kauni and Havenburg and the Keelpijp side
+for (x,y,fl,p2,nm) in [(1527,558,'oil',1400.0,'Havenburg Gulf'),(1530,572,'mixed',900.0,'Havenburg Gulf South'),
+                       (1455,556,'gas',1300.0,'Kauni West'),(1452,544,'oil',800.0,'Kauni Northwest')]:
+    _c=[(abs(xx-x)+abs(yy-y),xx,yy) for yy in range(y-12,y+13) for xx in range(x-12,x+13)
+        if not LANDF[yy,xx] and lab[yy,xx] and NAT[yy,xx]==_BA and all((xx-f['x'])**2+(yy-f['y'])**2>=9**2 for f in FIELDS)]
+    if not _c: print('Baltica: no cell for',nm); continue
+    _,x,y=min(_c)
+    o,gs=split(dict(fluid=fl)); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45)); api=50.0 if fl=='gas' else float(_rl.normal(35,3))
+    FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.6)),basin=int(lab[y,x]),off=True,deep=False,
+        oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Baltica',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
+        grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'],lore='Baltica',lname=nm))
 # Ayubi: one small field on the northern shelf of the island (the lore: not known for significant oil reserves)
 for (x,y) in [(3108,1062)]:
     p2=380.0; o,gs=split(dict(fluid='mixed')); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
@@ -423,7 +443,7 @@ for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lamb
     f['name']=_nm; f['hidden']=False                  # named north to south
 for f in FIELDS:
     if f.get('lore')=='Ayubi': f['name']='Alhafa North'; f['hidden']=False
-    if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland','Aurora'): f['name']=f['lname']; f['hidden']=False
+    if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland','Aurora','Baltica'): f['name']=f['lname']; f['hidden']=False
     if f.get('lore')=='Kezanoi' and not f['off']: f['name']='Prokupcevo Plain'; f['hidden']=False
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):

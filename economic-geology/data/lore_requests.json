@@ -271,6 +271,14 @@
       "sheet": "SIM 2026-13 / 14a",
       "plan": "interior oil: the interior is Proterozoic shield with < 1 km of sediments, so no oil without a lore basin in the geologic model (as for the nine lore basins); oil sheet territory waits for the nation outline",
       "result": "gold and silver were already there (world-class orogenic gold in the east, medium and small epithermal Au-Ag); volcanic materials already there in the Cenozoic volcanic belt of the southwest (world-class Spor Mountain beryllium, borates, diatomite, carbonatites); added SAL medium salt flats in the desert and KAO medium clays in the east"
+    },
+    {
+      "nation": "Baltica",
+      "place": "Gulf of Kauni and Havenburg, Keelpijp side",
+      "request": "offshore oil and gas",
+      "status": "done",
+      "sheet": "SIM 2026-14a",
+      "result": "new Kauni-Havenburg Basin on Baltica's shallow platforms (3-8 km of sediments along the transform) with four offshore fields; Baltica oil 1P 0.1 -> 2.6 Gbbl"
     }
   ]
 }

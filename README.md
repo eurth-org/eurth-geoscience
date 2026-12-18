@@ -275,6 +275,7 @@ after the model's own deposits and fields, so nothing else moves:
   Marchyydion: a gas-prone Arctic basin in its northern bay and a small Amber Lake field.
   Sonnenland (missing from the GeoJSON, added by hand as its island): a small offshore basin.
   Aurora: a new offshore Tavares rift basin (three fields).
+  Baltica: a new offshore Kauni-Havenburg basin (four fields).
 - `economic-geology/data/lore_requests.json` lists every request and its status
   (uranium is mapped on SIM 2026–14b).
 
