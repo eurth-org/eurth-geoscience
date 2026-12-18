@@ -256,10 +256,11 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   Mesozoic cover, bituminous and anthracite in the Paleozoic cover. Peatlands of cold
   lowlands are shown but not counted.
 - Reserves in 1P / 2P / 3P, calibrated on the Earth: 1 074 Gt proved, 70% hard coal.
-  Lore coal basins (`LORE_COAL`: Poja, Tagmatium, Aurora) are major producers.
+  Lore coal basins (`LORE_COAL`: Poja, Tagmatium, Aurora with its northern Cashari
+  mountains) are major producers.
 - Uranium deposits after the IAEA types (unconformity, sandstone roll-front,
   granite-related, calcrete, IOCG by-product from SIM 2026–13), 6.08 Mt U identified
-  below 130 USD/kg; lore deposits in `LORE_U` (Sunseong, Poja, Ionio).
+  below 130 USD/kg; lore deposits in `LORE_U` (Sunseong, Poja, Ionio, Tazuaq).
 - Thorium, with its own symbol: monazite placers (from the heavy-mineral sands of
   SIM 2026–13 and river sands below shields), carbonatites (from SIM 2026–13) and
   veins in old orogenic belts, 6.4 Mt Th; lore deposits in `LORE_TH` (Ionio).

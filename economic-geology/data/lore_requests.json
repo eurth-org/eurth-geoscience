@@ -266,7 +266,7 @@
       "request": "coal; geothermal near Florentia",
       "status": "partly done",
       "sheet": "SIM 2026-14b / 15",
-      "result": "coal in the Sequoyah basin: 0.6 Gt proved (a small basin); geothermal waits for SIM 2026-15"
+      "result": "Northern Cashari Coalfield: the Sequoyah basin plus coal measures folded into the northern Cashari mountains (bituminous and anthracite), 9.3 Gt proved, 95% hard coal; geothermal waits for SIM 2026-15"
     },
     {
       "nation": "Tazuaq (prospective NPC)",
@@ -300,6 +300,14 @@
       "status": "done",
       "sheet": "SIM 2026-14b",
       "result": "UNC world-class (Athabasca type) at the basement edge of the platform basin, SST large roll-front (South Texas type); Th: the world-class carbonatite already there, plus coastal monazite sands and Paleozoic veins. Ionio: 706 kt U, 739 kt Th (2P)"
+    },
+    {
+      "nation": "Tazuaq (prospective NPC)",
+      "place": "desert and volcanic belt",
+      "request": "uranium",
+      "status": "done",
+      "sheet": "SIM 2026-14b",
+      "result": "CAL large (calcrete, desert), GRN large (granites by the volcanic belt), SST small (western sandstones): 62 kt U, given to Tazuaq by hand"
     }
   ]
 }
