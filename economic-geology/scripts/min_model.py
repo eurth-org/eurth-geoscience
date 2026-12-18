@@ -172,9 +172,12 @@ print('gap-fill deposits',added)
 MOVES=[((1172,1345),'BIF',(1201,1347)),   # Nova Occidentalis: iron deposit moved to its new province (Dec 2026)
       ]
 for (fx,fy),tc,(tx,ty) in MOVES:
-    c=[d for d in DEPS if d['type']==tc and abs(d['x']-fx)<=4 and abs(d['y']-fy)<=4]
-    if c:
-        d=c[0]; d['x'],d['y']=tx,ty; d['lat']=float(lat[ty,tx]); d['lon']=float((tx+0.5)/W*360-180); d['moved']=True
+    # the deposit of that type nearest to the old position (within ~800 km); if none, a world-class one is created
+    c=sorted([d for d in DEPS if d['type']==tc and (d['x']-fx)**2+(d['y']-fy)**2<80**2],key=lambda d:(-d['cls'],(d['x']-fx)**2+(d['y']-fy)**2))
+    if c: d=c[0]
+    else:
+        t=next(q for q in T if q['code']==tc); d=dict(type=tc,coms=[t['coms'][0][0]]); DEPS.append(d)
+    d['cls']=3; d['x'],d['y']=tx,ty; d['lat']=float(lat[ty,tx]); d['lon']=float((tx+0.5)/W*360-180); d['moved']=True
 # ---------------------------------------------------------------- metallogenic provinces (background)
 PROVS=['Porphyry copper belts','Greenstone gold belts','Iron-ore shields','Sediment-hosted base metals','Magmatic nickel and PGE',
        'Tin-tungsten granite belts','Rift alkaline and carbonatite','Diamond cratons','Tropical weathering (bauxite, laterite)',
