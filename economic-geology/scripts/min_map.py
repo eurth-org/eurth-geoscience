@@ -100,8 +100,15 @@ for cls in (1,2,3):
         ax.plot(d['x'],d['y'],marker=GSH[gk],ms=SZ[cls]*GSC[gk],mfc=CC[c0],mec='#1a1a1a',mew=0.35 if cls<3 else 0.5,zorder=6+cls*0.1)
 # world-class deposit labels
 WC=[d for d in DEPS if d['cls']==3]
-for d in WC:
-    ax.text(d['x']+9,d['y']-6,'-'.join(d['coms'][:3]),fontsize=4.3,color='#1a1a1a',fontweight='bold',path_effects=halo,zorder=7,va='bottom')
+_boxes=[]                                             # labels that would overlap an earlier one try other corners
+for d in sorted(WC,key=lambda d:(d['y'],d['x'])):
+    t='-'.join(d['coms'][:3]); w,h=8.2*len(t)+4,11
+    for dx,dy,ha,va in ((9,-6,'left','bottom'),(9,6,'left','top'),(-9,-6,'right','bottom'),(-9,6,'right','top')):
+        x0=d['x']+dx if ha=='left' else d['x']+dx-w; y0=d['y']+dy-h if va=='bottom' else d['y']+dy
+        if not any(x0<b[2] and b[0]<x0+w and y0<b[3] and b[1]<y0+h for b in _boxes): break
+    else: dx,dy,ha,va=9,-6,'left','bottom'; x0=d['x']+dx; y0=d['y']+dy-h
+    _boxes.append((x0,y0,x0+w,y0+h))
+    ax.text(d['x']+dx,d['y']+dy,t,fontsize=4.3,color='#1a1a1a',fontweight='bold',path_effects=halo,zorder=7,va=va,ha=ha)
 # selected deposits (Table 1)
 SEL=[]; used=set()
 for gk in ['base','prec','fer','crit','gem','fert','salt']:
