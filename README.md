@@ -46,6 +46,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–12 | Sediment Thickness of Eurth | `marine-geology/` | `sediment` |
 | 2026–13 | Mineral Resources of Eurth (metallogenic provinces and major deposits) | `economic-geology/` | `minerals` |
 | 2026–14a | Oil and Gas of Eurth (basins, giant fields, reserves, benchmark crudes) | `economic-geology/` | `oilgas` |
+| 2026–14b | Coal, Uranium and Thorium of Eurth (coal basins and rank, nuclear deposits) | `economic-geology/` | `coal` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 
 ---
@@ -245,6 +246,25 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   `data/territories.json`: Ionio, its RP expansion and Aldace's expansion.
   `data/map_labels.json`, `data/map_places_2026.json`: sea and town names.
   `data/oilgas.json`: the field catalogue written by `oil_model.py`.
+
+**SIM 2026–14b, coal, uranium and thorium** (`coal_model.py`, `coal_map.py`,
+`make_coal_layers.py`, `build_coal_psd.py`):
+- Coal basins on the sedimentary cover (Paleozoic, Mesozoic, Cenozoic) where it is
+  0.6–9 km thick, picked by a noise field for the patchy coal swamps of the past, plus
+  thrust-folded coal measures at the foot of old fold belts. Rank from age and burial:
+  lignite and sub-bituminous in Cenozoic basins, sub-bituminous and bituminous in the
+  Mesozoic cover, bituminous and anthracite in the Paleozoic cover. Peatlands of cold
+  lowlands are shown but not counted.
+- Reserves in 1P / 2P / 3P, calibrated on the Earth: 1 074 Gt proved, 70% hard coal.
+  Lore coal basins (`LORE_COAL`: Poja, Tagmatium, Aurora) are major producers.
+- Uranium deposits after the IAEA types (unconformity, sandstone roll-front,
+  granite-related, calcrete, IOCG by-product from SIM 2026–13), 6.08 Mt U identified
+  below 130 USD/kg; lore deposits in `LORE_U` (Sunseong, Poja).
+- Thorium, with its own symbol: monazite placers (from the heavy-mineral sands of
+  SIM 2026–13 and river sands below shields), carbonatites (from SIM 2026–13) and
+  veins in old orogenic belts, 6.4 Mt Th.
+- Nations as on the oil sheet: `oil_model.py` writes `data/nations_oil.json` with the
+  names of `nations.npy`. `data/coalu.json`: basins, deposits and statistics.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
