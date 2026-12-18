@@ -58,10 +58,12 @@ PIPELINES = {
                 H('layers_oil_overlay', 0.7), 'build_oil_psd.py'], 'Eurth_Oil_Gas_Overlay.psd', 'eurth_oil_gas_overlay.png'),
     'coal': (['coal_model.py', 'coal_map.py', 'make_coal_layers.py', 'coal_sheet_layers.py', 'coal_overlay_layers.py',
               H('layers_coal_overlay', 0.7), 'build_coal_psd.py'], 'Eurth_Coal_Uranium_Overlay.psd', 'eurth_coal_uranium_overlay.png'),
+    'geothermal': (['geot_model.py', 'geot_map.py', 'make_geot_layers.py', 'geot_sheet_layers.py', 'geot_overlay_layers.py',
+                    H('layers_geot_overlay', 0.7), 'build_geot_psd.py'], 'Eurth_Geothermal_Overlay.psd', 'eurth_geothermal_overlay.png'),
     'climate': ([('clim', 'build2.py'), ('clim', 'colo.py')], None, None),
 }
 ORDER = ['tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage',
-         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'oilgas', 'coal', 'climate']
+         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'oilgas', 'coal', 'geothermal', 'climate']
 
 
 def place(src, dst):

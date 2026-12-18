@@ -47,6 +47,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–13 | Mineral Resources of Eurth (metallogenic provinces and major deposits) | `economic-geology/` | `minerals` |
 | 2026–14a | Oil and Gas of Eurth (basins, giant fields, reserves, benchmark crudes) | `economic-geology/` | `oilgas` |
 | 2026–14b | Coal, Uranium and Thorium of Eurth (coal basins and rank, nuclear deposits) | `economic-geology/` | `coal` |
+| 2026–15 | Geothermal Resources of Eurth (temperature at 3 km, fields, resource areas) | `economic-geology/` | `geothermal` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 
 ---
@@ -266,6 +267,21 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   veins in old orogenic belts, 6.4 Mt Th; lore deposits in `LORE_TH` (Ionio).
 - Nations as on the oil sheet: `oil_model.py` writes `data/nations_oil.json` with the
   names of `nations.npy`. `data/coalu.json`: basins, deposits and statistics.
+
+**SIM 2026–15, geothermal resources** (`geot_model.py`, `geot_map.py`,
+`make_geot_layers.py`, `build_geot_psd.py`), after the maps of geological surveys and
+of the International Geothermal Association:
+- Temperature at 3 km from the heat flow (SIM 2026–5), surface temperature and a
+  thermal blanket in thick sediments (k = 2.0–2.5 W/m/K), in the classes low (60–90 °C),
+  medium (90–150 °C) and high enthalpy (> 150 °C).
+- Resource areas: hot sedimentary aquifers, hot dry rock (EGS) in radiogenic granites
+  near the uranium and thorium of SIM 2026–14b, geopressured zones of deep basins.
+- Fields from land volcanoes, young volcanic rocks, rifts, hot fault zones and hot
+  aquifers: producing, under exploration or prospective; installed capacity calibrated
+  on the Earth (16 GW), potential of the identified fields 120 GW; lithium brines flagged.
+- Surface manifestations: geysers, fumaroles, hot springs, mud pools.
+- Lore fields in `LORE_GEO` (Baltica's Visagris, Kíziáuke's islands, Aurora near
+  Florentia). `data/geothermal.json`: fields, manifestations and statistics.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
