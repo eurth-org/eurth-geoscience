@@ -44,6 +44,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–10 | Crustal Thickness of Eurth (depth to the Moho) | `crustal-geophysics/` | `moho` |
 | 2026–11 | Gravity Anomalies of Eurth (free-air) | `crustal-geophysics/` | `gravity` |
 | 2026–12 | Sediment Thickness of Eurth | `marine-geology/` | `sediment` |
+| 2026–13 | Mineral Resources of Eurth (metallogenic provinces and major deposits) | `economic-geology/` | `minerals` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 
 ---
@@ -63,6 +64,7 @@ eurth-geoscience/
 ├── marine-geology/       ocean-floor age, sediment thickness
 ├── geology/              geologic map units, geologic provinces
 ├── crustal-geophysics/   Moho depth, free-air gravity anomaly
+├── economic-geology/     mineral resources: metallogenic provinces and deposits
 ├── climatology/          Köppen classification, altitude corrections, climate map PSD
 ├── topography/           base map raster, rivers; relief and map-editing tools
 ├── tools/
@@ -197,6 +199,21 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
 - `grav_model.py`: free-air anomaly from bathymetry (plate cooling) and topography,
   partly compensated regionally, plus trench–arc pairs, ridges, swells, rifts,
   basins and post-glacial rebound.
+
+### Economic geology — `economic-geology/`
+- `min_model.py`: about 2 100 mineral deposits of 42 types (after the USGS
+  descriptive deposit models: porphyry copper, greenstone gold, banded iron,
+  sediment-hosted lead-zinc, magmatic nickel-PGE, laterites and bauxite,
+  pegmatites, carbonatites, kimberlites, evaporites, salars and others), 49
+  commodities in 9 groups and three size classes. Each type is placed where the
+  geologic map, provinces, volcanoes, plate setting, sediments and climate favour
+  it. Argis (Argic plate) and Aurelia (Aurelian plate) are richer; the North
+  Aurelian Bauxite Province holds about 40% of Eurth's bauxite. Land far from any
+  deposit is filled with the type best suited to the local geology. Also
+  metallogenic provinces and marine minerals (nodule fields, seafloor sulphides,
+  cobalt crusts).
+- `data/minerals.json`: the deposit catalogue (position, type, size class,
+  commodities, latitude and longitude) written by `min_model.py`.
 
 ### Climatology — `climatology/`
 The Köppen–Geiger climate map of Eurth, with 30 classes.
