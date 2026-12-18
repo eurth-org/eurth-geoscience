@@ -242,7 +242,20 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   `data/map_labels.json`, `data/map_places_2026.json`: sea and town names.
   `data/oilgas.json`: the field catalogue written by `oil_model.py`.
 
-Lore deposits are added in `LORE_ADD` (min_model.py) where the geology allows them: a medium silver-vein deposit of Kongsberg type (native silver in Proterozoic gneiss) at Umikyo, Mikochi; an Olympic Dam-type iron oxide-copper-gold deposit and dune silica sand in the Gimyong desert of Sunseong. Esonice gets world-class jadeite (Hpakant type) and epithermal gold (Hishikari type), and the oil sheet three Chidama Sea gas fields on the shelf off eastern Esonice. Requests and their status are listed in `economic-geology/data/lore_requests.json` (uranium is mapped on SIM 2026–14b).
+Lore requests (community, Dec 2026) are added only where the geology allows them,
+after the model's own deposits and fields, so nothing else moves:
+- Minerals, `LORE_ADD` and `LORE_MOD` in `min_model.py`: Kongsberg-type silver veins
+  at Umikyo (Mikochi); an Olympic Dam-type iron oxide-copper-gold deposit and dune
+  silica sand in the Gimyong desert (Sunseong); world-class jadeite (Hpakant type)
+  and epithermal gold (Hishikari type), orogenic gold and a Cu-Au-Mo porphyry in
+  Esonice; world-class orogenic gold by the Kojoyi Canyon near O'polis (Orioni).
+  World-class labels that would overlap try the other corners of the symbol.
+- Oil and gas, lore section of `oil_model.py` (own random stream): three Chidama Sea
+  gas fields off eastern Esonice; the Rivdon basin extended through the Saeida
+  Strait onto Ayubi (one small field, Alhafa North); a new Kezanoi Basin with seven
+  fields for Poja, Baltica and Neusrya.
+- `economic-geology/data/lore_requests.json` lists every request and its status
+  (uranium is mapped on SIM 2026–14b).
 
 ### Climatology — `climatology/`
 The Köppen–Geiger climate map of Eurth, with 30 classes.
