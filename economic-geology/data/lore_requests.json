@@ -136,6 +136,14 @@
       "status": "done",
       "sheet": "SIM 2026-14a",
       "result": "four oil/mixed fields turned to gas (North West Shelf-like); oil 1P 8.3 -> 2.2 Gbbl, gas 2P 2.2 -> 4.4 Tcm"
+    },
+    {
+      "nation": "Sunseong",
+      "place": "Proterozoic basement",
+      "request": "volcanic-related minerals: sulphur, lithium, copper, gold, silver, zinc, nickel",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "VMS medium Cu-Zn-Ag-Au-S (Flin Flon type), NPG medium Ni-Cu-Co-S, PEG medium Li-Ta-Be; with the IOCG (Cu-Fe-Au-Ag) all seven are present"
     }
   ]
 }

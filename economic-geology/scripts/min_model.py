@@ -227,6 +227,11 @@ if _flat.sum()>0:
 LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silver veins (Mikochi, Dec 2026)'),
           dict(x=3608,y=551,type='IOC',cls=2,coms=['Cu','Fe','Au','Ag'],note='Gimyong desert IOCG-U (Sunseong, Dec 2026)'),
           dict(x=3594,y=546,type='SIS',cls=1,coms=['Si'],note='Gimyong dune sand (Sunseong, Dec 2026)'),
+          # Sunseong's basement keeps old (Proterozoic) volcanic belts and intrusions: volcanogenic massive sulphides
+          # (Cu-Zn-Ag-Au with sulphur, like Flin Flon), magmatic Ni-Cu (like Thompson/Voisey's Bay) and lithium pegmatites
+          dict(x=3582,y=540,type='VMS',cls=2,coms=['Cu','Zn','Ag','Au','S'],note='Sunseong volcanogenic massive sulphide (Dec 2026)'),
+          dict(x=3583,y=558,type='NPG',cls=2,coms=['Ni','Cu','Co','S'],note='Sunseong magmatic nickel-copper (Dec 2026)'),
+          dict(x=3563,y=552,type='PEG',cls=2,coms=['Li','Ta','Be'],note='Sunseong lithium pegmatite (Dec 2026)'),
           # Esonice: above an active subduction zone (earthquakes to ~550 km) with ophiolites and granites, like Myanmar/Japan
           dict(x=683,y=879,type='JAD',cls=3,coms=['Jd'],note='Esonice jadeite, Hpakant type (Dec 2026)'),
           dict(x=692,y=893,type='JAD',cls=2,coms=['Jd'],note='Esonice jadeite (Dec 2026)'),
