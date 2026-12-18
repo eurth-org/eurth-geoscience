@@ -242,6 +242,8 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   `data/map_labels.json`, `data/map_places_2026.json`: sea and town names.
   `data/oilgas.json`: the field catalogue written by `oil_model.py`.
 
+Lore deposits are added in `LORE_ADD` (min_model.py) where the geology allows them: a medium silver-vein deposit of Kongsberg type (native silver in Proterozoic gneiss) at Umikyo, Mikochi.
+
 ### Climatology — `climatology/`
 The Köppen–Geiger climate map of Eurth, with 30 classes.
 

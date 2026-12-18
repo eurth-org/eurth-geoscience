@@ -219,6 +219,15 @@ if _flat.sum()>0:
         DEPS.append(dict(x=q['x'],y=q['y'],type='BET',cls=cls,coms=coms,lat=float(lat[q['y'],q['x']]),lon=float((q['x']+0.5)/W*360-180)))
     T.append(dict(code='BET',name='Volcanogenic beryllium (bertrandite in rhyolitic tuff)',fav=bet.astype(np.float32),n=0,sp=60,coms=[('Be',1),('F',.7),('Li',.2)],prov=None))
     print('beryllium deposits (Spor Mountain type):',len(_bet))
+# ---------------------------------------------------------------- lore deposits (requests of the community)
+# Deposits added at a nation's request where the geology allows them. Umikyo (Mikochi) stands on an island of
+# Proterozoic crystalline basement: native-silver veins in gneiss, like Kongsberg (Norway), are a fair fit there.
+LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silver veins (Mikochi, Dec 2026)')]
+T.append(dict(code='AGV',name='Silver veins in crystalline basement (Kongsberg type)',fav=(F(u('Pt','Ar'),4)*LANDF).astype(np.float32),
+              n=0,sp=40,coms=[('Ag',1),('Cu',.3)],prov=None))
+for q in LORE_ADD:
+    assert LANDF[q['y'],q['x']], q
+    DEPS.append(dict(q,lat=float(lat[q['y'],q['x']]),lon=float((q['x']+0.5)/W*360-180),lore=True))
 # ---------------------------------------------------------------- metallogenic provinces (background)
 PROVS=['Porphyry copper belts','Greenstone gold belts','Iron-ore shields','Sediment-hosted base metals','Magmatic nickel and PGE',
        'Tin-tungsten granite belts','Rift alkaline and carbonatite','Diamond cratons','Tropical weathering (bauxite, laterite)',
