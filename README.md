@@ -256,6 +256,7 @@ after the model's own deposits and fields, so nothing else moves:
   Esonice; world-class orogenic gold by the Kojoyi Canyon near O'polis (Orioni).
   Kalei: world-class iron in both Proterozoic shields (Hamersley type), Greenbushes-type
   lithium and Mount Weld-type rare earths in the southeast, Mn-Fe-P in the river basin.
+  Marchyydion: world-class orogenic gold (Sukhoi Log type) and a medium one.
   World-class labels that would overlap try the other corners of the symbol.
 - Oil and gas, lore section of `oil_model.py` (own random stream): three Chidama Sea
   gas fields off eastern Esonice; the Rivdon basin extended through the Saeida
@@ -264,6 +265,7 @@ after the model's own deposits and fields, so nothing else moves:
   coastal plain (Prokupcevo Plain).
   Kalei's offshore basin is gas-prone (four fields turned from oil to gas).
   Tagmatium: new Ranke and Kosscow offshore basins (four fields) within its reported total.
+  Marchyydion: a gas-prone Arctic basin in its northern bay and a small Amber Lake field.
 - `economic-geology/data/lore_requests.json` lists every request and its status
   (uranium is mapped on SIM 2026–14b).
 

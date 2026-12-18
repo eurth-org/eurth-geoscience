@@ -160,6 +160,30 @@
       "status": "pending",
       "sheet": "SIM 2026-14b",
       "plan": "coal basins to be checked with 14b"
+    },
+    {
+      "nation": "Marchyydion",
+      "place": "northern bay",
+      "request": "some oil but mainly natural gas",
+      "status": "done",
+      "sheet": "SIM 2026-14a",
+      "result": "Marchyydion Bay Basin (5-10 km of sediments, Barents/Kara-like): three gas fields and one oil field; the shield inland has no sediments"
+    },
+    {
+      "nation": "Marchyydion",
+      "place": "Amber Lake (east end)",
+      "request": "some oil in the Amber Sea, not substantial",
+      "status": "done",
+      "sheet": "SIM 2026-14a",
+      "result": "small lacustrine Amber Lake Basin with one small oil field (1-2 km of sediments)"
+    },
+    {
+      "nation": "Marchyydion",
+      "place": "Paleozoic orogenic belt",
+      "request": "copper, gold",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "copper already present (world-class Cu-Zn-Pb-Ag massive sulphide, two more VMS, Ni-Cu-PGE); added OGD world-class Au-Ag (Sukhoi Log type) and OGD medium Au-Sb"
     }
   ]
 }

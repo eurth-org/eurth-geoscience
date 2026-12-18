@@ -218,6 +218,19 @@ for _bx,_nm in [((slice(236,300),slice(3040,3080)),'Kosscow Basin'),((slice(360,
     _kid=int(lab.max())+1; lab[_m]=_kid; STAT[_m]=1; _ys,_xs=np.nonzero(_m)
     BASINS.append(dict(id=_kid,name=_nm,area=float((cosl[_m]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
     BI[_kid]=BASINS[-1]
+# Marchyydion (Dec 2026): the bay on its northern coast holds 5-10 km of sediments, an Arctic gas province like the
+# Barents and Kara seas; the shield inland has none. The eastern end of the Amber Lake (1-2 km, lacustrine) gets a small field.
+_MY=NATN.index('Marchyydion')+1
+_b=np.zeros((H,W),bool); _b[165:195,1930:2025]=True
+_m=~LANDF&~ICE&_b&(NAT==_MY)&(SED>3.0)
+_b2=np.zeros((H,W),bool); _b2[326:350,1782:1812]=True
+_m2=~LANDF&~ICE&_b2
+for _mm,_nm in ((_m,'Marchyydion Bay Basin'),(_m2,'Amber Lake Basin')):
+    _mm&=(STAT!=1)
+    if _mm.sum()<10: continue
+    _kid=int(lab.max())+1; lab[_mm]=_kid; STAT[_mm]=1; _ys,_xs=np.nonzero(_mm)
+    BASINS.append(dict(id=_kid,name=_nm,area=float((cosl[_mm]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
+    BI[_kid]=BASINS[-1]
 # ---------------------------------------------------------------- lore fields (requests of the community)
 _rl=np.random.default_rng(2612)   # own random stream: the lore fields do not shift the others
 # Chidama Sea (Esonice, Dec 2026): only its western half, the shelf off eastern Esonice, has 3-4.7 km of sediments
@@ -266,6 +279,17 @@ for (x,y,fl,p2,nm) in [(2963,390,'gas',1600.0,'Ranke'),(2945,378,'oil',1200.0,'R
     FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.7)),basin=int(lab[y,x]),off=True,deep=bool(deep[y,x]),
         oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Tagmatium',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
         grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'],lore='Tagmatium',lname=nm))
+# Marchyydion: mainly gas in the northern bay, a little oil; one small oil field in the Amber Lake
+for (x,y,fl,p2,nm) in [(1985,184,'gas',2000.0,'Marchyydion Bay'),(1960,180,'gas',1400.0,'Marchyydion Bay West'),
+                       (2011,182,'gas',900.0,'Marchyydion Bay East'),(1945,176,'oil',700.0,'Marchyydion Bay Northwest'),
+                       (1798,338,'oil',350.0,'Amber Lake')]:
+    _c=[(abs(xx-x)+abs(yy-y),xx,yy) for yy in range(y-10,y+11) for xx in range(x-10,x+11)
+        if not LANDF[yy,xx] and lab[yy,xx] and all((xx-f['x'])**2+(yy-f['y'])**2>=9**2 for f in FIELDS)]
+    _,x,y=min(_c)
+    o,gs=split(dict(fluid=fl)); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45)); api=50.0 if fl=='gas' else float(_rl.normal(35,3))
+    FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.6)),basin=int(lab[y,x]),off=True,deep=False,
+        oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Marchyydion',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
+        grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'],lore='Marchyydion',lname=nm))
 # Ayubi: one small field on the northern shelf of the island (the lore: not known for significant oil reserves)
 for (x,y) in [(3108,1062)]:
     p2=380.0; o,gs=split(dict(fluid='mixed')); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
@@ -357,7 +381,7 @@ for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lamb
     f['name']=_nm; f['hidden']=False                  # named north to south
 for f in FIELDS:
     if f.get('lore')=='Ayubi': f['name']='Alhafa North'; f['hidden']=False
-    if f.get('lore')=='Tagmatium': f['name']=f['lname']; f['hidden']=False
+    if f.get('lore') in ('Tagmatium','Marchyydion'): f['name']=f['lname']; f['hidden']=False
     if f.get('lore')=='Kezanoi' and not f['off']: f['name']='Prokupcevo Plain'; f['hidden']=False
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):
