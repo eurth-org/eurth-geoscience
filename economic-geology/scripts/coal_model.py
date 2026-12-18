@@ -35,9 +35,10 @@ COAL|=g(LANDF&u('Pzs','Mzs')&near_orog&(sw>0.15),3)>0.5
 # lore basins (requests of the community, Dec 2026), on sedimentary cover only
 LORE_COAL=[('Poja',(1517,455),32,'foreland basin of its Cenozoic fold belt (Donbas / Ruhr type)'),
            ('Tagmatium',None,0,'Siberian-type basins (Kuznetsk type) on its sedimentary cover'),
-           ('Aurora',(926,668),15,'Sequoyah basin, interior of the plate')]
+           ('Aurora',(926,668),15,'Sequoyah basin, interior of the plate'),
+           ('Aurora',(913,684),14,'northern Cashari mountains: coal measures folded into the Mesozoic belt (Appalachian type)')]
 for nm,c,r,why in LORE_COAL:
-    m=(NAT==NI(nm))&LANDF&u('Pzs','Mzs','Ns','Qa')&(SED>0.4)
+    m=(NAT==NI(nm))&LANDF&(u('Pzs','Mzs','Ns','Qa')&(SED>0.4)|(u('Mzo','Czo')&('mountains' in why)))
     if c is not None:
         d=np.zeros((H,W),bool); cv2.circle(d.view(np.uint8),c,r,1,-1); m&=d.view(bool)
     else:
@@ -55,6 +56,8 @@ RANK[COAL&u('Mzs')]=np.where(SED[COAL&u('Mzs')]<2.0,2,3)
 RANK[COAL&u('Pzs')]=3
 RANK[COAL&u('Pzs','Mzs')&near_orog&(SED>2.5)]=4
 RANK[COAL&u('Pzs')&(SED>5.5)]=4
+RANK[COAL&u('Mzo','Pzo')]=3                                    # coal measures folded into mountain belts
+RANK[COAL&u('Czo')]=4
 RANK=np.where(COAL,np.maximum(RANK,1),0).astype(np.uint8)
 # peat: wet, flat, young lowlands of high latitudes (shown, not counted in coal reserves)
 LO=ndi.gaussian_filter((LV<=1).astype(np.float32),3.0)
@@ -82,10 +85,11 @@ for k in keep:
     rk=np.bincount(RANK[m],minlength=5); main=int(rk[1:].argmax()+1)
     d3,pn=nearest(places,cx,cy)
     nm=f"{pn} Coalfield" if area<40000 else f"{pn} Coal Basin"
+    if m[684,913]: nm='Northern Cashari Coalfield'                 # Aurora's name for its mountain coalfield
     if nm in used: used[nm]+=1; nm=nm+' '+['','II','III','IV','V','VI','VII'][min(used[nm],6)]
     else: used[nm]=1
     q=float(np.exp(rng.normal(0,0.55)))*(0.6+0.4*np.clip(SED[m].mean()/4,0,1.5))
-    _own={n:int(((NAT==NI(n))&m).sum()) for n,_,_,_ in LORE_COAL}
+    _own={n:int(((NAT==NI(n))&m).sum()) for n in set(n for n,_,_,_ in LORE_COAL)}
     if max(_own.values())>0.4*m.sum(): q*=3.0                      # lore coal basins are major producers
     rel={r:float((cosl[m&(RANK==r)]*100).sum())*DENS[r]*q for r in range(1,5)}
     nats={}
@@ -144,7 +148,12 @@ LORE_U=[dict(x=3600,y=558,type='CAL',cls=2,note='Sunseong, Gimyong desert valley
         dict(x=1528,y=528,type='SST',cls=2,note='Poja, Cenozoic sandstones on the Kezanoi basin margin: roll-front uranium'),
         dict(x=1498,y=446,type='SST',cls=1,note='Poja, Mediargic basin margin: roll-front uranium'),
         dict(x=866,y=1214,type='UNC',cls=3,note='Ionio, Proterozoic basement below the edge of its platform basin: unconformity uranium (Athabasca type)'),
-        dict(x=850,y=1229,type='SST',cls=2,note='Ionio, Cenozoic sandstones of the platform basin: roll-front uranium (South Texas type)')]
+        dict(x=850,y=1229,type='SST',cls=2,note='Ionio, Cenozoic sandstones of the platform basin: roll-front uranium (South Texas type)'),
+        # Tazuaq (prospective NPC, no outline yet): calcrete uranium in the Adjalay and Kheyako desert on the shield, and
+        # granite-related uranium in the intrusions by its volcanic belt
+        dict(x=1030,y=770,type='CAL',cls=2,nation='Tazuaq',note='Tazuaq, Adjalay and Kheyako desert: calcrete uranium (Yeelirrie type)'),
+        dict(x=1002,y=805,type='GRN',cls=2,nation='Tazuaq',note='Tazuaq, granites by the volcanic belt: granite-related uranium'),
+        dict(x=962,y=790,type='SST',cls=1,nation='Tazuaq',note='Tazuaq, Cenozoic sandstones of the west: roll-front uranium')]
 def _snap(q,others):
     x,y=q['x'],q['y']
     c=[(abs(dx)+abs(dy),x+dx,y+dy) for dy in range(-8,9) for dx in range(-8,9) if LANDF[y+dy,x+dx]
@@ -174,7 +183,7 @@ for d in DEPU: d['w']=UW[d['type']]*CW[d['cls']]*float(np.exp(rng.normal(0,0.35)
 k=6080.0/sum(d['w'] for d in DEPU)                       # 2P = identified resources < 130 USD/kg U, 6.08 Mt
 for d in DEPU:
     d['t2']=d['w']*k; d['t1']=d['t2']*float(rng.uniform(0.55,0.70)); d['t3']=d['t2']*float(rng.uniform(1.25,1.45))
-    d['nation']=nation(d['x'],d['y']); del d['w']
+    d['nation']=d.get('nation') or nation(d['x'],d['y']); del d['w']
 TW={'PLC':1.0,'CRB':1.8,'VEN':0.8}
 for d in DEPT: d['w']=TW[d['type']]*CW[d['cls']]*float(np.exp(rng.normal(0,0.35)))
 k=6400.0/sum(d['w'] for d in DEPT)
