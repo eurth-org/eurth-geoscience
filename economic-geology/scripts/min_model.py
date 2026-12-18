@@ -245,7 +245,10 @@ LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silve
           dict(x=1062,y=641,type='BIF',cls=2,coms=['Fe','Mn'],note='Kalei western shield iron (Dec 2026)'),
           dict(x=1112,y=686,type='BIF',cls=3,coms=['Fe'],note='Kalei eastern shield iron (Dec 2026)'),
           dict(x=1104,y=730,type='PEG',cls=3,coms=['Li','Ta','Sn'],note='Kalei southeast lithium pegmatite, Greenbushes type (Dec 2026)'),
-          dict(x=1094,y=719,type='CRB',cls=2,coms=['REE','Nb','P'],note='Kalei southeast rare-earth carbonatite, Mount Weld type (Dec 2026)')]
+          dict(x=1094,y=719,type='CRB',cls=2,coms=['REE','Nb','P'],note='Kalei southeast rare-earth carbonatite, Mount Weld type (Dec 2026)'),
+          # Marchyydion: a Paleozoic orogenic belt against Proterozoic basement (copper already in its massive sulphides)
+          dict(x=1904,y=239,type='OGD',cls=3,coms=['Au','Ag'],note='Marchyydion orogenic gold, Sukhoi Log type (Dec 2026)'),
+          dict(x=1822,y=275,type='OGD',cls=2,coms=['Au','Sb'],note='Marchyydion orogenic gold (Dec 2026)')]
 # changes to existing deposits: (x, y, type) -> new fields
 LORE_MOD=[((698,875,'PCD'),dict(coms=['Cu','Au','Mo'],note='Esonice porphyry: gold raised (Dec 2026)')),
           ((1092,656,'MNS'),dict(cls=2,coms=['Mn','Fe','P'],note='Kalei river-basin sedimentary Mn with iron and phosphate (Dec 2026)'))]
