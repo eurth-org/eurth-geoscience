@@ -188,8 +188,15 @@ if _os.path.exists('minerals_base.json'):
     _ION=cv2.dilate(_m,np.ones((7,7),np.uint8))>0
     _base=json.load(open('minerals_base.json'))['DEPS']
     _new=[d for d in DEPS if _ION[d['y'],d['x']]]
-    _old=[d for d in _base if _ION[d['y'],d['x']] and all((d['x']-q['x'])**2+(d['y']-q['y'])**2>6**2 for q in _new)]
-    DEPS=[d for d in _base if not _ION[d['y'],d['x']]]+_new+_old          # Ionio keeps its earlier deposits too
+    _old=[d for d in _base if _ION[d['y'],d['x']]]                       # all approved deposits of Ionio are kept
+    for d in _new:                                                       # a new deposit too close to an approved one is nudged
+        for q in _old:
+            dx,dy=d['x']-q['x'],d['y']-q['y']; r=(dx*dx+dy*dy)**0.5
+            if r<7:
+                ux,uy=(dx/r,dy/r) if r>0 else (1.0,0.0)
+                nx,ny=int(round(q['x']+ux*8)),int(round(q['y']+uy*8))
+                if LANDF[ny,nx]: d['x'],d['y']=nx,ny; d['lat']=float(lat[ny,nx]); d['lon']=float((nx+0.5)/W*360-180)
+    DEPS=[d for d in _base if not _ION[d['y'],d['x']]]+_old+_new
     print('approved catalogue kept; Ionio deposits from this run:',sum(_ION[d['y'],d['x']] for d in DEPS))
 # ---------------------------------------------------------------- volcanogenic beryllium (Spor Mountain type)
 # Bertrandite in fluorine-rich rhyolitic tuffs of extensional volcanic fields (like Spor Mountain, Utah): beryllium is
