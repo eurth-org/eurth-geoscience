@@ -210,7 +210,8 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
 - `min_model.py`: about 2 100 mineral deposits of 42 types (after the USGS
   descriptive deposit models: porphyry copper, greenstone gold, banded iron,
   sediment-hosted lead-zinc, magmatic nickel-PGE, laterites and bauxite,
-  pegmatites, carbonatites, kimberlites, evaporites, salars and others), 49
+  pegmatites, carbonatites, kimberlites, evaporites, salars, Spor Mountain-type
+  volcanogenic beryllium and others), 49
   commodities in 9 groups and three size classes. Each type is placed where the
   geologic map, provinces, volcanoes, plate setting, sediments and climate favour
   it. Argis (Argic plate) and Aurelia (Aurelian plate) are richer; the North
