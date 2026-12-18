@@ -241,8 +241,9 @@
       "nation": "Kíziáuke",
       "place": "volcanic islets",
       "request": "geothermal energy",
-      "status": "pending",
-      "sheet": "SIM 2026-15"
+      "status": "done",
+      "sheet": "SIM 2026-15",
+      "result": "Pachetan Islet (high enthalpy, producing), Plateau Islands (medium, producing), Southern Islets (high, under exploration)"
     },
     {
       "nation": "Aurora",
@@ -264,9 +265,9 @@
       "nation": "Aurora",
       "place": "interior and south",
       "request": "coal; geothermal near Florentia",
-      "status": "partly done",
+      "status": "done",
       "sheet": "SIM 2026-14b / 15",
-      "result": "Northern Cashari Coalfield: the Sequoyah basin plus coal measures folded into the northern Cashari mountains (bituminous and anthracite), 9.3 Gt proved, 95% hard coal; geothermal waits for SIM 2026-15"
+      "result": "Northern Cashari Coalfield: the Sequoyah basin plus coal measures folded into the northern Cashari mountains (bituminous and anthracite), 9.3 Gt proved, 95% hard coal; geothermal waits for SIM 2026-15; Florentia Rift geothermal field (medium enthalpy, under exploration) on SIM 2026-15"
     },
     {
       "nation": "Tazuaq (prospective NPC)",
@@ -316,6 +317,14 @@
       "status": "done",
       "sheet": "SIM 2026-14b",
       "result": "UNC world-class and large (Athabasca type, beside its oil sands as in Saskatchewan), SST large in the foreland basin: 844 kt U"
+    },
+    {
+      "nation": "Baltica",
+      "place": "volcano 18 km from Visagris",
+      "request": "geothermal energy (Larderello type)",
+      "status": "done",
+      "sheet": "SIM 2026-15",
+      "result": "Visagris field, high enthalpy, producing: 885 MWe installed, 1560 MWe potential"
     }
   ]
 }
