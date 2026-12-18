@@ -263,7 +263,10 @@ LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silve
           dict(x=944,y=681,type='SCU',cls=2,coms=['Cu','Ag'],note='Aurora red-bed copper, Kupferschiefer type (Dec 2026)'),
           dict(x=956,y=713,type='MVT',cls=2,coms=['Zn','Pb','Ag'],note='Aurora SEDEX lead-zinc-silver in rift sediments (Dec 2026)'),
           dict(x=927,y=702,type='BIF',cls=2,coms=['Fe'],note='Aurora interior iron on the Proterozoic basement (Dec 2026)'),
-          dict(x=916,y=694,type='OGD',cls=2,coms=['Au','Ag'],note='Aurora interior gold on the Proterozoic basement (Dec 2026)')]
+          dict(x=916,y=694,type='OGD',cls=2,coms=['Au','Ag'],note='Aurora interior gold on the Proterozoic basement (Dec 2026)'),
+          # Tazuaq (prospective NPC, unclaimed land south of Kalei): salt flats in the Adjalay and Kheyako desert, clays in the east
+          dict(x=1020,y=786,type='SAL',cls=2,coms=['NaCl','LiB','B'],note='Tazuaq desert salt flats (Dec 2026)'),
+          dict(x=1035,y=805,type='KAO',cls=2,coms=['Kln','Cl'],note='Tazuaq kaolin and clays (Dec 2026)')]
 # changes to existing deposits: (x, y, type) -> new fields
 LORE_MOD=[((698,875,'PCD'),dict(coms=['Cu','Au','Mo'],note='Esonice porphyry: gold raised (Dec 2026)')),
           ((1092,656,'MNS'),dict(cls=2,coms=['Mn','Fe','P'],note='Kalei river-basin sedimentary Mn with iron and phosphate (Dec 2026)')),
