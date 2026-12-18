@@ -180,14 +180,16 @@ for (fx,fy),tc,(tx,ty) in MOVES:
     d['cls']=3; d['x'],d['y']=tx,ty; d['lat']=float(lat[ty,tx]); d['lon']=float((tx+0.5)/W*360-180); d['moved']=True
 # ---------------------------------------------------------------- approved catalogue
 # The catalogue approved before the lore basins (minerals_base.json) is kept everywhere except Ionio, where the
-# deposits of this run (on the Texas-type basin) replace it.
+# deposits of this run (on the Texas-type basin) are added to the earlier ones.
 import os as _os
 if _os.path.exists('minerals_base.json'):
     _TER=json.load(open('territories.json')); _m=np.zeros((H,W),np.uint8)
     cv2.fillPoly(_m,[np.round(np.array(_TER['ionio'])).astype(np.int32).reshape(-1,1,2)],1)
     _ION=cv2.dilate(_m,np.ones((7,7),np.uint8))>0
     _base=json.load(open('minerals_base.json'))['DEPS']
-    DEPS=[d for d in _base if not _ION[d['y'],d['x']]]+[d for d in DEPS if _ION[d['y'],d['x']]]
+    _new=[d for d in DEPS if _ION[d['y'],d['x']]]
+    _old=[d for d in _base if _ION[d['y'],d['x']] and all((d['x']-q['x'])**2+(d['y']-q['y'])**2>6**2 for q in _new)]
+    DEPS=[d for d in _base if not _ION[d['y'],d['x']]]+_new+_old          # Ionio keeps its earlier deposits too
     print('approved catalogue kept; Ionio deposits from this run:',sum(_ION[d['y'],d['x']] for d in DEPS))
 # ---------------------------------------------------------------- metallogenic provinces (background)
 PROVS=['Porphyry copper belts','Greenstone gold belts','Iron-ore shields','Sediment-hosted base metals','Magmatic nickel and PGE',
