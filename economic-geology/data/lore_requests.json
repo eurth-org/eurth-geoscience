@@ -333,6 +333,14 @@
       "status": "done",
       "sheet": "SIM 2026-15 / 16",
       "result": "8 hot springs (5 in Nanzan) and the Nanzan field (medium enthalpy, producing, 115 MWe): fault-controlled waters over the subduction zone, like Japan's non-volcanic onsen"
+    },
+    {
+      "nation": "Esonice",
+      "place": "limestone of the fold belt, north-west",
+      "request": "karst springs",
+      "status": "done",
+      "sheet": "SIM 2026-16",
+      "result": "a high-productivity karst aquifer (Akiyoshidai type) with three large karst springs at its margin; thermal springs already on the sheet"
     }
   ]
 }

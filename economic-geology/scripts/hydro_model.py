@@ -74,6 +74,18 @@ for i in rng.choice(f.size,size=2000,replace=True,p=f/f.sum()):
     if any((x-q['x'])**2+(y-q['y'])**2<25**2 for q in SPR): continue
     SPR.append(dict(x=x,y=y,type='mineral')); nmin+=1
     if nmin>=30: break
+# ---------------------------------------------------------------- lore karst (requests of the community, Dec 2026)
+# Esonice: limestone in its fold belt, like Japan's Akiyoshidai; a karst aquifer of high productivity and three large
+# karst springs at its margins. Done after the springs of the model, with no random draws, so nothing else moves.
+_ES=NATN.index('Esonice')+1
+_d=np.zeros((H,W),np.uint8); cv2.ellipse(_d,(678,872),(15,9),-20,0,360,1,-1)
+_k=(_d>0)&(CLS==5)&(NAT==_ES)
+CLS[_k]=4
+_e=_k&ndi.binary_dilation(np.isin(CLS,[1,2,3]),iterations=1)
+_ys,_xs=np.nonzero(_e); _pts=[]
+for x,y in sorted(zip(_xs.tolist(),_ys.tolist()),key=lambda t:(t[1],t[0])):
+    if all((x-a)**2+(y-b)**2>=11**2 for a,b in _pts): _pts.append((x,y))
+for x,y in _pts[:3]: SPR.append(dict(x=int(x),y=int(y),type='karst',lore='Esonice'))
 # ---------------------------------------------------------------- stored groundwater (upper 2 km)
 PHI={1:0.15,2:0.10,3:0.06,4:0.05,5:0.03,6:0.01,7:0.003}
 B=np.clip(SED,0.05,2.0)
