@@ -325,6 +325,14 @@
       "status": "done",
       "sheet": "SIM 2026-15",
       "result": "Visagris field, high enthalpy, producing: 885 MWe installed, 1560 MWe potential"
+    },
+    {
+      "nation": "Esonice",
+      "place": "Nanzan (southern Esonice) and the mountain belt",
+      "request": "hot springs, central to Esonian culture",
+      "status": "done",
+      "sheet": "SIM 2026-15 / 16",
+      "result": "8 hot springs (5 in Nanzan) and the Nanzan field (medium enthalpy, producing, 115 MWe): fault-controlled waters over the subduction zone, like Japan's non-volcanic onsen"
     }
   ]
 }
