@@ -52,10 +52,14 @@ PIPELINES = {
                   H('layers_sed_overlay', 0.7), 'build_sed_psd.py'], 'Eurth_Sediment_Thickness_Overlay.psd', 'eurth_sediment_thickness_overlay.png'),
     'minerals': (['min_model.py', 'min_map.py', 'make_min_layers.py', 'min_sheet_layers.py', 'min_overlay_layers.py',
                   H('layers_min_overlay', 0.7), 'build_min_psd.py'], 'Eurth_Mineral_Resources_Overlay.psd', 'eurth_mineral_resources_overlay.png'),
+    'minerals-sheet': (['min_map.py', 'make_min_layers.py', 'min_sheet_layers.py', 'min_overlay_layers.py',
+                  H('layers_min_overlay', 0.7), 'build_min_psd.py'], 'Eurth_Mineral_Resources_Overlay.psd', 'eurth_mineral_resources_overlay.png'),
+    'oilgas': (['oil_model.py', 'oil_map.py', 'make_oil_layers.py', 'oil_sheet_layers.py', 'oil_overlay_layers.py',
+                H('layers_oil_overlay', 0.7), 'build_oil_psd.py'], 'Eurth_Oil_Gas_Overlay.psd', 'eurth_oil_gas_overlay.png'),
     'climate': ([('clim', 'build2.py'), ('clim', 'colo.py')], None, None),
 }
 ORDER = ['tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage',
-         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'climate']
+         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'oilgas', 'climate']
 
 
 def place(src, dst):

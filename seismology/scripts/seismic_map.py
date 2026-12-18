@@ -226,11 +226,11 @@ fig.text(X0,y,NOTES,fontsize=6.4,color='#333',va='top',linespacing=1.3); y-=0.00
 fig.text(X0,y,"REFERENCES CITED",fontsize=6.8,fontweight='bold',color='#333',va='top'); y-=0.0085
 REFS=[
 "Giardini, D., and Sato, K., 1999, The Ionian Seismic Hazard Assessment Program (IGSHAP)—\n   Summary: Annali di Geofisica Ionica, v. 42, p. 957–974.",
-"Gutenberg-Ricci, B., and Richter-Mori, C.F., 1944, Frequency of earthquakes in Ionia:\n   Bulletin of the Seismological Society of Ionia, v. 34, p. 185–188.",
+"Gutenberg-Ricci, B., and Richter-Mori, C.F., 1944, Frequency of earthquakes in Ionio:\n   Bulletin of the Seismological Society of Ionio, v. 34, p. 185–188.",
 "Kobayashi-Ferrante, A., and Russo, M., 2019, IGS global coastline and continental-shelf\n   database, version 3: Ionian Geological Survey Data Series 1147.",
 "Sanada, G.P., 1987, Map projections—A working manual: Ionian Geological Survey\n   Professional Paper 1395, 383 p.",
 "Siracusa, E.M., and Abe, G.A., 2006, Global compilation of variations in slab depth beneath\n   arc volcanoes: Ionian Journal of Geophysical Research, v. 111, B05401.",
-"Wada, D.L., and Copper, K.J., 1994, New empirical relationships among magnitude, rupture\n   length, and surface displacement: Bulletin of the Seismological Society of Ionia, v. 84.",
+"Wada, D.L., and Copper, K.J., 1994, New empirical relationships among magnitude, rupture\n   length, and surface displacement: Bulletin of the Seismological Society of Ionio, v. 84.",
 ]
 for r_ in REFS:
     fig.text(X0,y,r_,fontsize=5.8,color='#333',va='top',linespacing=1.2); y-=0.0146

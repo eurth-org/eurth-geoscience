@@ -45,6 +45,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–11 | Gravity Anomalies of Eurth (free-air) | `crustal-geophysics/` | `gravity` |
 | 2026–12 | Sediment Thickness of Eurth | `marine-geology/` | `sediment` |
 | 2026–13 | Mineral Resources of Eurth (metallogenic provinces and major deposits) | `economic-geology/` | `minerals` |
+| 2026–14a | Oil and Gas of Eurth (basins, giant fields, reserves, benchmark crudes) | `economic-geology/` | `oilgas` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 
 ---
@@ -64,7 +65,7 @@ eurth-geoscience/
 ├── marine-geology/       ocean-floor age, sediment thickness
 ├── geology/              geologic map units, geologic provinces
 ├── crustal-geophysics/   Moho depth, free-air gravity anomaly
-├── economic-geology/     mineral resources: metallogenic provinces and deposits
+├── economic-geology/     mineral resources, oil and gas
 ├── climatology/          Köppen classification, altitude corrections, climate map PSD
 ├── topography/           base map raster, rivers; relief and map-editing tools
 ├── tools/
@@ -191,6 +192,11 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
 - `prov_model.py`: groups the units into geologic provinces (shields, platforms,
   orogens by age, rifts, basins, large igneous provinces, ocean basins by age) and
   names the 40 largest after their host plate.
+- `lore_basins.py`, `data/lore_basins.json`: sedimentary basins added under nine
+  nations (Cruciastâda, Pentium, Erisoria, Adaptus, Charkov, Prymont, Iverica,
+  Gallambria, Ionio) so that their reported oil reserves are geologically
+  justified. Used by `geo_model.py` (basin fill), `prov_model.py` (basin
+  province) and `sed_model.py` (sediment thickness).
 
 ### Crustal geophysics — `crustal-geophysics/`
 - `moho_model.py`: crustal thickness from Airy isostasy of the topography, corrected
@@ -213,7 +219,25 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   metallogenic provinces and marine minerals (nodule fields, seafloor sulphides,
   cobalt crusts).
 - `data/minerals.json`: the deposit catalogue (position, type, size class,
-  commodities, latitude and longitude) written by `min_model.py`.
+  commodities, latitude and longitude) written by `min_model.py`. Manual moves
+  requested for the lore are listed in `MOVES`. The `minerals-sheet` pipeline
+  redraws the sheet from the catalogue without re-running the model.
+- `oil_model.py`: petroleum basins from sediment thickness and provinces (producing,
+  prospective, unexplored), giant fields sized by a Zipf law, PRMS reserves
+  (1P/2P/3P), crude grade (IPI gravity, the Ionian Petroleum Institute's equivalent
+  of API gravity, and sulphur), unconventional plays (oil sands, shale) and four
+  benchmark crudes: Ionian Light Sweet (WTI-type, Ionio, Nuova Fortuna hub),
+  Baie d'Ailénor Blend (Brent-type, Cruciastâda), Tull Sour (Dubai-type, Iverica)
+  and Pentian Heavy (WCS-type, Pentium). Eurth's totals equal the Earth's
+  (about 1 730 billion barrels of oil and 188 trillion m³ of gas proved); each
+  nation, with its waters to 200 nautical miles, is calibrated to its reported
+  reserves.
+- `data/oil_reported_2026.json`: reported reserves and production of the nations
+  (Eurth wiki) and the IGS targets. `data/nations_2026.png` and `.json`: nation
+  territories from the political map of 14-12-2026 (labels and borders).
+  `data/territories.json`: Ionio, its RP expansion and Aldace's expansion.
+  `data/map_labels.json`, `data/map_places_2026.json`: sea and town names.
+  `data/oilgas.json`: the field catalogue written by `oil_model.py`.
 
 ### Climatology — `climatology/`
 The Köppen–Geiger climate map of Eurth, with 30 classes.
@@ -231,6 +255,12 @@ The Köppen–Geiger climate map of Eurth, with 30 classes.
 | `land.npy`, `legmask.npy` | Land mask and legend area |
 
 `cls2.npy` and `lv_new.npy` are also read by the geology model.
+
+Planetary temperature: `ebm.py` (seasonal two-dimensional energy-balance model),
+`ebm_inputs.py` (Earth and Eurth geography on a 2° grid) and `ebm_eurth.py` (Eurth
+values as observed Earth values plus the model difference between the two
+geographies). Eurth's 1991–2020 global mean is about 15.3 °C, 0.9 °C warmer than
+the Earth.
 
 ### Topography — `topography/`
 - `data/newmap_base.png`: physical base map (relief, sea floor, rivers) rendered

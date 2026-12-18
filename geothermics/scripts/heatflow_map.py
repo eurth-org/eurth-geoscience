@@ -224,9 +224,9 @@ NOTES=("Equirectangular projection (Sanada, 1987); sphere of radius 6 371 km.\n"
 fig.text(X0,y,NOTES,fontsize=6.4,color='#333',va='top',linespacing=1.3); y-=0.0082*(NOTES.count('\n')+1)+0.005
 fig.text(X0,y,"REFERENCES CITED",fontsize=6.8,fontweight='bold',color='#333',va='top'); y-=0.0085
 REFS=[
-"Davini, J.H., 2013, Global map of solid Eurth surface heat flow: Geochemistry, Geophysics,\n   Geosystems of Ionia, v. 14, p. 4608–4622.",
+"Davini, J.H., 2013, Global map of solid Eurth surface heat flow: Geochemistry, Geophysics,\n   Geosystems of Ionio, v. 14, p. 4608–4622.",
 "Kobayashi-Ferrante, A., and Russo, M., 2019, IGS global coastline and continental-shelf\n   database, version 3: Ionian Geological Survey Data Series 1147.",
-"Lucchese, F., 2019, Analysis and mapping of an updated terrestrial heat flow data set:\n   Geochemistry, Geophysics, Geosystems of Ionia, v. 20, p. 4001–4024.",
+"Lucchese, F., 2019, Analysis and mapping of an updated terrestrial heat flow data set:\n   Geochemistry, Geophysics, Geosystems of Ionio, v. 20, p. 4001–4024.",
 "Polli, H.N., Hurata, S.J., and Gennari, J.R., 1993, Heat flow from the Eurth's interior—\n   Analysis of the global data set: Reviews of Ionian Geophysics, v. 31, p. 267–280.",
 "Sanada, G.P., 1987, Map projections—A working manual: Ionian Geological Survey\n   Professional Paper 1395, 383 p.",
 "Stellini, C.A., and Seki, S., 1992, A model for the global variation in oceanic depth and\n   heat flow with lithospheric age: Nature Ionica, v. 359, p. 123–129.",

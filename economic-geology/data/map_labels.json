@@ -1,0 +1,1389 @@
+{
+"nations": [
+{
+"name": "Flaca Vul",
+"x": 1735.25,
+"y": 793.25
+},
+{
+"name": "VOLHYNIA (AHR)",
+"x": 1650.25,
+"y": 383.75
+},
+{
+"name": "Niederoestereich",
+"x": 3609.25,
+"y": 937.25
+},
+{
+"name": "Tetlacatian",
+"x": 1119.0,
+"y": 1214.75
+},
+{
+"name": "MIIROS",
+"x": 3340.75,
+"y": 848.25
+},
+{
+"name": "Cherkessk",
+"x": 3274.5,
+"y": 604.25
+},
+{
+"name": "Marcendy",
+"x": 3094.0,
+"y": 653.25
+},
+{
+"name": "Neusrya",
+"x": 1691.5,
+"y": 466.25
+},
+{
+"name": "Ealis",
+"x": 3193.75,
+"y": 555.25
+},
+{
+"name": "Sokhanistan",
+"x": 3370.5,
+"y": 595.75
+},
+{
+"name": "Arneland",
+"x": 959.75,
+"y": 639.25
+},
+{
+"name": "Okina* (Miko.)",
+"x": 246.75,
+"y": 1360.25
+},
+{
+"name": "AURORA",
+"x": 910.75,
+"y": 698.25
+},
+{
+"name": "Arakai* (Miko.)",
+"x": 77.75,
+"y": 1233.75
+},
+{
+"name": "Hope Islands (Orioni)",
+"x": 3614.75,
+"y": 1655.75
+},
+{
+"name": "Eleni Islands (Orioni)",
+"x": 3636.0,
+"y": 1102.75
+},
+{
+"name": "Alimazi Islands (Orioni)",
+"x": 3403.25,
+"y": 1439.75
+},
+{
+"name": "Nova  Occidentalis",
+"x": 1194.25,
+"y": 1360.0
+},
+{
+"name": "Teruma* (Miko.)",
+"x": 406.0,
+"y": 1487.75
+},
+{
+"name": "Sankt Maren* (Miko.)",
+"x": 424.75,
+"y": 1556.75
+},
+{
+"name": "Sint Maree* (Miko.)",
+"x": 506.75,
+"y": 1562.25
+},
+{
+"name": "Kagura* (Miko.)",
+"x": 269.75,
+"y": 1505.25
+},
+{
+"name": "Nanteru* (Miko.)",
+"x": 150.5,
+"y": 1669.25
+},
+{
+"name": "Rutenland",
+"x": 1794.75,
+"y": 397.25
+},
+{
+"name": "TAVOK",
+"x": 971.25,
+"y": 1397.25
+},
+{
+"name": "Shinkaigan",
+"x": 1057.75,
+"y": 1105.75
+},
+{
+"name": "Tonkah",
+"x": 1318.0,
+"y": 917.25
+},
+{
+"name": "Kíziáuke",
+"x": 1379.25,
+"y": 1454.0
+},
+{
+"name": "Sonnenland",
+"x": 1973.0,
+"y": 585.75
+},
+{
+"name": "ION / ALD RESERVED",
+"x": 878.75,
+"y": 1204.0
+},
+{
+"name": "Breugua",
+"x": 692.25,
+"y": 817.25
+},
+{
+"name": "Kalei",
+"x": 1041.25,
+"y": 666.25
+},
+{
+"name": "Kaseka   (NOC)",
+"x": 1290.5,
+"y": 1092.25
+},
+{
+"name": "Luterna",
+"x": 1951.5,
+"y": 334.75
+},
+{
+"name": "Obereland*",
+"x": 1890.75,
+"y": 496.75
+},
+{
+"name": "irivet",
+"x": 1442.75,
+"y": 1136.25
+},
+{
+"name": "Bastaria*",
+"x": 1977.25,
+"y": 516.25
+},
+{
+"name": "Suminto",
+"x": 1618.5,
+"y": 1176.75
+}
+],
+"seas": [
+{
+"name": "Ygros Sea",
+"x": 1286.25,
+"y": 466.75
+},
+{
+"name": "Whanganui Sea",
+"x": 2018.0,
+"y": 981.75
+},
+{
+"name": "Wampanoag Sea",
+"x": 1353.5,
+"y": 1580.75
+},
+{
+"name": "Verde Sea",
+"x": 1087.25,
+"y": 426.25
+},
+{
+"name": "Baie d'Ailénor",
+"x": 1199.75,
+"y": 1176.5
+},
+{
+"name": "Unnamed Bay",
+"x": 2235.75,
+"y": 1856.25
+},
+{
+"name": "Unnamed Bay",
+"x": 1309.75,
+"y": 1039.75
+},
+{
+"name": "Turtle Sea",
+"x": 1628.5,
+"y": 855.75
+},
+{
+"name": "Unnamed Gulf",
+"x": 829.25,
+"y": 956.75
+},
+{
+"name": "UBPSSIF Underwater Marine Sanctuary",
+"x": 240.5,
+"y": 646.25
+},
+{
+"name": "Typhon Sea",
+"x": 1418.25,
+"y": 1275.25
+},
+{
+"name": "Tiauhai Sea",
+"x": 631.5,
+"y": 916.75
+},
+{
+"name": "Thalassa ton Kataigidon (Sea of Storms)",
+"x": 2879.5,
+"y": 272.5
+},
+{
+"name": "Tenarua Sea",
+"x": 2292.25,
+"y": 1317.75
+},
+{
+"name": "Outlaw Bay",
+"x": 2374.5,
+"y": 1510.75
+},
+{
+"name": "Synthe Sea",
+"x": 1471.5,
+"y": 1000.75
+},
+{
+"name": "Sunset Sea",
+"x": 336.75,
+"y": 1075.25
+},
+{
+"name": "Southern Meteorolas",
+"x": 3375.0,
+"y": 1084.0
+},
+{
+"name": "Salvae Bay",
+"x": 2431.0,
+"y": 1312.5
+},
+{
+"name": "Sakspati Sea",
+"x": 1322.75,
+"y": 400.75
+},
+{
+"name": "Safijeran Sea",
+"x": 3446.0,
+"y": 1227.5
+},
+{
+"name": "Saeida Strait",
+"x": 3119.5,
+"y": 1054.75
+},
+{
+"name": "Rosario Sea",
+"x": 3656.5,
+"y": 597.5
+},
+{
+"name": "Rivdon Bay",
+"x": 3008.25,
+"y": 1012.75
+},
+{
+"name": "Raga Sea",
+"x": 2991.5,
+"y": 639.25
+},
+{
+"name": "Ram Sea",
+"x": 2772.5,
+"y": 539.75
+},
+{
+"name": "Cetan Sea",
+"x": 2608.75,
+"y": 371.75
+},
+{
+"name": "Ranke Sea",
+"x": 2999.0,
+"y": 385.0
+},
+{
+"name": "Qingming Sea",
+"x": 1666.75,
+"y": 639.0
+},
+{
+"name": "Paraia Bay",
+"x": 3542.0,
+"y": 512.75
+},
+{
+"name": "Pahu Bay",
+"x": 3416.25,
+"y": 1009.75
+},
+{
+"name": "Northern Meteorolas",
+"x": 3525.5,
+"y": 940.0
+},
+{
+"name": "Nord- havet",
+"x": 1331.75,
+"y": 187.25
+},
+{
+"name": "Narvic Sea",
+"x": 1058.25,
+"y": 332.0
+},
+{
+"name": "Napu Passage",
+"x": 3413.0,
+"y": 964.75
+},
+{
+"name": "Morthal Bay",
+"x": 1854.25,
+"y": 505.75
+},
+{
+"name": "Monran Bight",
+"x": 703.5,
+"y": 738.25
+},
+{
+"name": "Moana O Te Rangamarie (Sea of Peace)",
+"x": 1938.25,
+"y": 1143.0
+},
+{
+"name": "Menelassar",
+"x": 3449.25,
+"y": 693.5
+},
+{
+"name": "Mediargic Sea",
+"x": 1471.5,
+"y": 374.25
+},
+{
+"name": "Marenai Bight",
+"x": 2534.5,
+"y": 1457.5
+},
+{
+"name": "Manamana Bay",
+"x": 1078.0,
+"y": 1082.75
+},
+{
+"name": "Lake Kitezh",
+"x": 3329.75,
+"y": 272.0
+},
+{
+"name": "Kosscow Sea",
+"x": 3104.25,
+"y": 317.25
+},
+{
+"name": "Konstantinopoli Sea",
+"x": 3191.0,
+"y": 952.5
+},
+{
+"name": "Keelpijp",
+"x": 1447.5,
+"y": 536.0
+},
+{
+"name": "Chenshas Lake",
+"x": 1329.0,
+"y": 740.5
+},
+{
+"name": "Kezanoi Sea",
+"x": 1607.75,
+"y": 498.0
+},
+{
+"name": "Intria",
+"x": 1651.5,
+"y": 431.0
+},
+{
+"name": "Jasmine Sea",
+"x": 3440.5,
+"y": 528.75
+},
+{
+"name": "Hei Sea",
+"x": 1007.75,
+"y": 713.25
+},
+{
+"name": "Haken",
+"x": 3035.0,
+"y": 875.75
+},
+{
+"name": "Gulf of Lanjon",
+"x": 3270.5,
+"y": 161.5
+},
+{
+"name": "Gulf of Auriel",
+"x": 1113.5,
+"y": 1394.75
+},
+{
+"name": "Auraid Bay",
+"x": 2029.0,
+"y": 328.75
+},
+{
+"name": "Geltic Sea",
+"x": 2170.5,
+"y": 433.25
+},
+{
+"name": "Eebay",
+"x": 3192.25,
+"y": 592.0
+},
+{
+"name": "Dragon- Ryders Deep",
+"x": 2718.25,
+"y": 952.75
+},
+{
+"name": "Dolch See",
+"x": 1900.0,
+"y": 592.75
+},
+{
+"name": "Dobbarrier Reef",
+"x": 233.5,
+"y": 554.75
+},
+{
+"name": "Canamo Sea",
+"x": 1529.75,
+"y": 259.25
+},
+{
+"name": "Lotus Sea",
+"x": 827.0,
+"y": 948.75
+},
+{
+"name": "Byzantine Sea",
+"x": 3281.5,
+"y": 790.5
+},
+{
+"name": "Bahia del Trébol",
+"x": 1042.75,
+"y": 960.5
+},
+{
+"name": "Azure Sea",
+"x": 3507.5,
+"y": 864.5
+},
+{
+"name": "Green Sea",
+"x": 1749.0,
+"y": 491.0
+},
+{
+"name": "Andallan Sea",
+"x": 476.5,
+"y": 968.0
+},
+{
+"name": "Amnalos Sea",
+"x": 2833.75,
+"y": 701.75
+},
+{
+"name": "Amber Lake",
+"x": 1759.25,
+"y": 337.25
+}
+],
+"places": [
+{
+"name": "San Isidro",
+"x": 1749.25,
+"y": 842.0,
+"capital": false
+},
+{
+"name": "Yuzhnobreg",
+"x": 1391.75,
+"y": 329.25,
+"capital": false
+},
+{
+"name": "Baiyigon",
+"x": 1457.0,
+"y": 903.25,
+"capital": false
+},
+{
+"name": "Myeimyo",
+"x": 1488.25,
+"y": 873.75,
+"capital": false
+},
+{
+"name": "Cherezran",
+"x": 1473.5,
+"y": 431.0,
+"capital": false
+},
+{
+"name": "Zelemkhovo",
+"x": 1480.5,
+"y": 440.0,
+"capital": false
+},
+{
+"name": "Velltrae",
+"x": 3225.0,
+"y": 331.5,
+"capital": false
+},
+{
+"name": "Kral-Ozer",
+"x": 1403.0,
+"y": 321.0,
+"capital": false
+},
+{
+"name": "Yuhmora",
+"x": 1396.25,
+"y": 384.0,
+"capital": false
+},
+{
+"name": "Velimirgrad",
+"x": 1453.75,
+"y": 331.75,
+"capital": false
+},
+{
+"name": "Svetoravija",
+"x": 1518.75,
+"y": 423.0,
+"capital": false
+},
+{
+"name": "Sveti Pavlograd",
+"x": 1433.5,
+"y": 296.25,
+"capital": false
+},
+{
+"name": "Sora",
+"x": 3317.75,
+"y": 343.0,
+"capital": false
+},
+{
+"name": "Port Kanimo",
+"x": 1485.75,
+"y": 322.75,
+"capital": false
+},
+{
+"name": "Moritzhafen",
+"x": 1767.75,
+"y": 447.5,
+"capital": false
+},
+{
+"name": "Kamnitz",
+"x": 1802.5,
+"y": 416.5,
+"capital": false
+},
+{
+"name": "Broditz",
+"x": 1790.25,
+"y": 350.0,
+"capital": false
+},
+{
+"name": "Virbau",
+"x": 1750.0,
+"y": 416.0,
+"capital": false
+},
+{
+"name": "Ashbourne",
+"x": 951.25,
+"y": 687.0,
+"capital": false
+},
+{
+"name": "Lêkrem",
+"x": 1334.0,
+"y": 886.0,
+"capital": false
+},
+{
+"name": "Pūnprông",
+"x": 1403.25,
+"y": 920.25,
+"capital": false
+},
+{
+"name": "Saodān",
+"x": 1454.25,
+"y": 928.0,
+"capital": false
+},
+{
+"name": "Mākrōng",
+"x": 1412.5,
+"y": 949.25,
+"capital": false
+},
+{
+"name": "St. John’s",
+"x": 965.0,
+"y": 707.5,
+"capital": false
+},
+{
+"name": "Sequoyah",
+"x": 909.5,
+"y": 673.25,
+"capital": false
+},
+{
+"name": "Duweiveigh",
+"x": 819.75,
+"y": 770.75,
+"capital": false
+},
+{
+"name": "Esviria",
+"x": 1724.5,
+"y": 467.0,
+"capital": false
+},
+{
+"name": "Mozaki",
+"x": 778.75,
+"y": 858.5,
+"capital": false
+},
+{
+"name": "Kamehama",
+"x": 817.0,
+"y": 866.5,
+"capital": false
+},
+{
+"name": "Seylos",
+"x": 1153.0,
+"y": 1360.25,
+"capital": false
+},
+{
+"name": "Astros",
+"x": 1169.75,
+"y": 1373.0,
+"capital": false
+},
+{
+"name": "Waskaganish",
+"x": 1191.75,
+"y": 1318.25,
+"capital": false
+},
+{
+"name": "Salernum",
+"x": 1239.25,
+"y": 1366.5,
+"capital": false
+},
+{
+"name": "Teller’s Bay",
+"x": 1208.0,
+"y": 1333.0,
+"capital": false
+},
+{
+"name": "Néos Petrion",
+"x": 1170.25,
+"y": 1391.0,
+"capital": false
+},
+{
+"name": "Ohara",
+"x": 778.75,
+"y": 902.5,
+"capital": false
+},
+{
+"name": "Herstadt",
+"x": 1728.25,
+"y": 442.5,
+"capital": false
+},
+{
+"name": "Eestan",
+"x": 1940.5,
+"y": 498.5,
+"capital": false
+},
+{
+"name": "Oslezik",
+"x": 1688.75,
+"y": 434.5,
+"capital": false
+},
+{
+"name": "Gangris",
+"x": 3085.0,
+"y": 571.25,
+"capital": false
+},
+{
+"name": "Efedon",
+"x": 3071.25,
+"y": 619.0,
+"capital": false
+},
+{
+"name": "Kharpesikion",
+"x": 3112.75,
+"y": 615.25,
+"capital": false
+},
+{
+"name": "Sankt Wendel",
+"x": 1934.0,
+"y": 313.0,
+"capital": false
+},
+{
+"name": "Trusshaven",
+"x": 1984.5,
+"y": 340.5,
+"capital": false
+},
+{
+"name": "Vlorenz",
+"x": 1993.5,
+"y": 321.5,
+"capital": false
+},
+{
+"name": "San Aurelio",
+"x": 1700.25,
+"y": 771.5,
+"capital": false
+},
+{
+"name": "Puerto Kalayaan",
+"x": 1697.25,
+"y": 870.75,
+"capital": false
+},
+{
+"name": "Kronenburg",
+"x": 1955.25,
+"y": 564.75,
+"capital": false
+},
+{
+"name": "Chatara",
+"x": 1665.25,
+"y": 1056.0,
+"capital": false
+},
+{
+"name": "Magnitostroy",
+"x": 1675.25,
+"y": 337.75,
+"capital": false
+},
+{
+"name": "Bruggedorp",
+"x": 1676.25,
+"y": 413.75,
+"capital": false
+},
+{
+"name": "Tuatava",
+"x": 1723.0,
+"y": 388.0,
+"capital": false
+},
+{
+"name": "Klimatos",
+"x": 3066.0,
+"y": 522.5,
+"capital": false
+},
+{
+"name": "Klaustron",
+"x": 3124.25,
+"y": 589.0,
+"capital": false
+},
+{
+"name": "Origa",
+"x": 1690.0,
+"y": 1046.25,
+"capital": false
+},
+{
+"name": "Zhyaesje",
+"x": 3292.25,
+"y": 575.75,
+"capital": false
+},
+{
+"name": "Zefesk",
+"x": 3324.25,
+"y": 584.0,
+"capital": false
+},
+{
+"name": "Santa Eulàlia",
+"x": 3013.5,
+"y": 656.0,
+"capital": false
+},
+{
+"name": "Inteamna",
+"x": 3475.75,
+"y": 406.5,
+"capital": false
+},
+{
+"name": "Pascanmarjat",
+"x": 3478.0,
+"y": 307.75,
+"capital": false
+},
+{
+"name": "Nécy",
+"x": 3059.25,
+"y": 650.25,
+"capital": false
+},
+{
+"name": "Constantinos",
+"x": 3030.25,
+"y": 668.0,
+"capital": false
+},
+{
+"name": "Sinora",
+"x": 1129.0,
+"y": 1469.0,
+"capital": false
+},
+{
+"name": "Pontaleia",
+"x": 1196.0,
+"y": 1473.5,
+"capital": false
+},
+{
+"name": "Insaxu",
+"x": 3282.75,
+"y": 551.5,
+"capital": false
+},
+{
+"name": "Arpinum",
+"x": 3276.0,
+"y": 380.75,
+"capital": false
+},
+{
+"name": "Priverium",
+"x": 3287.25,
+"y": 401.5,
+"capital": false
+},
+{
+"name": "Lordinium",
+"x": 3339.75,
+"y": 385.0,
+"capital": false
+},
+{
+"name": "Calsaricannium",
+"x": 3252.5,
+"y": 390.0,
+"capital": false
+},
+{
+"name": "Casinum",
+"x": 3422.5,
+"y": 339.0,
+"capital": false
+},
+{
+"name": "Torhaavan",
+"x": 1050.75,
+"y": 1440.0,
+"capital": false
+},
+{
+"name": "Kolvaar",
+"x": 1006.75,
+"y": 1430.0,
+"capital": false
+},
+{
+"name": "Sáranba",
+"x": 1429.75,
+"y": 1145.0,
+"capital": false
+},
+{
+"name": "Cádū",
+"x": 1421.75,
+"y": 1121.5,
+"capital": false
+},
+{
+"name": "Másyaní",
+"x": 1429.5,
+"y": 1099.75,
+"capital": false
+},
+{
+"name": "Kalmis",
+"x": 961.25,
+"y": 1434.5,
+"capital": false
+},
+{
+"name": "Alyyn",
+"x": 901.0,
+"y": 1384.25,
+"capital": false
+},
+{
+"name": "Surakhava",
+"x": 3423.75,
+"y": 566.5,
+"capital": false
+},
+{
+"name": "Perceleum",
+"x": 3183.25,
+"y": 397.0,
+"capital": false
+},
+{
+"name": "Circeii",
+"x": 3183.5,
+"y": 448.0,
+"capital": false
+},
+{
+"name": "Běimén",
+"x": 1107.75,
+"y": 647.5,
+"capital": false
+},
+{
+"name": "Satricum",
+"x": 3174.25,
+"y": 433.0,
+"capital": false
+},
+{
+"name": "Goroguru",
+"x": 3425.75,
+"y": 549.75,
+"capital": false
+},
+{
+"name": "Savaya",
+"x": 3443.5,
+"y": 559.75,
+"capital": false
+},
+{
+"name": "Xishxue",
+"x": 3243.75,
+"y": 586.5,
+"capital": false
+},
+{
+"name": "Marakkanuru",
+"x": 1567.5,
+"y": 1172.5,
+"capital": false
+},
+{
+"name": "Ambaram",
+"x": 1530.75,
+"y": 1188.0,
+"capital": false
+},
+{
+"name": "Bahruda",
+"x": 1554.75,
+"y": 1264.5,
+"capital": false
+},
+{
+"name": "Porto Alvor",
+"x": 756.25,
+"y": 822.5,
+"capital": false
+},
+{
+"name": "Aberfal",
+"x": 1286.75,
+"y": 1108.5,
+"capital": false
+},
+{
+"name": "Valecosta",
+"x": 708.75,
+"y": 789.5,
+"capital": false
+},
+{
+"name": "Jamford",
+"x": 2733.25,
+"y": 613.5,
+"capital": false
+},
+{
+"name": "Pudding",
+"x": 2799.0,
+"y": 632.0,
+"capital": false
+},
+{
+"name": "Marbleswick",
+"x": 2805.0,
+"y": 597.5,
+"capital": false
+},
+{
+"name": "Kameura",
+"x": 747.5,
+"y": 1310.0,
+"capital": false
+},
+{
+"name": "Serravista",
+"x": 736.25,
+"y": 807.5,
+"capital": false
+},
+{
+"name": "Fabrateria Vetus",
+"x": 3326.25,
+"y": 403.75,
+"capital": false
+},
+{
+"name": "Anxur",
+"x": 3334.25,
+"y": 431.0,
+"capital": false
+},
+{
+"name": "Amphithea",
+"x": 3193.5,
+"y": 578.75,
+"capital": false
+},
+{
+"name": "Samis",
+"x": 3158.0,
+"y": 516.0,
+"capital": false
+},
+{
+"name": "Kymitzos",
+"x": 3164.5,
+"y": 603.75,
+"capital": false
+},
+{
+"name": "Keppala City",
+"x": 1616.75,
+"y": 1099.25,
+"capital": false
+},
+{
+"name": "Madur",
+"x": 1642.5,
+"y": 1071.5,
+"capital": false
+},
+{
+"name": "Cavult Metropolis",
+"x": 1687.5,
+"y": 808.25,
+"capital": true
+},
+{
+"name": "Byalgrad",
+"x": 1361.75,
+"y": 323.0,
+"capital": true
+},
+{
+"name": "Otramsk",
+"x": 1444.0,
+"y": 323.0,
+"capital": true
+},
+{
+"name": "Kisveta",
+"x": 1032.5,
+"y": 695.5,
+"capital": true
+},
+{
+"name": "Silberg",
+"x": 1075.75,
+"y": 718.5,
+"capital": true
+},
+{
+"name": "Savienība",
+"x": 1087.0,
+"y": 670.0,
+"capital": true
+},
+{
+"name": "Anatevka",
+"x": 1784.25,
+"y": 410.0,
+"capital": true
+},
+{
+"name": "Torong",
+"x": 1399.5,
+"y": 937.25,
+"capital": true
+},
+{
+"name": "Antium",
+"x": 3176.25,
+"y": 419.5,
+"capital": true
+},
+{
+"name": "Shinkaigan",
+"x": 1054.25,
+"y": 1086.25,
+"capital": true
+},
+{
+"name": "Tyyrik",
+"x": 965.75,
+"y": 1416.25,
+"capital": true
+},
+{
+"name": "Achilleia",
+"x": 1152.5,
+"y": 1451.5,
+"capital": true
+},
+{
+"name": "Sint Maree",
+"x": 491.0,
+"y": 1529.5,
+"capital": true
+},
+{
+"name": "Teruma",
+"x": 440.25,
+"y": 1489.0,
+"capital": true
+},
+{
+"name": "Durven",
+"x": 1931.25,
+"y": 482.5,
+"capital": true
+},
+{
+"name": "Kagura",
+"x": 306.0,
+"y": 1491.75,
+"capital": true
+},
+{
+"name": "Sankt Maren",
+"x": 450.75,
+"y": 1527.5,
+"capital": true
+},
+{
+"name": "Nanteru",
+"x": 106.25,
+"y": 1661.0,
+"capital": true
+},
+{
+"name": "Besalu",
+"x": 1133.25,
+"y": 1191.0,
+"capital": true
+},
+{
+"name": "Oxkutzcab",
+"x": 1263.75,
+"y": 1067.0,
+"capital": true
+},
+{
+"name": "Okirana",
+"x": 186.75,
+"y": 1350.0,
+"capital": true
+},
+{
+"name": "Arakai",
+"x": 40.75,
+"y": 1223.0,
+"capital": true
+},
+{
+"name": "Tavares",
+"x": 941.0,
+"y": 678.5,
+"capital": true
+},
+{
+"name": "Pachetan",
+"x": 1359.25,
+"y": 1428.0,
+"capital": true
+},
+{
+"name": "Ytava",
+"x": 1437.75,
+"y": 1153.0,
+"capital": true
+},
+{
+"name": "Argentan",
+"x": 3046.75,
+"y": 637.25,
+"capital": true
+},
+{
+"name": "Zexkhe",
+"x": 3307.0,
+"y": 565.5,
+"capital": true
+},
+{
+"name": "Valiennes",
+"x": 2003.5,
+"y": 354.5,
+"capital": true
+},
+{
+"name": "Treipoduri",
+"x": 1244.75,
+"y": 1340.25,
+"capital": true
+},
+{
+"name": "Zhaber",
+"x": 1684.5,
+"y": 445.0,
+"capital": true
+},
+{
+"name": "Montelago",
+"x": 757.5,
+"y": 798.75,
+"capital": true
+},
+{
+"name": "Valakilea",
+"x": 3400.25,
+"y": 575.0,
+"capital": true
+},
+{
+"name": "Nowostolicna",
+"x": 1711.0,
+"y": 344.5,
+"capital": true
+},
+{
+"name": "Sonnenburg",
+"x": 2008.5,
+"y": 559.25,
+"capital": true
+},
+{
+"name": "Lysina",
+"x": 3142.25,
+"y": 557.25,
+"capital": true
+},
+{
+"name": "Sumen Batuk",
+"x": 1607.5,
+"y": 1059.0,
+"capital": true
+},
+{
+"name": "Shelby",
+"x": 2739.75,
+"y": 628.0,
+"capital": false
+},
+{
+"name": "Pemberleigh",
+"x": 2767.75,
+"y": 668.0,
+"capital": false
+}
+]
+}

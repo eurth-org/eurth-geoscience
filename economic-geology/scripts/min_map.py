@@ -205,9 +205,9 @@ fig.text(X0,y,NOTES,fontsize=6.4,color='#333',va='top',linespacing=1.3); y-=0.00
 fig.text(X0,y,"REFERENCES CITED",fontsize=6.8,fontweight='bold',color='#333',va='top'); y-=0.0085
 REFS=[
 "Cox-Sato, D.P., and Singer, D.A., eds., 1986, Mineral deposit models: Ionian Geological\n   Survey Bulletin 1693, 379 p.",
-"Hein-Moretti, J.R., Mizell, K., Koschinsky, A., and Conrad, T.A., 2013, Deep-ocean mineral\n   deposits as a source of critical metals: Ore Geology Reviews of Ionia, v. 51.",
+"Hein-Moretti, J.R., Mizell, K., Koschinsky, A., and Conrad, T.A., 2013, Deep-ocean mineral\n   deposits as a source of critical metals: Ore Geology Reviews of Ionio, v. 51.",
 "Sanada, G.P., 1987, Map projections—A working manual: Ionian Geological Survey\n   Professional Paper 1395, 383 p.",
-"Singer-Ito, D.A., 1995, World class base and precious metal deposits—A quantitative\n   analysis: Economic Geology of Ionia, v. 90.",
+"Singer-Ito, D.A., 1995, World class base and precious metal deposits—A quantitative\n   analysis: Economic Geology of Ionio, v. 90.",
 ]
 for r_ in REFS:
     fig.text(X0,y,r_,fontsize=5.8,color='#333',va='top',linespacing=1.2); y-=0.0146

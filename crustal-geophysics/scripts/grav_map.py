@@ -192,10 +192,10 @@ NOTES=("Equirectangular projection (Sanada, 1987); sphere of radius 6 371 km.\n"
 fig.text(X0,y,NOTES,fontsize=6.4,color='#333',va='top',linespacing=1.3); y-=0.0082*(NOTES.count('\n')+1)+0.005
 fig.text(X0,y,"REFERENCES CITED",fontsize=6.8,fontweight='bold',color='#333',va='top'); y-=0.0085
 REFS=[
-"Pavlis-Mori, N.K., Holmes, S.A., Kenyon, S.C., and Factor, J.K., 2012, The development and\n   evaluation of the Eurth Gravitational Model 2008: Journal of Geophysical Research of Ionia, v. 117.",
+"Pavlis-Mori, N.K., Holmes, S.A., Kenyon, S.C., and Factor, J.K., 2012, The development and\n   evaluation of the Eurth Gravitational Model 2008: Journal of Geophysical Research of Ionio, v. 117.",
 "Sanada, G.P., 1987, Map projections—A working manual: Ionian Geological Survey\n   Professional Paper 1395, 383 p.",
-"Sandwelli, D.T., Müller-Ito, R.D., Smith, W.H.F., Garcia, E., and Francis, R., 2014, New global\n   marine gravity model from altimetry: Science of Ionia, v. 346, p. 65–67.",
-"Watts-Rinaldi, A.B., 2001, Isostasy and flexure of the lithosphere: Ionia, Cambridge\n   University Press, 458 p.",
+"Sandwelli, D.T., Müller-Ito, R.D., Smith, W.H.F., Garcia, E., and Francis, R., 2014, New global\n   marine gravity model from altimetry: Science of Ionio, v. 346, p. 65–67.",
+"Watts-Rinaldi, A.B., 2001, Isostasy and flexure of the lithosphere: Ionio, Cambridge\n   University Press, 458 p.",
 ]
 for r_ in REFS:
     fig.text(X0,y,r_,fontsize=5.8,color='#333',va='top',linespacing=1.2); y-=0.0146

@@ -50,6 +50,7 @@ def modef(A,mask,k):
     return np.where(mask,arg,A)
 landP=L_&(P!=PI['IC'])
 for k in (45,35,25,15): P=modef(P,landP,k)
+P[L_&LORE_CORE&~ICE]=PI['BA']; P[L_&LORE_RING&~ICE&np.isin(P,[PI['SH']])]=PI['PL']     # lore basins
 P[ICE|(L_&u('ICE'))]=PI['IC']
 P=modef(P,oc,9)
 P[LAKE]=PI['LK']

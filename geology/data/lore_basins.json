@@ -1,0 +1,153 @@
+{
+"note": "Sedimentary basins added to the geology so that the reported oil reserves of these nations are geologically justified (Dec 2026). Basin = ellipse around (x, y) on the 4000x2000 grid, clipped to the nation and its waters.",
+"basins": [
+{
+"nation": "Cruciastâda",
+"nation_index": 7,
+"kind": "platform",
+"x": 1179,
+"y": 1253,
+"r_km": 750.0,
+"reported": 190.2,
+"depth_km": 9.0
+},
+{
+"nation": "Pentium",
+"nation_index": 18,
+"kind": "foreland",
+"x": 2339,
+"y": 348,
+"r_km": 485.15389311021715,
+"reported": 52.3054,
+"depth_km": 8.8
+},
+{
+"nation": "Erisoria",
+"nation_index": 9,
+"kind": "platform",
+"x": 1289,
+"y": 242,
+"r_km": 447.49301670528894,
+"reported": 44.5,
+"depth_km": 8.5
+},
+{
+"nation": "Charkov",
+"nation_index": 6,
+"kind": "platform",
+"x": 1389,
+"y": 238,
+"r_km": 351.78118198675725,
+"reported": 27.5,
+"depth_km": 7.8
+},
+{
+"nation": "Adaptus",
+"nation_index": 1,
+"kind": "foreland",
+"x": 2866,
+"y": 520,
+"r_km": 399.12404086950215,
+"reported": 35.4,
+"depth_km": 8.2
+},
+{
+"nation": "Prymont",
+"nation_index": 19,
+"kind": "platform",
+"x": 1585,
+"y": 220,
+"r_km": 300.0,
+"reported": 20.0,
+"depth_km": 7.3
+},
+{
+"nation": "Gallambria",
+"nation_index": 10,
+"kind": "rift",
+"x": 2207,
+"y": 1178,
+"r_km": 220.0,
+"reported": 2.2775,
+"depth_km": 3.8
+},
+{
+"nation": "Iverica",
+"nation_index": 14,
+"kind": "foreland",
+"x": 986,
+"y": 414,
+"r_km": 240.29253645712762,
+"reported": 12.831222906,
+"depth_km": 6.5
+},
+{
+"nation": "Ionio",
+"kind": "platform",
+"x": 841,
+"y": 1231,
+"r_km": 360.0,
+"reported": null,
+"depth_km": 7.0,
+"polygon": [
+[
+805.1,
+1184.3
+],
+[
+823.1,
+1184.3
+],
+[
+829.1,
+1195.1
+],
+[
+849.5,
+1207.1
+],
+[
+856.7,
+1215.5
+],
+[
+860.3,
+1225.1
+],
+[
+868.7,
+1231.1
+],
+[
+874.1,
+1232.9
+],
+[
+877.7,
+1246.7
+],
+[
+875.9,
+1270.7
+],
+[
+875.3,
+1287.5
+],
+[
+832.7,
+1287.5
+],
+[
+832.7,
+1251.5
+],
+[
+805.1,
+1246.7
+]
+],
+"note": "Permian-type intracratonic basin under the Ionio peninsula, with its Gulf-type margin offshore (Texas analogue)"
+}
+]
+}
