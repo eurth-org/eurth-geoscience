@@ -263,6 +263,7 @@ after the model's own deposits and fields, so nothing else moves:
   offshore fields for Poja, Baltica and Neusrya and one onshore field on Poja's
   coastal plain (Prokupcevo Plain).
   Kalei's offshore basin is gas-prone (four fields turned from oil to gas).
+  Tagmatium: new Ranke and Kosscow offshore basins (four fields) within its reported total.
 - `economic-geology/data/lore_requests.json` lists every request and its status
   (uranium is mapped on SIM 2026–14b).
 

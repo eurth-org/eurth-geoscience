@@ -208,6 +208,16 @@ if _kz.any():
     BASINS.append(dict(id=_kid,name='Kezanoi Basin',area=float((cosl[_kz]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),
                        onshore=0.0,score=float(CH[_kz].max()),status=1))
     BI[_kid]=BASINS[-1]
+# Tagmatium (Dec 2026): its waters south of the Kosscow Sea (Ranke Sea, 4-7 km of sediments) and the northern Kosscow
+# trough (3.5-4.2 km) are offshore basins, like the North Sea; the centre of the Kosscow Sea (< 2 km) stays barren.
+_TG=NATN.index('Tagmatium')+1
+for _bx,_nm in [((slice(236,300),slice(3040,3080)),'Kosscow Basin'),((slice(360,410),slice(2925,3005)),'Ranke Basin')]:
+    _b=np.zeros((H,W),bool); _b[_bx]=True
+    _m=OC&_b&(NAT==_TG)&(SED>3.2)&(STAT==0)&~ICE
+    if _m.sum()<10: continue
+    _kid=int(lab.max())+1; lab[_m]=_kid; STAT[_m]=1; _ys,_xs=np.nonzero(_m)
+    BASINS.append(dict(id=_kid,name=_nm,area=float((cosl[_m]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
+    BI[_kid]=BASINS[-1]
 # ---------------------------------------------------------------- lore fields (requests of the community)
 _rl=np.random.default_rng(2612)   # own random stream: the lore fields do not shift the others
 # Chidama Sea (Esonice, Dec 2026): only its western half, the shelf off eastern Esonice, has 3-4.7 km of sediments
@@ -246,6 +256,16 @@ for (x,y,fl,p2) in [(1582,490,'oil',1500.0),(1583,470,'gas',1100.0),(1580,512,'g
 for f in FIELDS:
     if (f['x'],f['y']) in [(1016,693),(1027,711),(1079,688),(1033,694)] and not f.get('lore'):
         f['fluid']='gas'; o,gs=split(f); f['oil2']=f['p2']*o; f['gas2']=f['p2']*gs; f['api']=52.0; f['lore']='Kalei-gas'
+# Tagmatium offshore: three Ranke Sea fields (gas in the deepest trough) and one in the northern Kosscow trough
+for (x,y,fl,p2,nm) in [(2963,390,'gas',1600.0,'Ranke'),(2945,378,'oil',1200.0,'Ranke West'),(2985,396,'oil',900.0,'Ranke East'),
+                       (3059,266,'oil',600.0,'Kosscow')]:
+    _c=[(abs(xx-x)+abs(yy-y),xx,yy) for yy in range(y-12,y+13) for xx in range(x-12,x+13)       # nearest free basin cell
+        if OC[yy,xx] and lab[yy,xx] and NAT[yy,xx]==_TG and all((xx-f['x'])**2+(yy-f['y'])**2>=9**2 for f in FIELDS)]
+    _,x,y=min(_c)
+    o,gs=split(dict(fluid=fl)); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45)); api=50.0 if fl=='gas' else float(_rl.normal(36,3))
+    FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.7)),basin=int(lab[y,x]),off=True,deep=bool(deep[y,x]),
+        oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Tagmatium',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
+        grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'],lore='Tagmatium',lname=nm))
 # Ayubi: one small field on the northern shelf of the island (the lore: not known for significant oil reserves)
 for (x,y) in [(3108,1062)]:
     p2=380.0; o,gs=split(dict(fluid='mixed')); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
@@ -313,6 +333,7 @@ for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lamb
     f['name']=_nm; f['hidden']=False                  # named north to south
 for f in FIELDS:
     if f.get('lore')=='Ayubi': f['name']='Alhafa North'; f['hidden']=False
+    if f.get('lore')=='Tagmatium': f['name']=f['lname']; f['hidden']=False
     if f.get('lore')=='Kezanoi' and not f['off']: f['name']='Prokupcevo Plain'; f['hidden']=False
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):
