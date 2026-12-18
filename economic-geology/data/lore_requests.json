@@ -144,6 +144,22 @@
       "status": "done",
       "sheet": "SIM 2026-13",
       "result": "VMS medium Cu-Zn-Ag-Au-S (Flin Flon type), NPG medium Ni-Cu-Co-S, PEG medium Li-Ta-Be; with the IOCG (Cu-Fe-Au-Ag) all seven are present"
+    },
+    {
+      "nation": "Tagmatium",
+      "place": "Kosscow Sea and Ranke Sea",
+      "request": "significant oil and gas, mostly offshore (North Sea-like)",
+      "status": "done",
+      "sheet": "SIM 2026-14a",
+      "result": "new Ranke Basin (4-7 km of sediments) with three fields and a small Kosscow Basin (northern trough) with one; the centre of the Kosscow Sea (< 2 km) stays barren. Tagmatium keeps its reported 16.5 Gbbl 1P, now 9 of 14 fields offshore"
+    },
+    {
+      "nation": "Tagmatium",
+      "place": "Kosscow Sea area",
+      "request": "coal (Siberian conditions)",
+      "status": "pending",
+      "sheet": "SIM 2026-14b",
+      "plan": "coal basins to be checked with 14b"
     }
   ]
 }
