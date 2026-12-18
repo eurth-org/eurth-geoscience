@@ -222,9 +222,16 @@ if _flat.sum()>0:
 # ---------------------------------------------------------------- lore deposits (requests of the community)
 # Deposits added at a nation's request where the geology allows them. Umikyo (Mikochi) stands on an island of
 # Proterozoic crystalline basement: native-silver veins in gneiss, like Kongsberg (Norway), are a fair fit there.
-LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silver veins (Mikochi, Dec 2026)')]
-T.append(dict(code='AGV',name='Silver veins in crystalline basement (Kongsberg type)',fav=(F(u('Pt','Ar'),4)*LANDF).astype(np.float32),
+# Sunseong: its eastern desert (Gimyong) is aeolian sand over Proterozoic basement and felsic volcanics, the setting of
+# Olympic Dam (Australia): an iron oxide-copper-gold breccia (uranium is a by-product, mapped on SIM 2026-14b), plus dune silica sand.
+LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silver veins (Mikochi, Dec 2026)'),
+          dict(x=3608,y=551,type='IOC',cls=2,coms=['Cu','Fe','Au','Ag'],note='Gimyong desert IOCG-U (Sunseong, Dec 2026)'),
+          dict(x=3594,y=546,type='SIS',cls=1,coms=['Si'],note='Gimyong dune sand (Sunseong, Dec 2026)')]
+_bsm=(F(u('Pt','Ar'),4)*LANDF).astype(np.float32)
+T.append(dict(code='AGV',name='Silver veins in crystalline basement (Kongsberg type)',fav=_bsm,
               n=0,sp=40,coms=[('Ag',1),('Cu',.3)],prov=None))
+T.append(dict(code='IOC',name='Iron oxide-copper-gold (Olympic Dam type; uranium by-product)',fav=_bsm,
+              n=0,sp=40,coms=[('Cu',1),('Fe',.8),('Au',.6),('Ag',.4)],prov=None))
 for q in LORE_ADD:
     assert LANDF[q['y'],q['x']], q
     DEPS.append(dict(q,lat=float(lat[q['y'],q['x']]),lon=float((q['x']+0.5)/W*360-180),lore=True))
