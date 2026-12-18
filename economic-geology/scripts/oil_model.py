@@ -185,6 +185,8 @@ if _rid:
 _box=np.zeros((H,W),bool); _box[455:545,1568:1660]=True
 _kz=OC&_box&(SED>3.0)&(STAT==0)&~ICE
 _kz=ndi.binary_opening(_kz,iterations=1)
+# the basin reaches onto Poja's coastal plain around Prokupcevo, where the cover is still 2.5-8 km thick (Rugi, inland, has < 2 km)
+_kz|=LANDF&_box&(SED>2.5)&(NAT==NATN.index('POJA')+1)&(STAT==0)&(ndi.distance_transform_edt(~OC)<10)
 if _kz.any():
     _kid=int(lab.max())+1; lab[_kz]=_kid; STAT[_kz]=1
     _ys,_xs=np.nonzero(_kz)
@@ -212,13 +214,19 @@ for j,(y,x) in enumerate(CHID):
 print('Chidama fields:',CHID)
 # Kezanoi Sea: seven fields, gas where the sediments are thickest (deep, hot), oil on the flanks
 for (x,y,fl,p2) in [(1582,490,'oil',1500.0),(1583,470,'gas',1100.0),(1580,512,'gas',900.0),(1641,486,'oil',700.0),
-                    (1579,532,'oil',700.0),(1602,470,'mixed',550.0),(1634,505,'mixed',420.0)]:
-    assert OC[y,x] and lab[y,x], (x,y)
+                    (1579,532,'oil',700.0),(1602,470,'mixed',550.0),(1634,505,'mixed',420.0),
+                    (1572,494,'oil',500.0)]:                     # the last one onshore, on the Prokupcevo coastal plain
+    if (x,y)==(1572,494):                                       # onshore: snap to the nearest coastal-plain cell of the basin
+        _c=[(abs(xx-x)+abs(yy-y),xx,yy) for yy in range(y-8,y+9) for xx in range(x-8,x+9)
+            if LANDF[yy,xx] and lab[yy,xx] and all((xx-f['x'])**2+(yy-f['y'])**2>=13**2 for f in FIELDS)]
+        _,x,y=min(_c)
+    assert lab[y,x], (x,y)
     o,gs=split(dict(fluid=fl)); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
     api=float(_rl.normal(37,3)) if fl!='gas' else 50.0
     FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.6)),basin=int(lab[y,x]),off=True,deep=bool(deep[y,x]),
         oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation=nation(x,y),lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
         grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name='Kezanoi Basin',lore='Kezanoi'))
+    FIELDS[-1]['off']=bool(OC[y,x])
 # Ayubi: one small field on the northern shelf of the island (the lore: not known for significant oil reserves)
 for (x,y) in [(3108,1062)]:
     p2=380.0; o,gs=split(dict(fluid='mixed')); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
@@ -286,6 +294,7 @@ for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lamb
     f['name']=_nm; f['hidden']=False                  # named north to south
 for f in FIELDS:
     if f.get('lore')=='Ayubi': f['name']='Alhafa North'; f['hidden']=False
+    if f.get('lore')=='Kezanoi' and not f['off']: f['name']='Prokupcevo Plain'; f['hidden']=False
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):
     return dict(name=nm_fn,api=api,s=s,hub=hub)

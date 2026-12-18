@@ -72,6 +72,38 @@
       "status": "done",
       "sheet": "SIM 2026-14a",
       "result": "new producing Kezanoi Basin (3-10 km of sediments, thickest on the western and northern margins); seven fields, ~8.3 Gboe 2P"
+    },
+    {
+      "nation": "Poja",
+      "place": "Prokupcevo coastal plain",
+      "request": "onshore oil near Prokupcevo and Rugi",
+      "status": "done",
+      "sheet": "SIM 2026-14a",
+      "result": "Kezanoi Basin extended onto the coastal plain (2.5-8 km of sediments); one onshore oil field, Prokupcevo Plain. Rugi: < 2 km of sediments, no oil"
+    },
+    {
+      "nation": "Poja",
+      "place": "inland basins",
+      "request": "coal (Donbas / Ruhr type)",
+      "status": "pending",
+      "sheet": "SIM 2026-14b",
+      "plan": "coal basins in Poja's Cenozoic and Mesozoic sedimentary cover (Ns, Mzs), foreland of its fold belt"
+    },
+    {
+      "nation": "Poja",
+      "place": "sedimentary cover",
+      "request": "uranium in sandstones (Kazakhstan type)",
+      "status": "pending",
+      "sheet": "SIM 2026-14b",
+      "plan": "roll-front uranium in the Cenozoic sandstones (Ns) of the Kezanoi and Mediargic basin margins"
+    },
+    {
+      "nation": "Poja",
+      "place": "Kezanoi coast",
+      "request": "more salt and potash",
+      "status": "pending",
+      "sheet": "SIM 2026-14b",
+      "plan": "evaporites as seals of the Kezanoi Basin, shown with 14b; a larger potash deposit to be added to SIM 2026-13 at the same time (one small salt-potash-gypsum deposit today)"
     }
   ]
 }

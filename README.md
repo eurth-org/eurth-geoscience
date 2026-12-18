@@ -253,7 +253,8 @@ after the model's own deposits and fields, so nothing else moves:
 - Oil and gas, lore section of `oil_model.py` (own random stream): three Chidama Sea
   gas fields off eastern Esonice; the Rivdon basin extended through the Saeida
   Strait onto Ayubi (one small field, Alhafa North); a new Kezanoi Basin with seven
-  fields for Poja, Baltica and Neusrya.
+  offshore fields for Poja, Baltica and Neusrya and one onshore field on Poja's
+  coastal plain (Prokupcevo Plain).
 - `economic-geology/data/lore_requests.json` lists every request and its status
   (uranium is mapped on SIM 2026–14b).
 
