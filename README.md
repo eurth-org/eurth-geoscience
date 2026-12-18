@@ -260,7 +260,7 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   mountains) are major producers.
 - Uranium deposits after the IAEA types (unconformity, sandstone roll-front,
   granite-related, calcrete, IOCG by-product from SIM 2026–13), 6.08 Mt U identified
-  below 130 USD/kg; lore deposits in `LORE_U` (Sunseong, Poja, Ionio, Tazuaq).
+  below 130 USD/kg; lore deposits in `LORE_U` (Sunseong, Poja, Ionio, Tazuaq, Pentium).
 - Thorium, with its own symbol: monazite placers (from the heavy-mineral sands of
   SIM 2026–13 and river sands below shields), carbonatites (from SIM 2026–13) and
   veins in old orogenic belts, 6.4 Mt Th; lore deposits in `LORE_TH` (Ionio).
