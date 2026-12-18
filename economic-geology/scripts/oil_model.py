@@ -246,6 +246,15 @@ if _m.sum()>=10:
     _kid=int(lab.max())+1; lab[_m]=_kid; STAT[_m]=1; _ys,_xs=np.nonzero(_m)
     BASINS.append(dict(id=_kid,name='Sonnenland Basin',area=float((cosl[_m]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
     BI[_kid]=BASINS[-1]
+# Aurora (Dec 2026): the rift-shoulder sea between Tavares, Catalina and St. John's (3-7 km of sediments) is a rift
+# basin like the Gulf of Suez; Aurora's oil is meant to be mainly offshore
+_AU=NATN.index('Aurora')+1
+_b=np.zeros((H,W),bool); _b[650:712,940:1005]=True
+_m=~LANDF&~ICE&_b&(NAT==_AU)&(SED>3.0)&(STAT!=1)
+if _m.sum()>=10:
+    _kid=int(lab.max())+1; lab[_m]=_kid; STAT[_m]=1; _ys,_xs=np.nonzero(_m)
+    BASINS.append(dict(id=_kid,name='Tavares Basin',area=float((cosl[_m]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
+    BI[_kid]=BASINS[-1]
 # ---------------------------------------------------------------- lore fields (requests of the community)
 _rl=np.random.default_rng(2612)   # own random stream: the lore fields do not shift the others
 # Chidama Sea (Esonice, Dec 2026): only its western half, the shelf off eastern Esonice, has 3-4.7 km of sediments
@@ -314,6 +323,15 @@ for (x,y,fl,p2,nm) in [(1930,553,'oil',800.0,'Kronenburg West'),(1928,568,'gas',
     FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.5)),basin=int(lab[y,x]),off=True,deep=False,
         oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Sonnenland',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
         grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'],lore='Sonnenland',lname=nm))
+# Aurora offshore: three fields in the Tavares Basin
+for (x,y,fl,p2,nm) in [(962,690,'oil',1300.0,'Catalina Strait'),(955,660,'mixed',1000.0,'Tavares Offshore'),(968,705,'gas',900.0,'St. John’s North')]:
+    _c=[(abs(xx-x)+abs(yy-y),xx,yy) for yy in range(y-12,y+13) for xx in range(x-12,x+13)
+        if not LANDF[yy,xx] and lab[yy,xx] and NAT[yy,xx]==_AU and all((xx-f['x'])**2+(yy-f['y'])**2>=9**2 for f in FIELDS)]
+    _,x,y=min(_c)
+    o,gs=split(dict(fluid=fl)); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45)); api=50.0 if fl=='gas' else float(_rl.normal(36,3))
+    FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.6)),basin=int(lab[y,x]),off=True,deep=False,
+        oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Aurora',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
+        grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'],lore='Aurora',lname=nm))
 # Ayubi: one small field on the northern shelf of the island (the lore: not known for significant oil reserves)
 for (x,y) in [(3108,1062)]:
     p2=380.0; o,gs=split(dict(fluid='mixed')); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
@@ -405,7 +423,7 @@ for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lamb
     f['name']=_nm; f['hidden']=False                  # named north to south
 for f in FIELDS:
     if f.get('lore')=='Ayubi': f['name']='Alhafa North'; f['hidden']=False
-    if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland'): f['name']=f['lname']; f['hidden']=False
+    if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland','Aurora'): f['name']=f['lname']; f['hidden']=False
     if f.get('lore')=='Kezanoi' and not f['off']: f['name']='Prokupcevo Plain'; f['hidden']=False
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):

@@ -262,6 +262,8 @@ after the model's own deposits and fields, so nothing else moves:
   construction basalt (new commodity), Fe-Mn crusts, guano phosphate, seafloor
   sulphides and a nodule field around its islands (`CRU`, `SMS` and nodules can also
   take lore additions).
+  Aurora: rift evaporites, red-bed copper, SEDEX lead-zinc, interior iron and gold, Hei Sea
+  seafloor sulphides.
   World-class labels that would overlap try the other corners of the symbol.
 - Oil and gas, lore section of `oil_model.py` (own random stream): three Chidama Sea
   gas fields off eastern Esonice; the Rivdon basin extended through the Saeida
@@ -272,6 +274,7 @@ after the model's own deposits and fields, so nothing else moves:
   Tagmatium: new Ranke and Kosscow offshore basins (four fields) within its reported total.
   Marchyydion: a gas-prone Arctic basin in its northern bay and a small Amber Lake field.
   Sonnenland (missing from the GeoJSON, added by hand as its island): a small offshore basin.
+  Aurora: a new offshore Tavares rift basin (three fields).
 - `economic-geology/data/lore_requests.json` lists every request and its status
   (uranium is mapped on SIM 2026–14b).
 
