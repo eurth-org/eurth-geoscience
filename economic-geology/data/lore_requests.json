@@ -270,7 +270,7 @@
       "status": "partly done",
       "sheet": "SIM 2026-13 / 14a",
       "plan": "interior oil: the interior is Proterozoic shield with < 1 km of sediments, so no oil without a lore basin in the geologic model (as for the nine lore basins); oil sheet territory waits for the nation outline",
-      "result": "gold and silver were already there (world-class orogenic gold in the east, medium and small epithermal Au-Ag); volcanic materials already there in the Cenozoic volcanic belt of the southwest (world-class Spor Mountain beryllium, borates, diatomite, carbonatites); added SAL medium salt flats in the desert and KAO medium clays in the east"
+      "result": "gold and silver were already there (world-class orogenic gold in the east, medium and small epithermal Au-Ag); volcanic materials already there in the Cenozoic volcanic belt of the southwest (world-class Spor Mountain beryllium, borates, diatomite, carbonatites); added SAL medium salt flats in the desert and KAO medium clays in the east; four offshore fields in the Bulan Bay and shelf off the western coast (5-9 km of sediments), given to Tazuaq by hand"
     },
     {
       "nation": "Baltica",
@@ -279,6 +279,14 @@
       "status": "done",
       "sheet": "SIM 2026-14a",
       "result": "new Kauni-Havenburg Basin on Baltica's shallow platforms (3-8 km of sediments along the transform) with four offshore fields; Baltica oil 1P 0.1 -> 2.6 Gbbl"
+    },
+    {
+      "nation": "Baltica",
+      "place": "Visagris peninsula, northern Baltica, Ferrefaalerhafen",
+      "request": "arc and back-arc minerals",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "Visagris: porphyry raised to medium Cu-Mo-Au, epithermal with sulphur, new PUM medium (pumice, perlite, tuff); north: SNW world-class now with silver, new SKN medium Fe-Cu (Pb-Zn already in five deposits); Ferrefaalerhafen: porphyry raised to world-class Cu-Au-Mo, epithermal to medium Au-Ag-S. Coal and geothermal wait for SIM 14b and 15"
     }
   ]
 }

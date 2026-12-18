@@ -352,6 +352,18 @@ for (x,y,fl,p2,nm) in [(1527,558,'oil',1400.0,'Havenburg Gulf'),(1530,572,'mixed
     FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.6)),basin=int(lab[y,x]),off=True,deep=False,
         oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Baltica',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
         grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'],lore='Baltica',lname=nm))
+# Tazuaq (prospective NPC, Dec 2026): its interior is shield (< 1 km of sediments), but the bay and shelf off its western
+# coast belong to a basin with 5-9 km of sediments. Four offshore fields, given to Tazuaq by hand until it has an outline.
+for (x,y,fl,p2,nm) in [(951,765,'oil',1500.0,'Bulan Bay'),(930,790,'gas',1100.0,'Bulan Shelf'),(948,798,'mixed',900.0,'Bulan Shelf South'),
+                       (926,770,'oil',700.0,'Bulan Shelf North')]:
+    _c=[(abs(xx-x)+abs(yy-y),xx,yy) for yy in range(y-8,y+9) for xx in range(x-8,x+9)
+        if not LANDF[yy,xx] and lab[yy,xx] and all((xx-f['x'])**2+(yy-f['y'])**2>=9**2 for f in FIELDS)]
+    if not _c: print('Tazuaq: no cell for',nm); continue
+    _,x,y=min(_c)
+    o,gs=split(dict(fluid=fl)); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45)); api=50.0 if fl=='gas' else float(_rl.normal(35,3))
+    FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.6)),basin=int(lab[y,x]),off=True,deep=False,
+        oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Tazuaq',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
+        grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'] if int(lab[y,x]) in BI else 'Bulan Basin',lore='Tazuaq',lname=nm))
 # Ayubi: one small field on the northern shelf of the island (the lore: not known for significant oil reserves)
 for (x,y) in [(3108,1062)]:
     p2=380.0; o,gs=split(dict(fluid='mixed')); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
@@ -443,7 +455,7 @@ for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lamb
     f['name']=_nm; f['hidden']=False                  # named north to south
 for f in FIELDS:
     if f.get('lore')=='Ayubi': f['name']='Alhafa North'; f['hidden']=False
-    if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland','Aurora','Baltica'): f['name']=f['lname']; f['hidden']=False
+    if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland','Aurora','Baltica','Tazuaq'): f['name']=f['lname']; f['hidden']=False
     if f.get('lore')=='Kezanoi' and not f['off']: f['name']='Prokupcevo Plain'; f['hidden']=False
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):

@@ -264,6 +264,8 @@ after the model's own deposits and fields, so nothing else moves:
   take lore additions).
   Aurora: rift evaporites, red-bed copper, SEDEX lead-zinc, interior iron and gold, Hei Sea
   seafloor sulphides.
+  Tazuaq: desert salt flats and clays. Baltica: Visagris arc (porphyry, epithermal, pumice
+  and tuff as new commodity Pm), northern skarn, world-class Ferrefaalerhafen porphyry.
   World-class labels that would overlap try the other corners of the symbol.
 - Oil and gas, lore section of `oil_model.py` (own random stream): three Chidama Sea
   gas fields off eastern Esonice; the Rivdon basin extended through the Saeida
@@ -276,6 +278,7 @@ after the model's own deposits and fields, so nothing else moves:
   Sonnenland (missing from the GeoJSON, added by hand as its island): a small offshore basin.
   Aurora: a new offshore Tavares rift basin (three fields).
   Baltica: a new offshore Kauni-Havenburg basin (four fields).
+  Tazuaq (prospective NPC, no outline yet): four offshore fields off its western coast, by hand.
 - `economic-geology/data/lore_requests.json` lists every request and its status
   (uranium is mapped on SIM 2026–14b).
 
