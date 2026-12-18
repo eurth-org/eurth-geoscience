@@ -257,7 +257,13 @@ LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silve
           dict(x=1368,y=1452,type='SNW',cls=2,coms=['Sn','W','Ag','Zn'],note='Kíziáuke back-arc tin-tungsten-silver, Bolivian type (Dec 2026)'),
           dict(x=1573,y=1497,type='BAS',cls=2,coms=['Bs'],note='Kíziáuke plateau basalt for construction (Dec 2026)'),
           dict(x=1553,y=1490,type='BAS',cls=1,coms=['Bs'],note='Kíziáuke plateau basalt for construction (Dec 2026)'),
-          dict(x=1709,y=1341,type='PHO',cls=1,coms=['P','Ls'],note='Kíziáuke northeastern islet: guano phosphate and reef limestone (Dec 2026)')]
+          dict(x=1709,y=1341,type='PHO',cls=1,coms=['P','Ls'],note='Kíziáuke northeastern islet: guano phosphate and reef limestone (Dec 2026)'),
+          # Aurora: the eastern coast on the shoulder of the Hei Sea rift; a Proterozoic basement inland
+          dict(x=958,y=705,type='EVP',cls=2,coms=['NaCl','K','Gy'],note='Aurora rift evaporites, Red Sea type (Dec 2026)'),
+          dict(x=944,y=681,type='SCU',cls=2,coms=['Cu','Ag'],note='Aurora red-bed copper, Kupferschiefer type (Dec 2026)'),
+          dict(x=956,y=713,type='MVT',cls=2,coms=['Zn','Pb','Ag'],note='Aurora SEDEX lead-zinc-silver in rift sediments (Dec 2026)'),
+          dict(x=927,y=702,type='BIF',cls=2,coms=['Fe'],note='Aurora interior iron on the Proterozoic basement (Dec 2026)'),
+          dict(x=916,y=694,type='OGD',cls=2,coms=['Au','Ag'],note='Aurora interior gold on the Proterozoic basement (Dec 2026)')]
 # changes to existing deposits: (x, y, type) -> new fields
 LORE_MOD=[((698,875,'PCD'),dict(coms=['Cu','Au','Mo'],note='Esonice porphyry: gold raised (Dec 2026)')),
           ((1092,656,'MNS'),dict(cls=2,coms=['Mn','Fe','P'],note='Kalei river-basin sedimentary Mn with iron and phosphate (Dec 2026)')),
@@ -337,6 +343,9 @@ for h_ in D['HOT']:
 # sulphides at the southern islets (a leaky transform), and a polymetallic-nodule field on the abyssal plain south of them.
 for x,y in [(1538,1501),(1588,1481),(1718,1350)]: CRU.append(dict(x=x,y=y,lore=True))
 for x,y in [(1511,1629),(1528,1603)]: SMS.append(dict(x=x,y=y,lore=True))
+# Aurora: metal-bearing brines and sediments in the deepest trough of the Hei Sea rift (Atlantis II Deep type) and
+# hydrothermal sulphides farther out along the rift axis
+for x,y in [(995,707),(1012,722)]: SMS.append(dict(x=x,y=y,lore=True))
 _yy,_xx=np.mgrid[1630:1750,1470:1630]; _t=np.radians(-15)
 _u=((_xx-1545)*np.cos(_t)+(_yy-1690)*np.sin(_t))/48; _v=(-(_xx-1545)*np.sin(_t)+(_yy-1690)*np.cos(_t))/26
 _nz=ndi.gaussian_filter(np.random.default_rng(1855).normal(size=(120,160)),6); _nz/=np.abs(_nz).max()

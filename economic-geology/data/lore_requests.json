@@ -239,6 +239,37 @@
       "request": "geothermal energy",
       "status": "pending",
       "sheet": "SIM 2026-15"
+    },
+    {
+      "nation": "Aurora",
+      "place": "Tavares - Catalina - St. John's sea",
+      "request": "substantial offshore oil and gas (rift basin), offshore preferred to interior",
+      "status": "done",
+      "sheet": "SIM 2026-14a",
+      "result": "new Tavares Basin (3-7 km of sediments) with three offshore fields; Aurora now has 5 of 6 fields offshore, oil 1P 2.7 -> 4.4 Gbbl. The onshore Sequoyah field stays: the Sequoyah basin holds 6-9 km of sediments"
+    },
+    {
+      "nation": "Aurora",
+      "place": "eastern coast, interior, Hei Sea",
+      "request": "evaporites, red-bed copper, SEDEX Pb-Zn-Ag, interior iron and gold, Hei Sea metal brines and sulphides",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "EVP, SCU, MVT (SEDEX), BIF and OGD, all medium; two seafloor sulphide sites in the Hei Sea (Atlantis II Deep type and rift axis)"
+    },
+    {
+      "nation": "Aurora",
+      "place": "interior and south",
+      "request": "coal; geothermal near Florentia",
+      "status": "pending",
+      "sheet": "SIM 2026-14b / 15"
+    },
+    {
+      "nation": "Tazuaq (prospective NPC)",
+      "place": "not yet on the political map or in nations.geojson",
+      "request": "interior oil and gold, volcanic materials, silver, clays, salt",
+      "status": "pending",
+      "sheet": "SIM 2026-13 / 14a",
+      "plan": "needs the location of Tazuaq"
     }
   ]
 }
