@@ -258,6 +258,10 @@ after the model's own deposits and fields, so nothing else moves:
   lithium and Mount Weld-type rare earths in the southeast, Mn-Fe-P in the river basin.
   Marchyydion: world-class orogenic gold (Sukhoi Log type) and a medium one.
   Sonnenland: world-class native copper in flood basalts (Keweenaw type).
+  Kíziáuke: Cu-Mo-Au porphyry, epithermal Au-Ag-S and back-arc Sn-W on the mainland;
+  construction basalt (new commodity), Fe-Mn crusts, guano phosphate, seafloor
+  sulphides and a nodule field around its islands (`CRU`, `SMS` and nodules can also
+  take lore additions).
   World-class labels that would overlap try the other corners of the symbol.
 - Oil and gas, lore section of `oil_model.py` (own random stream): three Chidama Sea
   gas fields off eastern Esonice; the Rivdon basin extended through the Saeida

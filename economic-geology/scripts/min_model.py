@@ -34,6 +34,7 @@ COM={
  'NaCl':('Rock salt','salt'),'Gy':('Gypsum','salt'),'LiB':('Lithium brine','salt'),
  'Dia':('Diamonds','gem'),'Em':('Emeralds','gem'),'Rb':('Rubies and sapphires','gem'),'Jd':('Jade','gem'),
  'Ls':('Cement limestone','con'),'Mb':('Marble','con'),'Gn':('Granite (dimension stone)','con'),'Cl':('Clays','con'),
+ 'Bs':('Construction basalt and crushed stone','con'),
 }
 GROUPS=[('fer','Ferrous and alloy metals'),('base','Base metals'),('prec','Precious metals'),('crit','Critical and battery metals'),
         ('fert','Fertilisers'),('ind','Industrial minerals'),('salt','Salts and evaporites'),('gem','Gemstones'),('con','Construction materials')]
@@ -250,18 +251,28 @@ LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silve
           dict(x=1904,y=239,type='OGD',cls=3,coms=['Au','Ag'],note='Marchyydion orogenic gold, Sukhoi Log type (Dec 2026)'),
           dict(x=1822,y=275,type='OGD',cls=2,coms=['Au','Sb'],note='Marchyydion orogenic gold (Dec 2026)'),
           # Sonnenland: a flood-basalt island over Proterozoic basement; native copper in the basalt lavas, like Keweenaw (Michigan)
-          dict(x=1960,y=575,type='BCU',cls=3,coms=['Cu','Ag'],note='Sonnenland native copper in flood basalts, Keweenaw type (Dec 2026)')]
+          dict(x=1960,y=575,type='BCU',cls=3,coms=['Cu','Ag'],note='Sonnenland native copper in flood basalts, Keweenaw type (Dec 2026)'),
+          # Kíziáuke: mainland above a subduction zone (earthquakes to ~500 km); oceanic-plateau islands; a Bermuda-type islet
+          dict(x=1405,y=1424,type='EPI',cls=2,coms=['Au','Ag','S'],note='Kíziáuke epithermal gold-silver with sulphur, near the volcanic islet (Dec 2026)'),
+          dict(x=1368,y=1452,type='SNW',cls=2,coms=['Sn','W','Ag','Zn'],note='Kíziáuke back-arc tin-tungsten-silver, Bolivian type (Dec 2026)'),
+          dict(x=1573,y=1497,type='BAS',cls=2,coms=['Bs'],note='Kíziáuke plateau basalt for construction (Dec 2026)'),
+          dict(x=1553,y=1490,type='BAS',cls=1,coms=['Bs'],note='Kíziáuke plateau basalt for construction (Dec 2026)'),
+          dict(x=1709,y=1341,type='PHO',cls=1,coms=['P','Ls'],note='Kíziáuke northeastern islet: guano phosphate and reef limestone (Dec 2026)')]
 # changes to existing deposits: (x, y, type) -> new fields
 LORE_MOD=[((698,875,'PCD'),dict(coms=['Cu','Au','Mo'],note='Esonice porphyry: gold raised (Dec 2026)')),
-          ((1092,656,'MNS'),dict(cls=2,coms=['Mn','Fe','P'],note='Kalei river-basin sedimentary Mn with iron and phosphate (Dec 2026)'))]
+          ((1092,656,'MNS'),dict(cls=2,coms=['Mn','Fe','P'],note='Kalei river-basin sedimentary Mn with iron and phosphate (Dec 2026)')),
+          ((1401,1433,'PCD'),dict(cls=2,coms=['Cu','Mo','Au'],note='Kíziáuke porphyry raised to Cu-Mo-Au (Dec 2026)'))]
 _bsm=(F(u('Pt','Ar'),4)*LANDF).astype(np.float32)
 T.append(dict(code='AGV',name='Silver veins in crystalline basement (Kongsberg type)',fav=_bsm,
               n=0,sp=40,coms=[('Ag',1),('Cu',.3)],prov=None))
 T.append(dict(code='BCU',name='Native copper in flood basalts (Keweenaw type)',fav=_bsm,n=0,sp=40,coms=[('Cu',1),('Ag',.4)],prov=None))
+T.append(dict(code='BAS',name='Construction basalt and crushed stone',fav=_bsm,n=0,sp=40,coms=[('Bs',1)],prov=None))
 T.append(dict(code='IOC',name='Iron oxide-copper-gold (Olympic Dam type; uranium by-product)',fav=_bsm,
               n=0,sp=40,coms=[('Cu',1),('Fe',.8),('Au',.6),('Ag',.4)],prov=None))
 for q in LORE_ADD:
-    assert LANDF[q['y'],q['x']], q
+    if not LANDF[q['y'],q['x']]:                                         # tiny islands: snap to the nearest land cell
+        _c=[(abs(dx)+abs(dy),q['x']+dx,q['y']+dy) for dy in range(-4,5) for dx in range(-4,5) if LANDF[q['y']+dy,q['x']+dx]]
+        if _c: _,q['x'],q['y']=min(_c)                                    # islets below the model's resolution stay as mapped
     DEPS.append(dict(q,lat=float(lat[q['y'],q['x']]),lon=float((q['x']+0.5)/W*360-180),lore=True))
 for (mx,my,mt),ch in LORE_MOD:
     _d=[d for d in DEPS if (d['x'],d['y'],d['type'])==(mx,my,mt)]; assert len(_d)==1,(mx,my,mt)
@@ -321,6 +332,17 @@ for h_ in D['HOT']:
     for q in pts[::max(1,len(pts)//2)][:2]:
         x,y=int(q[1]+rng.normal(0,14)),int(q[2]+rng.normal(0,14))
         if 0<=x<W and 0<=y<H and oc[y,x]: CRU.append(dict(x=x,y=y))
+# ---------------------------------------------------------------- lore seafloor resources (requests of the community)
+# Kíziáuke: cobalt-rich Fe-Mn crusts on the flanks of the plateau islands and of the northeastern islet, seafloor massive
+# sulphides at the southern islets (a leaky transform), and a polymetallic-nodule field on the abyssal plain south of them.
+for x,y in [(1538,1501),(1588,1481),(1718,1350)]: CRU.append(dict(x=x,y=y,lore=True))
+for x,y in [(1511,1629),(1528,1603)]: SMS.append(dict(x=x,y=y,lore=True))
+_yy,_xx=np.mgrid[1630:1750,1470:1630]; _t=np.radians(-15)
+_u=((_xx-1545)*np.cos(_t)+(_yy-1690)*np.sin(_t))/48; _v=(-(_xx-1545)*np.sin(_t)+(_yy-1690)*np.cos(_t))/26
+_nz=ndi.gaussian_filter(np.random.default_rng(1855).normal(size=(120,160)),6); _nz/=np.abs(_nz).max()
+_nd=np.zeros((H,W),bool); _nd[1630:1750,1470:1630]=np.hypot(_u,_v)<0.9+0.35*_nz
+_nd=ndi.binary_opening(_nd,iterations=2)
+NOD|=_nd&oc&(ndi.distance_transform_edt(~(LAND|ICE))>25)
 # ---------------------------------------------------------------- names & stats
 pcent=[(q['x'],q['y'],q['name']) for q in PN]
 def near_prov(x,y):

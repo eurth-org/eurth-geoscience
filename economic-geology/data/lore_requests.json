@@ -200,6 +200,45 @@
       "status": "done",
       "sheet": "SIM 2026-14a",
       "result": "small Sonnenland Basin (4-7 km of sediments) with three fields, ~1.0 Gbbl oil 1P; Sonnenland is missing from nations.geojson, so the oil sheet adds its island by hand"
+    },
+    {
+      "nation": "Kíziáuke",
+      "place": "mainland",
+      "request": "porphyry Cu-Mo-Au, epithermal Au-Ag with sulphur, back-arc Sn-W-Ag-Pb-Zn",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "porphyry raised to medium Cu-Mo-Au; EPI medium Au-Ag-S near the volcanic islet; SNW medium Sn-W-Ag-Zn inland (lead-zinc already in three MVT deposits)"
+    },
+    {
+      "nation": "Kíziáuke",
+      "place": "two central islands (oceanic plateau)",
+      "request": "construction basalt, Co-rich Fe-Mn crusts, speculative Ni-Cu-PGE",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "construction basalt (new commodity Bs) medium and small; two crust sites on the flanks; the small Ni-Cu-PGE-Cr deposit already present"
+    },
+    {
+      "nation": "Kíziáuke",
+      "place": "northeastern islet (Bermuda type)",
+      "request": "limestone, guano phosphate, Co-Mn crusts",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "small guano phosphate with reef limestone; one crust site"
+    },
+    {
+      "nation": "Kíziáuke",
+      "place": "southern islets (transform)",
+      "request": "seafloor massive sulphides, polymetallic nodules",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "two SMS sites at the islets; a polymetallic-nodule field on the abyssal plain to the south"
+    },
+    {
+      "nation": "Kíziáuke",
+      "place": "volcanic islets",
+      "request": "geothermal energy",
+      "status": "pending",
+      "sheet": "SIM 2026-15"
     }
   ]
 }
