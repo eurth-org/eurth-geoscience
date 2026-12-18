@@ -48,6 +48,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–14a | Oil and Gas of Eurth (basins, giant fields, reserves, benchmark crudes) | `economic-geology/` | `oilgas` |
 | 2026–14b | Coal, Uranium and Thorium of Eurth (coal basins and rank, nuclear deposits) | `economic-geology/` | `coal` |
 | 2026–15 | Geothermal Resources of Eurth (temperature at 3 km, fields, resource areas) | `economic-geology/` | `geothermal` |
+| 2026–16 | Hydrogeological Map of Eurth (aquifers, major aquifer systems, groundwater quality) | `economic-geology/` | `hydrogeology` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 
 ---
@@ -282,6 +283,21 @@ of the International Geothermal Association:
 - Surface manifestations: geysers, fumaroles, hot springs, mud pools.
 - Lore fields in `LORE_GEO` (Baltica's Visagris, Kíziáuke's islands, Aurora near
   Florentia). `data/geothermal.json`: fields, manifestations and statistics.
+
+**SIM 2026–16, hydrogeology** (`hydro_model.py`, `hydro_map.py`, `make_hydro_layers.py`,
+`build_hydro_psd.py`): the geological part only, which does not change with climate,
+after the international legend of IAH/UNESCO (1995):
+- Blue: intergranular (porous) aquifers in alluvium, sands and sandstones; green:
+  fractured and karst aquifers in carbonate cover, volcanic and folded rocks; brown:
+  minor aquifers in crystalline and metamorphic rocks, and rocks essentially without
+  groundwater (permafrost and the driest shields). Productivity from the thickness of
+  the sediments (SIM 2026–12).
+- Major aquifer systems (porous aquifers over 120 000 km²), named and outlined;
+  stored groundwater in the upper 2 km calibrated on the Earth (22.6 million km³).
+- Brackish groundwater in dry climates and seawater intrusion on coasts of dry and
+  Mediterranean climates (Köppen map); karst, thermal (SIM 2026–15) and mineral springs.
+- Recharge is left to the IOAA Climate Atlas (Plate 2c). `data/hydro.json`: systems,
+  springs, intrusion sites and statistics.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
