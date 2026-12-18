@@ -142,7 +142,14 @@ for d in M13['DEPS']:
 # lore uranium (requests of the community, Dec 2026)
 LORE_U=[dict(x=3600,y=558,type='CAL',cls=2,note='Sunseong, Gimyong desert valleys: calcrete uranium (Yeelirrie type)'),
         dict(x=1528,y=528,type='SST',cls=2,note='Poja, Cenozoic sandstones on the Kezanoi basin margin: roll-front uranium'),
-        dict(x=1498,y=446,type='SST',cls=1,note='Poja, Mediargic basin margin: roll-front uranium')]
+        dict(x=1498,y=446,type='SST',cls=1,note='Poja, Mediargic basin margin: roll-front uranium'),
+        dict(x=866,y=1214,type='UNC',cls=3,note='Ionio, Proterozoic basement below the edge of its platform basin: unconformity uranium (Athabasca type)'),
+        dict(x=850,y=1229,type='SST',cls=2,note='Ionio, Cenozoic sandstones of the platform basin: roll-front uranium (South Texas type)')]
+def _snap(q,others):
+    x,y=q['x'],q['y']
+    c=[(abs(dx)+abs(dy),x+dx,y+dy) for dy in range(-8,9) for dx in range(-8,9) if LANDF[y+dy,x+dx]
+       and all((x+dx-d['x'])**2+(y+dy-d['y'])**2>=6**2 for d in others)]
+    _,q['x'],q['y']=min(c); q['lat']=float(lat[q['y'],q['x']]); q['lon']=float((q['x']+0.5)/W*360-180); q['lore']=True
 for q in LORE_U:
     x,y=q['x'],q['y']
     c=[(abs(dx)+abs(dy),x+dx,y+dy) for dy in range(-8,9) for dx in range(-8,9) if LANDF[y+dy,x+dx]
@@ -156,6 +163,11 @@ for d in M13['DEPS']:
 sample('VEN',F(u('Pzo','Mzo')&(ndi.distance_transform_edt(~u('Mzi','Pt'))<25)),12,50,DEPT,(0.55,0.35,0.10))
 # river placers below granitic shields
 sample('PLC',F(u('Qa')&(dPt<40)&(LV<=1)),10,50,DEPT,(0.7,0.25,0.05))
+# lore thorium (requests of the community, Dec 2026)
+LORE_TH=[dict(x=846,y=1244,type='PLC',cls=2,note='Ionio, coastal monazite sands below the Proterozoic basement'),
+         dict(x=920,y=1175,type='VEN',cls=2,note='Ionio, thorium veins in the Paleozoic belt by the basement')]
+for q in LORE_TH:
+    _snap(q,DEPU+DEPT+M13['DEPS']); DEPT.append(q)
 # ---------------------------------------------------------------- resources (thousand tonnes), calibrated on the Earth
 UW={'UNC':5.0,'SST':1.6,'GRN':1.2,'CAL':0.9,'IOC':6.0}; CW={1:1.0,2:5.5,3:28.0}
 for d in DEPU: d['w']=UW[d['type']]*CW[d['cls']]*float(np.exp(rng.normal(0,0.35)))

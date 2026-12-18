@@ -292,6 +292,14 @@
       "status": "done",
       "sheet": "SIM 2026-13",
       "result": "Visagris: porphyry raised to medium Cu-Mo-Au, epithermal with sulphur, new PUM medium (pumice, perlite, tuff); north: SNW world-class now with silver, new SKN medium Fe-Cu (Pb-Zn already in five deposits); Ferrefaalerhafen: porphyry raised to world-class Cu-Au-Mo, epithermal to medium Au-Ag-S. Coal and geothermal wait for SIM 14b and 15"
+    },
+    {
+      "nation": "Ionio",
+      "place": "platform basin and Proterozoic basement",
+      "request": "uranium and thorium, at least one world-class",
+      "status": "done",
+      "sheet": "SIM 2026-14b",
+      "result": "UNC world-class (Athabasca type) at the basement edge of the platform basin, SST large roll-front (South Texas type); Th: the world-class carbonatite already there, plus coastal monazite sands and Paleozoic veins. Ionio: 706 kt U, 739 kt Th (2P)"
     }
   ]
 }
