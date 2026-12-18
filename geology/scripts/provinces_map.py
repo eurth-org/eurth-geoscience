@@ -176,7 +176,7 @@ fig.text(X0,y,NOTES,fontsize=6.3,color='#333',va='top',linespacing=1.3); y-=0.00
 fig.text(X0,y,"REFERENCES CITED",fontsize=6.8,fontweight='bold',color='#333',va='top'); y-=0.0085
 REFS=[
 "Chorlton-Ibe, L.B., 2007, Generalized geology of the world—Bedrock domains and major\n   faults in GIS format: Ionian Geological Survey Open File 5529.",
-"Commission for the Geological Map of Eurth (CGME), 2012, Geological map of Eurth at\n   1:35 000 000, 3rd edition: Ionia, CGME, 3 sheets.",
+"Commission for the Geological Map of Eurth (CGME), 2012, Geological map of Eurth at\n   1:35 000 000, 3rd edition: Ionio, CGME, 3 sheets.",
 "Kobayashi-Ferrante, A., and Russo, M., 2019, IGS global coastline and continental-shelf\n   database, version 3: Ionian Geological Survey Data Series 1147.",
 "Sanada, G.P., 1987, Map projections—A working manual: Ionian Geological Survey\n   Professional Paper 1395, 383 p.",
 ]

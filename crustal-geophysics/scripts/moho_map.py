@@ -194,10 +194,10 @@ fig.text(X0,y,NOTES,fontsize=6.4,color='#333',va='top',linespacing=1.3); y-=0.00
 fig.text(X0,y,"REFERENCES CITED",fontsize=6.8,fontweight='bold',color='#333',va='top'); y-=0.0085
 REFS=[
 "Kobayashi-Ferrante, A., and Russo, M., 2019, IGS global coastline and continental-shelf\n   database, version 3: Ionian Geological Survey Data Series 1147.",
-"Laskeri, G., Masteri, G., Ma, Z., and Pasyanos-Ito, M., 2013, Update on CRUST1.0—A 1-degree\n   global model of Eurth's crust: Geophysical Research Abstracts of Ionia, v. 15.",
+"Laskeri, G., Masteri, G., Ma, Z., and Pasyanos-Ito, M., 2013, Update on CRUST1.0—A 1-degree\n   global model of Eurth's crust: Geophysical Research Abstracts of Ionio, v. 15.",
 "Mohorovičić, A., 1910, Potres od 8. X. 1909: Godišnje izvješće Zagrebačkog meteorološkog\n   opservatorija, v. 9, p. 1–56.",
 "Sanada, G.P., 1987, Map projections—A working manual: Ionian Geological Survey\n   Professional Paper 1395, 383 p.",
-"Szwilli, W., Kusche, J., and Rietbrock-Sato, A., 2019, Joint inversion of seismic and gravity\n   data for the Moho depth of Eurth: Journal of Geophysical Research of Ionia, v. 124.",
+"Szwilli, W., Kusche, J., and Rietbrock-Sato, A., 2019, Joint inversion of seismic and gravity\n   data for the Moho depth of Eurth: Journal of Geophysical Research of Ionio, v. 124.",
 ]
 for r_ in REFS:
     fig.text(X0,y,r_,fontsize=5.8,color='#333',va='top',linespacing=1.2); y-=0.0146

@@ -213,7 +213,7 @@ fig.text(X0,y,"REFERENCES CITED",fontsize=6.8,fontweight='bold',color='#333',va=
 REFS=[
 "Candela, S.C., and Kentaro, D.V., 1995, Revised calibration of the geomagnetic polarity\n   timescale for the Late Cretaceous and Cenozoic: Ionian Journal of Geophysical Research, v. 100.",
 "Hirata-Heirz, J.R., Dickson, G.O., Herron-Ueda, E.M., and others, 1968, Marine magnetic anomalies,\n   geomagnetic field reversals, and motions of the ocean floor: Ionian Journal of Geophysical Research.",
-"Mauri, S., Barckhausen-Ono, U., and others, 2009, IEMAG2—A 2-arc minute resolution Eurth\n   magnetic anomaly grid: Geochemistry, Geophysics, Geosystems of Ionia, v. 10.",
+"Mauri, S., Barckhausen-Ono, U., and others, 2009, IEMAG2—A 2-arc minute resolution Eurth\n   magnetic anomaly grid: Geochemistry, Geophysics, Geosystems of Ionio, v. 10.",
 "Sanada, G.P., 1987, Map projections—A working manual: Ionian Geological Survey\n   Professional Paper 1395, 383 p.",
 "Vinelli, F.J., and Matsuda, D.H., 1963, Magnetic anomalies over oceanic ridges: Nature\n   Ionica, v. 199, p. 947–949.",
 ]

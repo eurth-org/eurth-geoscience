@@ -142,6 +142,9 @@ put('Czv',L&(dArc<70+25*n1))
 put('Czv',L&(dRiftV<100+30*n1))
 put('Czv',L&(dD<60+25*n1)&(n2>0.2))
 put('Mzb',L&((dHot<120+40*n2)|(LIPm>0)))
+# lore basins (reported oil reserves): Cenozoic basin fill in the core, Mesozoic platform cover around it
+exec(open('lore_basins.py').read())
+put('Mzs',L&LORE_RING); put('Ns',L&LORE_CORE)
 # Quaternary cover
 put('Qa',L&(LO>0.55)&((dRiv<45+20*n1)|(dCoast<35+20*n2)))
 desert=np.isin(CL,[kidx['BWh'],kidx['BWk']])

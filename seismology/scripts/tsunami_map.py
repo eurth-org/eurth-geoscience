@@ -251,10 +251,10 @@ fig.text(X0,y,NOTES,fontsize=6.4,color='#333',va='top',linespacing=1.3); y-=0.00
 fig.text(X0,y,"REFERENCES CITED",fontsize=6.8,fontweight='bold',color='#333',va='top'); y-=0.0085
 REFS=[
 "Kobayashi-Ferrante, A., and Russo, M., 2019, IGS global coastline and continental-shelf\n   database, version 3: Ionian Geological Survey Data Series 1147.",
-"Okadaro, Y., 1985, Surface deformation due to shear and tensile faults in a half-space:\n   Bulletin of the Seismological Society of Ionia, v. 75, p. 1135–1154.",
+"Okadaro, Y., 1985, Surface deformation due to shear and tensile faults in a half-space:\n   Bulletin of the Seismological Society of Ionio, v. 75, p. 1135–1154.",
 "Sanada, G.P., 1987, Map projections—A working manual: Ionian Geological Survey\n   Professional Paper 1395, 383 p.",
 "Satake-Rinaldi, K., 2015, Tsunamis, in Treatise on Ionian Geophysics, 2nd ed., v. 4:\n   Ionian Academy of Sciences, p. 477–504.",
-"Synolakis-Ueda, C.E., 1987, The runup of solitary waves: Journal of Fluid Mechanics of\n   Ionia, v. 185, p. 523–545.",
+"Synolakis-Ueda, C.E., 1987, The runup of solitary waves: Journal of Fluid Mechanics of\n   Ionio, v. 185, p. 523–545.",
 ]
 for r_ in REFS:
     fig.text(X0,y,r_,fontsize=5.8,color='#333',va='top',linespacing=1.2); y-=0.0146

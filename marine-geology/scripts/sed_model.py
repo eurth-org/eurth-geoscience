@@ -44,6 +44,7 @@ fore=np.exp(-((dConv-380)/180.0)**2)*landall*(HI<0.4)
 SEDl+=3.5*fore
 SEDl+=0.8*ndi.gaussian_filter((U==UI['Qa']).astype(np.float32),3)
 SED=np.where(landall,SEDl,SEDo)
+SED=np.maximum(SED,LORE_DEPTH)                          # lore basins (see geology/data/lore_basins.json)
 SED=ndi.gaussian_filter(SED,1.5)
 SED=np.clip(SED,0,16).astype(np.float32)
 np.save('sediment.npy',SED)

@@ -1,0 +1,294 @@
+# Oil and gas of Eurth (IGS SIM 2026-14a): petroleum basins, fields, reserves (PRMS 1P/2P/3P), crude quality,
+# unconventional plays and benchmark crudes. Basins come from the sediment thickness model (SIM 2026-12).
+import numpy as np, json, cv2
+exec(open('geo_model.py').read())
+from scipy import ndimage as ndi
+from PIL import Image
+from skimage.graph import MCP_Geometric
+rng=np.random.default_rng(14)
+SED=np.load('sediment.npy')
+HF=cv2.resize(np.nan_to_num(np.load('heatflow.npy'),nan=60).astype(np.float32),(W,H),interpolation=cv2.INTER_LINEAR)
+P=np.load('provinces.npy'); PDEF=json.load(open('provinces_def.json')); PI={p[0]:i+1 for i,p in enumerate(PDEF)}
+PLT=np.load('F.npy'); LBL=json.load(open('map_labels.json'))
+u=lambda *c:np.isin(U,[UI[k] for k in c])
+pv=lambda *c:np.isin(P,[PI[k] for k in c])
+g=lambda m,s:ndi.gaussian_filter(m.astype(np.float32),s,mode=['nearest','wrap'])
+LANDF=LAND&~ICE&~u('ICE','LK')
+OC=~(LAND|ICE)&~u('LK')
+dOff=ndi.distance_transform_edt(~(LAND|ICE))*KM            # km offshore
+cosl=np.cos(np.radians(lat))
+# ---------------------------------------------------------------- nations, with their offshore areas
+# Land: nation raster from the political map of 14-12-2026 (labels and borders), plus the territories traced from
+# screenshots (Ionio, its RP expansion, Aldace's expansion). Sea: each nation gets the waters closer to its coast than
+# to any other coast, out to 200 nautical miles (370 km), like an exclusive economic zone.
+NJ=json.load(open('nations_2026.json')); NATN=NJ['names']
+N2=np.array(Image.open('nations_2026.png')).astype(np.int16)
+NATL=cv2.resize(N2,(W,H),interpolation=cv2.INTER_NEAREST)
+TER=json.load(open('territories.json'))
+def polymask(polys):
+    m=np.zeros((H,W),np.uint8)
+    for pl in polys: cv2.fillPoly(m,[np.round(np.array(pl)).astype(np.int32).reshape(-1,1,2)],1)
+    return m>0
+iI=NATN.index('Ionio')+1; iA=NATN.index('Aldace')+1
+ION=polymask([TER['ionio']])&LANDF
+IONX=polymask([TER['ionio_expansion']])&LANDF&~ION
+ALD=polymask(TER['aldace_expansion'])&LANDF
+NATL[NATL==iI]=0; NATL[ION|IONX]=iI; NATL[ALD]=iA
+NATL[~(LAND|ICE)]=0
+_lab=NATL>0
+dist_,(iy_,ix_)=ndi.distance_transform_edt(~_lab,return_indices=True)
+NAT=np.where(_lab,NATL,np.where((dist_*KM<=370)&OC,NATL[iy_,ix_],0)).astype(np.int16)
+LBL['places']+= [dict(name=k,x=v[0],y=v[1]) for k,v in TER['ionio_cities'].items()]
+_known=list(LBL['places'])
+for _q in json.load(open('map_places_2026.json'))['places']:         # towns read from the political map of 14-12-2026
+    if any((_q['x']-k['x'])**2+(_q['y']-k['y'])**2<45**2 and (_q['name'] in k['name'] or k['name'] in _q['name']) for k in _known): continue
+    if any((_q['x']-k['x'])**2+(_q['y']-k['y'])**2<12**2 for k in _known): continue
+    LBL['places'].append(_q)
+CANON=NJ.get('canonical',{}); DROP=set(NJ.get('drop',[]))
+def nation(x,y,r=0):
+    k=NAT[y,x]
+    if not k: return None                                  # unclaimed land and waters
+    nm=NATN[k-1]
+    if nm in DROP: return None
+    if nm in CANON: return CANON[nm]
+    return nm.title() if nm.isupper() else nm
+REP=json.load(open('oil_reported_2026.json'))
+# ---------------------------------------------------------------- petroleum basins
+src=np.clip(0.45+0.75*fbm([110,45],[1.0,0.4],31),0,1.2)          # source-rock richness, patchy
+onq=LANDF*(1.0*pv('BA')+0.9*pv('RF')+0.55*pv('PL')+0.35*(pv('CO','MO')&(SED>3)))*np.clip((SED-0.8)/3.5,0,1)
+offq=(OC&(dOff<380)).astype(np.float32)*np.clip((SED-3.0)/6.0,0,1)*(0.55+0.6*np.clip((SED-8)/4,0,1))
+charge=(g(onq,5)+offq)*src
+charge=np.maximum(charge,0.9*np.clip(LORE_DEPTH/5,0,1))       # lore basins are proven petroleum provinces
+charge[ICE]=0
+# Ionio: an intracratonic platform basin with a prolific petroleum system (like the Permian Basin)
+CH=g(charge,3)
+BAS=CH>0.20
+BAS=ndi.binary_opening(BAS,iterations=2)
+lab,nb=ndi.label(BAS,structure=np.ones((3,3)))
+sz=ndi.sum(np.ones((H,W)),lab,range(1,nb+1))
+keep=np.where(sz>=350)[0]+1
+BAS=np.isin(lab,keep); lab=np.where(BAS,lab,0)
+alat=np.abs(lat)
+deep=OC&(dOff>220)
+polar=(alat>70+4*n2)|(ndi.distance_transform_edt(~ICE)*KM<150)
+# basin status per pixel: producing (onshore and shelf), prospective (deep water, frontier), unexplored (polar)
+STAT=np.zeros((H,W),np.uint8)
+bscore=ndi.maximum(CH,lab,keep) if len(keep) else []
+bmax=dict(zip(keep,bscore))
+for k in keep:
+    m=lab==k
+    prod=bmax[k]>0.32
+    STAT[m&~deep&~polar]=1 if prod else 2
+    STAT[m&deep&~polar]=2
+    STAT[m&polar]=3
+# ---------------------------------------------------------------- basin names (nearest sea, else nearest place)
+seas=[(s['x'],s['y'],s['name'].replace('- ','-')) for s in LBL['seas'] if 'Unnamed' not in s['name'] and 'Sanctuary' not in s['name'] and 'Lake' not in s['name']]
+places=[(s['x'],s['y'],s['name'].replace('- ','-')) for s in LBL['places']]
+def nearest(lst,x,y):
+    d=[(((x-a+W/2)%W-W/2)**2+(y-b)**2,nm) for a,b,nm in lst]; return min(d)
+BASINS=[]; used={}
+for k in keep:
+    m=lab==k; ys,xs=np.nonzero(m)
+    w_=cosl[m]; area=float((w_*100).sum())                       # km2 (10 km cells at the equator)
+    cy,cx=int(np.median(ys)),int(np.median(xs))
+    on=float(LANDF[m].mean())
+    d2,sn=nearest(seas,cx,cy); d3,pn=nearest(places,cx,cy)
+    base=(sn.replace(' Sea','').replace('Gulf of ','').replace(' Bay','').replace(' Bight','') if (on<0.55 or d2<d3*1.5) else pn)
+    nm=f"{base} Basin"
+    if nm in used:
+        used[nm]+=1; nm=f"{base} Basin {['','II','III','IV','V','VI'][min(used[nm],5)]}"
+    else: used[nm]=1
+    BASINS.append(dict(id=int(k),name=nm,area=area,cx=cx,cy=cy,onshore=on,score=float(bmax[k]),
+                       status=int(np.bincount(STAT[m],minlength=4)[1:].argmax()+1)))
+BI={b['id']:b for b in BASINS}
+# ---------------------------------------------------------------- unconventional plays
+fore=pv('BA')&(dConv<900)
+SANDS=LANDF&(pv('BA','PL')&(dConv<1100))&(SED>0.8)&(SED<5)&(g(BAS&LANDF,10)>0.08)&(n2>0.15)&~polar
+SANDS=ndi.binary_opening(g(SANDS,3)>0.5,iterations=2)
+# Pentium: oil sands on the shallow flank of its foreland basin (like Alberta), home of the WCS-type heavy benchmark
+PEN=(NAT==NATN.index('Pentium')+1)&LANDF
+_ps=PEN&(LORE_RING|(LORE_DEPTH>0.3)&(LORE_DEPTH<3.5))&(n1>-0.3)
+_ps=ndi.binary_opening(g(_ps,3)>0.5,iterations=2)
+SANDS|=_ps
+SHALE=LANDF&u('Pzs','Mzs','Ns')&(SED>1.5)&(SED<8)&(n3>0.15)&(g(lab>0,12)>0.1)&~polar&~SANDS
+SHALE=ndi.binary_opening(g(SHALE,3)>0.5,iterations=2)
+for M_ in (SANDS,SHALE):
+    l_,n_=ndi.label(M_)
+    if n_:
+        s_=ndi.sum(np.ones((H,W)),l_,range(1,n_+1)); M_[np.isin(l_,1+np.where(s_<250)[0])]=False
+# ---------------------------------------------------------------- fields
+gasp=np.clip(0.18+0.35*np.clip((SED-6)/6,0,1)+0.25*np.clip((HF-75)/40,0,1)+0.25*u('Pzs','Pzo')+0.15*deep,0,0.9)
+sour=np.clip(0.05+0.7*g(u('Mzs','Pzs')&(n1>0.0),4)+0.3*g(pv('BA')&(dConv<700),6),0,0.95)
+heavy=np.clip(0.1+0.6*g(fore,6)*np.clip((4-SED)/3,0,1),0,0.9)
+w_samp=np.where(STAT==1,CH,0)+np.where(STAT==2,0.25*CH,0)
+w_samp=(w_samp*cosl)**1.4
+flat=w_samp.ravel(); flat=flat/flat.sum()
+FIELDS=[]; occ=np.zeros((H,W),np.uint8)
+NF=820
+for c in rng.choice(flat.size,size=NF*40,p=flat):
+    y,x=divmod(int(c),W)
+    if occ[y,x]: continue
+    r=rng.random(); pg=gasp[y,x]
+    fluid='gas' if r<pg*0.75 else ('mixed' if r<pg*0.75+0.18 else 'oil')
+    size=float(min(100*rng.random()**(-1/1.05),60000))*(0.6+0.8*CH[y,x])   # 2P, MMboe: Pareto tail of the largest fields
+    api=float(np.clip(rng.normal(35-16*heavy[y,x]+5*(fluid!='oil'),4.5),8,55)); S_=float(np.clip(rng.lognormal(np.log(0.18+2.6*sour[y,x]**1.4),0.5),0.03,5.5))
+    FIELDS.append(dict(x=x,y=y,fluid=fluid,p2=size,api=api,s=S_,basin=int(lab[y,x]),off=bool(OC[y,x]),deep=bool(deep[y,x])))
+    cv2.circle(occ,(x,y),7,1,-1)
+    if len(FIELDS)>=NF: break
+# ---------------------------------------------------------------- calibration to Earth (scaled to Eurth's land area)
+SCALE=1.0                                          # Eurth's reserves are set equal to the Earth's (Dec 2026)
+OIL1P=1730*SCALE; GAS1P_TCM=188*SCALE              # Earth proved reserves ~1 730 Gbbl oil, ~188 Tcm gas
+SHOWN=0.65                                         # share of reserves in the giant fields drawn (the rest: smaller fields)
+def split(f):
+    if f['fluid']=='oil': return 0.88,0.12
+    if f['fluid']=='gas': return 0.06,0.94
+    return 0.5,0.5
+# sizes by rank (Zipf law of field sizes): the largest field ~75 Gboe, all drawn fields are giants (> 0.5 Gboe)
+TOT=SHOWN*(OIL1P*1.47+GAS1P_TCM*6.29*1.42)*1000      # MMboe, 2P
+fr=FIELDS
+N_=len(fr); S1=75000.0; rk=np.arange(1,N_+1)
+lo,hi=0.05,2.0
+for _ in range(60):
+    bb=(lo+hi)/2
+    if (S1*rk**-bb).sum()>TOT: lo=bb
+    else: hi=bb
+SIZES=S1*rk**-bb
+key=np.array([CH[f['y'],f['x']] for f in fr])*rng.lognormal(0,0.6,N_)
+for f,sz_ in zip([fr[i] for i in np.argsort(-key)],SIZES): f['p2']=float(sz_)
+k_oil=k_gas=1.0
+r12=lambda: float(rng.uniform(1.35,1.6)); r23=lambda: float(rng.uniform(1.2,1.45))
+for f in FIELDS:
+    o,gs=split(f)
+    f['oil2']=f['p2']*o*k_oil; f['gas2']=f['p2']*gs*k_gas
+    a=r12(); b=r23()
+    f['p2']=f['oil2']+f['gas2']; f['p1']=f['p2']/a; f['p3']=f['p2']*b
+    f['cls']=3 if f['p2']>=10000 else (2 if f['p2']>=2000 else 1)     # supergiant, major giant, giant
+    f['nation']=nation(f['x'],f['y'])
+    f['lat']=float(lat[f['y'],f['x']]); f['lon']=float((f['x']+0.5)/W*360-180)
+    f['grade']=('Extra-heavy' if f['api']<10 else 'Heavy' if f['api']<22.3 else 'Medium' if f['api']<31.1 else 'Light')+(' sweet' if f['s']<0.5 else ' sour')
+    f['basin_name']=BI[f['basin']]['name'] if f['basin'] in BI else 'Frontier'
+# ---------------------------------------------------------------- calibration to the IGS estimates per nation
+# Reported (lore) reserves are adopted where the geology allows them; where it does not, the IGS target is the
+# geologically plausible value (oil_reported_2026.json). Fields of the nation and its offshore zone are rescaled; a
+# nation with no giant field gets new ones in its most favourable basin cells, onshore or offshore.
+def oil1p(sel): return sum(f['p1']*f['oil2']/max(f['p2'],1e-9) for f in sel)/SHOWN/1000
+def rescale(f,k):
+    for key in ('p1','p2','p3','oil2','gas2'): f[key]*=k
+TGT={n:t for n,t in REP['igs_target'].items() if t is not None}
+def add_fields(n,count,tot2):
+    idx=NATN.index(n)+1; m=(NAT==idx)
+    wgt=np.where(m,CH+0.25*np.clip((SED-2.0)/6,0,1)*OC,0)*(~polar)
+    if wgt.max()<=0: wgt=m*np.clip(SED,0.1,None)
+    ys,xs=np.nonzero(wgt>0.4*wgt.max()); order=rng.permutation(len(ys))
+    made=[(f['y'],f['x']) for f in FIELDS if f['nation']==n]; new=[]
+    for i in order:
+        y,x=int(ys[i]),int(xs[i])
+        if any((y-q[0])**2+(x-q[1])**2<8**2 for q in made): continue
+        made.append((y,x)); new.append((y,x))
+        if len(new)==count: break
+    for (y,x) in new:
+        p2=tot2/max(count,1)*float(rng.lognormal(0,0.25 if n in FIELD_COUNT else 0.5)); a=r12(); b=r23()
+        fl='oil' if rng.random()<0.75 else 'mixed'; o,gs=split(dict(fluid=fl))
+        f=dict(x=x,y=y,fluid=fl,api=float(np.clip(rng.normal(36,4),20,48)),s=float(np.clip(rng.lognormal(np.log(0.15+1.8*sour[y,x]**1.4),0.5),0.05,3)),
+               basin=int(lab[y,x]),off=bool(OC[y,x]),deep=bool(deep[y,x]),oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,added=True)
+        f['nation']=n; f['lat']=float(lat[y,x]); f['lon']=float((x+0.5)/W*360-180)
+        f['grade']=('Heavy' if f['api']<22.3 else 'Medium' if f['api']<31.1 else 'Light')+(' sweet' if f['s']<0.5 else ' sour')
+        f['basin_name']=BI[f['basin']]['name'] if f['basin'] in BI else 'Frontier'
+        FIELDS.append(f)
+FIELD_COUNT={'Ionio':16}                           # more, smaller fields where the lore asks for them
+for n,t in TGT.items():
+    tot2=t*SHOWN*1000*1.47; want=FIELD_COUNT.get(n,int(np.clip(round(tot2/2000),1,10)))
+    have=len([f for f in FIELDS if f['nation']==n and f['p2']*t/max(oil1p([f]),1e-9)>=0])
+    if have<want: add_fields(n,want-have,tot2)
+    sel=[f for f in FIELDS if f['nation']==n]; k=t/max(oil1p(sel),1e-9)
+    for f in sel: rescale(f,k)
+# the rest of the world keeps Eurth's total (scaled from the Earth's proved reserves)
+rest=[f for f in FIELDS if f['nation'] not in TGT]
+k=(OIL1P-sum(TGT.values()))/max(oil1p(rest),1e-9)
+for f in rest: rescale(f,k)
+for f in FIELDS: f['cls']=3 if f['p2']>=10000 else (2 if f['p2']>=2000 else 1)
+gas1p=lambda sel: sum(f['p1']*f['gas2']/max(f['p2'],1e-9) for f in sel)/SHOWN/1000/6.29
+kg=(GAS1P_TCM-gas1p([f for f in FIELDS if f['nation'] in TGT]))/max(gas1p(rest),1e-9)
+for f in rest:
+    old=f['p2']; f['gas2']*=kg; f['p2']=f['oil2']+f['gas2']; r_=f['p2']/max(old,1e-9); f['p1']*=r_; f['p3']*=r_
+for f in FIELDS: f['cls']=3 if f['p2']>=10000 else (2 if f['p2']>=2000 else 1)
+for f in FIELDS: f['hidden']=f['p2']<500       # only giants are drawn; smaller ones still count in the totals
+# field names: nearest place (or sea offshore, or the nation when no town is near), unique
+cnt={}
+for f in sorted(FIELDS,key=lambda f:-f['p2']):
+    d3,pn=nearest(places,f['x'],f['y']); d2,sn=nearest(seas,f['x'],f['y'])
+    if d3<40**2 and not (f['off'] and d2<d3): base=pn
+    elif f['off'] and d2<90**2: base=sn
+    else: base=(f['nation'] or f['basin_name'].replace(' Basin',''))
+    base=base.replace(' Sea','').replace('Gulf of ','')
+    cnt[base]=cnt.get(base,0)+1
+    SUF=['','North','South','East','West','Deep','Central','Upper','Lower','Northeast','Northwest','Southeast','Southwest','Shallow','Outer','Inner']
+    f['name']=base+('' if cnt[base]==1 else ' '+(SUF[cnt[base]-1] if cnt[base]<=len(SUF) else str(cnt[base])))
+# ---------------------------------------------------------------- benchmarks
+def bm(sel,nm_fn,api,s,hub):
+    return dict(name=nm_fn,api=api,s=s,hub=hub)
+# Ionian Light Sweet: like WTI, a blend of light sweet crudes delivered by pipeline to the inland storage hub of
+# Nuova Fortuna (Ionio) and traded on the Ionian Mercantile Exchange in San Foca
+ion_f=sorted([f for f in FIELDS if f['nation']=='Ionio'],key=lambda f:-f['p2'])
+for f in ion_f: f['ionio']=True
+ix,iy=[int(round(v)) for v in TER['ionio_cities']['Nuova Fortuna']]
+BEN=[dict(name='Ionian Light Sweet (ILS)',like='WTI',api=40.2,s=0.24,where='Ionio (Nuova Fortuna hub)',hub='Nuova Fortuna',
+          fields=[f['name'] for f in ion_f],x=ix,y=iy)]
+off=[f for f in FIELDS if f['off'] and not f['deep'] and f['fluid']!='gas' and f['s']<0.6 and f.get('nation')!='Ionio']
+byb={}
+for f in off:
+    if f['basin'] in BI: byb[f['basin']]=byb.get(f['basin'],0)+f['oil2']
+bb=max(byb,key=byb.get); BRENT_B=bb; b0=BI[bb]; _,sea=nearest(seas,b0['cx'],b0['cy'])
+fb=[f for f in FIELDS if f['basin']==bb]; xb=int(np.mean([f['x'] for f in fb])); yb=int(np.mean([f['y'] for f in fb]))
+BEN.append(dict(name=f"{sea.replace(' Sea','').replace('Gulf of ','').replace(' Bay','')} Blend",like='Brent',api=38.1,s=0.40,where=nation(xb,yb) or b0['name'],hub=b0['name'],x=xb,y=yb))
+# Dubai-type medium sour benchmark: Iverica (foreland basin with carbonate reservoirs, like the Zagros and the Gulf)
+ivf=[f for f in FIELDS if f['nation']=='Iverica' and f['fluid']!='gas']
+for f in ivf:                                          # medium sour crude from carbonate reservoirs
+    if f['s']>=0.5 or rng.random()<0.5:
+        f['api']=float(rng.uniform(28,34)); f['s']=float(rng.uniform(1.5,2.6)); f['grade']=('Light' if f['api']>31.1 else 'Medium')+' sour'
+big=max(ivf,key=lambda f:f['p2']); xb,yb=big['x'],big['y']
+d_,pl=nearest(places,xb,yb); pl=pl if d_<40**2 else 'Iverican'
+BEN.append(dict(name=f"{pl} Sour",like='Dubai',api=31.0,s=2.05,where='Iverica',hub=pl,x=xb,y=yb))
+ls,ns=ndi.label(SANDS&PEN)
+if ns:
+    s_=ndi.sum(np.ones((H,W)),ls,range(1,ns+1)); k=int(np.argmax(s_))+1; ys,xs=np.nonzero(ls==k); xb,yb=int(np.median(xs)),int(np.median(ys))
+    d_,pl=nearest(places,xb,yb); pl=pl if d_<40**2 else 'Pentian'
+    BEN.append(dict(name=f"{pl} Heavy",like='Western Canadian Select',api=20.5,s=3.5,where='Pentium',hub=pl,x=xb,y=yb))
+    for f in FIELDS:                                   # heavy, sour crude in Pentium's basin next to the oil sands
+        if f['nation']=='Pentium' and f['fluid']!='gas' and rng.random()<0.6:
+            f['api']=float(rng.uniform(15,22)); f['s']=float(rng.uniform(2.5,4.2)); f['grade']='Heavy sour'
+# ---------------------------------------------------------------- totals
+tot=lambda key,fl: sum(f[key] for f in FIELDS if fl(f))
+oil=lambda k: sum(f[k]*(f['oil2']/max(f['p2'],1e-9)) for f in FIELDS)/SHOWN/1000     # Gbbl
+gas=lambda k: sum(f[k]*(f['gas2']/max(f['p2'],1e-9)) for f in FIELDS)/SHOWN/1000/6.29 # Tcm
+VIS=[f for f in FIELDS if not f['hidden']]
+ST=dict(oil={k:oil(k) for k in ('p1','p2','p3')},gas={k:gas(k) for k in ('p1','p2','p3')},nfields=len(VIS),
+        giants=sum(f['cls']>=2 for f in VIS),super=sum(f['cls']==3 for f in VIS),large=sum(f['cls']==1 for f in VIS))
+nat={}
+for f in FIELDS:
+    n_=f['nation'] or 'Unattributed'
+    d=nat.setdefault(n_,dict(o1=0,o2=0,o3=0,g2=0,n=0))
+    fr=f['oil2']/max(f['p2'],1e-9)
+    d['o1']+=f['p1']*fr/SHOWN/1000; d['o2']+=f['p2']*fr/SHOWN/1000; d['o3']+=f['p3']*fr/SHOWN/1000
+    d['g2']+=f['gas2']/SHOWN/1000/6.29; d['n']+=1
+ST['nations']=nat
+bas={}
+for f in FIELDS:
+    d=bas.setdefault(f['basin_name'],dict(o2=0,g2=0,n=0)); d['o2']+=f['oil2']/SHOWN/1000; d['g2']+=f['gas2']/SHOWN/1000/6.29; d['n']+=1
+ST['basins']=bas
+ST['c2']=dict(sands=float((SANDS*cosl).sum()*100),shale=float((SHALE*cosl).sum()*100),sands_gbbl=470*SCALE,shale_gbbl=345*SCALE,shale_tcm=214*SCALE)
+ST['reported']=REP['reported']; ST['target']=REP['igs_target']
+ST['ionio_share']=nat.get('Ionio',{}).get('o2',0)/ST['oil']['p2']*100
+json.dump(dict(FIELDS=FIELDS,BASINS=BASINS,BEN=BEN,ST=ST),open('oilgas.json','w'),default=lambda o:o.item() if hasattr(o,'item') else str(o))
+np.save('oil_basins.npy',STAT); np.save('oil_sands.npy',SANDS); np.save('oil_shale.npy',SHALE); np.save('nations.npy',NAT)
+print('fields',len(FIELDS),'super',ST['super'],'giants',ST['giants'],'large',ST['large'],'basins',len(BASINS))
+print('oil Gbbl',{k:round(v) for k,v in ST['oil'].items()},'gas Tcm',{k:round(v) for k,v in ST['gas'].items()})
+print('sands px',int(SANDS.sum()),'shale px',int(SHALE.sum()),'land',int(LANDF.sum()))
+print('Ionio share of 2P oil %',round(ST['ionio_share'],1))
+for b in BEN: print(b)
+for k in REP['reported']: v=nat.get(k,dict(o1=0,o2=0,g2=0,n=0)); print(f"{k:20s} reported {REP['reported'][k][0]}  IGS 1P {v['o1']:.1f}  2P {v['o2']:.1f} fields {v['n']}")
+pal=np.array([[255,255,255],[214,170,110],[240,215,170],[225,225,225]],np.uint8)
+im=pal[STAT]; im[~(LAND|ICE)&(STAT==0)]=(205,225,240); im[SANDS]=(120,80,40); im[SHALE]=(90,120,60); im[ION&(STAT==0)]=(250,200,200)
+for f in FIELDS:
+    cv2.circle(im,(f['x'],f['y']),2+f['cls'],{'oil':(30,130,40),'gas':(210,40,40),'mixed':(240,140,0)}[f['fluid']],-1)
+cv2.imwrite('oil_prev.png',cv2.cvtColor(im[::2,::2],cv2.COLOR_RGB2BGR))
