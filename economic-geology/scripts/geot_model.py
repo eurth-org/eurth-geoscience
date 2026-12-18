@@ -94,7 +94,8 @@ LORE_GEO=[(1556,575,'VOL','H','producing','Visagris','Baltica: the volcano 18 km
           (1423,1427,'VOL','H','producing','Pachetan Islet','Kíziáuke: the volcanic islet off its mainland'),
           (1553,1488,'VOL','M','producing','Plateau Islands','Kíziáuke: modest late-stage volcanism of the plateau islands'),
           (1511,1621,'VOL','H','exploration','Southern Islets','Kíziáuke: volcanoes of the southern islets'),
-          (946,716,'RFT','M','exploration','Florentia Rift','Aurora: the southern territory near Florentia, 30 km from the rift axis')]
+          (946,716,'RFT','M','exploration','Florentia Rift','Aurora: the southern territory near Florentia, 30 km from the rift axis'),
+          (712,912,'FLT','M','producing','Nanzan','Esonice: Nanzan ("southern hot spring"), fault-controlled waters over a subduction zone, like the non-volcanic onsen of Japan')]
 for x,y,kind,cls,st,nm,why in LORE_GEO:
     for f in list(FIELDS):                                  # a lore field replaces a model field on the same spot
         if (f['x']-x)**2+(f['y']-y)**2<10**2: FIELDS.remove(f)
@@ -102,6 +103,7 @@ for x,y,kind,cls,st,nm,why in LORE_GEO:
     if 'Kíziáuke' in why: nat='Kíziáuke'
     if 'Aurora' in why: nat='Aurora'
     if 'Baltica' in why: nat='Baltica'
+    if 'Esonice' in why: nat='Esonice'
     f=add(x,y,kind,cls,st,nm,nat,why)
     if f is None:                                           # islets below the model's resolution
         f=dict(x=x,y=y,kind=kind,cls=cls,lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),nation=nat,T=0.0,status=st,name=nm,lore=why,li=False)
@@ -110,6 +112,8 @@ for x,y,kind,cls,st,nm,why in LORE_GEO:
 used={}
 for f in FIELDS:
     x,y=f['x'],f['y']
+    if f['lore'] and 'Esonice' in f['lore']:                     # fixed values: no draws from the shared random stream
+        f['T']=145.0; f['li']=False; used[f['name']]=1; f['pot']=(f['T']-80)**1.5; f['inst']=f['pot']*0.45; continue
     if f['cls']=='H': f['T']=float(np.clip(rng.normal(250,35),180,340))
     else: f['T']=float(np.clip(rng.normal(130,15),95,175))
     if f['lore'] and f['cls']=='M': f['T']=max(f['T'],155.0)
@@ -148,6 +152,12 @@ for i in idx:
     if any((x-m['x'])**2+(y-m['y'])**2<18**2 for m in MANI if m['type']=='spring'): continue
     n0=len(MANI); put(x,y,'spring'); nhs+=len(MANI)>n0
     if nhs>=150: break
+# lore hot springs (requests of the community, Dec 2026): Esonice, hot springs central to its culture, as in Japan;
+# most of them in Nanzan (southern Esonice), a few along the mountain belt
+for x,y in [(706,906),(716,905),(721,914),(708,919),(727,921),(698,914),(690,880),(704,858),(672,893),(737,890)]:
+    c=[(abs(dx)+abs(dy),x+dx,y+dy) for dy in range(-7,8) for dx in range(-7,8) if LANDF[y+dy,x+dx]
+       and not any((x+dx-m['x'])**2+(y+dy-m['y'])**2<4**2 for m in MANI)]
+    if c: _,x_,y_=min(c); MANI.append(dict(x=x_,y=y_,type='spring',lore='Esonice'))
 # ---------------------------------------------------------------- statistics
 NS={}
 for f in FIELDS:

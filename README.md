@@ -282,7 +282,7 @@ of the International Geothermal Association:
   on the Earth (16 GW), potential of the identified fields 120 GW; lithium brines flagged.
 - Surface manifestations: geysers, fumaroles, hot springs, mud pools.
 - Lore fields in `LORE_GEO` (Baltica's Visagris, Kíziáuke's islands, Aurora near
-  Florentia). `data/geothermal.json`: fields, manifestations and statistics.
+  Florentia, Esonice's Nanzan) and Esonice's hot springs. `data/geothermal.json`: fields, manifestations and statistics.
 
 **SIM 2026–16, hydrogeology** (`hydro_model.py`, `hydro_map.py`, `make_hydro_layers.py`,
 `build_hydro_psd.py`): the geological part only, which does not change with climate,
