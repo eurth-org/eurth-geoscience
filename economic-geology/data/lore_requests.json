@@ -1,0 +1,11 @@
+{
+  "note": "Community lore requests for the IGS resource sheets. 'done' entries are in the model; 'pending' ones wait for the sheet named.",
+  "requests": [
+    {"nation": "Mikochi", "place": "Umikyo", "request": "silver deposit", "status": "done", "sheet": "SIM 2026-13",
+     "result": "AGV medium, Kongsberg-type native-silver veins in Proterozoic basement"},
+    {"nation": "Sunseong", "place": "Gimyong desert (east)", "request": "uranium and volcanic-related minerals", "status": "done", "sheet": "SIM 2026-13",
+     "result": "IOC medium, Olympic Dam-type iron oxide-copper-gold breccia (Cu-Fe-Au-Ag); SIS small dune silica sand"},
+    {"nation": "Sunseong", "place": "Gimyong desert (east)", "request": "uranium", "status": "pending", "sheet": "SIM 2026-14b",
+     "plan": "uranium by-product of the Gimyong IOCG deposit, plus calcrete-hosted uranium (Yeelirrie type) in the desert valleys"}
+  ]
+}
