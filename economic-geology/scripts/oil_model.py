@@ -180,6 +180,17 @@ _rid=int(lab[1030,3040])
 if _rid:
     _ext=_lobe((3078,1042),(3116,1078),11)&~ICE&(STAT==0)
     lab[_ext]=_rid; STAT[_ext]=1
+# Kezanoi Sea (Dec 2026): a marginal sea between Poja, Baltica, Ulfheimr and Neusrya with 3-10 km of sediments, thickest
+# (7-10 km) along its western and northern margins; high heat flow. A new producing basin, like the North Sea.
+_box=np.zeros((H,W),bool); _box[455:545,1568:1660]=True
+_kz=OC&_box&(SED>3.0)&(STAT==0)&~ICE
+_kz=ndi.binary_opening(_kz,iterations=1)
+if _kz.any():
+    _kid=int(lab.max())+1; lab[_kz]=_kid; STAT[_kz]=1
+    _ys,_xs=np.nonzero(_kz)
+    BASINS.append(dict(id=_kid,name='Kezanoi Basin',area=float((cosl[_kz]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),
+                       onshore=0.0,score=float(CH[_kz].max()),status=1))
+    BI[_kid]=BASINS[-1]
 # ---------------------------------------------------------------- lore fields (requests of the community)
 _rl=np.random.default_rng(2612)   # own random stream: the lore fields do not shift the others
 # Chidama Sea (Esonice, Dec 2026): only its western half, the shelf off eastern Esonice, has 3-4.7 km of sediments
@@ -199,6 +210,15 @@ for j,(y,x) in enumerate(CHID):
         deep=bool(deep[y,x]),oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Esonice',lat=float(lat[y,x]),
         lon=float((x+0.5)/W*360-180),grade='Light sweet',basin_name='Chidama Basin',lore='Chidama'))
 print('Chidama fields:',CHID)
+# Kezanoi Sea: seven fields, gas where the sediments are thickest (deep, hot), oil on the flanks
+for (x,y,fl,p2) in [(1582,490,'oil',1500.0),(1583,470,'gas',1100.0),(1580,512,'gas',900.0),(1641,486,'oil',700.0),
+                    (1579,532,'oil',700.0),(1602,470,'mixed',550.0),(1634,505,'mixed',420.0)]:
+    assert OC[y,x] and lab[y,x], (x,y)
+    o,gs=split(dict(fluid=fl)); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
+    api=float(_rl.normal(37,3)) if fl!='gas' else 50.0
+    FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.6)),basin=int(lab[y,x]),off=True,deep=bool(deep[y,x]),
+        oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation=nation(x,y),lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
+        grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name='Kezanoi Basin',lore='Kezanoi'))
 # Ayubi: one small field on the northern shelf of the island (the lore: not known for significant oil reserves)
 for (x,y) in [(3108,1062)]:
     p2=380.0; o,gs=split(dict(fluid='mixed')); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
