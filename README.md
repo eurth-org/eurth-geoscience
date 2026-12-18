@@ -220,7 +220,9 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   cobalt crusts).
 - `data/minerals.json`: the deposit catalogue (position, type, size class,
   commodities, latitude and longitude) written by `min_model.py`. Manual moves
-  requested for the lore are listed in `MOVES`. The `minerals-sheet` pipeline
+  requested for the lore are listed in `MOVES`. `data/minerals_base.json` is the
+  approved catalogue: it is kept everywhere except Ionio, whose deposits follow
+  the Texas-type basin. The `minerals-sheet` pipeline
   redraws the sheet from the catalogue without re-running the model.
 - `oil_model.py`: petroleum basins from sediment thickness and provinces (producing,
   prospective, unexplored), giant fields sized by a Zipf law, PRMS reserves
