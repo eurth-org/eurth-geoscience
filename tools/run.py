@@ -18,7 +18,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IGS_SCIENCES = ['tectonics', 'volcanology', 'seismology', 'geothermics', 'geomagnetism',
-                'marine-geology', 'geology', 'crustal-geophysics', 'topography']
+                'marine-geology', 'geology', 'crustal-geophysics', 'economic-geology', 'topography']
 
 def H(d, a, land=None):
     return ('heat', d, a, land)          # make a semi-transparent copy of the map's colour field
@@ -50,10 +50,12 @@ PIPELINES = {
                  H('layers_grav_overlay', 0.7), 'build_grav_psd.py'], 'Eurth_Gravity_Anomaly_Overlay.psd', 'eurth_gravity_anomaly_overlay.png'),
     'sediment': (['sed_model.py', 'sed_map.py', 'make_sed_layers.py', 'sed_sheet_layers.py', 'sed_overlay_layers.py',
                   H('layers_sed_overlay', 0.7), 'build_sed_psd.py'], 'Eurth_Sediment_Thickness_Overlay.psd', 'eurth_sediment_thickness_overlay.png'),
+    'minerals': (['min_model.py', 'min_map.py', 'make_min_layers.py', 'min_sheet_layers.py', 'min_overlay_layers.py',
+                  H('layers_min_overlay', 0.7), 'build_min_psd.py'], 'Eurth_Mineral_Resources_Overlay.psd', 'eurth_mineral_resources_overlay.png'),
     'climate': ([('clim', 'build2.py'), ('clim', 'colo.py')], None, None),
 }
 ORDER = ['tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage',
-         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'climate']
+         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'climate']
 
 
 def place(src, dst):
