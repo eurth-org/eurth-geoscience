@@ -167,6 +167,24 @@ for f in FIELDS:
     f['lat']=float(lat[f['y'],f['x']]); f['lon']=float((f['x']+0.5)/W*360-180)
     f['grade']=('Extra-heavy' if f['api']<10 else 'Heavy' if f['api']<22.3 else 'Medium' if f['api']<31.1 else 'Light')+(' sweet' if f['s']<0.5 else ' sour')
     f['basin_name']=BI[f['basin']]['name'] if f['basin'] in BI else 'Frontier'
+# ---------------------------------------------------------------- lore fields (requests of the community)
+# Chidama Sea (Esonice, Dec 2026): only its western half, the shelf off eastern Esonice, has 3-4.7 km of sediments
+# (an offshore extension of the Hasakyo basin); the eastern half (< 2 km) is too thin to generate oil. Three gas-prone fields.
+_ES=NATN.index('ESONICE' if 'ESONICE' in NATN else 'Esonice')+1
+_box=np.zeros((H,W),bool); _box[825:886,718:746]=True
+_cw=OC&(NAT==_ES)&(SED>3.0)&_box
+_ys,_xs=np.nonzero(_cw); _ord=np.argsort(-SED[_ys,_xs]); CHID=[]
+for i in _ord:
+    y,x=int(_ys[i]),int(_xs[i])
+    if any((y-q[0])**2+(x-q[1])**2<10**2 for q in CHID) or any((y-f['y'])**2+(x-f['x'])**2<8**2 for f in FIELDS): continue
+    CHID.append((y,x))
+    if len(CHID)==3: break
+for j,(y,x) in enumerate(CHID):
+    fl=['gas','mixed','gas'][j]; p2=[1500.0,1000.0,800.0][j]; o,gs=split(dict(fluid=fl)); a=r12(); b=r23()
+    FIELDS.append(dict(x=x,y=y,fluid=fl,api=float(rng.normal(40,3)),s=float(rng.uniform(0.08,0.4)),basin=int(lab[y,x]),off=True,
+        deep=bool(deep[y,x]),oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Esonice',lat=float(lat[y,x]),
+        lon=float((x+0.5)/W*360-180),grade='Light sweet',basin_name='Chidama Basin',lore='Chidama'))
+print('Chidama fields:',CHID)
 # ---------------------------------------------------------------- calibration to the IGS estimates per nation
 # Reported (lore) reserves are adopted where the geology allows them; where it does not, the IGS target is the
 # geologically plausible value (oil_reported_2026.json). Fields of the nation and its offshore zone are rescaled; a
@@ -224,6 +242,8 @@ for f in sorted(FIELDS,key=lambda f:-f['p2']):
     cnt[base]=cnt.get(base,0)+1
     SUF=['','North','South','East','West','Deep','Central','Upper','Lower','Northeast','Northwest','Southeast','Southwest','Shallow','Outer','Inner']
     f['name']=base+('' if cnt[base]==1 else ' '+(SUF[cnt[base]-1] if cnt[base]<=len(SUF) else str(cnt[base])))
+for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lambda f:f['y']),['Chidama North','Chidama','Chidama South']):
+    f['name']=_nm; f['hidden']=False                  # named north to south
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):
     return dict(name=nm_fn,api=api,s=s,hub=hub)

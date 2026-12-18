@@ -226,7 +226,14 @@ if _flat.sum()>0:
 # Olympic Dam (Australia): an iron oxide-copper-gold breccia (uranium is a by-product, mapped on SIM 2026-14b), plus dune silica sand.
 LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silver veins (Mikochi, Dec 2026)'),
           dict(x=3608,y=551,type='IOC',cls=2,coms=['Cu','Fe','Au','Ag'],note='Gimyong desert IOCG-U (Sunseong, Dec 2026)'),
-          dict(x=3594,y=546,type='SIS',cls=1,coms=['Si'],note='Gimyong dune sand (Sunseong, Dec 2026)')]
+          dict(x=3594,y=546,type='SIS',cls=1,coms=['Si'],note='Gimyong dune sand (Sunseong, Dec 2026)'),
+          # Esonice: above an active subduction zone (earthquakes to ~550 km) with ophiolites and granites, like Myanmar/Japan
+          dict(x=683,y=879,type='JAD',cls=3,coms=['Jd'],note='Esonice jadeite, Hpakant type (Dec 2026)'),
+          dict(x=692,y=893,type='JAD',cls=2,coms=['Jd'],note='Esonice jadeite (Dec 2026)'),
+          dict(x=706,y=870,type='EPI',cls=3,coms=['Au','Ag'],note='Esonice epithermal gold, Hishikari type (Dec 2026)'),
+          dict(x=673,y=882,type='OGD',cls=2,coms=['Au','Ag'],note='Esonice orogenic gold (Dec 2026)')]
+# changes to existing deposits: (x, y, type) -> new fields
+LORE_MOD=[((698,875,'PCD'),dict(coms=['Cu','Au','Mo'],note='Esonice porphyry: gold raised (Dec 2026)'))]
 _bsm=(F(u('Pt','Ar'),4)*LANDF).astype(np.float32)
 T.append(dict(code='AGV',name='Silver veins in crystalline basement (Kongsberg type)',fav=_bsm,
               n=0,sp=40,coms=[('Ag',1),('Cu',.3)],prov=None))
@@ -235,6 +242,9 @@ T.append(dict(code='IOC',name='Iron oxide-copper-gold (Olympic Dam type; uranium
 for q in LORE_ADD:
     assert LANDF[q['y'],q['x']], q
     DEPS.append(dict(q,lat=float(lat[q['y'],q['x']]),lon=float((q['x']+0.5)/W*360-180),lore=True))
+for (mx,my,mt),ch in LORE_MOD:
+    _d=[d for d in DEPS if (d['x'],d['y'],d['type'])==(mx,my,mt)]; assert len(_d)==1,(mx,my,mt)
+    _d[0].update(ch); _d[0]['lore']=True
 # ---------------------------------------------------------------- metallogenic provinces (background)
 PROVS=['Porphyry copper belts','Greenstone gold belts','Iron-ore shields','Sediment-hosted base metals','Magmatic nickel and PGE',
        'Tin-tungsten granite belts','Rift alkaline and carbonatite','Diamond cratons','Tropical weathering (bauxite, laterite)',
