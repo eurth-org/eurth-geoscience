@@ -296,6 +296,7 @@ after the international legend of IAH/UNESCO (1995):
   stored groundwater in the upper 2 km calibrated on the Earth (22.6 million km³).
 - Brackish groundwater in dry climates and seawater intrusion on coasts of dry and
   Mediterranean climates (Köppen map); karst, thermal (SIM 2026–15) and mineral springs.
+- Lore: Esonice's limestone karst and its springs.
 - Recharge is left to the IOAA Climate Atlas (Plate 2c). `data/hydro.json`: systems,
   springs, intrusion sites and statistics.
 
