@@ -258,7 +258,7 @@ for f in FIELDS:
         f['fluid']='gas'; o,gs=split(f); f['oil2']=f['p2']*o; f['gas2']=f['p2']*gs; f['api']=52.0; f['lore']='Kalei-gas'
 # Tagmatium offshore: three Ranke Sea fields (gas in the deepest trough) and one in the northern Kosscow trough
 for (x,y,fl,p2,nm) in [(2963,390,'gas',1600.0,'Ranke'),(2945,378,'oil',1200.0,'Ranke West'),(2985,396,'oil',900.0,'Ranke East'),
-                       (3059,266,'oil',600.0,'Kosscow')]:
+                       (3059,266,'oil',600.0,'Kosscow Trough')]:
     _c=[(abs(xx-x)+abs(yy-y),xx,yy) for yy in range(y-12,y+13) for xx in range(x-12,x+13)       # nearest free basin cell
         if OC[yy,xx] and lab[yy,xx] and NAT[yy,xx]==_TG and all((xx-f['x'])**2+(yy-f['y'])**2>=9**2 for f in FIELDS)]
     _,x,y=min(_c)
@@ -318,17 +318,41 @@ for f in rest:
     old=f['p2']; f['gas2']*=kg; f['p2']=f['oil2']+f['gas2']; r_=f['p2']/max(old,1e-9); f['p1']*=r_; f['p3']*=r_
 for f in FIELDS: f['cls']=3 if f['p2']>=10000 else (2 if f['p2']>=2000 else 1)
 for f in FIELDS: f['hidden']=f['p2']<500       # only giants are drawn; smaller ones still count in the totals
-# field names: nearest place (or sea offshore, or the nation when no town is near), unique
-cnt={}
-for f in sorted(FIELDS,key=lambda f:-f['p2']):
+# field names: nearest place (or sea offshore, or the nation when no town is near), unique. The field nearest the
+# place keeps its bare name; the others get the direction in which they lie from that field (North, Northeast...), so the
+# endings match the map. "Deep" is used only for deep-water fields, then "Outer"/"Inner" by distance, then numbers.
+DIRS8=['East','Northeast','North','Northwest','West','Southwest','South','Southeast']
+def _dir(dx,dy,n):
+    a=np.degrees(np.arctan2(-dy,dx))%360
+    if n==4: return ['East','North','West','South'][int(((a+45)%360)//90)]
+    return DIRS8[int(((a+22.5)%360)//45)]
+groups={}
+for f in FIELDS:
     d3,pn=nearest(places,f['x'],f['y']); d2,sn=nearest(seas,f['x'],f['y'])
-    if d3<40**2 and not (f['off'] and d2<d3): base=pn
-    elif f['off'] and d2<90**2: base=sn
-    else: base=(f['nation'] or f['basin_name'].replace(' Basin',''))
+    if d3<40**2 and not (f['off'] and d2<d3): base,anc=pn,next((a,b) for a,b,nm in places if nm==pn and ((f['x']-a+W/2)%W-W/2)**2+(f['y']-b)**2==d3)
+    elif f['off'] and d2<90**2: base,anc=sn,next((a,b) for a,b,nm in seas if nm==sn and ((f['x']-a+W/2)%W-W/2)**2+(f['y']-b)**2==d2)
+    else: base,anc=(f['nation'] or f['basin_name'].replace(' Basin','')),None
     base=base.replace(' Sea','').replace('Gulf of ','')
-    cnt[base]=cnt.get(base,0)+1
-    SUF=['','North','South','East','West','Deep','Central','Upper','Lower','Northeast','Northwest','Southeast','Southwest','Shallow','Outer','Inner']
-    f['name']=base+('' if cnt[base]==1 else ' '+(SUF[cnt[base]-1] if cnt[base]<=len(SUF) else str(cnt[base])))
+    groups.setdefault(base,[]).append([f,anc])
+for base,mem in groups.items():
+    if any(a is None for _,a in mem):                                     # no place: the centre of the fields
+        cx=float(np.mean([m[0]['x'] for m in mem])); cy=float(np.mean([m[0]['y'] for m in mem]))
+        for m in mem: m[1]=(cx,cy)
+    ax_,ay_=mem[0][1]
+    dist=lambda f:(((f['x']-ax_+W/2)%W-W/2)**2+(f['y']-ay_)**2)**0.5
+    mem=sorted(mem,key=lambda m:dist(m[0])); used=set()
+    bx_,by_=mem[0][0]['x'],mem[0][0]['y']                                   # directions from the bare-named field
+    for k,(f,_) in enumerate(mem):
+        if k==0: f['name']=base; used.add(''); continue
+        dx=(f['x']-bx_+W/2)%W-W/2; dy=f['y']-by_
+        c4,c8=_dir(dx,dy,4),_dir(dx,dy,8)
+        opts=[c4,c8]+(['Deep '+c4,'Deep '+c8] if f.get('deep') else [])+['Outer '+c4,'Outer '+c8]
+        suf=next((o for o in opts if o not in used),None)
+        if suf is None:
+            n_=2
+            while f"{c8} {n_}" in used: n_+=1
+            suf=f"{c8} {n_}"
+        used.add(suf); f['name']=base+' '+suf
 for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lambda f:f['y']),['Chidama North','Chidama','Chidama South']):
     f['name']=_nm; f['hidden']=False                  # named north to south
 for f in FIELDS:
