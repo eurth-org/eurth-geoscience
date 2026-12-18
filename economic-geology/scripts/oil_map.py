@@ -151,21 +151,24 @@ for x,tx,ha in cols: CK.text(x,87.7,tx,fontsize=7.4,fontweight='bold',va='center
 CK.text(83,82.6,"billion barrels of oil",fontsize=6.0,color='#555',ha='right',va='center'); CK.text(100,82.6,"trillion m³",fontsize=6.0,color='#555',ha='right',va='center')
 NA=ST['nations']; RP=ST['reported']; Z=dict(o1=0,o2=0,o3=0,g2=0,n=0)
 cand=[(k,NA.get(k,Z),RP[k][0]) for k in RP if (RP[k][0] or NA.get(k,Z)['o1']>0.5)]
-cand=sorted(cand,key=lambda r:-max(r[1]['o1'],r[2] or 0))[:24]
+# then the largest holders that report nothing, so no nation with sizeable reserves is hidden in "Other"
+cand+=sorted([(k,v,None) for k,v in NA.items() if k not in RP and k!='Unattributed' and v['o1']>0.5],key=lambda r:-r[1]['o1'])[:max(0,28-len(cand))]
+cand=sorted(cand,key=lambda r:-max(r[1]['o1'],r[2] or 0))[:28]
 shown=set(k for k,_,_ in cand); other=dict(o1=0,o2=0,o3=0,g2=0)
 for k,v in NA.items():
     if k not in shown:
         for q in other: other[q]+=v[q]
 rows=cand+[('Other nations and unclaimed areas',other,None)]
+RS=min(3.1,75.0/len(rows)); FS=6.6 if RS>=3.0 else 6.1                # row step and font size fit the rows to the table
 for r,(k,v,rp) in enumerate(rows):
-    yy=79.0-r*3.1; bold='normal'; col=INK
-    CK.text(0,yy,k,fontsize=6.6,va='center',fontweight=bold,color=col)
+    yy=79.0-r*RS; bold='normal'; col=INK
+    CK.text(0,yy,k,fontsize=FS,va='center',fontweight=bold,color=col)
     ex=lambda v: f"{v:.4f}".rstrip('0').rstrip('.')
-    CK.text(42,yy,'—' if rp is None else ex(rp),fontsize=6.6,va='center',ha='right',color='#555',fontstyle='italic')
+    CK.text(42,yy,'—' if rp is None else ex(rp),fontsize=FS,va='center',ha='right',color='#555',fontstyle='italic')
     flag=rp is not None and (v['o1']<0.6*rp or v['o1']>1.6*rp)
-    for x,key in [(57,'o1'),(70,'o2'),(83,'o3')]: CK.text(x,yy,(ex(v[key]) if (key=='o1' and rp is not None and abs(v[key]-rp)<0.01) else f"{v[key]:,.1f}"),fontsize=6.6,va='center',ha='right',fontweight='bold' if (key=='o1' and flag) else 'normal',color='#b23b3b' if (key=='o1' and flag) else col)
-    CK.text(100,yy,f"{v['g2']:,.1f}",fontsize=6.6,va='center',ha='right',color=col)
-yy=79.0-len(rows)*3.1+1.6; CK.plot([0,100],[yy,yy],color=INK,lw=0.5); yy-=2.2
+    for x,key in [(57,'o1'),(70,'o2'),(83,'o3')]: CK.text(x,yy,(ex(v[key]) if (key=='o1' and rp is not None and abs(v[key]-rp)<0.01) else f"{v[key]:,.1f}"),fontsize=FS,va='center',ha='right',fontweight='bold' if (key=='o1' and flag) else 'normal',color='#b23b3b' if (key=='o1' and flag) else col)
+    CK.text(100,yy,f"{v['g2']:,.1f}",fontsize=FS,va='center',ha='right',color=col)
+yy=79.0-len(rows)*RS+RS*0.45; CK.plot([0,100],[yy,yy],color=INK,lw=0.5); yy-=2.2
 CK.text(0,yy,"Eurth total",fontsize=7.4,va='center',fontweight='bold')
 for x,key in [(57,'p1'),(70,'p2'),(83,'p3')]: CK.text(x,yy,f"{ST['oil'][key]:,.0f}",fontsize=7.4,va='center',ha='right',fontweight='bold')
 CK.text(100,yy,f"{ST['gas']['p2']:,.0f}",fontsize=7.4,va='center',ha='right',fontweight='bold')

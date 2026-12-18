@@ -18,12 +18,27 @@ OC=~(LAND|ICE)&~u('LK')
 dOff=ndi.distance_transform_edt(~(LAND|ICE))*KM            # km offshore
 cosl=np.cos(np.radians(lat))
 # ---------------------------------------------------------------- nations, with their offshore areas
-# Land: nation raster from the political map of 14-12-2026 (labels and borders), plus the territories traced from
+# Land: nation outlines (GeoJSON of the interactive map), plus the territories traced from
 # screenshots (Ionio, its RP expansion, Aldace's expansion). Sea: each nation gets the waters closer to its coast than
 # to any other coast, out to 200 nautical miles (370 km), like an exclusive economic zone.
-NJ=json.load(open('nations_2026.json')); NATN=NJ['names']
-N2=np.array(Image.open('nations_2026.png')).astype(np.int16)
-NATL=cv2.resize(N2,(W,H),interpolation=cv2.INTER_NEAREST)
+# Nation outlines: the GeoJSON of the interactive map (eurth-map/public/nations.geojson, 116 nations traced from the
+# borders layer, longitude/latitude). Larger nations are drawn first so enclaves stay on top. Coastal land the tracing
+# just misses (< 3 cells from a nation) goes to the nearest one.
+_GJ=json.load(open('nations.geojson'))['features']
+_KEEP_HYPHEN={'Ymutz-Mizlan','Flaca-Vul','Damak-Var','Sa-Ma-Khom','Centennia-Cardina','Ide-Jima'}
+_ACC={'Cruciastada':'Cruciastâda','Kiziauke':'Kíziáuke','Niederoestereich':'Niederöstereich'}
+def _disp(i): return _ACC.get(i,i if i in _KEEP_HYPHEN else i.replace('-',' '))
+NATN=[_disp(f['properties']['id']) for f in _GJ]
+NATL=np.zeros((H,W),np.int16)
+for _i in sorted(range(len(_GJ)),key=lambda i:-_GJ[i]['properties']['tracedAreaKm2']):
+    _g=_GJ[_i]['geometry']; _m=np.zeros((H,W),np.uint8)
+    for _p in (_g['coordinates'] if _g['type']=='MultiPolygon' else [_g['coordinates']]):
+        _rr=[np.round(np.array([[(c[0]+180)/360*W*16,(90-c[1])/180*H*16] for c in r])).astype(np.int32).reshape(-1,1,2) for r in _p]
+        cv2.fillPoly(_m,_rr[:1],1,shift=4)
+        for _h in _rr[1:]: cv2.fillPoly(_m,[_h],0,shift=4)
+    NATL[_m>0]=_i+1
+_d,(_iy,_ix)=ndi.distance_transform_edt(NATL==0,return_indices=True)
+NATL=np.where((NATL==0)&(_d<3),NATL[_iy,_ix],NATL).astype(np.int16)
 TER=json.load(open('territories.json'))
 def polymask(polys):
     m=np.zeros((H,W),np.uint8)
@@ -44,7 +59,7 @@ for _q in json.load(open('map_places_2026.json'))['places']:         # towns rea
     if any((_q['x']-k['x'])**2+(_q['y']-k['y'])**2<45**2 and (_q['name'] in k['name'] or k['name'] in _q['name']) for k in _known): continue
     if any((_q['x']-k['x'])**2+(_q['y']-k['y'])**2<12**2 for k in _known): continue
     LBL['places'].append(_q)
-CANON=NJ.get('canonical',{}); DROP=set(NJ.get('drop',[]))
+CANON={}; DROP=set()
 def nation(x,y,r=0):
     k=NAT[y,x]
     if not k: return None                                  # unclaimed land and waters
@@ -186,7 +201,7 @@ _box=np.zeros((H,W),bool); _box[455:545,1568:1660]=True
 _kz=OC&_box&(SED>3.0)&(STAT==0)&~ICE
 _kz=ndi.binary_opening(_kz,iterations=1)
 # the basin reaches onto Poja's coastal plain around Prokupcevo, where the cover is still 2.5-8 km thick (Rugi, inland, has < 2 km)
-_kz|=LANDF&_box&(SED>2.5)&(NAT==NATN.index('POJA')+1)&(STAT==0)&(ndi.distance_transform_edt(~OC)<10)
+_kz|=LANDF&_box&(SED>2.5)&(NAT==NATN.index('Poja')+1)&(STAT==0)&(ndi.distance_transform_edt(~OC)<10)
 if _kz.any():
     _kid=int(lab.max())+1; lab[_kz]=_kid; STAT[_kz]=1
     _ys,_xs=np.nonzero(_kz)
@@ -197,7 +212,7 @@ if _kz.any():
 _rl=np.random.default_rng(2612)   # own random stream: the lore fields do not shift the others
 # Chidama Sea (Esonice, Dec 2026): only its western half, the shelf off eastern Esonice, has 3-4.7 km of sediments
 # (an offshore extension of the Hasakyo basin); the eastern half (< 2 km) is too thin to generate oil. Three gas-prone fields.
-_ES=NATN.index('ESONICE' if 'ESONICE' in NATN else 'Esonice')+1
+_ES=NATN.index('Esonice')+1
 _box=np.zeros((H,W),bool); _box[825:886,718:746]=True
 _cw=OC&(NAT==_ES)&(SED>3.0)&_box
 _ys,_xs=np.nonzero(_cw); _ord=np.argsort(-SED[_ys,_xs]); CHID=[]
