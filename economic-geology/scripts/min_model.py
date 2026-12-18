@@ -167,6 +167,14 @@ while True:
     DEPS.append(dict(x=x,y=y,type=code,cls=cls,coms=coms,lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),fill=True))
     depq[yq,xq]=1; added+=1
 print('gap-fill deposits',added)
+# ---------------------------------------------------------------- manual adjustments (lore requests)
+# (from (x, y), deposit type, to (x, y)) on the 4000 x 2000 grid
+MOVES=[((1172,1345),'BIF',(1201,1347)),   # Nova Occidentalis: iron deposit moved to its new province (Dec 2026)
+      ]
+for (fx,fy),tc,(tx,ty) in MOVES:
+    c=[d for d in DEPS if d['type']==tc and abs(d['x']-fx)<=4 and abs(d['y']-fy)<=4]
+    if c:
+        d=c[0]; d['x'],d['y']=tx,ty; d['lat']=float(lat[ty,tx]); d['lon']=float((tx+0.5)/W*360-180); d['moved']=True
 # ---------------------------------------------------------------- metallogenic provinces (background)
 PROVS=['Porphyry copper belts','Greenstone gold belts','Iron-ore shields','Sediment-hosted base metals','Magmatic nickel and PGE',
        'Tin-tungsten granite belts','Rift alkaline and carbonatite','Diamond cratons','Tropical weathering (bauxite, laterite)',
