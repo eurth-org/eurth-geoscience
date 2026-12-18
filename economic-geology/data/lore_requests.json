@@ -48,6 +48,14 @@
       "status": "done",
       "sheet": "SIM 2026-14a",
       "result": "three gas-prone fields on the western shelf (3-4.7 km of sediments); the eastern half is too thin"
+    },
+    {
+      "nation": "Orioni",
+      "place": "O'polis and Kojoyi Canyon",
+      "request": "world-class gold",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "OGD world-class in the Paleozoic orogenic belt by the Kojoyi Canyon, near O'polis; OGD medium in the Kojoyi massif"
     }
   ]
 }

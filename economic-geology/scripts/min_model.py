@@ -231,7 +231,10 @@ LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silve
           dict(x=683,y=879,type='JAD',cls=3,coms=['Jd'],note='Esonice jadeite, Hpakant type (Dec 2026)'),
           dict(x=692,y=893,type='JAD',cls=2,coms=['Jd'],note='Esonice jadeite (Dec 2026)'),
           dict(x=706,y=870,type='EPI',cls=3,coms=['Au','Ag'],note='Esonice epithermal gold, Hishikari type (Dec 2026)'),
-          dict(x=673,y=882,type='OGD',cls=2,coms=['Au','Ag'],note='Esonice orogenic gold (Dec 2026)')]
+          dict(x=673,y=882,type='OGD',cls=2,coms=['Au','Ag'],note='Esonice orogenic gold (Dec 2026)'),
+          # Orioni: Paleozoic orogenic belt against Proterozoic basement between O'polis and the Kojoyi Canyon massif
+          dict(x=3585,y=790,type='OGD',cls=3,coms=['Au','Ag'],note="Kojoyi Canyon orogenic gold, near O'polis (Orioni, Dec 2026)"),
+          dict(x=3603,y=770,type='OGD',cls=2,coms=['Au'],note='Kojoyi massif orogenic gold (Orioni, Dec 2026)')]
 # changes to existing deposits: (x, y, type) -> new fields
 LORE_MOD=[((698,875,'PCD'),dict(coms=['Cu','Au','Mo'],note='Esonice porphyry: gold raised (Dec 2026)'))]
 _bsm=(F(u('Pt','Ar'),4)*LANDF).astype(np.float32)
