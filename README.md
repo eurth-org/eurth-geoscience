@@ -262,7 +262,7 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   mountains) are major producers.
 - Uranium deposits after the IAEA types (unconformity, sandstone roll-front,
   granite-related, calcrete, IOCG by-product from SIM 2026–13), 6.08 Mt U identified
-  below 130 USD/kg; lore deposits in `LORE_U` (Sunseong, Poja, Ionio, Tazuaq, Pentium).
+  below 130 USD/kg; lore deposits in `LORE_U` (Sunseong, Poja, Ionio, Tazuaq, Pentium, Tagmatium).
 - Thorium, with its own symbol: monazite placers (from the heavy-mineral sands of
   SIM 2026–13 and river sands below shields), carbonatites (from SIM 2026–13) and
   veins in old orogenic belts, 6.4 Mt Th; lore deposits in `LORE_TH` (Ionio).
@@ -320,6 +320,8 @@ after the model's own deposits and fields, so nothing else moves:
   seafloor sulphides.
   Tazuaq: desert salt flats and clays. Baltica: Visagris arc (porphyry, epithermal, pumice
   and tuff as new commodity Pm), northern skarn, world-class Ferrefaalerhafen porphyry.
+  Tagmatium: mercury (new commodity Hg), magnetite skarn, silver, pyrite, northern iron and
+  karst bauxite.
   World-class labels that would overlap try the other corners of the symbol.
 - Oil and gas, lore section of `oil_model.py` (own random stream): three Chidama Sea
   gas fields off eastern Esonice; the Rivdon basin extended through the Saeida
