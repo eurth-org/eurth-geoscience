@@ -136,7 +136,7 @@ def run(build, name):
         r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
         if r.returncode:
             sys.stderr.write(r.stdout[-2000:] + r.stderr[-4000:])
-            raise SystemExit(f'[{name}] {label} failed')
+            raise SystemExit(f'[{name}] {label} failed (exit code {r.returncode})')
         print(f'  [{name}] {label}  ({time.time() - t:.0f} s)')
     if opsd:
         flatten(build, opsd, opng); print(f'  [{name}] {opng}')

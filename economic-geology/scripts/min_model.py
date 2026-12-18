@@ -39,10 +39,10 @@ GROUPS=[('fer','Ferrous and alloy metals'),('base','Base metals'),('prec','Preci
         ('fert','Fertilisers'),('ind','Industrial minerals'),('salt','Salts and evaporites'),('gem','Gemstones'),('con','Construction materials')]
 # ---------------------------------------------------------------- deposit types
 # name, favourability, number, min spacing (px), main commodities [(code, probability)]
-def F(m,s=3): f=g(m,s); return f/max(f.max(),1e-6)
+def F(m,s=3): f=g(m,s); return (f/max(f.max(),1e-6)).astype(np.float32)
 T=[]
 def typ(code,name,fav,n,sp,coms,prov=None):
-    T.append(dict(code=code,name=name,fav=np.clip(fav,0,None)*LANDF,n=n,sp=sp,coms=coms,prov=prov))
+    T.append(dict(code=code,name=name,fav=(np.clip(fav,0,None)*LANDF).astype(np.float32),n=n,sp=sp,coms=coms,prov=prov))
 arcband=np.exp(-((dArc-130)/110)**2)
 typ('PCD','Porphyry copper-molybdenum-gold',F(LANDF&(dConv<700))*(0.25+arcband)*(1+u('Mzi','Czv','Czo')),70,28,
     [('Cu',1),('Mo',.6),('Au',.5),('Ag',.2)],'Porphyry copper belts')
@@ -191,6 +191,27 @@ if _os.path.exists('minerals_base.json'):
     _old=[d for d in _base if _ION[d['y'],d['x']] and all((d['x']-q['x'])**2+(d['y']-q['y'])**2>6**2 for q in _new)]
     DEPS=[d for d in _base if not _ION[d['y'],d['x']]]+_new+_old          # Ionio keeps its earlier deposits too
     print('approved catalogue kept; Ionio deposits from this run:',sum(_ION[d['y'],d['x']] for d in DEPS))
+# ---------------------------------------------------------------- volcanogenic beryllium (Spor Mountain type)
+# Bertrandite in fluorine-rich rhyolitic tuffs of extensional volcanic fields (like Spor Mountain, Utah): beryllium is
+# the main commodity. Added after the approved catalogue with its own random stream, so nothing else moves.
+_r2=np.random.default_rng(1777)
+bet=F(u('Czv','Czo','Mzi')&((dRiftV<600)|((dArc>150)&(dArc<1000))),10)*(0.5+F(u('Czv'),12))*(0.45+F(arid,8))*LANDF*cosl
+_flat=np.where(bet>0.12*bet.max(),bet,0).ravel()**1.5
+if _flat.sum()>0:
+    _bet=[]
+    for c in _r2.choice(_flat.size,size=4000,p=_flat/_flat.sum()):
+        y,x=divmod(int(c),W)
+        if any((y-q['y'])**2+(x-q['x'])**2<45**2 for q in _bet): continue
+        if any((y-q['y'])**2+(x-q['x'])**2<5**2 for q in DEPS): continue
+        _bet.append(dict(x=x,y=y,fv=float(bet[y,x])))
+        if len(_bet)==10: break
+    _bet.sort(key=lambda q:-q['fv'])
+    for i,q in enumerate(_bet):
+        cls=3 if i<2 else (2 if i<5 else 1)
+        coms=['Be']+(['F'] if _r2.random()<0.7 else [])+(['Li'] if _r2.random()<0.2 else [])
+        DEPS.append(dict(x=q['x'],y=q['y'],type='BET',cls=cls,coms=coms,lat=float(lat[q['y'],q['x']]),lon=float((q['x']+0.5)/W*360-180)))
+    T.append(dict(code='BET',name='Volcanogenic beryllium (bertrandite in rhyolitic tuff)',fav=bet.astype(np.float32),n=0,sp=60,coms=[('Be',1),('F',.7),('Li',.2)],prov=None))
+    print('beryllium deposits (Spor Mountain type):',len(_bet))
 # ---------------------------------------------------------------- metallogenic provinces (background)
 PROVS=['Porphyry copper belts','Greenstone gold belts','Iron-ore shields','Sediment-hosted base metals','Magmatic nickel and PGE',
        'Tin-tungsten granite belts','Rift alkaline and carbonatite','Diamond cratons','Tropical weathering (bauxite, laterite)',
