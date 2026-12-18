@@ -167,7 +167,21 @@ for f in FIELDS:
     f['lat']=float(lat[f['y'],f['x']]); f['lon']=float((f['x']+0.5)/W*360-180)
     f['grade']=('Extra-heavy' if f['api']<10 else 'Heavy' if f['api']<22.3 else 'Medium' if f['api']<31.1 else 'Light')+(' sweet' if f['s']<0.5 else ' sour')
     f['basin_name']=BI[f['basin']]['name'] if f['basin'] in BI else 'Frontier'
+# ---------------------------------------------------------------- lore basin extensions (requests of the community)
+# Ayubi (Dec 2026): the Rivdon basin continues through the Saeida Strait trough (5-7 km of sediments) onto the northern
+# shelf and coast of Ayubi island, where the cover thins to 2-3 km: a modest extension with one small field.
+def _lobe(p0,p1,r):
+    _y,_x=np.ogrid[min(p0[1],p1[1])-r-8:max(p0[1],p1[1])+r+9, min(p0[0],p1[0])-r-8:max(p0[0],p1[0])+r+9]
+    vx,vy=p1[0]-p0[0],p1[1]-p0[1]; t=np.clip(((_x-p0[0])*vx+(_y-p0[1])*vy)/(vx*vx+vy*vy),0,1)
+    d=np.hypot(_x-(p0[0]+t*vx),_y-(p0[1]+t*vy)); m=np.zeros((H,W),bool)
+    m[_y.min():_y.max()+1,_x.min():_x.max()+1]=d<r*(1+0.25*n2[_y.min():_y.max()+1,_x.min():_x.max()+1])
+    return m
+_rid=int(lab[1030,3040])
+if _rid:
+    _ext=_lobe((3078,1042),(3116,1078),11)&~ICE&(STAT==0)
+    lab[_ext]=_rid; STAT[_ext]=1
 # ---------------------------------------------------------------- lore fields (requests of the community)
+_rl=np.random.default_rng(2612)   # own random stream: the lore fields do not shift the others
 # Chidama Sea (Esonice, Dec 2026): only its western half, the shelf off eastern Esonice, has 3-4.7 km of sediments
 # (an offshore extension of the Hasakyo basin); the eastern half (< 2 km) is too thin to generate oil. Three gas-prone fields.
 _ES=NATN.index('ESONICE' if 'ESONICE' in NATN else 'Esonice')+1
@@ -180,11 +194,17 @@ for i in _ord:
     CHID.append((y,x))
     if len(CHID)==3: break
 for j,(y,x) in enumerate(CHID):
-    fl=['gas','mixed','gas'][j]; p2=[1500.0,1000.0,800.0][j]; o,gs=split(dict(fluid=fl)); a=r12(); b=r23()
-    FIELDS.append(dict(x=x,y=y,fluid=fl,api=float(rng.normal(40,3)),s=float(rng.uniform(0.08,0.4)),basin=int(lab[y,x]),off=True,
+    fl=['gas','mixed','gas'][j]; p2=[1500.0,1000.0,800.0][j]; o,gs=split(dict(fluid=fl)); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
+    FIELDS.append(dict(x=x,y=y,fluid=fl,api=float(_rl.normal(40,3)),s=float(_rl.uniform(0.08,0.4)),basin=int(lab[y,x]),off=True,
         deep=bool(deep[y,x]),oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Esonice',lat=float(lat[y,x]),
         lon=float((x+0.5)/W*360-180),grade='Light sweet',basin_name='Chidama Basin',lore='Chidama'))
 print('Chidama fields:',CHID)
+# Ayubi: one small field on the northern shelf of the island (the lore: not known for significant oil reserves)
+for (x,y) in [(3108,1062)]:
+    p2=380.0; o,gs=split(dict(fluid='mixed')); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
+    FIELDS.append(dict(x=x,y=y,fluid='mixed',api=38.0,s=0.3,basin=int(lab[y,x]),off=bool(OC[y,x]),deep=bool(deep[y,x]),
+        oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Ayubi',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
+        grade='Light sweet',basin_name=BI[int(lab[y,x])]['name'] if int(lab[y,x]) in BI else 'Frontier',lore='Ayubi'))
 # ---------------------------------------------------------------- calibration to the IGS estimates per nation
 # Reported (lore) reserves are adopted where the geology allows them; where it does not, the IGS target is the
 # geologically plausible value (oil_reported_2026.json). Fields of the nation and its offshore zone are rescaled; a
@@ -244,6 +264,8 @@ for f in sorted(FIELDS,key=lambda f:-f['p2']):
     f['name']=base+('' if cnt[base]==1 else ' '+(SUF[cnt[base]-1] if cnt[base]<=len(SUF) else str(cnt[base])))
 for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lambda f:f['y']),['Chidama North','Chidama','Chidama South']):
     f['name']=_nm; f['hidden']=False                  # named north to south
+for f in FIELDS:
+    if f.get('lore')=='Ayubi': f['name']='Alhafa North'; f['hidden']=False
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):
     return dict(name=nm_fn,api=api,s=s,hub=hub)
