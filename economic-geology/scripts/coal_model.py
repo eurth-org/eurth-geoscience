@@ -149,6 +149,10 @@ LORE_U=[dict(x=3600,y=558,type='CAL',cls=2,note='Sunseong, Gimyong desert valley
         dict(x=1498,y=446,type='SST',cls=1,note='Poja, Mediargic basin margin: roll-front uranium'),
         dict(x=866,y=1214,type='UNC',cls=3,note='Ionio, Proterozoic basement below the edge of its platform basin: unconformity uranium (Athabasca type)'),
         dict(x=850,y=1229,type='SST',cls=2,note='Ionio, Cenozoic sandstones of the platform basin: roll-front uranium (South Texas type)'),
+        # Pentium: Proterozoic basement just north of its foreland basin and oil sands, like Saskatchewan's Athabasca basin
+        dict(x=2352,y=312,type='UNC',cls=3,note='Pentium, basement edge north of the foreland basin: unconformity uranium (Athabasca type)'),
+        dict(x=2324,y=318,type='UNC',cls=2,note='Pentium, basement edge: unconformity uranium'),
+        dict(x=2339,y=360,type='SST',cls=2,note='Pentium, Cenozoic sandstones of the foreland basin: roll-front uranium'),
         # Tazuaq (prospective NPC, no outline yet): calcrete uranium in the Adjalay and Kheyako desert on the shield, and
         # granite-related uranium in the intrusions by its volcanic belt
         dict(x=1030,y=770,type='CAL',cls=2,nation='Tazuaq',note='Tazuaq, Adjalay and Kheyako desert: calcrete uranium (Yeelirrie type)'),

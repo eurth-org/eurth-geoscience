@@ -308,6 +308,14 @@
       "status": "done",
       "sheet": "SIM 2026-14b",
       "result": "CAL large (calcrete, desert), GRN large (granites by the volcanic belt), SST small (western sandstones): 62 kt U, given to Tazuaq by hand"
+    },
+    {
+      "nation": "Pentium",
+      "place": "basement north of the foreland basin",
+      "request": "uranium to sell to Poja",
+      "status": "done",
+      "sheet": "SIM 2026-14b",
+      "result": "UNC world-class and large (Athabasca type, beside its oil sands as in Saskatchewan), SST large in the foreland basin: 844 kt U"
     }
   ]
 }
