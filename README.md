@@ -236,8 +236,12 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   nation, with its waters to 200 nautical miles, is calibrated to its reported
   reserves.
 - `data/oil_reported_2026.json`: reported reserves and production of the nations
-  (Eurth wiki) and the IGS targets. `data/nations_2026.png` and `.json`: nation
-  territories from the political map of 14-12-2026 (labels and borders).
+  (Eurth wiki) and the IGS targets. `data/nations.geojson`: the outlines of all
+  116 nations from the interactive map (eurth-map/public/nations.geojson), used by
+  the oil sheet for land and, out to 370 km, for offshore zones; Table 2 lists the
+  reporting nations and the largest holders that report nothing.
+  `data/nations_2026.png` and `.json`: the older raster read off the political map of
+  14-12-2026, still used only by the lore basins of the geologic model.
   `data/territories.json`: Ionio, its RP expansion and Aldace's expansion.
   `data/map_labels.json`, `data/map_places_2026.json`: sea and town names.
   `data/oilgas.json`: the field catalogue written by `oil_model.py`.
