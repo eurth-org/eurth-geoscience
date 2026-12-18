@@ -37,6 +37,13 @@ for _i in sorted(range(len(_GJ)),key=lambda i:-_GJ[i]['properties']['tracedAreaK
         cv2.fillPoly(_m,_rr[:1],1,shift=4)
         for _h in _rr[1:]: cv2.fillPoly(_m,[_h],0,shift=4)
     NATL[_m>0]=_i+1
+# nations missing from the GeoJSON: the land mass at a seed point, plus unclaimed islets within 10 cells
+_EXTRA=[('Sonnenland',(1973,586))]                                       # island of Sonnenburg and Kronenburg
+_ll,_=ndi.label(LAND)
+for _nm,(_sx,_sy) in _EXTRA:
+    _isl=(_ll==_ll[_sy,_sx])&(NATL==0)
+    _isl|=ndi.binary_dilation(_isl,iterations=10)&LAND&(NATL==0)
+    NATN.append(_nm); NATL[_isl]=len(NATN)
 _d,(_iy,_ix)=ndi.distance_transform_edt(NATL==0,return_indices=True)
 NATL=np.where((NATL==0)&(_d<3),NATL[_iy,_ix],NATL).astype(np.int16)
 TER=json.load(open('territories.json'))
@@ -231,6 +238,14 @@ for _mm,_nm in ((_m,'Marchyydion Bay Basin'),(_m2,'Amber Lake Basin')):
     _kid=int(lab.max())+1; lab[_mm]=_kid; STAT[_mm]=1; _ys,_xs=np.nonzero(_mm)
     BASINS.append(dict(id=_kid,name=_nm,area=float((cosl[_mm]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
     BI[_kid]=BASINS[-1]
+# Sonnenland (Dec 2026): moderate oil and gas in the 4-7 km of sediments off the island's west coast
+_SO=NATN.index('Sonnenland')+1
+_b=np.zeros((H,W),bool); _b[540:585,1918:1950]=True
+_m=~LANDF&~ICE&_b&(NAT==_SO)&(SED>3.8)&(STAT!=1)
+if _m.sum()>=10:
+    _kid=int(lab.max())+1; lab[_m]=_kid; STAT[_m]=1; _ys,_xs=np.nonzero(_m)
+    BASINS.append(dict(id=_kid,name='Sonnenland Basin',area=float((cosl[_m]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
+    BI[_kid]=BASINS[-1]
 # ---------------------------------------------------------------- lore fields (requests of the community)
 _rl=np.random.default_rng(2612)   # own random stream: the lore fields do not shift the others
 # Chidama Sea (Esonice, Dec 2026): only its western half, the shelf off eastern Esonice, has 3-4.7 km of sediments
@@ -290,6 +305,15 @@ for (x,y,fl,p2,nm) in [(1985,184,'gas',2000.0,'Marchyydion Bay'),(1960,180,'gas'
     FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.6)),basin=int(lab[y,x]),off=True,deep=False,
         oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Marchyydion',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
         grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'],lore='Marchyydion',lname=nm))
+# Sonnenland: three moderate fields off the west coast
+for (x,y,fl,p2,nm) in [(1930,553,'oil',800.0,'Kronenburg West'),(1928,568,'gas',700.0,'Sonnenland West'),(1934,545,'mixed',450.0,'Kronenburg North')]:
+    _c=[(abs(xx-x)+abs(yy-y),xx,yy) for yy in range(y-10,y+11) for xx in range(x-10,x+11)
+        if not LANDF[yy,xx] and lab[yy,xx] and NAT[yy,xx]==_SO and all((xx-f['x'])**2+(yy-f['y'])**2>=9**2 for f in FIELDS)]
+    _,x,y=min(_c)
+    o,gs=split(dict(fluid=fl)); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45)); api=50.0 if fl=='gas' else float(_rl.normal(37,3))
+    FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.5)),basin=int(lab[y,x]),off=True,deep=False,
+        oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Sonnenland',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
+        grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'],lore='Sonnenland',lname=nm))
 # Ayubi: one small field on the northern shelf of the island (the lore: not known for significant oil reserves)
 for (x,y) in [(3108,1062)]:
     p2=380.0; o,gs=split(dict(fluid='mixed')); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
@@ -381,7 +405,7 @@ for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lamb
     f['name']=_nm; f['hidden']=False                  # named north to south
 for f in FIELDS:
     if f.get('lore')=='Ayubi': f['name']='Alhafa North'; f['hidden']=False
-    if f.get('lore') in ('Tagmatium','Marchyydion'): f['name']=f['lname']; f['hidden']=False
+    if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland'): f['name']=f['lname']; f['hidden']=False
     if f.get('lore')=='Kezanoi' and not f['off']: f['name']='Prokupcevo Plain'; f['hidden']=False
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):
