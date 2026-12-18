@@ -34,7 +34,7 @@ COM={
  'NaCl':('Rock salt','salt'),'Gy':('Gypsum','salt'),'LiB':('Lithium brine','salt'),
  'Dia':('Diamonds','gem'),'Em':('Emeralds','gem'),'Rb':('Rubies and sapphires','gem'),'Jd':('Jade','gem'),
  'Ls':('Cement limestone','con'),'Mb':('Marble','con'),'Gn':('Granite (dimension stone)','con'),'Cl':('Clays','con'),
- 'Bs':('Construction basalt and crushed stone','con'),
+ 'Bs':('Construction basalt and crushed stone','con'),'Pm':('Pumice, perlite and tuff','con'),
 }
 GROUPS=[('fer','Ferrous and alloy metals'),('base','Base metals'),('prec','Precious metals'),('crit','Critical and battery metals'),
         ('fert','Fertilisers'),('ind','Industrial minerals'),('salt','Salts and evaporites'),('gem','Gemstones'),('con','Construction materials')]
@@ -266,16 +266,25 @@ LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silve
           dict(x=916,y=694,type='OGD',cls=2,coms=['Au','Ag'],note='Aurora interior gold on the Proterozoic basement (Dec 2026)'),
           # Tazuaq (prospective NPC, unclaimed land south of Kalei): salt flats in the Adjalay and Kheyako desert, clays in the east
           dict(x=1020,y=786,type='SAL',cls=2,coms=['NaCl','LiB','B'],note='Tazuaq desert salt flats (Dec 2026)'),
-          dict(x=1035,y=805,type='KAO',cls=2,coms=['Kln','Cl'],note='Tazuaq kaolin and clays (Dec 2026)')]
+          dict(x=1035,y=805,type='KAO',cls=2,coms=['Kln','Cl'],note='Tazuaq kaolin and clays (Dec 2026)'),
+          # Baltica: volcanic arc of the Visagris peninsula (south) and back-arc of the north
+          dict(x=1558,y=573,type='PUM',cls=2,coms=['Pm'],note='Baltica Visagris volcano: pumice, perlite and tuff (Dec 2026)'),
+          dict(x=1532,y=530,type='SKN',cls=2,coms=['Fe','Cu'],note='Baltica northern iron-copper skarn (Dec 2026)')]
 # changes to existing deposits: (x, y, type) -> new fields
 LORE_MOD=[((698,875,'PCD'),dict(coms=['Cu','Au','Mo'],note='Esonice porphyry: gold raised (Dec 2026)')),
           ((1092,656,'MNS'),dict(cls=2,coms=['Mn','Fe','P'],note='Kalei river-basin sedimentary Mn with iron and phosphate (Dec 2026)')),
-          ((1401,1433,'PCD'),dict(cls=2,coms=['Cu','Mo','Au'],note='Kíziáuke porphyry raised to Cu-Mo-Au (Dec 2026)'))]
+          ((1401,1433,'PCD'),dict(cls=2,coms=['Cu','Mo','Au'],note='Kíziáuke porphyry raised to Cu-Mo-Au (Dec 2026)')),
+          ((1545,577,'PCD'),dict(cls=2,coms=['Cu','Mo','Au'],note='Baltica Visagris porphyry raised (Dec 2026)')),
+          ((1550,574,'EPI'),dict(coms=['Au','Ag','S'],note='Baltica Visagris epithermal with sulphur (Dec 2026)')),
+          ((1552,545,'SNW'),dict(coms=['Sn','W','Ag','Be'],note='Baltica back-arc tin-tungsten with silver (Dec 2026)')),
+          ((1470,588,'PCD'),dict(cls=3,coms=['Cu','Au','Mo'],note='Baltica Ferrefaalerhafen porphyry, fastest subduction on Eurth (Dec 2026)')),
+          ((1463,593,'EPI'),dict(cls=2,coms=['Au','Ag','S'],note='Baltica Ferrefaalerhafen epithermal (Dec 2026)'))]
 _bsm=(F(u('Pt','Ar'),4)*LANDF).astype(np.float32)
 T.append(dict(code='AGV',name='Silver veins in crystalline basement (Kongsberg type)',fav=_bsm,
               n=0,sp=40,coms=[('Ag',1),('Cu',.3)],prov=None))
 T.append(dict(code='BCU',name='Native copper in flood basalts (Keweenaw type)',fav=_bsm,n=0,sp=40,coms=[('Cu',1),('Ag',.4)],prov=None))
 T.append(dict(code='BAS',name='Construction basalt and crushed stone',fav=_bsm,n=0,sp=40,coms=[('Bs',1)],prov=None))
+T.append(dict(code='PUM',name='Pumice, perlite and tuff (volcanic arcs)',fav=_bsm,n=0,sp=40,coms=[('Pm',1)],prov=None))
 T.append(dict(code='IOC',name='Iron oxide-copper-gold (Olympic Dam type; uranium by-product)',fav=_bsm,
               n=0,sp=40,coms=[('Cu',1),('Fe',.8),('Au',.6),('Ag',.4)],prov=None))
 for q in LORE_ADD:

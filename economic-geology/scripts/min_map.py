@@ -17,7 +17,7 @@ CC={'Fe':'#8c2d19','Mn':'#5b3a29','Cr':'#2f6b4f','Ni':'#7fae8a','Co':'#2c4ea3','
     'F':'#9575cd','Ba':'#90a4ae','B':'#f48fb1','Tc':'#e0f2f1','Kln':'#fafafa','Fsp':'#ffccbc','Si':'#fff59d','Mgs':'#bcaaa4','Dt':'#eceff1',
     'NaCl':'#ffffff','Gy':'#d7ccc8','LiB':'#26a69a',
     'Dia':'#e1f5fe','Em':'#2e7d32','Rb':'#c62828','Jd':'#66bb6a',
-    'Ls':'#cfd8dc','Mb':'#f5f5f5','Gn':'#a1887f','Cl':'#bf7a50','Bs':'#455a64'}
+    'Ls':'#cfd8dc','Mb':'#f5f5f5','Gn':'#a1887f','Cl':'#bf7a50','Bs':'#455a64','Pm':'#d7d2c4'}
 SZ={1:2.6,2:4.0,3:6.4}
 FW,FH=24,17
 fig=plt.figure(figsize=(FW,FH),dpi=200)
