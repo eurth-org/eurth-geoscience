@@ -250,7 +250,8 @@ Lore requests (community, Dec 2026) are added only where the geology allows them
 after the model's own deposits and fields, so nothing else moves:
 - Minerals, `LORE_ADD` and `LORE_MOD` in `min_model.py`: Kongsberg-type silver veins
   at Umikyo (Mikochi); an Olympic Dam-type iron oxide-copper-gold deposit and dune
-  silica sand in the Gimyong desert (Sunseong); world-class jadeite (Hpakant type)
+  silica sand in the Gimyong desert and, in its old volcanic basement, a massive
+  sulphide (Cu-Zn-Ag-Au-S), a nickel-copper and a lithium pegmatite deposit (Sunseong); world-class jadeite (Hpakant type)
   and epithermal gold (Hishikari type), orogenic gold and a Cu-Au-Mo porphyry in
   Esonice; world-class orogenic gold by the Kojoyi Canyon near O'polis (Orioni).
   Kalei: world-class iron in both Proterozoic shields (Hamersley type), Greenbushes-type
