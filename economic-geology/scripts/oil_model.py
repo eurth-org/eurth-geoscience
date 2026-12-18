@@ -514,6 +514,7 @@ ST['reported']=REP['reported']; ST['target']=REP['igs_target']
 ST['ionio_share']=nat.get('Ionio',{}).get('o2',0)/ST['oil']['p2']*100
 json.dump(dict(FIELDS=FIELDS,BASINS=BASINS,BEN=BEN,ST=ST),open('oilgas.json','w'),default=lambda o:o.item() if hasattr(o,'item') else str(o))
 np.save('oil_basins.npy',STAT); np.save('oil_sands.npy',SANDS); np.save('oil_shale.npy',SHALE); np.save('nations.npy',NAT)
+json.dump(dict(names=NATN,note='index k in nations.npy is names[k-1]; land plus 370 km offshore zones'),open('nations_oil.json','w'))
 print('fields',len(FIELDS),'super',ST['super'],'giants',ST['giants'],'large',ST['large'],'basins',len(BASINS))
 print('oil Gbbl',{k:round(v) for k,v in ST['oil'].items()},'gas Tcm',{k:round(v) for k,v in ST['gas'].items()})
 print('sands px',int(SANDS.sum()),'shale px',int(SHALE.sum()),'land',int(LANDF.sum()))

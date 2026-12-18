@@ -21,9 +21,10 @@
       "nation": "Sunseong",
       "place": "Gimyong desert (east)",
       "request": "uranium",
-      "status": "pending",
+      "status": "done",
       "sheet": "SIM 2026-14b",
-      "plan": "uranium by-product of the Gimyong IOCG deposit, plus calcrete-hosted uranium (Yeelirrie type) in the desert valleys"
+      "plan": "uranium by-product of the Gimyong IOCG deposit, plus calcrete-hosted uranium (Yeelirrie type) in the desert valleys",
+      "result": "calcrete uranium in the Gimyong desert valleys plus the IOCG by-product: 245 kt U"
     },
     {
       "nation": "Esonice",
@@ -85,17 +86,19 @@
       "nation": "Poja",
       "place": "inland basins",
       "request": "coal (Donbas / Ruhr type)",
-      "status": "pending",
+      "status": "done",
       "sheet": "SIM 2026-14b",
-      "plan": "coal basins in Poja's Cenozoic and Mesozoic sedimentary cover (Ns, Mzs), foreland of its fold belt"
+      "plan": "coal basins in Poja's Cenozoic and Mesozoic sedimentary cover (Ns, Mzs), foreland of its fold belt",
+      "result": "coal basins in the foreland of its fold belt: 12.5 Gt proved"
     },
     {
       "nation": "Poja",
       "place": "sedimentary cover",
       "request": "uranium in sandstones (Kazakhstan type)",
-      "status": "pending",
+      "status": "done",
       "sheet": "SIM 2026-14b",
-      "plan": "roll-front uranium in the Cenozoic sandstones (Ns) of the Kezanoi and Mediargic basin margins"
+      "plan": "roll-front uranium in the Cenozoic sandstones (Ns) of the Kezanoi and Mediargic basin margins",
+      "result": "roll-front uranium on the Kezanoi and Mediargic basin margins: 25 kt U"
     },
     {
       "nation": "Poja",
@@ -157,9 +160,10 @@
       "nation": "Tagmatium",
       "place": "Kosscow Sea area",
       "request": "coal (Siberian conditions)",
-      "status": "pending",
+      "status": "done",
       "sheet": "SIM 2026-14b",
-      "plan": "coal basins to be checked with 14b"
+      "plan": "coal basins to be checked with 14b",
+      "result": "70.2 Gt proved coal in 6 basins"
     },
     {
       "nation": "Marchyydion",
@@ -260,8 +264,9 @@
       "nation": "Aurora",
       "place": "interior and south",
       "request": "coal; geothermal near Florentia",
-      "status": "pending",
-      "sheet": "SIM 2026-14b / 15"
+      "status": "partly done",
+      "sheet": "SIM 2026-14b / 15",
+      "result": "coal in the Sequoyah basin: 0.6 Gt proved (a small basin); geothermal waits for SIM 2026-15"
     },
     {
       "nation": "Tazuaq (prospective NPC)",
