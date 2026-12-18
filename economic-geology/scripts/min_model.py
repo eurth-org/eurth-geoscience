@@ -248,13 +248,16 @@ LORE_ADD=[dict(x=817,y=1027,type='AGV',cls=2,coms=['Ag','Cu'],note='Umikyo silve
           dict(x=1094,y=719,type='CRB',cls=2,coms=['REE','Nb','P'],note='Kalei southeast rare-earth carbonatite, Mount Weld type (Dec 2026)'),
           # Marchyydion: a Paleozoic orogenic belt against Proterozoic basement (copper already in its massive sulphides)
           dict(x=1904,y=239,type='OGD',cls=3,coms=['Au','Ag'],note='Marchyydion orogenic gold, Sukhoi Log type (Dec 2026)'),
-          dict(x=1822,y=275,type='OGD',cls=2,coms=['Au','Sb'],note='Marchyydion orogenic gold (Dec 2026)')]
+          dict(x=1822,y=275,type='OGD',cls=2,coms=['Au','Sb'],note='Marchyydion orogenic gold (Dec 2026)'),
+          # Sonnenland: a flood-basalt island over Proterozoic basement; native copper in the basalt lavas, like Keweenaw (Michigan)
+          dict(x=1960,y=575,type='BCU',cls=3,coms=['Cu','Ag'],note='Sonnenland native copper in flood basalts, Keweenaw type (Dec 2026)')]
 # changes to existing deposits: (x, y, type) -> new fields
 LORE_MOD=[((698,875,'PCD'),dict(coms=['Cu','Au','Mo'],note='Esonice porphyry: gold raised (Dec 2026)')),
           ((1092,656,'MNS'),dict(cls=2,coms=['Mn','Fe','P'],note='Kalei river-basin sedimentary Mn with iron and phosphate (Dec 2026)'))]
 _bsm=(F(u('Pt','Ar'),4)*LANDF).astype(np.float32)
 T.append(dict(code='AGV',name='Silver veins in crystalline basement (Kongsberg type)',fav=_bsm,
               n=0,sp=40,coms=[('Ag',1),('Cu',.3)],prov=None))
+T.append(dict(code='BCU',name='Native copper in flood basalts (Keweenaw type)',fav=_bsm,n=0,sp=40,coms=[('Cu',1),('Ag',.4)],prov=None))
 T.append(dict(code='IOC',name='Iron oxide-copper-gold (Olympic Dam type; uranium by-product)',fav=_bsm,
               n=0,sp=40,coms=[('Cu',1),('Fe',.8),('Au',.6),('Ag',.4)],prov=None))
 for q in LORE_ADD:

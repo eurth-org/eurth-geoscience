@@ -184,6 +184,22 @@
       "status": "done",
       "sheet": "SIM 2026-13",
       "result": "copper already present (world-class Cu-Zn-Pb-Ag massive sulphide, two more VMS, Ni-Cu-PGE); added OGD world-class Au-Ag (Sukhoi Log type) and OGD medium Au-Sb"
+    },
+    {
+      "nation": "Sonnenland",
+      "place": "island of Sonnenburg",
+      "request": "world-class copper",
+      "status": "done",
+      "sheet": "SIM 2026-13",
+      "result": "BCU world-class Cu-Ag, native copper in the island's flood basalts (Keweenaw type); the island also has world-class nickel"
+    },
+    {
+      "nation": "Sonnenland",
+      "place": "west coast offshore",
+      "request": "moderate-light oil and natural gas",
+      "status": "done",
+      "sheet": "SIM 2026-14a",
+      "result": "small Sonnenland Basin (4-7 km of sediments) with three fields, ~1.0 Gbbl oil 1P; Sonnenland is missing from nations.geojson, so the oil sheet adds its island by hand"
     }
   ]
 }
