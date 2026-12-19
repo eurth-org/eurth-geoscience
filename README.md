@@ -75,6 +75,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 10b | Climate Atlas of Eurth: tropical cyclone impacts and risk | `climatology/` | `ioaa-plate10b` |
 | IOAA Plate 13 | Climate Atlas of Eurth: solar radiation and sunshine hours | `climatology/` | `ioaa-plate13` |
 | IOAA Plate 17 | Climate Atlas of Eurth: space weather and aurorae | `climatology/` | `ioaa-plate17` |
+| IOAA Plate 18 | Climate Atlas of Eurth: ozone and UV index | `climatology/` | `ioaa-plate18` |
 
 ---
 
@@ -688,6 +689,13 @@ aurora nights (darkness, clear sky of Plate 13, storm days of the G scale), of p
 storms x ground resistivity from the geologic map x coast effect) and of GPS scintillation, and a polar view of the
 northern oval in quiet and storm conditions; G-scale table, nations and aurora towns. Outputs `ioaa_space.npz`,
 `ioaa_space.json`.
+
+**Plate 18, ozone and UV index** (`ioaa_ozone_model.py`, `ioaa_p18_map.py`): total ozone from the zonal climatology of
+the Earth with a winter planetary wave (mean 293 DU); Antargis ozone hole (polar continent in an open circumpolar
+ocean, so an Antarctic-strength vortex: up to 55 % depletion inside 65 S in August-November, largest 20 million km2,
+lowest 133 DU), small spring losses under the disturbed Argic vortex; typical noon UV index in January and July
+(WHO formula with height, snow and the cloud of Plate 13), extreme UV days, WHO scale, nations and places with the
+highest UV. Outputs `ioaa_ozone.npz`, `ioaa_ozone.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
