@@ -440,3 +440,9 @@ means for Plates 1b and 1c.
 **Plate 1b, temperature: January and July** (`ioaa_p1b_map.py`): the January and July means of
 `ioaa_t.npz` on one colour scale, zonal profiles of both months (land and sea, land only), and
 monthly means by hemisphere and over land with the extremes of the monthly mean. Eurth values only.
+
+**Layered PSD files of the IOAA plates** (`ioaa_layers.py`, `build_ioaa_psd.py`): the plate scripts
+tag each group of artists (colour fill, isotherms, labels, coastlines, graticule, frame, header,
+colour bars, profile, table, title block) and render them one at a time on a transparent
+background; `build_ioaa_psd.py` stacks them into `IOAA_Plate_*_Map.psd` (sheet) and
+`IOAA_Plate_*_*_Overlay.psd` (one per overlay). The composite of each PSD matches the flat sheet.

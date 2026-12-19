@@ -63,8 +63,8 @@ PIPELINES = {
     'hydrogeology': (['hydro_model.py', 'hydro_map.py', 'make_hydro_layers.py', 'hydro_sheet_layers.py', 'hydro_overlay_layers.py',
                       H('layers_hydro_overlay', 0.7), 'build_hydro_psd.py'], 'Eurth_Hydrogeology_Overlay.psd', 'eurth_hydrogeology_overlay.png'),
     'climate': ([('clim', 'build2.py'), ('clim', 'colo.py')], None, None),
-    'ioaa-plate1a': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1a_map.py')], None, None),
-    'ioaa-plate1b': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1b_map.py')], None, None),
+    'ioaa-plate1a': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
+    'ioaa-plate1b': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
 }
 ORDER = ['tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage',
          'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'oilgas', 'coal', 'geothermal', 'hydrogeology', 'climate', 'ioaa-plate1a', 'ioaa-plate1b']
@@ -99,6 +99,8 @@ def stage(build):
     for sub in ('scripts', 'data'):
         d = os.path.join(ROOT, 'climatology', sub)
         for f in sorted(os.listdir(d)):
+            if f == '__pycache__':
+                continue
             place(os.path.join(d, f), os.path.join(cl, f))
     print(f'staged {build}')
 
