@@ -139,7 +139,7 @@ _agr = (f"Main climate agrees on {KST['same'] + KST['same_main']:.0f} % of the l
 fig.text(X1, y, _agr + 
          "The map is more continental than the energy-balance model alone (colder winters, warmer summers in the D climates):\n"
          "the temperatures of Plate 1 were corrected toward it and the precipitation plates follow it. The revision of 19 December 2026\n"
-         "gave 0.9 % of the land the class its relief and latitude allow (extreme-cold plateaus, subtropical coasts, high mountains).\n"
+         "gave 0.8 % of the land the class its relief and latitude allow (extreme-cold plateaus, subtropical coasts, high mountains).\n"
          "Map A fills the legend box of the source map with the surrounding ice cap; the check covers it too.", fontsize=7.2, color='#444', va='top', linespacing=1.35)
 # ---------- title block ----------
 mark('table', fig)

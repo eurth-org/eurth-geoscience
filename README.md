@@ -599,10 +599,13 @@ the source Köppen map with the nearest class, for the map and for the check. Al
   without a class in the source map takes the nearest class in all models. Cells that would need more than 6 °C are
   conflicts between the Köppen map and relief or latitude, listed with position, area, elevation and the correction
   needed in `ioaa_t_conflicts.json` (mask `ioaa_t_conflict_mask.npy`).
-- *Köppen map revision (19 December 2026, `climatology/data/cls3.npy.gz`)*: where the map of 14 December 2026
-  (`cls2.npy`, kept for the IGS sheets) asked for more than relief and latitude allow, the cell takes the class of the
-  IOAA normals, iterated until model and map agree everywhere: about 1.0 million km² (0.9 % of the land), mainly
-  extreme-cold plateaus Dfd/Dsd/Dwd → Dfc/Dsc/Dwc, cold deserts too cold for the dryness rule BSk/BWk → Dsc,
-  continental classes on subtropical coasts and lowlands Dfa/Dfb/Dwb → Cfa/Cfb/Cwb, warm classes on high mountains,
-  and 16,000 km² of land without a class (lakes of the source map). Tavok's classes are unchanged. All IOAA plates use
-  the revised map; Plate 5a: same class on 100 % of the land.
+- *Köppen map revision (19 December 2026, `climatology/data/cls3.npy.gz`, `ioaa_koppen_revision.py`)*: from the map
+  of 14 December 2026 (`cls2.npy`, kept for the IGS sheets), (1) 230 specks (patches under 64 pixels inside another
+  class) take the surrounding class; (2) where the map asks for more than relief and latitude allow (areas of 16 or more
+  cells of the 20 km grid), the area takes the class of the IOAA normals: a patch of the old class lying mostly in the
+  area changes as a whole and keeps its outline, otherwise the part inside a smoothed outline changes, and new classes
+  meet along a smoothed majority boundary (no grid blocks). About 0.92 million km² (0.8 % of the land) change, mainly
+  Dfd/Dsd/Dwd → Dfc/Dsc/Dwc on plateaus, Dwb/Dfa/Dfb/Dwa → Cwb/Cfa/Cfb/Cwa on subtropical coasts and lowlands, ET →
+  Cfb/Cfa/Csb on low-latitude highlands. Smaller conflicts are corrected in the model (Plate 1, without limit). The
+  models read the map by the class covering most of each grid cell (`ioaa_kmap.py`). Tavok is unchanged. Plate 5a:
+  same class on 100 % of the land.

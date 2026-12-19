@@ -10,6 +10,7 @@ Recharge = surplus x share of the aquifer class of IGS SIM 2026-16 (IAH/UNESCO: 
 Monthly precipitation from Plate 2b. Renewal time of each aquifer system = stored groundwater (SIM 2026-16) /
 recharge; renewable groundwater by nation.
 """
+from ioaa_kmap import kmap
 import numpy as np, json, cv2, os
 from scipy import ndimage as ndi
 
@@ -19,7 +20,7 @@ PM = np.load('ioaa_prec_mon.npz')['mon'].astype(np.float64)
 lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
 LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = kmap(W, H)
 ICE = LAND & ((K == 29) | (LAT < -62))
 CLS = cv2.resize(np.load(opn('hydro_cls.npy')).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST)
 SYS = cv2.resize(np.load(opn('hydro_sys.npy')).astype(np.int32), (W, H), interpolation=cv2.INTER_NEAREST)

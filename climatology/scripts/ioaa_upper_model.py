@@ -13,6 +13,7 @@ of Plate 3a. Wind energy: mean speed at 100 m from Plate 3b with the power law (
 at 100 m is at least 6.5 m/s on land (below 3000 m, not on ice; 5 MW/km2 on 10 % of the area) and 7.5 m/s offshore
 within 100 km of the coast (5 MW/km2 on 10 %), by nation (zones of nations.npy).
 """
+from ioaa_kmap import kmap
 import numpy as np, json, cv2, os
 from scipy import ndimage as ndi
 
@@ -24,7 +25,7 @@ LAT = lat[:, None]*np.ones((1, W))
 ELV = cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 ELV = np.where(LAND, ELV, 0).astype(np.float64)
-K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = kmap(W, H)
 WD = np.load('ioaa_wind.npz'); SLP = np.load('ioaa_slp.npz')
 Re = 6.371e6; OM = 7.292e-5; RD = 287.0; LN = np.log(1000/250)
 dy = np.pi*Re/H; dx = 2*np.pi*Re/W*np.cos(np.radians(LAT))

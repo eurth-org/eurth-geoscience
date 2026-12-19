@@ -15,6 +15,7 @@
 Outputs ioaa_t.npz (annual mean, warmest and coldest month, January, July, monthly means at 1000 x 2000) and
 ioaa_t_zonal.json (latitude profiles of Eurth and Earth).
 """
+from ioaa_kmap import kmap
 import numpy as np, json, sys, cv2
 sys.path.insert(0, '.')
 from ebm import run, gmean, P, LAT, NX, NY
@@ -112,7 +113,7 @@ del _ann
 #     have monthly means of 39-41 C (Death Valley, Lut), the top of the Antarctic plateau about -68 C in winter
 #     ice surfaces (ice caps of the Koppen map and the southern ice sheet) cannot warm the air above about -1 C in
 #     the monthly mean: the energy goes into melting (Antarctic coasts: warmest month about 0 C)
-_K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+_K = kmap(W, H)
 ICE_T = ndi.gaussian_filter(((land_hr > 0.5) & ((_K == 29) | (lat_hr[:, None] < -62))).astype(np.float32), 2)
 _ICE_IDX = np.nonzero(ICE_T > 0.01)
 def limits(TM):
@@ -249,7 +250,7 @@ MONR = np.stack([cv2.resize(TM[m], (2000, 1000), interpolation=cv2.INTER_AREA) f
 def exact_pass(MONR, LIM=6.0):
     h, w = MONR.shape[1:]
     Lr = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0
-    Kr = cv2.resize(np.load('cls3.npy').astype(np.int16), (w, h), interpolation=cv2.INTER_NEAREST)
+    Kr = kmap(w, h)
     _, (iy, ix) = ndi.distance_transform_edt(~(Kr >= 0), return_indices=True); Kr = np.where(Lr & (Kr < 0), Kr[iy, ix], Kr)
     lo, hi, n = bound_tables()
     idx = np.where(Lr & (Kr >= 0), Kr, n).astype(np.int16)
@@ -260,14 +261,21 @@ def exact_pass(MONR, LIM=6.0):
         Ts = np.sort(MONR, axis=0); tc, th, t4 = Ts[0], Ts[11], Ts[8]; mat = MONR.mean(0); del Ts
         a_, b_ = need(tc, 'c'), need(th, 'h')
         mag = np.maximum(np.abs(a_), np.abs(b_))
-        if it == 0: big = mag > LIM; size = mag
+        if it == 0:
+            big = mag > LIM; size = mag
+            # small conflicts (fewer than 16 cells, about 6,000 km2) are corrected without limit: the revision of the map
+            # (ioaa_koppen_revision.py) settles only the larger ones
+            _l, _k = ndi.label(big, structure=np.ones((3, 3))); _s = np.bincount(_l.ravel()); _s[0] = 99
+            big &= (_s >= 16)[_l]
         ok = ~big
         mid = (th + tc)/2; half = np.maximum((th - tc)/2, 0.5)
         c0, c1 = np.where(ok, (a_ + b_)/2, 0), np.where(ok, (b_ - a_)/2, 0)
         for m in range(12): MONR[m] += c0 + c1*np.clip((MONR[m] - mid)/half, -1, 1)
         Ts = np.sort(MONR, axis=0); t4 = Ts[8]; mat = MONR.mean(0); del Ts
         d = need(t4, '4'); d = np.where(d != 0, d, need(mat, 'm'))
-        big |= (np.abs(d) > LIM) & (it == 0); size = np.maximum(size, np.abs(d)*(it == 0))
+        if it == 0:
+            _b = np.abs(d) > LIM; _l, _k = ndi.label(_b, structure=np.ones((3, 3))); _s = np.bincount(_l.ravel()); _s[0] = 99
+            big |= _b & (_s >= 16)[_l]; size = np.maximum(size, np.abs(d))
         MONR += np.where(~big, d, 0)[None]
     Ts = np.sort(MONR, axis=0)
     r = Lr & (Kr >= 0) & ((need(Ts[0], 'c') != 0) | (need(Ts[11], 'h') != 0) | (need(Ts[8], '4') != 0) | (need(MONR.mean(0), 'm') != 0))

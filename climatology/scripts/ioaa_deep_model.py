@@ -14,6 +14,7 @@ Fisheries: an index of primary production (upwelling of Plate 4b, shelves, front
 oligotrophic subtropical gyres) set to the Earth's mean of about 140 g C/m2/yr; the marine catch, 79.7 Mt (FAO 2024,
 year 2022), shared by production x shelf weight, within the national zones of nations.npy.
 """
+from ioaa_kmap import kmap
 import numpy as np, json, cv2, os, re
 from scipy import ndimage as ndi
 from skimage.graph import route_through_array
@@ -40,7 +41,7 @@ DEP = np.where(SEA & (dland < 30), np.minimum(DEP, 60 + 4*dland), DEP)
 SLP = np.load('ioaa_slp.npz'); UP = np.load('ioaa_upper.npz')
 PA = (SLP['jan'].astype(float) + SLP['jul'].astype(float))/2
 itcz = (SLP['itcz_jan'].astype(float) + SLP['itcz_jul'].astype(float))/2
-K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = kmap(W, H)
 SA = np.where(SEA, SD['ann'].astype(float), np.nan); SAf = np.nan_to_num(SA, nan=10.0)
 hs = np.clip((sm(PA, 10) - 1012)/8.0, 0, 1.5)
 evap = np.clip((SAf - 10)/18.0, 0, 1)
