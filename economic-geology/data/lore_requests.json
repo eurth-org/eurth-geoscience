@@ -1,362 +1,378 @@
 {
-  "note": "Community lore requests for the IGS resource sheets. 'done' entries are in the model; 'pending' ones wait for the sheet named.",
-  "requests": [
-    {
-      "nation": "Mikochi",
-      "place": "Umikyo",
-      "request": "silver deposit",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "AGV medium, Kongsberg-type native-silver veins in Proterozoic basement"
-    },
-    {
-      "nation": "Sunseong",
-      "place": "Gimyong desert (east)",
-      "request": "uranium and volcanic-related minerals",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "IOC medium, Olympic Dam-type iron oxide-copper-gold breccia (Cu-Fe-Au-Ag); SIS small dune silica sand"
-    },
-    {
-      "nation": "Sunseong",
-      "place": "Gimyong desert (east)",
-      "request": "uranium",
-      "status": "done",
-      "sheet": "SIM 2026-14b",
-      "plan": "uranium by-product of the Gimyong IOCG deposit, plus calcrete-hosted uranium (Yeelirrie type) in the desert valleys",
-      "result": "calcrete uranium in the Gimyong desert valleys plus the IOCG by-product: 245 kt U"
-    },
-    {
-      "nation": "Esonice",
-      "place": "Esonice",
-      "request": "larger jadeite deposits",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "JAD world-class (Hpakant type) and medium, on the ophiolites of the subduction belt"
-    },
-    {
-      "nation": "Esonice",
-      "place": "Esonice",
-      "request": "larger gold deposits",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "EPI world-class (Hishikari type), OGD medium; porphyry changed to Cu-Au-Mo"
-    },
-    {
-      "nation": "Esonice",
-      "place": "Chidama Sea",
-      "request": "offshore oil",
-      "status": "done",
-      "sheet": "SIM 2026-14a",
-      "result": "three gas-prone fields on the western shelf (3-4.7 km of sediments); the eastern half is too thin"
-    },
-    {
-      "nation": "Orioni",
-      "place": "O'polis and Kojoyi Canyon",
-      "request": "world-class gold",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "OGD world-class in the Paleozoic orogenic belt by the Kojoyi Canyon, near O'polis; OGD medium in the Kojoyi massif"
-    },
-    {
-      "nation": "Ayubi",
-      "place": "Saeida Strait and Alhafa",
-      "request": "extend the oil basin a little into Ayubi",
-      "status": "done",
-      "sheet": "SIM 2026-14a",
-      "result": "Rivdon basin extended through the Saeida Strait trough onto Ayubi's northern shelf and coast; one small mixed field (Alhafa North)"
-    },
-    {
-      "nation": "Poja, Baltica, Neusrya",
-      "place": "Kezanoi Sea",
-      "request": "oil and gas fields",
-      "status": "done",
-      "sheet": "SIM 2026-14a",
-      "result": "new producing Kezanoi Basin (3-10 km of sediments, thickest on the western and northern margins); seven fields, ~8.3 Gboe 2P"
-    },
-    {
-      "nation": "Poja",
-      "place": "Prokupcevo coastal plain",
-      "request": "onshore oil near Prokupcevo and Rugi",
-      "status": "done",
-      "sheet": "SIM 2026-14a",
-      "result": "Kezanoi Basin extended onto the coastal plain (2.5-8 km of sediments); one onshore oil field, Prokupcevo Plain. Rugi: < 2 km of sediments, no oil"
-    },
-    {
-      "nation": "Poja",
-      "place": "inland basins",
-      "request": "coal (Donbas / Ruhr type)",
-      "status": "done",
-      "sheet": "SIM 2026-14b",
-      "plan": "coal basins in Poja's Cenozoic and Mesozoic sedimentary cover (Ns, Mzs), foreland of its fold belt",
-      "result": "coal basins in the foreland of its fold belt: 12.5 Gt proved"
-    },
-    {
-      "nation": "Poja",
-      "place": "sedimentary cover",
-      "request": "uranium in sandstones (Kazakhstan type)",
-      "status": "done",
-      "sheet": "SIM 2026-14b",
-      "plan": "roll-front uranium in the Cenozoic sandstones (Ns) of the Kezanoi and Mediargic basin margins",
-      "result": "roll-front uranium on the Kezanoi and Mediargic basin margins: 25 kt U"
-    },
-    {
-      "nation": "Poja",
-      "place": "Kezanoi coast",
-      "request": "more salt and potash",
-      "status": "pending",
-      "sheet": "SIM 2026-14b",
-      "plan": "evaporites as seals of the Kezanoi Basin, shown with 14b; a larger potash deposit to be added to SIM 2026-13 at the same time (one small salt-potash-gypsum deposit today)"
-    },
-    {
-      "nation": "Kalei",
-      "place": "western and eastern shields",
-      "request": "iron in both shields",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "BIF world-class in each shield (Hamersley type) and a medium Fe-Mn one in the western shield"
-    },
-    {
-      "nation": "Kalei",
-      "place": "southeast (eastern shield)",
-      "request": "rare earths and/or lithium",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "PEG world-class Li-Ta-Sn (Greenbushes type); CRB medium REE-Nb-P (Mount Weld type)"
-    },
-    {
-      "nation": "Kalei",
-      "place": "largest river catchment",
-      "request": "more sedimentary resources in the manganese deposit",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "MNS raised to medium, Mn-Fe-P"
-    },
-    {
-      "nation": "Kalei",
-      "place": "Bahia del Trébol Basin",
-      "request": "less oil, more gas",
-      "status": "done",
-      "sheet": "SIM 2026-14a",
-      "result": "four oil/mixed fields turned to gas (North West Shelf-like); oil 1P 8.3 -> 2.2 Gbbl, gas 2P 2.2 -> 4.4 Tcm"
-    },
-    {
-      "nation": "Sunseong",
-      "place": "Proterozoic basement",
-      "request": "volcanic-related minerals: sulphur, lithium, copper, gold, silver, zinc, nickel",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "VMS medium Cu-Zn-Ag-Au-S (Flin Flon type), NPG medium Ni-Cu-Co-S, PEG medium Li-Ta-Be; with the IOCG (Cu-Fe-Au-Ag) all seven are present"
-    },
-    {
-      "nation": "Tagmatium",
-      "place": "Kosscow Sea and Ranke Sea",
-      "request": "significant oil and gas, mostly offshore (North Sea-like)",
-      "status": "done",
-      "sheet": "SIM 2026-14a",
-      "result": "new Ranke Basin (4-7 km of sediments) with three fields and a small Kosscow Basin (northern trough) with one; the centre of the Kosscow Sea (< 2 km) stays barren. Tagmatium keeps its reported 16.5 Gbbl 1P, now 9 of 14 fields offshore"
-    },
-    {
-      "nation": "Tagmatium",
-      "place": "Kosscow Sea area",
-      "request": "coal (Siberian conditions)",
-      "status": "done",
-      "sheet": "SIM 2026-14b",
-      "plan": "coal basins to be checked with 14b",
-      "result": "70.2 Gt proved coal in 6 basins"
-    },
-    {
-      "nation": "Marchyydion",
-      "place": "northern bay",
-      "request": "some oil but mainly natural gas",
-      "status": "done",
-      "sheet": "SIM 2026-14a",
-      "result": "Marchyydion Bay Basin (5-10 km of sediments, Barents/Kara-like): three gas fields and one oil field; the shield inland has no sediments"
-    },
-    {
-      "nation": "Marchyydion",
-      "place": "Amber Lake (east end)",
-      "request": "some oil in the Amber Sea, not substantial",
-      "status": "done",
-      "sheet": "SIM 2026-14a",
-      "result": "small lacustrine Amber Lake Basin with one small oil field (1-2 km of sediments)"
-    },
-    {
-      "nation": "Marchyydion",
-      "place": "Paleozoic orogenic belt",
-      "request": "copper, gold",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "copper already present (world-class Cu-Zn-Pb-Ag massive sulphide, two more VMS, Ni-Cu-PGE); added OGD world-class Au-Ag (Sukhoi Log type) and OGD medium Au-Sb"
-    },
-    {
-      "nation": "Sonnenland",
-      "place": "island of Sonnenburg",
-      "request": "world-class copper",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "BCU world-class Cu-Ag, native copper in the island's flood basalts (Keweenaw type); the island also has world-class nickel"
-    },
-    {
-      "nation": "Sonnenland",
-      "place": "west coast offshore",
-      "request": "moderate-light oil and natural gas",
-      "status": "done",
-      "sheet": "SIM 2026-14a",
-      "result": "small Sonnenland Basin (4-7 km of sediments) with three fields, ~1.0 Gbbl oil 1P; Sonnenland is missing from nations.geojson, so the oil sheet adds its island by hand"
-    },
-    {
-      "nation": "Kíziáuke",
-      "place": "mainland",
-      "request": "porphyry Cu-Mo-Au, epithermal Au-Ag with sulphur, back-arc Sn-W-Ag-Pb-Zn",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "porphyry raised to medium Cu-Mo-Au; EPI medium Au-Ag-S near the volcanic islet; SNW medium Sn-W-Ag-Zn inland (lead-zinc already in three MVT deposits)"
-    },
-    {
-      "nation": "Kíziáuke",
-      "place": "two central islands (oceanic plateau)",
-      "request": "construction basalt, Co-rich Fe-Mn crusts, speculative Ni-Cu-PGE",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "construction basalt (new commodity Bs) medium and small; two crust sites on the flanks; the small Ni-Cu-PGE-Cr deposit already present"
-    },
-    {
-      "nation": "Kíziáuke",
-      "place": "northeastern islet (Bermuda type)",
-      "request": "limestone, guano phosphate, Co-Mn crusts",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "small guano phosphate with reef limestone; one crust site"
-    },
-    {
-      "nation": "Kíziáuke",
-      "place": "southern islets (transform)",
-      "request": "seafloor massive sulphides, polymetallic nodules",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "two SMS sites at the islets; a polymetallic-nodule field on the abyssal plain to the south"
-    },
-    {
-      "nation": "Kíziáuke",
-      "place": "volcanic islets",
-      "request": "geothermal energy",
-      "status": "done",
-      "sheet": "SIM 2026-15",
-      "result": "Pachetan Islet (high enthalpy, producing), Plateau Islands (medium, producing), Southern Islets (high, under exploration)"
-    },
-    {
-      "nation": "Aurora",
-      "place": "Tavares - Catalina - St. John's sea",
-      "request": "substantial offshore oil and gas (rift basin), offshore preferred to interior",
-      "status": "done",
-      "sheet": "SIM 2026-14a",
-      "result": "new Tavares Basin (3-7 km of sediments) with three offshore fields; Aurora now has 5 of 6 fields offshore, oil 1P 2.7 -> 4.4 Gbbl. The onshore Sequoyah field stays: the Sequoyah basin holds 6-9 km of sediments"
-    },
-    {
-      "nation": "Aurora",
-      "place": "eastern coast, interior, Hei Sea",
-      "request": "evaporites, red-bed copper, SEDEX Pb-Zn-Ag, interior iron and gold, Hei Sea metal brines and sulphides",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "EVP, SCU, MVT (SEDEX), BIF and OGD, all medium; two seafloor sulphide sites in the Hei Sea (Atlantis II Deep type and rift axis)"
-    },
-    {
-      "nation": "Aurora",
-      "place": "interior and south",
-      "request": "coal; geothermal near Florentia",
-      "status": "done",
-      "sheet": "SIM 2026-14b / 15",
-      "result": "Northern Cashari Coalfield: the Sequoyah basin plus coal measures folded into the northern Cashari mountains (bituminous and anthracite), 9.3 Gt proved, 95% hard coal; geothermal waits for SIM 2026-15; Florentia Rift geothermal field (medium enthalpy, under exploration) on SIM 2026-15"
-    },
-    {
-      "nation": "Tazuaq (prospective NPC)",
-      "place": "unclaimed land south of Kalei, x 923-1059 / y 732-827 (screenshot of 18 Dec 2026)",
-      "request": "interior oil and gold, volcanic materials, silver, clays, salt",
-      "status": "partly done",
-      "sheet": "SIM 2026-13 / 14a",
-      "plan": "interior oil: the interior is Proterozoic shield with < 1 km of sediments, so no oil without a lore basin in the geologic model (as for the nine lore basins); oil sheet territory waits for the nation outline",
-      "result": "gold and silver were already there (world-class orogenic gold in the east, medium and small epithermal Au-Ag); volcanic materials already there in the Cenozoic volcanic belt of the southwest (world-class Spor Mountain beryllium, borates, diatomite, carbonatites); added SAL medium salt flats in the desert and KAO medium clays in the east; four offshore fields in the Bulan Bay and shelf off the western coast (5-9 km of sediments), given to Tazuaq by hand"
-    },
-    {
-      "nation": "Baltica",
-      "place": "Gulf of Kauni and Havenburg, Keelpijp side",
-      "request": "offshore oil and gas",
-      "status": "done",
-      "sheet": "SIM 2026-14a",
-      "result": "new Kauni-Havenburg Basin on Baltica's shallow platforms (3-8 km of sediments along the transform) with four offshore fields; Baltica oil 1P 0.1 -> 2.6 Gbbl"
-    },
-    {
-      "nation": "Baltica",
-      "place": "Visagris peninsula, northern Baltica, Ferrefaalerhafen",
-      "request": "arc and back-arc minerals",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "Visagris: porphyry raised to medium Cu-Mo-Au, epithermal with sulphur, new PUM medium (pumice, perlite, tuff); north: SNW world-class now with silver, new SKN medium Fe-Cu (Pb-Zn already in five deposits); Ferrefaalerhafen: porphyry raised to world-class Cu-Au-Mo, epithermal to medium Au-Ag-S. Coal and geothermal wait for SIM 14b and 15"
-    },
-    {
-      "nation": "Ionio",
-      "place": "platform basin and Proterozoic basement",
-      "request": "uranium and thorium, at least one world-class",
-      "status": "done",
-      "sheet": "SIM 2026-14b",
-      "result": "UNC world-class (Athabasca type) at the basement edge of the platform basin, SST large roll-front (South Texas type); Th: the world-class carbonatite already there, plus coastal monazite sands and Paleozoic veins. Ionio: 706 kt U, 739 kt Th (2P)"
-    },
-    {
-      "nation": "Tazuaq (prospective NPC)",
-      "place": "desert and volcanic belt",
-      "request": "uranium",
-      "status": "done",
-      "sheet": "SIM 2026-14b",
-      "result": "CAL large (calcrete, desert), GRN large (granites by the volcanic belt), SST small (western sandstones): 62 kt U, given to Tazuaq by hand"
-    },
-    {
-      "nation": "Pentium",
-      "place": "basement north of the foreland basin",
-      "request": "uranium to sell to Poja",
-      "status": "done",
-      "sheet": "SIM 2026-14b",
-      "result": "UNC world-class and large (Athabasca type, beside its oil sands as in Saskatchewan), SST large in the foreland basin: 844 kt U"
-    },
-    {
-      "nation": "Baltica",
-      "place": "volcano 18 km from Visagris",
-      "request": "geothermal energy (Larderello type)",
-      "status": "done",
-      "sheet": "SIM 2026-15",
-      "result": "Visagris field, high enthalpy, producing: 885 MWe installed, 1560 MWe potential"
-    },
-    {
-      "nation": "Esonice",
-      "place": "Nanzan (southern Esonice) and the mountain belt",
-      "request": "hot springs, central to Esonian culture",
-      "status": "done",
-      "sheet": "SIM 2026-15 / 16",
-      "result": "8 hot springs (5 in Nanzan) and the Nanzan field (medium enthalpy, producing, 115 MWe): fault-controlled waters over the subduction zone, like Japan's non-volcanic onsen"
-    },
-    {
-      "nation": "Esonice",
-      "place": "limestone of the fold belt, north-west",
-      "request": "karst springs",
-      "status": "done",
-      "sheet": "SIM 2026-16",
-      "result": "a high-productivity karst aquifer (Akiyoshidai type) with three large karst springs at its margin; thermal springs already on the sheet"
-    },
-    {
-      "nation": "Tagmatium",
-      "place": "western mountains, northern basement, Mesozoic limestones",
-      "request": "copper, mercury, iron oxides, silver, pyrite; iron in the north; karst bauxite",
-      "status": "done",
-      "sheet": "SIM 2026-13",
-      "result": "HGE medium mercury (new commodity Hg), SKN medium magnetite-copper, epithermal raised to medium Ag-Au-Hg, VMS with pyrite (S); BIF medium in the north; BAK two medium and one small at Adramittion, Europatorion and Tagmatka; copper already in four porphyries"
-    },
-    {
-      "nation": "Tagmatium",
-      "place": "Ourano-distrision Mountains (Kalamanon - Myzithras)",
-      "request": "uranium, smaller deposits",
-      "status": "done",
-      "sheet": "SIM 2026-14b",
-      "result": "two small granite-related deposits"
-    }
-  ]
+ "note": "Community lore requests for the IGS resource sheets. 'done' entries are in the model; 'pending' ones wait for the sheet named.",
+ "requests": [
+  {
+   "nation": "Mikochi",
+   "place": "Umikyo",
+   "request": "silver deposit",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "AGV medium, Kongsberg-type native-silver veins in Proterozoic basement"
+  },
+  {
+   "nation": "Sunseong",
+   "place": "Gimyong desert (east)",
+   "request": "uranium and volcanic-related minerals",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "IOC medium, Olympic Dam-type iron oxide-copper-gold breccia (Cu-Fe-Au-Ag); SIS small dune silica sand"
+  },
+  {
+   "nation": "Sunseong",
+   "place": "Gimyong desert (east)",
+   "request": "uranium",
+   "status": "done",
+   "sheet": "SIM 2026-14b",
+   "plan": "uranium by-product of the Gimyong IOCG deposit, plus calcrete-hosted uranium (Yeelirrie type) in the desert valleys",
+   "result": "calcrete uranium in the Gimyong desert valleys plus the IOCG by-product: 245 kt U"
+  },
+  {
+   "nation": "Esonice",
+   "place": "Esonice",
+   "request": "larger jadeite deposits",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "JAD world-class (Hpakant type) and medium, on the ophiolites of the subduction belt"
+  },
+  {
+   "nation": "Esonice",
+   "place": "Esonice",
+   "request": "larger gold deposits",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "EPI world-class (Hishikari type), OGD medium; porphyry changed to Cu-Au-Mo"
+  },
+  {
+   "nation": "Esonice",
+   "place": "Chidama Sea",
+   "request": "offshore oil",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "three gas-prone fields on the western shelf (3-4.7 km of sediments); the eastern half is too thin"
+  },
+  {
+   "nation": "Orioni",
+   "place": "O'polis and Kojoyi Canyon",
+   "request": "world-class gold",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "OGD world-class in the Paleozoic orogenic belt by the Kojoyi Canyon, near O'polis; OGD medium in the Kojoyi massif"
+  },
+  {
+   "nation": "Ayubi",
+   "place": "Saeida Strait and Alhafa",
+   "request": "extend the oil basin a little into Ayubi",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "Rivdon basin extended through the Saeida Strait trough onto Ayubi's northern shelf and coast; one small mixed field (Alhafa North)"
+  },
+  {
+   "nation": "Poja, Baltica, Neusrya",
+   "place": "Kezanoi Sea",
+   "request": "oil and gas fields",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "new producing Kezanoi Basin (3-10 km of sediments, thickest on the western and northern margins); seven fields, ~8.3 Gboe 2P"
+  },
+  {
+   "nation": "Poja",
+   "place": "Prokupcevo coastal plain",
+   "request": "onshore oil near Prokupcevo and Rugi",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "Kezanoi Basin extended onto the coastal plain (2.5-8 km of sediments); one onshore oil field, Prokupcevo Plain. Rugi: < 2 km of sediments, no oil"
+  },
+  {
+   "nation": "Poja",
+   "place": "inland basins",
+   "request": "coal (Donbas / Ruhr type)",
+   "status": "done",
+   "sheet": "SIM 2026-14b",
+   "plan": "coal basins in Poja's Cenozoic and Mesozoic sedimentary cover (Ns, Mzs), foreland of its fold belt",
+   "result": "coal basins in the foreland of its fold belt: 12.5 Gt proved"
+  },
+  {
+   "nation": "Poja",
+   "place": "sedimentary cover",
+   "request": "uranium in sandstones (Kazakhstan type)",
+   "status": "done",
+   "sheet": "SIM 2026-14b",
+   "plan": "roll-front uranium in the Cenozoic sandstones (Ns) of the Kezanoi and Mediargic basin margins",
+   "result": "roll-front uranium on the Kezanoi and Mediargic basin margins: 25 kt U"
+  },
+  {
+   "nation": "Poja",
+   "place": "Kezanoi coast",
+   "request": "more salt and potash",
+   "status": "pending",
+   "sheet": "SIM 2026-14b",
+   "plan": "evaporites as seals of the Kezanoi Basin, shown with 14b; a larger potash deposit to be added to SIM 2026-13 at the same time (one small salt-potash-gypsum deposit today)"
+  },
+  {
+   "nation": "Kalei",
+   "place": "western and eastern shields",
+   "request": "iron in both shields",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "BIF world-class in each shield (Hamersley type) and a medium Fe-Mn one in the western shield"
+  },
+  {
+   "nation": "Kalei",
+   "place": "southeast (eastern shield)",
+   "request": "rare earths and/or lithium",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "PEG world-class Li-Ta-Sn (Greenbushes type); CRB medium REE-Nb-P (Mount Weld type)"
+  },
+  {
+   "nation": "Kalei",
+   "place": "largest river catchment",
+   "request": "more sedimentary resources in the manganese deposit",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "MNS raised to medium, Mn-Fe-P"
+  },
+  {
+   "nation": "Kalei",
+   "place": "Bahia del Trébol Basin",
+   "request": "less oil, more gas",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "four oil/mixed fields turned to gas (North West Shelf-like); oil 1P 8.3 -> 2.2 Gbbl, gas 2P 2.2 -> 4.4 Tcm"
+  },
+  {
+   "nation": "Sunseong",
+   "place": "Proterozoic basement",
+   "request": "volcanic-related minerals: sulphur, lithium, copper, gold, silver, zinc, nickel",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "VMS medium Cu-Zn-Ag-Au-S (Flin Flon type), NPG medium Ni-Cu-Co-S, PEG medium Li-Ta-Be; with the IOCG (Cu-Fe-Au-Ag) all seven are present"
+  },
+  {
+   "nation": "Tagmatium",
+   "place": "Kosscow Sea and Ranke Sea",
+   "request": "significant oil and gas, mostly offshore (North Sea-like)",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "new Ranke Basin (4-7 km of sediments) with three fields and a small Kosscow Basin (northern trough) with one; the centre of the Kosscow Sea (< 2 km) stays barren. Tagmatium keeps its reported 16.5 Gbbl 1P, now 9 of 14 fields offshore"
+  },
+  {
+   "nation": "Tagmatium",
+   "place": "Kosscow Sea area",
+   "request": "coal (Siberian conditions)",
+   "status": "done",
+   "sheet": "SIM 2026-14b",
+   "plan": "coal basins to be checked with 14b",
+   "result": "70.2 Gt proved coal in 6 basins"
+  },
+  {
+   "nation": "Marchyydion",
+   "place": "northern bay",
+   "request": "some oil but mainly natural gas",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "Marchyydion Bay Basin (5-10 km of sediments, Barents/Kara-like): three gas fields and one oil field; the shield inland has no sediments"
+  },
+  {
+   "nation": "Marchyydion",
+   "place": "Amber Lake (east end)",
+   "request": "some oil in the Amber Sea, not substantial",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "small lacustrine Amber Lake Basin with one small oil field (1-2 km of sediments)"
+  },
+  {
+   "nation": "Marchyydion",
+   "place": "Paleozoic orogenic belt",
+   "request": "copper, gold",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "copper already present (world-class Cu-Zn-Pb-Ag massive sulphide, two more VMS, Ni-Cu-PGE); added OGD world-class Au-Ag (Sukhoi Log type) and OGD medium Au-Sb"
+  },
+  {
+   "nation": "Sonnenland",
+   "place": "island of Sonnenburg",
+   "request": "world-class copper",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "BCU world-class Cu-Ag, native copper in the island's flood basalts (Keweenaw type); the island also has world-class nickel"
+  },
+  {
+   "nation": "Sonnenland",
+   "place": "west coast offshore",
+   "request": "moderate-light oil and natural gas",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "small Sonnenland Basin (4-7 km of sediments) with three fields, ~1.0 Gbbl oil 1P; Sonnenland is missing from nations.geojson, so the oil sheet adds its island by hand"
+  },
+  {
+   "nation": "Kíziáuke",
+   "place": "mainland",
+   "request": "porphyry Cu-Mo-Au, epithermal Au-Ag with sulphur, back-arc Sn-W-Ag-Pb-Zn",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "porphyry raised to medium Cu-Mo-Au; EPI medium Au-Ag-S near the volcanic islet; SNW medium Sn-W-Ag-Zn inland (lead-zinc already in three MVT deposits)"
+  },
+  {
+   "nation": "Kíziáuke",
+   "place": "two central islands (oceanic plateau)",
+   "request": "construction basalt, Co-rich Fe-Mn crusts, speculative Ni-Cu-PGE",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "construction basalt (new commodity Bs) medium and small; two crust sites on the flanks; the small Ni-Cu-PGE-Cr deposit already present"
+  },
+  {
+   "nation": "Kíziáuke",
+   "place": "northeastern islet (Bermuda type)",
+   "request": "limestone, guano phosphate, Co-Mn crusts",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "small guano phosphate with reef limestone; one crust site"
+  },
+  {
+   "nation": "Kíziáuke",
+   "place": "southern islets (transform)",
+   "request": "seafloor massive sulphides, polymetallic nodules",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "two SMS sites at the islets; a polymetallic-nodule field on the abyssal plain to the south"
+  },
+  {
+   "nation": "Kíziáuke",
+   "place": "volcanic islets",
+   "request": "geothermal energy",
+   "status": "done",
+   "sheet": "SIM 2026-15",
+   "result": "Pachetan Islet (high enthalpy, producing), Plateau Islands (medium, producing), Southern Islets (high, under exploration)"
+  },
+  {
+   "nation": "Aurora",
+   "place": "Tavares - Catalina - St. John's sea",
+   "request": "substantial offshore oil and gas (rift basin), offshore preferred to interior",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "new Tavares Basin (3-7 km of sediments) with three offshore fields; Aurora now has 5 of 6 fields offshore, oil 1P 2.7 -> 4.4 Gbbl. The onshore Sequoyah field stays: the Sequoyah basin holds 6-9 km of sediments"
+  },
+  {
+   "nation": "Aurora",
+   "place": "eastern coast, interior, Hei Sea",
+   "request": "evaporites, red-bed copper, SEDEX Pb-Zn-Ag, interior iron and gold, Hei Sea metal brines and sulphides",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "EVP, SCU, MVT (SEDEX), BIF and OGD, all medium; two seafloor sulphide sites in the Hei Sea (Atlantis II Deep type and rift axis)"
+  },
+  {
+   "nation": "Aurora",
+   "place": "interior and south",
+   "request": "coal; geothermal near Florentia",
+   "status": "done",
+   "sheet": "SIM 2026-14b / 15",
+   "result": "Northern Cashari Coalfield: the Sequoyah basin plus coal measures folded into the northern Cashari mountains (bituminous and anthracite), 9.3 Gt proved, 95% hard coal; geothermal waits for SIM 2026-15; Florentia Rift geothermal field (medium enthalpy, under exploration) on SIM 2026-15"
+  },
+  {
+   "nation": "Tazuaq (prospective NPC)",
+   "place": "unclaimed land south of Kalei, x 923-1059 / y 732-827 (screenshot of 18 Dec 2026)",
+   "request": "interior oil and gold, volcanic materials, silver, clays, salt",
+   "status": "partly done",
+   "sheet": "SIM 2026-13 / 14a",
+   "plan": "interior oil: the interior is Proterozoic shield with < 1 km of sediments, so no oil without a lore basin in the geologic model (as for the nine lore basins); oil sheet territory waits for the nation outline",
+   "result": "gold and silver were already there (world-class orogenic gold in the east, medium and small epithermal Au-Ag); volcanic materials already there in the Cenozoic volcanic belt of the southwest (world-class Spor Mountain beryllium, borates, diatomite, carbonatites); added SAL medium salt flats in the desert and KAO medium clays in the east; four offshore fields in the Bulan Bay and shelf off the western coast (5-9 km of sediments), given to Tazuaq by hand"
+  },
+  {
+   "nation": "Baltica",
+   "place": "Gulf of Kauni and Havenburg, Keelpijp side",
+   "request": "offshore oil and gas",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "new Kauni-Havenburg Basin on Baltica's shallow platforms (3-8 km of sediments along the transform) with four offshore fields; Baltica oil 1P 0.1 -> 2.6 Gbbl"
+  },
+  {
+   "nation": "Baltica",
+   "place": "Visagris peninsula, northern Baltica, Ferrefaalerhafen",
+   "request": "arc and back-arc minerals",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "Visagris: porphyry raised to medium Cu-Mo-Au, epithermal with sulphur, new PUM medium (pumice, perlite, tuff); north: SNW world-class now with silver, new SKN medium Fe-Cu (Pb-Zn already in five deposits); Ferrefaalerhafen: porphyry raised to world-class Cu-Au-Mo, epithermal to medium Au-Ag-S. Coal and geothermal wait for SIM 14b and 15"
+  },
+  {
+   "nation": "Ionio",
+   "place": "platform basin and Proterozoic basement",
+   "request": "uranium and thorium, at least one world-class",
+   "status": "done",
+   "sheet": "SIM 2026-14b",
+   "result": "UNC world-class (Athabasca type) at the basement edge of the platform basin, SST large roll-front (South Texas type); Th: the world-class carbonatite already there, plus coastal monazite sands and Paleozoic veins. Ionio: 706 kt U, 739 kt Th (2P)"
+  },
+  {
+   "nation": "Tazuaq (prospective NPC)",
+   "place": "desert and volcanic belt",
+   "request": "uranium",
+   "status": "done",
+   "sheet": "SIM 2026-14b",
+   "result": "CAL large (calcrete, desert), GRN large (granites by the volcanic belt), SST small (western sandstones): 62 kt U, given to Tazuaq by hand"
+  },
+  {
+   "nation": "Pentium",
+   "place": "basement north of the foreland basin",
+   "request": "uranium to sell to Poja",
+   "status": "done",
+   "sheet": "SIM 2026-14b",
+   "result": "UNC world-class and large (Athabasca type, beside its oil sands as in Saskatchewan), SST large in the foreland basin: 844 kt U"
+  },
+  {
+   "nation": "Baltica",
+   "place": "volcano 18 km from Visagris",
+   "request": "geothermal energy (Larderello type)",
+   "status": "done",
+   "sheet": "SIM 2026-15",
+   "result": "Visagris field, high enthalpy, producing: 885 MWe installed, 1560 MWe potential"
+  },
+  {
+   "nation": "Esonice",
+   "place": "Nanzan (southern Esonice) and the mountain belt",
+   "request": "hot springs, central to Esonian culture",
+   "status": "done",
+   "sheet": "SIM 2026-15 / 16",
+   "result": "8 hot springs (5 in Nanzan) and the Nanzan field (medium enthalpy, producing, 115 MWe): fault-controlled waters over the subduction zone, like Japan's non-volcanic onsen"
+  },
+  {
+   "nation": "Esonice",
+   "place": "limestone of the fold belt, north-west",
+   "request": "karst springs",
+   "status": "done",
+   "sheet": "SIM 2026-16",
+   "result": "a high-productivity karst aquifer (Akiyoshidai type) with three large karst springs at its margin; thermal springs already on the sheet"
+  },
+  {
+   "nation": "Tagmatium",
+   "place": "western mountains, northern basement, Mesozoic limestones",
+   "request": "copper, mercury, iron oxides, silver, pyrite; iron in the north; karst bauxite",
+   "status": "done",
+   "sheet": "SIM 2026-13",
+   "result": "HGE medium mercury (new commodity Hg), SKN medium magnetite-copper, epithermal raised to medium Ag-Au-Hg, VMS with pyrite (S); BIF medium in the north; BAK two medium and one small at Adramittion, Europatorion and Tagmatka; copper already in four porphyries"
+  },
+  {
+   "nation": "Tagmatium",
+   "place": "Ourano-distrision Mountains (Kalamanon - Myzithras)",
+   "request": "uranium, smaller deposits",
+   "status": "done",
+   "sheet": "SIM 2026-14b",
+   "result": "two small granite-related deposits"
+  },
+  {
+   "nation": "Garindina",
+   "place": "front of the Black Mountains (around 63°N 54°W)",
+   "request": "a good bit of natural gas",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "Black Mountains Foothills Basin, a gas-prone foothills basin (Alberta Foothills / Appalachian type) with four onshore fields: Black Mountains Front, Front East, Front West (dry gas) and Garindina Foreland (gas and condensate); about 1.5 trillion m3 of gas (2P)"
+  },
+  {
+   "nation": "Garindina",
+   "place": "front of the Black Mountains (around 63°N 54°W)",
+   "request": "a decent coal deposit (a mining region)",
+   "status": "done",
+   "sheet": "SIM 2026-14b",
+   "result": "Black Mountains Coalfield, bituminous coal measures folded into the Mesozoic belt and its foreland (Appalachian / Ruhr type), about 31,500 km2; 13.8 Gt proved, 23 Gt 2P"
+  }
+ ]
 }

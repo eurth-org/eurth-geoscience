@@ -272,7 +272,7 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   lowlands are shown but not counted.
 - Reserves in 1P / 2P / 3P, calibrated on the Earth: 1 074 Gt proved, 70% hard coal.
   Lore coal basins (`LORE_COAL`: Poja, Tagmatium, Aurora with its northern Cashari
-  mountains) are major producers.
+  mountains, Garindina with the Black Mountains Coalfield) are major producers.
 - Uranium deposits after the IAEA types (unconformity, sandstone roll-front,
   granite-related, calcrete, IOCG by-product from SIM 2026–13), 6.08 Mt U identified
   below 130 USD/kg; lore deposits in `LORE_U` (Sunseong, Poja, Ionio, Tazuaq, Pentium, Tagmatium).
@@ -348,6 +348,7 @@ after the model's own deposits and fields, so nothing else moves:
   Aurora: a new offshore Tavares rift basin (three fields).
   Baltica: a new offshore Kauni-Havenburg basin (four fields).
   Tazuaq (prospective NPC, no outline yet): four offshore fields off its western coast, by hand.
+  Garindina: a gas-prone Black Mountains Foothills Basin (four onshore fields, about 1.5 trillion m³ 2P).
 - `economic-geology/data/lore_requests.json` lists every request and its status
   (uranium is mapped on SIM 2026–14b).
 

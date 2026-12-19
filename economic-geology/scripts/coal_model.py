@@ -36,10 +36,13 @@ COAL|=g(LANDF&u('Pzs','Mzs')&near_orog&(sw>0.15),3)>0.5
 LORE_COAL=[('Poja',(1517,455),32,'foreland basin of its Cenozoic fold belt (Donbas / Ruhr type)'),
            ('Tagmatium',None,0,'Siberian-type basins (Kuznetsk type) on its sedimentary cover'),
            ('Aurora',(926,668),15,'Sequoyah basin, interior of the plate'),
-           ('Aurora',(913,684),14,'northern Cashari mountains: coal measures folded into the Mesozoic belt (Appalachian type)')]
+           ('Aurora',(913,684),14,'northern Cashari mountains: coal measures folded into the Mesozoic belt (Appalachian type)'),
+           ('Garindina',(1396,295),18,'front of the Black Mountains: coal measures folded into the Mesozoic belt of the mountains and in its foreland (Appalachian / Ruhr type)')]
 for nm,c,r,why in LORE_COAL:
     m=(NAT==NI(nm))&LANDF&(u('Pzs','Mzs','Ns','Qa')&(SED>0.4)|(u('Mzo','Czo')&('mountains' in why)))
-    if c is not None:
+    if c is not None and nm=='Garindina':                         # irregular outline (noise from geo_model)
+        _yy,_xx=np.mgrid[0:H,0:W]; m&=np.hypot(_xx-c[0],_yy-c[1])*(1+0.3*n2)<r
+    elif c is not None:
         d=np.zeros((H,W),bool); cv2.circle(d.view(np.uint8),c,r,1,-1); m&=d.view(bool)
     else:
         m&=(sw>-0.1)
@@ -49,6 +52,15 @@ lab,nb=ndi.label(COAL,structure=np.ones((3,3)))
 sz=ndi.sum(np.ones((H,W)),lab,range(1,nb+1))
 keep=np.where(sz>=60)[0]+1
 COAL=np.isin(lab,keep); lab=np.where(COAL,lab,0)
+# a lore coalfield that the mask joins to a larger basin of a neighbour is kept apart as the nation's own coalfield
+for nm,c,r,why in LORE_COAL:
+    if c is None or nm not in ('Garindina',): continue
+    d=np.zeros((H,W),np.uint8); cv2.circle(d,c,r,1,-1)
+    part=(lab>0)&(NAT==NI(nm))&(d>0)
+    if part.sum()<60: continue
+    k0=np.bincount(lab[part]).argmax()
+    if part.sum()<0.4*(lab==k0).sum():
+        nk=int(lab.max())+1; lab[part]=nk; keep=np.append(keep,nk)
 # rank: older and deeper is higher rank
 RANK=np.zeros((H,W),np.uint8)                      # 1 lignite, 2 sub-bituminous, 3 bituminous, 4 anthracite
 RANK[COAL&u('Ns','Qa')]=np.where(SED[COAL&u('Ns','Qa')]<2.5,1,2)
@@ -71,6 +83,7 @@ places=[(s['x'],s['y'],s['name'].replace('- ','-')) for s in LBL['places']]
 _known=list(LBL['places'])
 for _q in json.load(open('map_places_2026.json'))['places']:
     if any((_q['x']-k['x'])**2+(_q['y']-k['y'])**2<12**2 for k in _known): continue
+    if _q['name'] in ('Mountai','Mouniuins','Black'): continue          # pieces of the label "Black Mountains" (OCR), not towns
     places.append((_q['x'],_q['y'],_q['name']))
 def nearest(lst,x,y):
     d=[(((x-a+W/2)%W-W/2)**2+(y-b)**2,nm) for a,b,nm in lst]; return min(d)
@@ -86,6 +99,7 @@ for k in keep:
     d3,pn=nearest(places,cx,cy)
     nm=f"{pn} Coalfield" if area<40000 else f"{pn} Coal Basin"
     if m[684,913]: nm='Northern Cashari Coalfield'                 # Aurora's name for its mountain coalfield
+    if m[295,1396]: nm='Black Mountains Coalfield'                 # Garindina's coalfield at the front of the Black Mountains
     if nm in used: used[nm]+=1; nm=nm+' '+['','II','III','IV','V','VI','VII'][min(used[nm],6)]
     else: used[nm]=1
     q=float(np.exp(rng.normal(0,0.55)))*(0.6+0.4*np.clip(SED[m].mean()/4,0,1.5))

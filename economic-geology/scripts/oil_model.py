@@ -265,6 +265,19 @@ if _m.sum()>=10:
     _kid=int(lab.max())+1; lab[_m]=_kid; STAT[_m]=1; _ys,_xs=np.nonzero(_m)
     BASINS.append(dict(id=_kid,name='Kauni-Havenburg Basin',area=float((cosl[_m]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
     BI[_kid]=BASINS[-1]
+# Garindina (Dec 2026): the foreland of the Black Mountains (Mesozoic fold belt) holds 1.3-5 km of folded Paleozoic and
+# Mesozoic strata under the thrust front, a gas-prone foothills basin like the Alberta Foothills or the Appalachian
+# basin; mature, deeply buried source rocks give dry gas.
+_GA=NATN.index('Garindina')+1
+_yy,_xx=np.mgrid[0:H,0:W]
+_b=np.hypot((_xx-1398)/30.0,(_yy-300)/17.0)*(1+0.3*n2)<1                      # irregular outline (noise from geo_model)
+_m=LANDF&_b&(NAT==_GA)&(SED>1.2)&(STAT!=1)&u('Mzo','Mzs','Ns','Qg','Pzs','Qa')
+_m=ndi.binary_opening(_m,iterations=1)
+if _m.sum()>=10:
+    _kid=int(lab.max())+1; lab[_m]=_kid; STAT[_m]=1; _ys,_xs=np.nonzero(_m)
+    BASINS.append(dict(id=_kid,name='Black Mountains Foothills Basin',area=float((cosl[_m]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),
+                       onshore=1.0,score=0.5,status=1))
+    BI[_kid]=BASINS[-1]
 # ---------------------------------------------------------------- lore fields (requests of the community)
 _rl=np.random.default_rng(2612)   # own random stream: the lore fields do not shift the others
 # Chidama Sea (Esonice, Dec 2026): only its western half, the shelf off eastern Esonice, has 3-4.7 km of sediments
@@ -365,6 +378,17 @@ for (x,y,fl,p2,nm) in [(951,765,'oil',1500.0,'Bulan Bay'),(930,790,'gas',1100.0,
     FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.1,0.6)),basin=int(lab[y,x]),off=True,deep=False,
         oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Tazuaq',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
         grade=('Light sweet' if api>=31.1 else 'Medium sweet'),basin_name=BI[int(lab[y,x])]['name'] if int(lab[y,x]) in BI else 'Bulan Basin',lore='Tazuaq',lname=nm))
+# Garindina: four onshore gas fields along the front of the Black Mountains
+for (x,y,fl,p2,nm) in [(1396,297,'gas',1800.0,'Black Mountains Front'),(1410,291,'gas',1300.0,'Black Mountains Front East'),
+                       (1383,301,'gas',1000.0,'Black Mountains Front West'),(1401,309,'mixed',600.0,'Garindina Foreland')]:
+    _c=[(abs(xx-x)+abs(yy-y),xx,yy) for yy in range(y-10,y+11) for xx in range(x-10,x+11)
+        if LANDF[yy,xx] and lab[yy,xx] and NAT[yy,xx]==_GA and all((xx-f['x'])**2+(yy-f['y'])**2>=8**2 for f in FIELDS)]
+    if not _c: print('Garindina: no cell for',nm); continue
+    _,x,y=min(_c)
+    o,gs=split(dict(fluid=fl)); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45)); api=52.0 if fl=='gas' else float(_rl.normal(40,3))
+    FIELDS.append(dict(x=x,y=y,fluid=fl,api=api,s=float(_rl.uniform(0.05,0.3)),basin=int(lab[y,x]),off=False,deep=False,
+        oil2=p2*o,gas2=p2*gs,p2=p2,p1=p2/a,p3=p2*b,cls=1,nation='Garindina',lat=float(lat[y,x]),lon=float((x+0.5)/W*360-180),
+        grade='Light sweet',basin_name=BI[int(lab[y,x])]['name'],lore='Garindina',lname=nm))
 # Ayubi: one small field on the northern shelf of the island (the lore: not known for significant oil reserves)
 for (x,y) in [(3108,1062)]:
     p2=380.0; o,gs=split(dict(fluid='mixed')); a=float(_rl.uniform(1.35,1.6)); b=float(_rl.uniform(1.2,1.45))
@@ -456,7 +480,7 @@ for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lamb
     f['name']=_nm; f['hidden']=False                  # named north to south
 for f in FIELDS:
     if f.get('lore')=='Ayubi': f['name']='Alhafa North'; f['hidden']=False
-    if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland','Aurora','Baltica','Tazuaq'): f['name']=f['lname']; f['hidden']=False
+    if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland','Aurora','Baltica','Tazuaq','Garindina'): f['name']=f['lname']; f['hidden']=False
     if f.get('lore')=='Kezanoi' and not f['off']: f['name']='Prokupcevo Plain'; f['hidden']=False
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):
