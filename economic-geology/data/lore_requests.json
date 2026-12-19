@@ -373,6 +373,14 @@
    "status": "done",
    "sheet": "SIM 2026-14b",
    "result": "Black Mountains Coalfield, bituminous coal measures folded into the Mesozoic belt and its foreland (Appalachian / Ruhr type), about 31,500 km2; 13.8 Gt proved, 23 Gt 2P"
+  },
+  {
+   "nation": "Aurora",
+   "place": "Arcadian Keys (about 25°N 92.6°W)",
+   "request": "a geothermal field",
+   "status": "done",
+   "sheet": "SIM 2026-15",
+   "result": "Arcadian Keys, producing medium-enthalpy field on the hot shoulder of the Hei Sea rift (heat flow about 120 mW/m2, about 155 °C), fault-controlled like the rift-shoulder fields of the Gulf of Suez; about 145 MWe installed, 310 MWe potential"
   }
  ]
 }

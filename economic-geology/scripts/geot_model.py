@@ -95,7 +95,8 @@ LORE_GEO=[(1556,575,'VOL','H','producing','Visagris','Baltica: the volcano 18 km
           (1553,1488,'VOL','M','producing','Plateau Islands','Kíziáuke: modest late-stage volcanism of the plateau islands'),
           (1511,1621,'VOL','H','exploration','Southern Islets','Kíziáuke: volcanoes of the southern islets'),
           (946,716,'RFT','M','exploration','Florentia Rift','Aurora: the southern territory near Florentia, 30 km from the rift axis'),
-          (712,912,'FLT','M','producing','Nanzan','Esonice: Nanzan ("southern hot spring"), fault-controlled waters over a subduction zone, like the non-volcanic onsen of Japan')]
+          (712,912,'FLT','M','producing','Nanzan','Esonice: Nanzan ("southern hot spring"), fault-controlled waters over a subduction zone, like the non-volcanic onsen of Japan'),
+          (971,721,'RFT','M','producing','Arcadian Keys','Aurora: the Arcadian Keys, islets on the hot shoulder of the Hei Sea rift (heat flow about 120 mW/m2), fault-controlled hot water like the rift-shoulder fields of the Gulf of Suez')]
 for x,y,kind,cls,st,nm,why in LORE_GEO:
     for f in list(FIELDS):                                  # a lore field replaces a model field on the same spot
         if (f['x']-x)**2+(f['y']-y)**2<10**2: FIELDS.remove(f)
