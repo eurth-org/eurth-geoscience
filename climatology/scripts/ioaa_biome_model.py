@@ -28,6 +28,8 @@
    upwelling and away from large river mouths; kelp forests on cool shelves (warmest month 20 C or less, coldest 2 C or
    more) with upwelling or along cold currents; and the reefs named in the lore (Dobbarrier Reef).
 4. Protected areas: those of the lore (UBPSSIF Underwater Marine Sanctuary).
+5. Lore requests for the regional flora (biome_lore.json): in Tavok, Cfb is temperate conifer forest (fir and spruce, Pacific
+   Northwest type, as the Puget lowlands at 1,000-1,200 mm) and Csb is temperate broadleaf and mixed forest.
 """
 from ioaa_kmap import kmap
 import numpy as np, json, cv2
@@ -95,6 +97,13 @@ BIO[isin('EF')] = 15
 mont = (isin('ET') & (ELEV > 1200) & (AL < 60)) | (isin('BSk', 'BWk', 'BSh') & (ELEV > 3000) & ~(isin('BWk') & (ELEV < 3500))) \
        | (isin('Cwc', 'Csc', 'Cfc') & (ELEV > 2800) & (AL < 35))
 BIO[mont] = 10
+# lore requests (biome_lore.json): regional flora within a nation's outline; no change to climate or rainfall
+NATL = cv2.resize(np.load('../nations.npy').astype(np.int16), (W8, H8), interpolation=cv2.INTER_NEAREST)
+_names = json.load(open('../nations_oil.json'))['names']
+for rq in json.load(open('biome_lore.json'))['requests']:
+    inside = LAND & (NATL == _names.index(rq['nation']) + 1)
+    for kc, b in rq['classes'].items():
+        BIO[inside & isin(kc) & ~mont] = b
 # flooded grasslands
 seasonal = isin('Aw/As', 'Am', 'BSh', 'Cwa', 'Cwb')
 lowflat = ndi.gaussian_filter((lv == 1).astype(np.float32), 6) > 0.9

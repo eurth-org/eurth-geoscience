@@ -1,0 +1,6 @@
+{"note": "Lore requests for the biomes of Plate 6. They change no climate or rainfall: within the outline of the nation (nations.npy, from eurth-map nations.geojson), the cells of the Koppen classes listed take the biome given, for the regional flora of the lore.",
+ "requests": [
+  {"nation": "Tavok", "classes": {"Cfb": 5, "Csb": 4},
+   "lore": "The islands (Vymla, Imlis, Arvyk) and coastal Altaia are conifer forest of fir and spruce (Pacific Northwest type); north-east Taelys and the north coast of the mainland (Rostala to Valenne) are mixed conifer-broadleaf forest.",
+   "earth": "Puget lowland forests (WWF temperate coniferous forest) at about 1,000-1,200 mm: Seattle Csb 999 mm, Vancouver Cfb about 1,190 mm; Cfb in Europe and New Zealand carries broadleaf forest at similar rainfall, so the difference is the regional flora.",
+   "status": "done"}]}

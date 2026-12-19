@@ -597,7 +597,9 @@ with a sea of 20 °C or more). Largest: temperate broadleaf and mixed forests 15
 the political map, `data/map_features_2026.json`); the 40 largest are listed. Marine biomes from Plate 4: coral reef
 zones (shelves with a coldest month of 20 °C or more, away from upwelling and large rivers, `data/shelf.npy.gz` from the
 political map) and kelp zones on cool shelves. Lore: the UBPSSIF Underwater Marine Sanctuary and Dobbarrier Reef
-(`data/protected_lore.json`). Outputs `ioaa_biome.npz`, `ioaa_biome.json`.
+(`data/protected_lore.json`). Outputs `ioaa_biome.npz`, `ioaa_biome.json`. Lore requests for the regional flora are in `climatology/data/biome_lore.json`: in Tavok the Cfb cells are temperate
+conifer forest (fir and spruce, Pacific Northwest type) and the Csb cells temperate broadleaf and mixed forest; climate and
+rainfall are unchanged.
 
 **Plate 7a, UNEP aridity index** (`ioaa_arid_model.py`, `ioaa_p7a_map.py`): AI = P / PET with PET by Thornthwaite (1948),
 the method of the UNEP World Atlas of Desertification (1992), from Plates 1 and 2a. Hyper-arid 5.4 %, arid 6.8 %,
