@@ -23,6 +23,8 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '10a_genesis': [('Basin names', 'labels'), ('Basins', 'basins'), ('Genesis density (70%)', 'fill')],
+       '10a_tracks': [('Tracks (10 years)', 'tracks'), ('Track density (70%)', 'fill')],
        '9b_lightning': [('Lightning (70%)', 'fill')],
        '9b_hail': [('Large hail days (70%)', 'fill')],
        '9b_wind': [('Derecho corridor names', 'labels'), ('Derecho corridors and tracks', 'corr'), ('Damaging wind days (70%)', 'fill')],
@@ -197,6 +199,14 @@ def panels9b():
             mp('C', 'DAMAGING WINDS AND DERECHOS', 'Damaging wind days', [('Derecho tracks', 'C_arrows'), ('Derecho corridors', 'C_corr')]),
             mp('D', 'SEVERE STORM ENVIRONMENT JANUARY', 'CAPE x shear', [('20,000 line', 'D_iso')]),
             mp('E', 'SEVERE STORM ENVIRONMENT JULY', 'CAPE x shear', [('20,000 line', 'E_iso')])]
+PLATES['10a'] = ('Plate_10a_Cyclone_Basins_Tracks', ('BASINS AND GENESIS', 'TRACKS'), (('genesis', 'Genesis and basins'), ('tracks', 'Tracks')))
+def panels10a():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'BASINS AND GENESIS', 'Genesis density', [('Basin names', 'A_labels'), ('Basins', 'A_basins'), ('26.5 C isotherm', 'A_iso')], True),
+            mp('B', 'TRACKS AND TRACK DENSITY', 'Track density', [('Tracks (10 years)', 'B_tracks')]),
+            mp('C', 'POTENTIAL INTENSITY', 'Potential intensity'), mp('D', 'VERTICAL WIND SHEAR', 'Shear'), mp('E', 'STRONGEST STORM IN A CENTURY', 'Category')]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -207,7 +217,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels9b() if k == '9b' else
+        *(panels10a() if k == '10a' else
+          panels9b() if k == '9b' else
           panels9a() if k == '9a' else
           panels8b() if k == '8b' else
           panels8a() if k == '8a' else

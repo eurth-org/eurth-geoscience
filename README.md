@@ -71,6 +71,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 8b | Climate Atlas of Eurth: ice | `climatology/` | `ioaa-plate8b` |
 | IOAA Plate 9a | Climate Atlas of Eurth: tornadoes | `climatology/` | `ioaa-plate9a` |
 | IOAA Plate 9b | Climate Atlas of Eurth: hail, wind and lightning | `climatology/` | `ioaa-plate9b` |
+| IOAA Plate 10a | Climate Atlas of Eurth: tropical cyclone basins and tracks | `climatology/` | `ioaa-plate10a` |
 
 ---
 
@@ -650,6 +651,14 @@ over the sea, scaled to the Earth's 2.8 flashes per km2 a year (45 flashes a sec
 hotspot 214); large hail of 5 cm or more (CAPE, shear, freezing level); damaging gusts of 93 km/h or more; derecho
 corridors (Johns and Hirt, 1987) with their tracks; CAPE x shear in January and July (Craven and Brooks, 2004); tables
 of nations, derecho corridors and lightning hotspots. Outputs `ioaa_severe.npz`, `ioaa_severe.json`.
+
+**Plate 10a, tropical cyclone basins and tracks** (`ioaa_cyclone_model.py`, `ioaa_p10a_map.py`): genesis potential index
+of Emanuel and Nolan (2004) month by month (vorticity, humidity, potential intensity after DeMaria and Kaplan 1994, shear;
+seas of 26.5 C), calibrated to 85 storms a year, and a 100-year synthetic record of tracks (deep-layer steering and beta
+drift, growth toward a share of the potential intensity, decay with shear, over land and over cool water):
+87 storms, 48 hurricanes and 13 major hurricanes a year. Basins: North Oriental Ocean basin (typhoons, 34 a year, peak September); Adlantic Ocean basin (hurricanes, 23 a year, peak September); South Oriental Ocean basin (cyclones, 15 a year, peak February); Adisi Ocean basin (cyclones, 11 a year, peak February). Maps of genesis, track
+density with 10 years of tracks, potential intensity, shear in the season and the strongest storm in a century; season
+bars by basin and the Saffir-Simpson scale. Outputs `ioaa_cyclone.npz`, `ioaa_cyclone.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
