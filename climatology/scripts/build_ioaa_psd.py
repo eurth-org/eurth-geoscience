@@ -12,17 +12,28 @@ PLATES = {'1a': ('Plate_1a_Temperature_Annual', ('ANNUAL MEAN TEMPERATURE', 'ANN
 def panel(P, title, vis_open, line='Isotherms'):
     return (title, [('Isotherm labels' if line == 'Isotherms' else 'Range labels', P+'labels'), (line, P+'iso'), ('Coastlines', P+'coast'),
                     ('Graticule', P+'grid'), ('Map frame and coordinates', P+'frame'), ('Colour fill', P+'fill')], True, vis_open)
+PLATES['3a'] = ('Plate_3a_Pressure_ITCZ', ('MEAN SEA-LEVEL PRESSURE, JANUARY', 'MEAN SEA-LEVEL PRESSURE, JULY'),
+                 (('jan', 'January'), ('jul', 'July')))
+def panel3(P, title, vis_open):
+    return (title, [('Centres of action (H, L)', P+'centres'), ('ITCZ', P+'itcz'), ('Isobar labels', P+'labels'), ('Isobars', P+'iso'),
+                    ('Coastlines', P+'coast'), ('Graticule', P+'grid'), ('Map frame and coordinates', P+'frame'),
+                    ('Ground above 1500 m', P+'mask'), ('Colour fill', P+'fill')], True, vis_open)
+import sys
+ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
     d = f'layers_ioaa{k}_sheet'
-    if not os.path.isdir(d): continue
+    if not os.path.isdir(d) or (ONLY and k not in ONLY): continue
     Image.new('RGBA', (4800, 3400), (255, 255, 255, 255)).save(f'{d}/bg.png')
     build(f'IOAA_{name}_Map.psd', (4800, 3400), d, [
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('D. Planetary values', 'table'), ('C. Temperature by latitude', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        panel('A_', 'MAP A - ' + ta, True), panel('B_', 'MAP B - ' + tb, False, 'Lines of equal range' if k == '1a' else 'Isotherms'),
+        *((panel3('A_', 'MAP A - ' + ta, True), panel3('B_', 'MAP B - ' + tb, False)) if k == '3a' else
+          (panel('A_', 'MAP A - ' + ta, True), panel('B_', 'MAP B - ' + tb, False, 'Lines of equal range' if k == '1a' else 'Isotherms'))),
         ('Background', 'bg')])
     for key, lab in ovs:
         build(f'IOAA_{name}_{key.capitalize()}_Overlay.psd', (8000, 4000), f'layers_ioaa{k}_{key}_overlay', [
-            (f'{lab.upper()} OVERLAY', [('Isotherm labels', 'labels'), ('Bold isotherm', 'bold'), ('Isotherms', 'iso'),
-                                         ('Colour fill (70%)', 'fill')], True, True)])
+            (f'{lab.upper()} OVERLAY', ([('Centres of action (H, L)', 'centres'), ('ITCZ', 'itcz'), ('Isobar labels', 'labels'), ('1012 hPa isobar', 'bold'),
+                                         ('Isobars', 'iso'), ('Colour fill (70%)', 'fill')] if k == '3a' else
+                                        [('Isotherm labels', 'labels'), ('Bold isotherm', 'bold'), ('Isotherms', 'iso'),
+                                         ('Colour fill (70%)', 'fill')]), True, True)])
