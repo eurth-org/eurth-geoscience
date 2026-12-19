@@ -22,7 +22,9 @@ PLATES['3b'] = ('Plate_3b_Surface_Winds', ('SURFACE WINDS, JANUARY', 'SURFACE WI
 def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
-OVL = {'4a': [('Isotherm labels', 'labels'), ('26.5 °C isotherm', 'bold'), ('Isotherms', 'iso'), ('SST (70%)', 'fill')],
+OVL = {'4b_currents': [('Gyre centres', 'gyres'), ('Current chart', 'chart'), ('Sverdrup transport (55%)', 'fill')],
+       '4b_upwelling': [('Upwelling numbers', 'upwn'), ('Ocean fronts', 'fronts'), ('Equatorial upwelling', 'equ'), ('Coastal upwelling', 'upw')],
+       '4a': [('Isotherm labels', 'labels'), ('26.5 °C isotherm', 'bold'), ('Isotherms', 'iso'), ('SST (70%)', 'fill')],
        '4a_anom': [('Current chart', 'chart'), ('SST anomaly (70%)', 'fill')],
        '3c': [('Jet stream axes', 'jets'), ('Streamlines', 'stream'), ('Storm tracks', 'tracks'), ('Wind speed at 250 hPa (60%)', 'fill')],
        '3c_wind100': [('Technical potential areas', 'potential'), ('Wind speed at 100 m (70%)', 'fill')],
@@ -47,6 +49,16 @@ def panels4a():
     C = [(f'MAP {p} - ' + t, [('Coastlines', f'{p}_coast'), ('Land', f'{p}_land'), ('Sea at the freezing point', f'{p}_ice'),
          ('26.5 °C isotherm', f'{p}_iso265'), ('Isotherms', f'{p}_iso'), ('SST', f'{p}_fill')], True, False) for p, t in (('C', 'FEBRUARY'), ('D', 'AUGUST'))]
     return [A, B] + C
+PLATES['4b'] = ('Plate_4b_Currents', ('SURFACE CURRENTS AND GYRES', 'UPWELLING AND OCEAN FRONTS'),
+                 (('currents', 'Currents and gyres'), ('upwelling', 'Upwelling and fronts')))
+def panels4b():
+    A = ('MAP A - SURFACE CURRENTS AND GYRES', [('Gyre centres', 'A_gyres'), ('Current chart', 'A_chart'), ('Coastlines', 'A_coast'),
+         ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'), ('Land', 'A_land'), ('Sverdrup transport lines', 'A_iso'),
+         ('Sverdrup transport', 'A_fill')], True, True)
+    B = ('MAP B - UPWELLING AND OCEAN FRONTS', [('Upwelling numbers', 'B_upwn'), ('Ocean fronts', 'B_fronts'), ('Equatorial upwelling', 'B_equ'),
+         ('Coastal upwelling', 'B_upw'), ('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'),
+         ('Land', 'B_land'), ('Annual SST (background)', 'B_fill')], True, False)
+    return [A, B]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -57,7 +69,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels4a() if k == '4a' else
+        *(panels4b() if k == '4b' else
+          panels4a() if k == '4a' else
           (panel3c('A_', 'MAP A - ' + ta, True), panel3c('B_', 'MAP B - ' + tb, False)) if k == '3c' else
           (panel3b('A_', 'MAP A - ' + ta, True), panel3b('B_', 'MAP B - ' + tb, False)) if k == '3b' else
           (panel3('A_', 'MAP A - ' + ta, True), panel3('B_', 'MAP B - ' + tb, False)) if k == '3a' else

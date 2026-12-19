@@ -70,10 +70,11 @@ PIPELINES = {
     'ioaa-plate3b': ([('clim', 'ioaa_wind_model.py'), ('clim', 'ioaa_p3b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate3c': ([('clim', 'ioaa_upper_model.py'), ('clim', 'ioaa_p3c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate4a': ([('clim', 'ioaa_sst_model.py'), ('clim', 'ioaa_p4a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
+    'ioaa-plate4b': ([('clim', 'ioaa_curr_model.py'), ('clim', 'ioaa_p4b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-temperature': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1a_map.py'), ('clim', 'ioaa_p1b_map.py'), ('clim', 'ioaa_p1c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
 }
 ORDER = ['tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage',
-         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'oilgas', 'coal', 'geothermal', 'hydrogeology', 'climate', 'ioaa-plate1a', 'ioaa-plate1b', 'ioaa-plate1c', 'ioaa-plate3a', 'ioaa-plate3b', 'ioaa-plate3c', 'ioaa-plate4a']
+         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'oilgas', 'coal', 'geothermal', 'hydrogeology', 'climate', 'ioaa-plate1a', 'ioaa-plate1b', 'ioaa-plate1c', 'ioaa-plate3a', 'ioaa-plate3b', 'ioaa-plate3c', 'ioaa-plate4a', 'ioaa-plate4b']
 
 
 def place(src, dst):
