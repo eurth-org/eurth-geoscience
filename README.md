@@ -58,6 +58,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 3c | Climate Atlas of Eurth: upper atmosphere (jets, storm tracks, general circulation) and wind energy | `climatology/` | `ioaa-plate3c` |
 | IOAA Plate 4a | Climate Atlas of Eurth: sea surface temperature (annual, February, August, anomaly and currents) | `climatology/` | `ioaa-plate4a` |
 | IOAA Plate 4b | Climate Atlas of Eurth: currents, gyres and upwelling | `climatology/` | `ioaa-plate4b` |
+| IOAA Plate 4c | Climate Atlas of Eurth: deep circulation, salinity and fisheries | `climatology/` | `ioaa-plate4c` |
 
 ---
 
@@ -523,3 +524,13 @@ planet exists at 50–65° S). Coastal upwelling: offshore Ekman transport withi
 above 0.5 m²/s in January or July, systems of at least 300 km. Fronts: annual SST gradient above 1.3 °C per 100 km,
 at least about 400 km long. Equatorial upwelling is not drawn: the mean winds of Plate 3b are weak at the equator.
 Outputs `ioaa_curr.npz`, `ioaa_curr.json`.
+
+**Plate 4c, deep circulation, salinity and fisheries** (`ioaa_deep_model.py`, `ioaa_p4c_map.py`): ocean depth from
+the age of the ocean floor (IGS SIM 2026–5, `oceanage.npy`; Stein and Stein 1992) with shelves (130 m) and marginal
+basins (450 m) on continental crust. Sea surface salinity: 34.7 + evaporation under the subtropical highs and over
+warm seas − rain of the ITCZ and the storm tracks − river water off humid coasts − ice melt + salty warm currents
+(red arrows of the current chart) + concentration in enclosed seas among dry lands; mean 34.7 (to be revised with
+the precipitation plate). Deep water: winter surface density (Gill polynomial) ≥ 1027.75 kg/m³ over deep water,
+bottom water on freezing shelves; schematic deep western boundary currents by least-cost routes below 3000 m.
+Fisheries: production index scaled to 140 g C/m²/yr; marine catch 79.7 Mt/yr (FAO 2024, year 2022) shared by
+production and shelf weight, by national zone. Outputs `ioaa_deep.npz`, `ioaa_deep.json`.
