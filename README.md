@@ -52,6 +52,7 @@ map) and a **layered PSD** for each of the two.
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
+| IOAA Plate 1c | Climate Atlas of Eurth: temperature extremes (1991–2020) | `climatology/` | `ioaa-plate1c` |
 
 ---
 
@@ -446,3 +447,15 @@ tag each group of artists (colour fill, isotherms, labels, coastlines, graticule
 colour bars, profile, table, title block) and render them one at a time on a transparent
 background; `build_ioaa_psd.py` stacks them into `IOAA_Plate_*_Map.psd` (sheet) and
 `IOAA_Plate_*_*_Overlay.psd` (one per overlay). The composite of each PSD matches the flat sheet.
+
+**Plate 1c, temperature: extremes** (`ioaa_p1c_map.py`): mean daily maximum of the warmest month and
+mean daily minimum of the coldest month = monthly mean ± half the mean diurnal range. The diurnal
+range comes from the Köppen class (`cls2.npy`; dry climates 13–16 °C, humid tropics 8 °C, oceans
+1.5 °C), falls near the sea, grows with altitude and shrinks in the polar night. Absolute extremes add
+the day-to-day variability seen on the Earth in each climate. Outputs `ioaa_t_ext.npz` and
+`ioaa_p1c_stats.json`. `python3 tools/run.py ioaa-temperature` rebuilds Plates 1a–1c and their PSDs.
+
+The temperature model limits monthly means to physical bounds that the linear continentality
+amplification overshoots (soft limits: hottest monthly mean about 41 °C, as in the Earth's hottest
+deserts; coldest about −70 °C, as on the Antarctic plateau). The limits are applied inside the
+calibration, so the global mean and the land–ocean difference are unchanged.
