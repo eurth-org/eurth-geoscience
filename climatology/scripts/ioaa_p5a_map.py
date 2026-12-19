@@ -100,7 +100,7 @@ fig.text(0.515, 0.575+MH+0.012, "B. CHECK AGAINST THE IOAA NORMALS", fontsize=11
 fig.text(0.515+MW, 0.575+MH+0.012, "class computed from Plates 1 and 2 compared with Map A", fontsize=8, color='#555', va='bottom', ha='right')
 lx, ly = 0.515, 0.548
 for k, (t, c) in enumerate(((f"Same class ({KST['same']:.0f} % of land)", AGC[1]), (f"Same main climate, other subtype ({KST['same_main']:.0f} %)", AGC[2]),
-                            (f"Other main climate ({KST['diff']:.0f} %)", AGC[3]), ("Not compared (legend box of the source map)", (0.80, 0.80, 0.80, 1)))):
+                            (f"Other main climate ({KST['diff']:.0f} %)", AGC[3]))):
     xx_ = lx + (k % 2)*0.20; yy_ = ly - (k // 2)*0.014
     fig.add_artist(Rectangle((xx_, yy_-0.004), 0.016, 0.009, transform=fig.transFigure, facecolor=c, edgecolor='#555', lw=0.4))
     fig.text(xx_+0.02, yy_, t, fontsize=8, color='#333', va='center')
@@ -138,7 +138,7 @@ fig.text(X1, y, f"Main climate agrees on {KST['same'] + KST['same_main']:.0f} % 
          "Most differences lie in the continental (D) climates of the north: the map has colder winters (D, not C) and warmer summers\n"
          "(D, not E) than the temperatures of Plate 1, that is, a more continental climate than the energy-balance model gives.\n"
          "The map remains the classification of record; the precipitation plates follow it exactly. Map A fills the legend box\n"
-         "of the source map with the surrounding ice cap.", fontsize=7.2, color='#444', va='top', linespacing=1.35)
+         "of the source map with the surrounding ice cap; the check covers it too.", fontsize=7.2, color='#444', va='top', linespacing=1.35)
 # ---------- title block ----------
 mark('table', fig)
 X0 = 0.77; y = 0.455
@@ -153,7 +153,7 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Map A is the KÃ
          "the classification of record. Map B checks it against the IOAA normals: the classes computed again from\n"
          "the monthly temperature of Plate 1 and precipitation of Plate 2b with the rules of Beck et al. (2018,\n"
          "2023; C/D boundary at 0 Â°C). Precipitation was made consistent with the map, so the check tests the\n"
-         "temperatures. Areas are shares of the land outside the legend box of the source map.\n"
+         "temperatures. Land without a class in the source map (its legend box) takes the nearest class.\n"
          "Plate 5b (classification and vegetation) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085

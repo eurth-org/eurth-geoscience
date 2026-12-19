@@ -18,6 +18,10 @@ PM = np.load('ioaa_prec_mon.npz')['mon'].astype(np.float64)
 lat = 90 - (np.arange(H) + 0.5)*180/H; LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+# land cells without a class (the legend box and small lakes of the source map) take the nearest class
+from scipy import ndimage as ndi
+_, (_iy, _ix) = ndi.distance_transform_edt(~(K >= 0), return_indices=True)
+K = np.where(LAND & (K < 0), K[_iy, _ix], K)
 area = (np.pi*6371/H)*(2*np.pi*6371/W)*cw
 MAT = MON.mean(0); MAP = PM.sum(0); Tc = MON.min(0); Th = MON.max(0); N10 = (MON >= 10).sum(0)
 summer = np.zeros((12, H, W), bool)
