@@ -74,6 +74,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 10a | Climate Atlas of Eurth: tropical cyclone basins and tracks | `climatology/` | `ioaa-plate10a` |
 | IOAA Plate 10b | Climate Atlas of Eurth: tropical cyclone impacts and risk | `climatology/` | `ioaa-plate10b` |
 | IOAA Plate 13 | Climate Atlas of Eurth: solar radiation and sunshine hours | `climatology/` | `ioaa-plate13` |
+| IOAA Plate 17 | Climate Atlas of Eurth: space weather and aurorae | `climatology/` | `ioaa-plate17` |
 
 ---
 
@@ -678,6 +679,15 @@ Prescott (land mean 1,656 kWh/m2 a year, 495-2,932); sunshine hours (land mean 2
 tilt with the heat loss of the cells (PVOUT, as the Global Solar Atlas); June and December daily irradiation; solar
 potential by nation (1 % of open land at 50 MWp/km2, 15,382 TWh a year) beside the wind of Plate 3c; the sunniest and
 dullest places. Outputs `ioaa_solar.npz`, `ioaa_solar.json`.
+
+**Plate 17, space weather and aurorae** (`ioaa_space_model.py`, `ioaa_p17_map.py`): the San is the Sun, so the NOAA
+space-weather scales and storm statistics apply; main field a centred dipole tilted like the Earth's (geomagnetic north
+pole 80.65 N 72.68 W in `climatology/data/geomag_pole.json`, to be moved there for the lore). Auroral oval after Starkov
+(1994), night-side edge at 66.5 - 2 Kp degrees of magnetic latitude; maps of the Kp that brings the aurora overhead, of
+aurora nights (darkness, clear sky of Plate 13, storm days of the G scale), of power-grid risk (electrojet in great
+storms x ground resistivity from the geologic map x coast effect) and of GPS scintillation, and a polar view of the
+northern oval in quiet and storm conditions; G-scale table, nations and aurora towns. Outputs `ioaa_space.npz`,
+`ioaa_space.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month

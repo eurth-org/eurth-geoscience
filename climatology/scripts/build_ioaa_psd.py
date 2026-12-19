@@ -23,6 +23,9 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '17_kp': [('Auroral oval edges (Kp 2, 5, 7, 9)', 'ovals'), ('Kp for aurora overhead', 'fill')],
+       '17_nights': [('Aurora nights', 'fill')],
+       '17_grid': [('Power grid risk (70%)', 'fill')],
        '13_irradiation': [('Irradiation (70%)', 'fill')],
        '13_sunshine': [('Sunshine hours (70%)', 'fill')],
        '13_pvout': [('Photovoltaic output (70%)', 'fill')],
@@ -230,6 +233,14 @@ def panels13():
     return [mp('A', 'GLOBAL HORIZONTAL IRRADIATION', 'Irradiation', (), True), mp('B', 'SUNSHINE HOURS', 'Sunshine hours'),
             mp('C', 'PHOTOVOLTAIC OUTPUT', 'PVOUT', [('Land suited to solar farms', 'C_suit')]),
             mp('D', 'DAILY IRRADIATION JUNE', 'Irradiation'), mp('E', 'DAILY IRRADIATION DECEMBER', 'Irradiation')]
+PLATES['17'] = ('Plate_17_Space_Weather', ('AURORA KP', 'AURORA NIGHTS'), (('kp', 'Kp for aurora overhead'), ('nights', 'Aurora nights'), ('grid', 'Power grid risk')))
+def panels17():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Magnetic coordinates and poles', f'{p}_mag'), ('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    E = ('MAP E - NORTHERN AURORAL OVAL', [('Coastlines', 'E_coast'), ('Graticule', 'E_grid'), ('Map frame and coordinates', 'E_frame'), ('Oval', 'E_fill')], True, False)
+    return [mp('A', 'KP FOR AURORA OVERHEAD', 'Kp', [('Oval edges', 'A_ovals')], True), mp('B', 'AURORA NIGHTS', 'Nights'),
+            mp('C', 'POWER GRIDS', 'Risk'), mp('D', 'GPS AND RADIO', 'Scintillation'), E]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -240,7 +251,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels13() if k == '13' else
+        *(panels17() if k == '17' else
+          panels13() if k == '13' else
           panels10b() if k == '10b' else
           panels10a() if k == '10a' else
           panels9b() if k == '9b' else
