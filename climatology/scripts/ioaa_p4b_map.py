@@ -78,7 +78,7 @@ COMP = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW
 def compass(d): return COMP[int((d + 11.25) % 360 // 22.5)]
 landimg = np.zeros((H, W, 4), np.float32); landimg[LAND] = (0.85, 0.83, 0.78, 1.0)
 from PIL import Image as _I
-_c = np.asarray(_I.open('ocean_currents.png').convert('RGB')).astype(int)
+_c = np.asarray(_I.open('ioaa_current_chart.png').convert('RGB')).astype(int)
 _c = cv2.resize(_c.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST).astype(int)
 _r, _g, _b = _c[..., 0], _c[..., 1], _c[..., 2]
 _bg = (np.abs(_c - [219, 227, 236]).sum(2) < 14); _landc = (_r > 200) & (_g > 120) & (_r - _b > 40); _white = (_r > 240) & (_g > 240) & (_b > 240)
@@ -149,7 +149,7 @@ mark('legend', fig)
 # ---------- C. Named currents ----------
 X1 = 0.045; y = 0.455
 fig.text(X1, y, "C. NAMED CURRENTS", fontsize=11, fontweight='bold', color=INK); y -= 0.013
-fig.text(X1, y, "From the IOAA current chart; mean speeds by type of current", fontsize=8, color='#555'); y -= 0.018
+fig.text(X1, y, "From the IOAA current chart, checked against the gyres; mean speeds by type of current", fontsize=8, color='#555'); y -= 0.018
 cols = (X1, X1+0.105, X1+0.135, X1+0.255, X1+0.285)
 def rule(x0, x1, w=0.9): fig.add_artist(plt.Line2D([x0, x1], [y+0.007, y+0.007], transform=fig.transFigure, color=INK, lw=w))
 rule(X1, X1+0.285); y -= 0.006
@@ -196,13 +196,12 @@ fig.text(X0+0.011, y, "Anna Kurosawa-Ferrante, Davide Ono Lindqvist,\nand Sofia 
 fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fontsize=7.6, fontstyle='italic', color='#333', va='top'); y -= 0.011
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
-NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Currents and names: IOAA current chart;\n"
-         "speeds by type, as for the Earth's currents. Gyres: Sverdrup transport of the annual wind stress of\n"
-         "Plate 3b, integrated westward from the eastern shores (Sv = 10⁶ m³/s), 5–66° N and 5–52° S. Coastal\n"
-         "upwelling: offshore Ekman transport within 40 km of the coast, 10–45° (index in m² per second,\n"
-         "January or July); equatorial upwelling is not shown, the mean winds of Plate 3b being weak at the\n"
-         "equator. Fronts: SST gradient of Plate 4a above 1.3 °C per 100 km. Plates 4a (sea surface\n"
-         "temperature) and 4c (deep circulation) complete the set.")
+NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Currents and names: IOAA current chart, checked\n"
+         "against the gyres (an arrow running against its gyre is reversed: cold toward the equator, warm toward\n"
+         "the pole; Várcheia from the lore); speeds by type. Gyres: Sverdrup transport of the annual wind stress of\n"
+         "Plate 3b, from the eastern shores (Sv = 10⁶ m³/s), 5–66° N, 5–52° S. Upwelling: offshore Ekman transport\n"
+         "within 40 km of the coast, 10–45° (m²/s, January or July); equatorial upwelling not shown (weak mean winds).\n"
+         "Fronts: SST gradient of Plate 4a above 1.3 °C per 100 km. Plates 4a and 4c complete the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
 for r_ in ["Sverdrup, H.U., 1947, Wind-driven currents in a baroclinic ocean: Proceedings of the National\n   Academy of Sciences, v. 33, p. 318–326.",

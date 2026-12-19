@@ -156,12 +156,12 @@ fig.text(X0+0.011, y, "Anna Kurosawa-Ferrante, Davide Ono Lindqvist,\nand Sofia 
 fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fontsize=7.6, fontstyle='italic', color='#333', va='top'); y -= 0.011
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
-NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Monthly physical guess as for Plate 2a\n"
-         "(ITCZ, pressure, storm tracks, moisture transport and winds interpolated between January and July,\n"
-         "monsoon rain in summer); its first harmonic gives the month and strength of the rainy season, scaled\n"
-         "to the annual totals of Plate 2a and made consistent with the Köppen map of Eurth (Af, Am, Aw, Cs/Ds\n"
-         "dry summers, Cw/Dw dry winters, Cf/Df neither). Seasonality index of Walsh and Lawler (1981); dry\n"
-         "months after Gaussen (P < 2 T). Plates 2a (annual total) and 2c (groundwater recharge) complete the set.")
+NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Monthly physical guess as for Plate 2a (ITCZ,\n"
+         "pressure, storm tracks stronger and nearer the equator in winter, moisture and winds between January\n"
+         "and July, monsoon rain in summer); its first harmonic gives the month and strength of the rainy season,\n"
+         "scaled to Plate 2a and made consistent with the Köppen map of Eurth (Af, Am, Aw; Cs/Ds dry summers, Cw/Dw\n"
+         "dry winters, Cf/Df neither, wettest in winter on coasts facing the westerlies, 35–65°). Seasonality index\n"
+         "of Walsh and Lawler (1981); dry months after Gaussen (P < 2 T). Plates 2a and 2c complete the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
 for r_ in ["Walsh, R.P.D., and Lawler, D.M., 1981, Rainfall seasonality: description, spatial patterns and\n   change through time: Weather, v. 36, p. 201–208.",

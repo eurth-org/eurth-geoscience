@@ -5,10 +5,13 @@
 3. Downscaling to 2000 x 4000: bicubic interpolation plus a land-sea term (the model's own contrast between land and
    sea at each latitude and month, applied to the full-resolution coastline), then the lapse rate (6.5 K/km) on the
    full-resolution relief. On the southern ice sheet the relief grid is replaced by the map's elevation bands (the grid
-   held it at a flat 6.1-6.6 km, which made the ice 20-40 C too cold and, through step 4, lifted all other land by +6 C).
-4. Land and ocean means are matched to Eurth's 1991-2020 values (ebm_results.json: land 10.8, ocean 16.3 C), which
+   held it at a flat 6.1-6.6 km, which made the ice 20-40 C too cold and, through step 5, lifted all other land by +6 C).
+4. Seasonal contrast amplified inland and on coasts downwind of continents (westerly fetch, 30-70 degrees).
+5. Land and ocean means are matched to Eurth's 1991-2020 values (ebm_results.json: land 10.8, ocean 16.3 C), which
    come from the observed Earth plus the model difference Eurth - Earth. The land offset grows with the distance from
    the sea (e-folding 150 km): coasts and small islands follow the sea around them.
+6. Consistency with the Koppen map of Eurth (the map of record): smooth corrections of the coldest and warmest month
+   (at most 15 C) so that each land cell meets the temperature thresholds of its class.
 Outputs ioaa_t.npz (annual mean, warmest and coldest month, January, July, monthly means at 1000 x 2000) and
 ioaa_t_zonal.json (latitude profiles of Eurth and Earth).
 """
@@ -93,15 +96,22 @@ CUR=np.where(Lb,CUR*np.exp(-dsea0/400.0),CUR)
 TM+=CUR[None]
 # b) continentality: the 2-degree model smooths the land-sea contrast of the seasons; the seasonal anomaly over land is
 #    amplified with the distance from the sea (Earth: annual range 10-15 C on coasts, 40-60 C in Siberian interiors)
+#    In middle latitudes the westerlies carry continental air to the east coasts (Boston, Vladivostok: annual range
+#    25-40 C against 12-15 C on the west coasts at the same latitude), so the distance used there is the larger of the
+#    distance from the sea and 70 % of the fetch over land upwind (westward), weighted by the westerly belt (30-70 deg).
 dsea=ndi.distance_transform_edt(land_hr>0.5)*10.0
-fcont=1+1.3*(1-np.exp(-dsea/800.0))
+_, fetchW = side_dist(~Lb)
+wwest = np.exp(-((al - 50)/18)**2)
+deff = np.where(Lb, np.maximum(dsea, wwest*0.7*np.minimum(fetchW, 6000.0)), 0).astype(np.float32)
+del fetchW
+fcont=1+2.2*(1-np.exp(-deff/900.0))
 _ann=TM.mean(0)
 TM=_ann[None]+(TM-_ann[None])*fcont[None]
 del _ann
 # c2) physical limits of monthly means that the linear amplification overshoots: the hottest deserts of the Earth
 #     have monthly means of 39-41 C (Death Valley, Lut), the top of the Antarctic plateau about -68 C in winter
-#     ice surfaces (ice caps of the Koppen map and the southern ice sheet) cannot warm the air much above 0 C in
-#     summer: the energy goes into melting (Antarctic coasts: warmest month about 0 C)
+#     ice surfaces (ice caps of the Koppen map and the southern ice sheet) cannot warm the air above about -1 C in
+#     the monthly mean: the energy goes into melting (Antarctic coasts: warmest month about 0 C)
 _K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 ICE_T = ndi.gaussian_filter(((land_hr > 0.5) & ((_K == 29) | (lat_hr[:, None] < -62))).astype(np.float32), 2)
 _ICE_IDX = np.nonzero(ICE_T > 0.01)
@@ -112,7 +122,7 @@ def limits(TM):
         hi = t > 34; t[hi] = 34 + 7*np.tanh((t[hi] - 34)/7)
         lo = t < -50; t[lo] = -50 - 20*np.tanh((-50 - t[lo])/20)
         v = t[_ICE_IDX]; w = ICE_T[_ICE_IDX]
-        c = np.where(v > -2, -2 + 3*np.tanh((v + 2)/3), v)
+        c = np.where(v > -3, -3 + 2*np.tanh((v + 3)/2), v)                 # at most -1 C
         t[_ICE_IDX] = v*(1 - w) + c*w
     return TM
 # ---------------------------------------------------------------- calibration to Eurth's 1991-2020 means (global, and the land-ocean difference)
@@ -136,6 +146,89 @@ for it in range(40):
     OFF += wl*dl + (1 - wl)*do
 TM = limits(TM0 + OFF[None]); del TM0
 print('calibration offset: land interior %+.2f, ocean %+.2f' % (float(np.median(OFF[L & (wl > 0.95)])), float(np.median(OFF[~L]))))
+# ---------------------------------------------------------------- consistency with the Koppen map of Eurth (map of record)
+# As in climate atlases built from station data (WorldClim, CRU) and in reanalyses, the physical field above is the first
+# guess and the observations correct it: on Eurth the observations are the Koppen map (cls2.npy). Each land cell must meet
+# the temperature thresholds of its class (Beck et al. 2018): coldest month >= 18 C (A), > 0 C (C), <= 0 C (D), warmest
+# month > 10 C (A-D) or <= 10 C (E; EF <= 0 C), warmest >= 22 C (a) or < 22 C with >= 4 months >= 10 C (b) or fewer (c, d),
+# coldest < -38 C (d), annual mean >= 18 C (Bh) or < 18 C (Bk). The correction is a shift plus a change of the annual
+# range (dT_m = c0 + c1 s_m, s_m the month's position between the coldest and the warmest month): the smoothest
+# correction that meets the map, found by alternating projections (smoothing over about 30 km, then each cell brought
+# back within the bounds of its class, and shrunk by 15 % at each step, so that cells that already meet their class keep
+# the physical values). Corrections are limited to 15 C: beyond that the map contradicts the relief (hot desert or
+# rainforest classes on plateaus 3-4 km high) and the cell keeps the physical value.
+def koppen_consistency(TM):
+    from classes import C as KC
+    Kc = _K.copy()
+    _, (iy, ix) = ndi.distance_transform_edt(~(Kc >= 0), return_indices=True)
+    Kc = np.where(L & (Kc < 0), Kc[iy, ix], Kc); del iy, ix
+    inf = 1e9; n = len(KC)
+    lo = {k: np.full(n + 1, -inf, np.float32) for k in ('c', 'h', '4', 'm')}
+    hi = {k: np.full(n + 1, inf, np.float32) for k in ('c', 'h', '4', 'm')}
+    g = 0.3                                                                       # margin (C)
+    for i, (code, *_r) in enumerate(KC):
+        G = code[0]
+        if G == 'E':
+            hi['h'][i] = 10 - g
+            if code == 'EF': hi['h'][i] = 0 - g
+            else: lo['h'][i] = 0 + g
+            continue
+        lo['h'][i] = 10 + g
+        if G == 'A': lo['c'][i] = 18 + g
+        if G == 'B':
+            if code[2] == 'h': lo['m'][i] = 18 + g
+            else: hi['m'][i] = 18 - g
+        if G in 'CD':
+            if G == 'C': lo['c'][i] = 0 + g; hi['c'][i] = 18 - g
+            else: hi['c'][i] = 0 - g
+            t = code[2]
+            if t == 'a': lo['h'][i] = 22 + g
+            else:
+                hi['h'][i] = 22 - g
+                if t == 'b': lo['4'][i] = 10 + g
+                else: hi['4'][i] = 10 - g
+                if G == 'D' and t == 'c': lo['c'][i] = -38 + g
+                if t == 'd': hi['c'][i] = -38 - g
+    idx = np.where(L & (Kc >= 0), Kc, n).astype(np.int16)
+    B = {k: (lo[k][idx], hi[k][idx]) for k in lo}
+    m8 = L.astype(np.float32); den = np.maximum(ndi.gaussian_filter(m8, 3), 1e-3)
+    lsm = lambda F: ndi.gaussian_filter(F*m8, 3)/den*m8
+    Ts = np.sort(TM, axis=0); tc, th, t4 = Ts[0], Ts[11], Ts[8]; del Ts
+    mat = TM.mean(0); mid = (th + tc)/2; half = np.maximum((th - tc)/2, 0.5)
+    s4 = np.clip((t4 - mid)/half, -1, 1)
+    sm = np.clip((mat - mid)/half, -1, 1)
+    def viol(a, b):
+        r = np.zeros(tc.shape, bool)
+        for x, k in ((tc + a, 'c'), (th + b, 'h'), (t4 + a*(1 - s4)/2 + b*(1 + s4)/2, '4'), (mat + a*(1 - sm)/2 + b*(1 + sm)/2, 'm')):
+            r |= (x < B[k][0] - 0.01) | (x > B[k][1] + 0.01)
+        return float((r*cosl)[L].sum()/cosl[L].sum()*100)
+    # alternating projections (POCS): the corrections of the coldest (a) and warmest month (b) are smoothed, then
+    # brought back inside the bounds of the class; they converge to the smoothest corrections that meet the map
+    A_ = np.zeros_like(tc); B_ = np.zeros_like(tc)
+    print('Koppen temperature violations before: %.1f %% of land' % viol(A_, B_))
+    def project(A_, B_):
+        A_ = np.clip(A_, B['c'][0] - tc, B['c'][1] - tc); B_ = np.clip(B_, B['h'][0] - th, B['h'][1] - th)
+        for k, x, sw in (('4', t4, s4), ('m', mat, sm)):
+            v = x + A_*(1 - sw)/2 + B_*(1 + sw)/2
+            d = np.where(v < B[k][0], B[k][0] - v, np.where(v > B[k][1], B[k][1] - v, 0))
+            A_ += d; B_ += d
+        return A_*m8, B_*m8
+    CAP = 15.0                                   # larger corrections would contradict the relief (see the notes)
+    for it in range(120):
+        A_, B_ = project(A_, B_)
+        A_ = np.clip(A_, -CAP, CAP); B_ = np.clip(B_, -CAP, CAP)
+        if it < 110: A_, B_ = 0.85*lsm(A_), 0.85*lsm(B_)       # the shrinking keeps the corrections local
+    print('Koppen temperature violations after: %.1f %% of land' % viol(A_, B_))
+    print('correction of the coldest month: p1 %.1f p99 %.1f; warmest: p1 %.1f p99 %.1f' % tuple(
+        np.percentile(x[L], q) for x in (A_, B_) for q in (1, 99)))
+    c0 = (A_ + B_)/2; c1 = (B_ - A_)/2
+    for m in range(12): TM[m] += c0 + c1*np.clip((TM[m] - mid)/half, -1, 1)
+    return TM
+TM = koppen_consistency(TM)
+# the corrections change the land mean a little (10.6 C against 10.8): it is kept, since the map is the record
+ann = TM.mean(0)
+ml = float((ann*cosl)[L].sum()/cosl[L].sum()); mo = float((ann*cosl)[~L].sum()/cosl[~L].sum())
+print('after Koppen consistency: land %.2f, ocean %.2f' % (ml, mo))
 ann = TM.mean(0)
 glob = float((ann*cosl).sum()/cosl.sum())
 nh = float((ann*cosl)[lat_hr > 0].sum()/cosl[lat_hr > 0].sum()); sh = float((ann*cosl)[lat_hr < 0].sum()/cosl[lat_hr < 0].sum())

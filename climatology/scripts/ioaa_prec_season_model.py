@@ -8,7 +8,10 @@
 3. The curve is made consistent with the Koppen map of Eurth (cls2.npy) by moving k to the nearest value that
    satisfies the class: Af all months >= 60 mm; Am driest month < 60 and >= 100 - P/25; Aw driest month below both;
    Cs, Ds rainy peak in winter, driest summer month < 40 mm and < 1/3 of the wettest winter month; Cw, Dw peak in
-   summer, wettest summer month >= 10 x driest winter month; Cf, Df neither of these two.
+   summer, wettest summer month >= 10 x driest winter month; Cf, Df neither of these two, with the peak in winter on
+   coasts facing the westerlies (35-65 degrees).
+4. The Koppen dryness threshold is checked again with the monthly regime (summer or winter rain from the >= 70 %
+   shares, as in Plate 5a) and the annual totals are scaled where needed; Plate 2a is updated with them.
 Seasonality index of Walsh and Lawler (1981): SI = (1/R) sum |x_m - R/12|.
 """
 import numpy as np, json, cv2
@@ -32,6 +35,7 @@ SLP, UP, gauss, warm, MON_ = ns['SLP'], ns['UP'], ns['gauss'], ns['warm'], ns['M
 _ij, _iu = SLP['itcz_jan'].astype(float)[None, :], SLP['itcz_jul'].astype(float)[None, :]
 hsJ, hsU, stJ, stU = ns['hsJ'], ns['hsU'], ns['stJ'], ns['stU']
 SSTf, land = ns['SSTf'], ns['land']
+QcJ, QcU, TANN = ns['QcJ'], ns['QcU'], ns['TANN']
 PM = np.zeros((12, H, W), np.float32)
 for m in range(12):
     ph = np.cos(np.pi*m/6.0); wj = (1 + ph)/2                              # 1 in January, 0 in July
@@ -39,8 +43,12 @@ for m in range(12):
     hs_ = wj*hsJ + (1 - wj)*hsU; st_ = wj*stJ + (1 - wj)*stU
     mon_w = MON_*np.where(LAT > 0, 1 - wj, wj)
     P0 = 420 + 1300*it*(0.4 + 0.6*warm) + 1100*st_ + 700*mon_w - 520*hs_*(1 - np.clip(it, 0, 1))
-    cc = np.clip(np.exp(0.055*(np.where(LAND, MON[m], SSTf) - 15)), np.where(LAND, 0.08, 0.40), 1.6)
-    Pl = wj*land(P0, QJ, LJ) + (1 - wj)*land(P0, QU, LU)
+    # the water vapour of rain on land near the sea comes from the sea, whose temperature changes little through the
+    # year: the seasonal part of the land temperature counts only in proportion to the inland (continental) moisture
+    Qm = wj*QJ + (1 - wj)*QU
+    Teff = TANN + (MON[m] - TANN)*(1 - 0.75*Qm)
+    cc = np.clip(np.exp(0.055*(np.where(LAND, Teff, SSTf) - 15)), np.where(LAND, 0.08, 0.40), 1.6)
+    Pl = wj*land(P0, QJ, LJ, QcJ, st_) + (1 - wj)*land(P0, QU, LU, QcU, st_)
     PM[m] = np.maximum(np.where(SEA, P0, Pl)*cc, 5)
 PM = np.stack([sm(p, 2) for p in PM])
 # ---------------------------------------------------------------- regime curve: peak month and concentration
@@ -57,6 +65,13 @@ peak = (peak + np.where(in_summer, 0.8, -0.8)) % 12
 def dist_month(a, b): d = np.abs(a - b) % 12; return np.minimum(d, 12 - d)
 is_cs = np.isin(Kc, [10, 11, 12, 20, 21, 22, 23]); is_cw = np.isin(Kc, [13, 14, 15, 24, 25, 26, 27])
 is_cf = np.isin(Kc, [7, 8, 9, 16, 17, 18, 19]); is_af, is_am, is_aw = Kc == 0, Kc == 1, Kc == 2
+# oceanic west coasts in the westerlies (poleward of the subtropical highs, about 35-65 degrees) have their rains in
+# autumn and winter, when the storm tracks are strongest (British Isles, Norway, British Columbia, southern Chile):
+# temperate and continental climates without a dry season (Cf, Df) on coasts facing the westerlies peak in winter
+Qc = (QcJ + QcU)/2
+u_ann = (ns['WD']['uj'] + ns['WD']['uu'])/2
+westc = is_cf & (np.abs(LAT) >= 35) & (np.abs(LAT) <= 65) & (u_ann > 0) & (sm(Qc, 1) > 0.35)
+peak = np.where(westc, winter_peak, peak)
 peak = np.where(is_cs, winter_peak, np.where(is_cw | is_am | is_aw, np.where(dist_month(peak, summer_peak) > 3, summer_peak, peak), peak))
 KG = np.linspace(0, 3.0, 61)
 def months(k, pk):
@@ -86,6 +101,28 @@ KK = sm(np.where(LAND, best, kphys), 0.7)
 # the class rules again after the slight smoothing
 KK = np.where(LAND & (bestd < 100), np.where(np.abs(KK - best) > 0.1, best, KK), KK)
 PMON = months(KK, peak)*PA[None]
+# ---------------------------------------------------------------- dryness threshold with the actual seasons
+# Plate 2a met the Koppen dryness threshold with the season of the class letter; with the monthly regime the threshold
+# of Beck et al. (2018) is evaluated as the check of Plate 5a does it (summer or winter rain from the >= 70 % shares).
+# The whole year is scaled where needed: other climates above the threshold, BS between its half and it, BW below half.
+_summ = np.stack([summ(np.full((H, W), m)) for m in range(12)])
+_R = PMON.sum(0); _Ps = np.where(_summ, PMON, 0).sum(0)
+_MAT = MON.mean(0)
+PTHB = 10*np.where(_R - _Ps >= 0.7*_R, 2*_MAT, np.where(_Ps >= 0.7*_R, 2*_MAT + 28, 2*_MAT + 14))
+_isE = np.isin(Kc, [28, 29]) | (MON.max(0) <= 10)
+_isBW = np.isin(Kc, [3, 5]); _isBS = np.isin(Kc, [4, 6])
+_tgt = np.where(LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS, np.maximum(_R, 1.05*PTHB),
+        np.where(LAND & _isBS, np.clip(_R, 0.53*PTHB, 0.96*PTHB), np.where(LAND & _isBW, np.minimum(_R, np.maximum(0.47*PTHB, 1)), _R)))
+_tgt = np.where(PTHB > 20, _tgt, _R)                                     # too cold for a dry climate by this rule: unchanged
+_f = np.where(_R > 0, _tgt/np.maximum(_R, 1e-6), 1.0)
+print('dryness threshold: annual totals changed on %.1f %% of land (median factor of the changed cells %.2f)' % (
+    100*float(area[LAND & (np.abs(_f - 1) > 0.01)].sum()/area[LAND].sum()), float(np.median(_f[LAND & (np.abs(_f - 1) > 0.01)])) if (LAND & (np.abs(_f - 1) > 0.01)).any() else 1))
+PMON = PMON*_f[None]
+# the annual totals of Plate 2a follow (and its aridity index and statistics)
+ns2 = dict(ns); ns2['P'] = PMON.sum(0).astype(np.float64)
+_tail = src[src.index('# ---------------------------------------------------------------- Koppen consistency'):src.index('# scale toward')] + \
+        src[src.index('# ---------------------------------------------------------------- PET (Thornthwaite)'):]
+exec(_tail, ns2)
 # ---------------------------------------------------------------- indices
 R = PMON.sum(0)
 SI = np.abs(PMON - R[None]/12).sum(0)/np.maximum(R, 1e-3)

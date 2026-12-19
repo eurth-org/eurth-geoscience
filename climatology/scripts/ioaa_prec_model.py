@@ -5,7 +5,8 @@
          subtropical highs (Plate 3a), more over warm seas (SST, Plate 4a);
    land: the same sources times the moisture carried inland by the wind of Plate 3b (semi-Lagrangian transport from
          the sea, e-folding 1800 km, rained out by ascent over the relief), more on windward slopes, less in their lee;
-   Clausius-Clapeyron factor of the temperature of Plate 1 (cold air holds little water).
+   Clausius-Clapeyron factor of the temperature of Plate 1 (cold air holds little water); storm tracks stronger and
+   nearer the equator in winter; windward coasts in the storm tracks get more frontal rain.
 2. Consistency with the Koppen map of Eurth (cls2.npy, the lore map): the Koppen dryness threshold
    Pth = 20 T + 280 (summer rain), + 140 (even) or + 0 (winter rain) mm must hold: BW below Pth/2, BS between Pth/2
    and Pth, all other classes above Pth; tropical rainforest (Af) at least 1700 mm, monsoon (Am) 1600, savanna (Aw)
@@ -53,6 +54,8 @@ def transport(u, v, n_iter=45, L=1800e3, hscale=2200.0):
     lift = np.clip((hs - hu)/600.0, -1, 1.5)                                 # windward ascent (+), lee descent (-)
     return Q, lift
 QJ, LJ = transport(WD['uj'], WD['vj']); QU, LU = transport(WD['uu'], WD['vu'])
+# windward coasts: moisture fraction with a short e-folding (300 km) is about 1 on coasts facing the wind and 0 on lee coasts
+QcJ, _ = transport(WD['uj'], WD['vj'], n_iter=12, L=300e3); QcU, _ = transport(WD['uu'], WD['vu'], n_iter=12, L=300e3)
 # ---------------------------------------------------------------- sources
 def gauss(x, w): return np.exp(-(x/w)**2)
 # the ITCZ moves between its January and July positions through the year: the half-year around each month is used
@@ -65,16 +68,28 @@ def itc_half(start):
     return acc/6.0*1.6
 itJ, itU = itc_half(10), itc_half(4)                                      # November-April and May-October
 hsJ = np.clip((sm(SLP['jan'].astype(float), 8) - 1013)/7.0, 0, 1.5); hsU = np.clip((sm(SLP['jul'].astype(float), 8) - 1013)/7.0, 0, 1.5)
+# subsidence dries the air under the subtropical highs (about 15-35 degrees); poleward of them, high pressure is the
+# equatorward flank of the westerlies and does not stop the frontal rain (Valdivia, the west coast of New Zealand)
+_wsub = np.exp(-((np.abs(LAT) - 27)/9.0)**2)
+hsJ, hsU = hsJ*np.maximum(_wsub, (np.abs(LAT) < 27)), hsU*np.maximum(_wsub, (np.abs(LAT) < 27))
 stJ = np.clip((UP['ej'].astype(float) - 0.3)/0.9, 0, 1.2); stU = np.clip((UP['eu'].astype(float) - 0.3)/0.9, 0, 1.2)
+# the storm tracks of the Earth are stronger in winter (about +25 %) and lie farther from the pole (about 3 degrees):
+# the Eady index of Plate 3c, from monthly-mean thermal winds, shows little of this, so it is added here. In January
+# both hemispheres' tracks lie farther south (northern winter, southern summer), in July farther north.
+_wn = np.where(LAT > 0, 1.0, -1.0)
+_sh = int(round(3.0/(180.0/H)))
+stJ = np.roll(stJ, _sh, 0)*(1 + 0.25*_wn); stU = np.roll(stU, -_sh, 0)*(1 - 0.25*_wn)
 MON_ = WD['monsoon'].astype(float)
 warm = np.clip((SSTf - 18)/10.0, 0, 1.2)
 def source(it, hs_, st_, mon_w):
     return 420 + 1300*it*(0.4 + 0.6*warm) + 1100*st_ + 700*mon_w - 520*hs_*(1 - np.clip(it, 0, 1))
 PJ0 = source(itJ, hsJ, stJ, MON_*(LAT < 0)); PU0 = source(itU, hsU, stU, MON_*(LAT > 0))
 cc = np.clip(np.exp(0.055*(np.where(LAND, TANN, SSTf) - 15)), np.where(LAND, 0.08, 0.40), 1.6)    # Clausius-Clapeyron (the sea never dries out)
-def land(P0, Q, lift):
-    return P0*(0.15 + 0.85*Q)*(1 + 0.9*np.clip(lift, 0, None) + 0.45*np.clip(lift, None, 0))
-P = np.where(SEA, (PJ0 + PU0)/2, (land(PJ0, QJ, LJ) + land(PU0, QU, LU))/2)*cc
+def land(P0, Q, lift, Qc=0.0, st_=0.0):
+    # windward coasts in the storm tracks get the frontal rain lifted by the coast and its hills (Earth: 1,500-3,000 mm
+    # on exposed oceanic coasts in the westerlies)
+    return P0*(0.15 + 0.85*Q)*(1 + 0.9*np.clip(lift, 0, None) + 0.45*np.clip(lift, None, 0))*(1 + 2.2*np.clip(st_, 0, 1.2)*Qc)
+P = np.where(SEA, (PJ0 + PU0)/2, (land(PJ0, QJ, LJ, QcJ, stJ) + land(PU0, QU, LU, QcU, stU))/2)*cc
 P = np.maximum(sm(P, 2), 25)
 # ---------------------------------------------------------------- Koppen consistency
 code = {i: c for i, c in enumerate(['Af', 'Am', 'Aw', 'BWh', 'BSh', 'BWk', 'BSk', 'Cfa', 'Cfb', 'Cfc', 'Csa', 'Csb', 'Csc', 'Cwa', 'Cwb', 'Cwc',

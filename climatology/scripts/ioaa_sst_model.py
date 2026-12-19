@@ -2,8 +2,9 @@
 
 SST = surface air temperature over the sea of Plate 1 (ioaa_t.npz, monthly)
       + air-sea difference (the sea is warmer than the air above it, most of all in winter: +0.6 to +1.8 C)
-      + the currents of the IOAA current chart (ocean_currents.png): warm currents (red) +2.5 C on their axis,
-        cold currents (blue) -2.0 C in winter to -3.5 C in summer (upwelling and summer winds), falling off over
+      + the currents of the IOAA current chart (ocean_currents.png, checked against the wind-driven gyres by
+        ioaa_current_chart.py): warm currents +2.5 C on their axis,
+        cold currents -2.0 C in winter to -3.5 C in summer (upwelling and summer winds), falling off over
         about 300 km; the names and arrows of the chart are not used as currents
       floored at -1.8 C (freezing point of sea water) under sea ice.
 """
@@ -17,21 +18,12 @@ lat = 90 - (np.arange(H) + 0.5)*180/H
 LAT = lat[:, None]*np.ones((1, W))
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 SEA = ~LAND
-# ---------------------------------------------------------------- currents of the chart
-C = np.asarray(Image.open('ocean_currents.png').convert('RGB')).astype(int)
-C = cv2.resize(C.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST).astype(int)
-r, g, b = C[..., 0], C[..., 1], C[..., 2]
-red = (r > 190) & (g < 90) & (b < 90)
-blue = (b > 190) & (r < 90) & (g < 120)
-def lines_only(M):
-    lab, n = ndi.label(M, structure=np.ones((3, 3)))
-    sl = ndi.find_objects(lab); keep = np.zeros(n + 1, bool)
-    for k, s in enumerate(sl, 1):
-        if s is None: continue
-        h_, w_ = s[0].stop - s[0].start, s[1].stop - s[1].start
-        if np.hypot(h_, w_) > 45: keep[k] = True                           # arrows; letters of the names are smaller
-    return keep[lab]
-red, blue = lines_only(red), lines_only(blue)
+# ---------------------------------------------------------------- currents of the chart, checked against the gyres
+from ioaa_current_chart import chart, redraw
+_WD = np.load('ioaa_wind.npz')
+ARROWS, _masks, red, blue, _V = chart(_WD, LAND, H, W)
+redraw(ARROWS, _masks, H, W)
+print('chart arrows reversed by the gyres:', [(round(a['lat']), round(a['lon']), a['chart_kind'], '->', a['kind']) for a in ARROWS if a['flipped']])
 km = 180.0/H*111.2                                                          # km per pixel (north-south)
 dR = ndi.distance_transform_edt(~red)*km; dB = ndi.distance_transform_edt(~blue)*km
 WARM = np.exp(-(dR/300.0)**2); COLD = np.exp(-(dB/300.0)**2)
