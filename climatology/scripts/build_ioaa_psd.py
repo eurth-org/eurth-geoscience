@@ -23,6 +23,10 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '8b_march': [('Ice edge limits (1 in 10, 9 in 10)', 'limits'), ('Median ice edge (15 %)', 'edge'), ('Sea ice concentration', 'fill')],
+       '8b_september': [('Ice edge limits (1 in 10, 9 in 10)', 'limits'), ('Median ice edge (15 %)', 'edge'), ('Sea ice concentration', 'fill')],
+       '8b_permafrost': [('Permafrost and glaciers (70%)', 'fill')],
+       '8b_icebergs': [('Icebergs (70%)', 'fill')],
        '8a_january': [('Snow cover in January (70%)', 'fill')],
        '8a_july': [('Snow cover in July (70%)', 'fill')],
        '8a_days': [('Days with snow on the ground (70%)', 'fill')],
@@ -157,6 +161,17 @@ def panels8a():
     return [mp('A', 'SNOW COVER IN JANUARY', 'Probability'), mp('B', 'SNOW COVER IN JULY', 'Probability'),
             mp('C', 'DAYS WITH SNOW ON THE GROUND', 'Days'), mp('D', 'MEAN MAXIMUM SNOW DEPTH', 'Depth'),
             mp('E', 'PERMANENT SNOW LINE', 'Snow line', [('Snow line heights of the ranges, km', 'E_labels')])]
+PLATES['8b'] = ('Plate_8b_Ice', ('SEA ICE MARCH', 'SEA ICE SEPTEMBER'), (('march', 'Sea ice March'), ('september', 'Sea ice September'),
+                 ('permafrost', 'Permafrost'), ('icebergs', 'Icebergs')))
+def panels8b():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Permanent snow and ice outline', f'{p}_perm'), ('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    ice = lambda p: [('Ice edge limits (1 in 10, 9 in 10)', f'{p}_limits'), ('Median ice edge (15 %)', f'{p}_edge')]
+    C = ('MAP C - ANTARGIS ICE SHEET', [('Flow lines', 'C_flow'), ('Contour labels', 'C_labels'), ('Surface contours', 'C_iso'), ('Coastline', 'C_coast'),
+         ('Graticule', 'C_grid'), ('Map frame and coordinates', 'C_frame'), ('Ice thickness', 'C_fill')], True, False)
+    return [mp('A', 'SEA ICE IN MARCH', 'Sea ice concentration', ice('A'), True), mp('B', 'SEA ICE IN SEPTEMBER', 'Sea ice concentration', ice('B')), C,
+            mp('D', 'PERMAFROST AND GLACIERS', 'Permafrost and glaciers'), mp('E', 'ICEBERGS', 'Icebergs', [('Greatest sea ice edge', 'E_edge')])]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -167,7 +182,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels8a() if k == '8a' else
+        *(panels8b() if k == '8b' else
+          panels8a() if k == '8a' else
           panels7b() if k == '7b' else
           panels7a() if k == '7a' else
           panels6() if k == '6' else

@@ -68,6 +68,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 7a | Climate Atlas of Eurth: UNEP aridity index and desertification risk | `climatology/` | `ioaa-plate7a` |
 | IOAA Plate 7b | Climate Atlas of Eurth: drought | `climatology/` | `ioaa-plate7b` |
 | IOAA Plate 8a | Climate Atlas of Eurth: snow | `climatology/` | `ioaa-plate8a` |
+| IOAA Plate 8b | Climate Atlas of Eurth: ice | `climatology/` | `ioaa-plate8b` |
 
 ---
 
@@ -625,6 +626,15 @@ ground (2.5 cm, 1 inch) in January and July; C: days with snow on the ground (la
 E: climatic snow line (equilibrium line), with the land above it. Ice caps (EF of Plate 5a) are permanent snow and ice
 (12.9 % of the land, Earth about 10 %). Tables of the mountain ranges and of the nations. Outputs `ioaa_snow.npz`,
 `ioaa_snow.json`.
+
+**Plate 8b, ice** (`ioaa_ice_model.py`, `ioaa_p8b_map.py`): sea ice in March and September from the freezing seas of
+Plate 4a (concentration from 15 % at the edge to 100 % about 150 km inside; median edge and the limits of 1 year in 10 and
+9 in 10 from nine model years); extent north 27.8/13.5 and south 27.9/1.8 million km² (maximum/minimum). Antargis ice
+sheet on a south polar stereographic grid, with the plastic profile of Nye (1952): 14.7 million km², 21.2 million km³,
+54 m of sea-level equivalent, flow lines. Permafrost (continuous, discontinuous, sporadic) from the ground temperature
+with snow insulation, and mountain glaciers. Icebergs drifting from the calving coasts with wind, gyres and eddies, with
+the frequent, occasional and extreme classes. Table of coastal places with an ice season. Outputs `ioaa_ice.npz`,
+`ioaa_ice.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
