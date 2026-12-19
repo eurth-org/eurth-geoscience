@@ -57,6 +57,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 3b | Climate Atlas of Eurth: surface winds, monsoons and local winds | `climatology/` | `ioaa-plate3b` |
 | IOAA Plate 3c | Climate Atlas of Eurth: upper atmosphere (jets, storm tracks, general circulation) and wind energy | `climatology/` | `ioaa-plate3c` |
 | IOAA Plate 4a | Climate Atlas of Eurth: sea surface temperature (annual, February, August, anomaly and currents) | `climatology/` | `ioaa-plate4a` |
+| IOAA Plate 4b | Climate Atlas of Eurth: currents, gyres and upwelling | `climatology/` | `ioaa-plate4b` |
 
 ---
 
@@ -512,3 +513,13 @@ chart `ocean_currents.png` (red arrows warm, +2.5 °C on the axis; blue arrows c
 summer; Gaussian fall-off of 300 km; the coloured names of the chart are filtered out by size), soft ceiling near
 30.5 °C, floor −1.8 °C. February and August maps, the 26.5 °C isotherm, and the anomaly from the zonal mean of the
 seas with the current chart drawn over it. Outputs `ioaa_sst.npz` (with monthly SST), `ioaa_sst.json`.
+
+**Plate 4b, currents, gyres and upwelling** (`ioaa_curr_model.py`, `ioaa_p4b_map.py`): the arrows of the IOAA
+current chart are vectorised (skeleton, arrowhead end = direction) and named after the chart's labels; mean
+speeds by type (western boundary 1.2 m/s, equatorial 0.5, countercurrent 0.35, eastern boundary 0.25, drifts
+0.2–0.3). Gyres from the Sverdrup balance of the annual wind stress of Plate 3b (5–66° N, 5–52° S), centres of at
+least 10 Sv, named after the nearest sea. Circumpolar passage tested on the land mask (an ocean path round the
+planet exists at 50–65° S). Coastal upwelling: offshore Ekman transport within 40 km of the coast at 10–45°,
+above 0.5 m²/s in January or July, systems of at least 300 km. Fronts: annual SST gradient above 1.3 °C per 100 km,
+at least about 400 km long. Equatorial upwelling is not drawn: the mean winds of Plate 3b are weak at the equator.
+Outputs `ioaa_curr.npz`, `ioaa_curr.json`.
