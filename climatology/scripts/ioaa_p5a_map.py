@@ -12,11 +12,9 @@ plt.rcParams['font.family'] = 'Fira Sans'
 INK = '#1a1a1a'; NAVY = '#0a3566'
 halo = [pe.withStroke(linewidth=1.6, foreground='white')]
 KD = np.load('ioaa_koppen.npz'); KJ = json.load(open('ioaa_koppen.json')); KST = KJ['stats']
-AG = KD['agree']
 from classes import C as KC
 K8 = np.load('cls3.npy')                                                  # map of record, full resolution (8000 x 4000)
-PA = AG
-H, W = PA.shape
+H, W = KD['map'].shape
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 # ---------------------------------------------------------------- colour scales
 KCOL = np.array([c[2] for c in KC] + [(255, 255, 255)], np.uint8)
@@ -63,7 +61,7 @@ def iso(ax, F, levels, bold=None, fmt='%d', col='#262626'):
                 ang = np.degrees(np.arctan2(-dy, dx)); ang = ang-180 if ang > 90 else (ang+180 if ang < -90 else ang)
                 tag(PANEL+'labels', ax.text(x, y, fmt % lev, fontsize=4.8, color=col, rotation=ang, ha='center', va='center', zorder=6,
                         fontweight='bold' if lev == bold else 'normal', path_effects=[pe.withStroke(linewidth=2.2, foreground='white')]))
-MW = 0.462; MH = MW*FW/FH/2
+MW = 0.90; MH = MW*FW/FH/2; MY = 0.285
 
 
 
@@ -82,33 +80,18 @@ _, (_iy, _ix) = ndi.distance_transform_edt(~(K8 >= 0), return_indices=True)
 K8 = np.where(L8 & (K8 < 0), K8[_iy, _ix], K8)
 rgb = KCOL[np.where(K8 >= 0, K8, len(KC))]
 rgb[~L8] = (232, 240, 247)
-# ---------- A. Koppen map ----------
+# ---------- Koppen map ----------
 PANEL = 'A_'
-ax = fig.add_axes([0.030, 0.575, MW, MH])
+ax = fig.add_axes([0.050, MY, MW, MH])
 tag('A_fill', ax.imshow(rgb, extent=(0, W, H, 0), interpolation='nearest', zorder=1))
 frame(ax)
-fig.text(0.030, 0.575+MH+0.012, "A. KÖPPEN–GEIGER CLIMATES, 1991–2020", fontsize=11, fontweight='bold', color=INK, va='bottom')
-fig.text(0.030+MW, 0.575+MH+0.012, "classification of record; 30 classes (legend below)", fontsize=8, color='#555', va='bottom', ha='right')
-# ---------- B. check ----------
-PANEL = 'B_'
-ax = fig.add_axes([0.515, 0.575, MW, MH])
-AGC = np.array([(0.91, 0.94, 0.97, 1), (0.40, 0.70, 0.40, 1), (0.99, 0.80, 0.35, 1), (0.84, 0.19, 0.15, 1)], np.float32)
-img = AGC[AG]; img[LAND & (AG == 0)] = (0.80, 0.80, 0.80, 1)
-tag('B_fill', ax.imshow(img, extent=(0, W, H, 0), interpolation='nearest', zorder=1))
-frame(ax)
-fig.text(0.515, 0.575+MH+0.012, "B. CHECK AGAINST THE IOAA NORMALS", fontsize=11, fontweight='bold', color=INK, va='bottom')
-fig.text(0.515+MW, 0.575+MH+0.012, "class computed from Plates 1 and 2 compared with Map A", fontsize=8, color='#555', va='bottom', ha='right')
-lx, ly = 0.515, 0.548
-for k, (t, c) in enumerate(((f"Same class ({KST['same']:.0f} % of land)", AGC[1]), (f"Same main climate, other subtype ({KST['same_main']:.0f} %)", AGC[2]),
-                            (f"Other main climate ({KST['diff']:.0f} %)", AGC[3]))):
-    xx_ = lx + (k % 2)*0.20; yy_ = ly - (k // 2)*0.014
-    fig.add_artist(Rectangle((xx_, yy_-0.004), 0.016, 0.009, transform=fig.transFigure, facecolor=c, edgecolor='#555', lw=0.4))
-    fig.text(xx_+0.02, yy_, t, fontsize=8, color='#333', va='center')
+fig.text(0.050, MY+MH+0.008, "KÖPPEN–GEIGER CLIMATES, 1991–2020", fontsize=12, fontweight='bold', color=INK, va='bottom')
+fig.text(0.050+MW, MY+MH+0.008, "classification of record; 30 classes (legend below)", fontsize=8.5, color='#555', va='bottom', ha='right')
 mark('legend', fig)
 # ---------- C. legend with areas ----------
-fig.text(0.045, 0.505, "C. CLIMATE CLASSES AND THEIR SHARE OF THE LAND", fontsize=11, fontweight='bold', color=INK)
+fig.text(0.050, 0.248, "CLIMATE CLASSES AND THEIR SHARE OF THE LAND", fontsize=11, fontweight='bold', color=INK)
 groups = [('A', 'Tropical'), ('B', 'Arid'), ('C', 'Temperate'), ('D', 'Continental'), ('E', 'Polar')]
-colx = [0.045, 0.245, 0.445]; y0 = 0.485; col = 0; y = y0
+colx = [0.050, 0.265, 0.480]; y0 = 0.228; col = 0; y = y0
 sh = KST['class_share']; gs = KST['group_share']
 order = [g for g, _ in groups]
 rows = []
@@ -127,23 +110,9 @@ for k, (kind, t, extra) in enumerate(rows):
         fig.text(x+0.02, yy_, t, fontsize=7.2, color=INK, va='center')
         fig.text(x+0.19, yy_, f"{v:.1f} %", fontsize=7.2, color=INK, va='center', ha='right')
 mark('profile', fig)
-# ---------- D. notes on the check ----------
-X1 = 0.045; y = 0.485 - per*0.0128 - 0.020
-fig.add_artist(plt.Line2D([X1, 0.645], [y+0.010, y+0.010], transform=fig.transFigure, color=INK, lw=0.9))
-fig.text(X1, y, "D. THE CHECK", fontsize=9.5, fontweight='bold', color=INK, va='top'); y -= 0.018
-pairs = KST['diff_pairs']
-names = {'A': 'tropical', 'B': 'arid', 'C': 'temperate', 'D': 'continental', 'E': 'polar'}
-ptxt = "; ".join(f"{names[k[0]]} on the map, {names[k[-1]]} in the normals {v:.0f} %" for k, v in list(pairs.items())[:4])
-_agr = (f"Main climate agrees on {KST['same'] + KST['same_main']:.0f} % of the land, the full class on {KST['same']:.0f} %. Where the main climate differs:\n{ptxt}.\n"
-        if KST['diff'] >= 0.05 else f"Main climate and full class agree on {KST['same']:.1f} % of the land: every cell of the map meets the rules with the IOAA normals.\n")
-fig.text(X1, y, _agr + 
-         "The map is more continental than the energy-balance model alone (colder winters, warmer summers in the D climates):\n"
-         "the temperatures of Plate 1 were corrected toward it and the precipitation plates follow it. The revision of 19 December 2026\n"
-         "gave 0.8 % of the land the class its relief and latitude allow (extreme-cold plateaus, subtropical coasts, high mountains).\n"
-         "Map A fills the legend box of the source map with the surrounding ice cap; the check covers it too.", fontsize=7.2, color='#444', va='top', linespacing=1.35)
 # ---------- title block ----------
 mark('table', fig)
-X0 = 0.77; y = 0.455
+X0 = 0.725; y = 0.250
 fig.text(X0, y, "CLIMATES OF EURTH", fontsize=20, fontweight='bold', color=INK, va='top'); y -= 0.026
 fig.text(X0, y, "Plate 5a. Köppen–Geiger Classification\nNormals 1991–2020", fontsize=12.5, color=INK, va='top', linespacing=1.25); y -= 0.042
 fig.text(X0, y, "By", fontsize=8.6, color='#333', va='top')
@@ -151,12 +120,10 @@ fig.text(X0+0.011, y, "Anna Kurosawa-Ferrante, Davide Ono Lindqvist,\nand Sofia 
 fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fontsize=7.6, fontstyle='italic', color='#333', va='top'); y -= 0.011
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
-NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Map A is the Köppen–Geiger map of Eurth,\n"
-         "the classification of record. Map B checks it against the IOAA normals: the classes computed again from\n"
-         "the monthly temperature of Plate 1 and precipitation of Plate 2b with the rules of Beck et al. (2018,\n"
-         "2023; C/D boundary at 0 °C). Temperature and precipitation were made consistent with the map (revision\n"
-         "of 19 December 2026, which settled its conflicts with relief and latitude). Land without a class in the\n"
-         "source map (its legend box) takes the nearest class. Plate 5b (classification and vegetation) completes the set.")
+NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Köppen–Geiger map of Eurth, the classification\n"
+         "of record (revision of 19 December 2026), with the rules of Beck et al. (2018, 2023; C/D boundary at 0 °C).\n"
+         "The IOAA normals of Plates 1 and 2 are consistent with it. Land without a class in the source map (its legend\n"
+         "box) takes the nearest class. Plate 5b (classification and vegetation) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
 for r_ in ["Beck, H.E., and others, 2023, High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on\n   constrained CMIP6 projections: Scientific Data, v. 10, 724.",
@@ -178,9 +145,4 @@ rg = np.zeros((H8, W8, 4), np.uint8); rg[..., :3] = KCOL[np.where(K8 >= 0, K8, l
 tag('fill', a2.imshow(rg, extent=(0, W, H, 0), interpolation='nearest'))
 a2.set_xlim(0, W); a2.set_ylim(H, 0); mark('misc', f2)
 export(f2, 'layers_ioaa5a_koppen_overlay'); f2.savefig('ioaa_plate5a_koppen_overlay.png', dpi=200, transparent=True); plt.close(f2)
-f2 = plt.figure(figsize=(40, 20), dpi=200); a2 = f2.add_axes([0, 0, 1, 1]); a2.axis('off')
-im2 = img.copy(); im2[..., 3] = np.where(LAND & (AG > 0), 0.7, 0)
-tag('fill', a2.imshow(im2, extent=(0, W, H, 0), interpolation='nearest'))
-a2.set_xlim(0, W); a2.set_ylim(H, 0); mark('misc', f2)
-export(f2, 'layers_ioaa5a_check_overlay'); f2.savefig('ioaa_plate5a_check_overlay.png', dpi=200, transparent=True); plt.close(f2)
 print('done')

@@ -100,13 +100,11 @@ def panels2c():
     B = ('MAP B - RENEWAL OF THE AQUIFER SYSTEMS', [('System numbers', 'B_num'), ('System outlines', 'B_sys'), ('Coastlines', 'B_coast'),
          ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'), ('Renewal time', 'B_fill')], True, False)
     return [A, B]
-PLATES['5a'] = ('Plate_5a_Koppen_1991_2020', ('KOPPEN-GEIGER CLIMATES', 'CHECK'), (('koppen', 'Koppen-Geiger'), ('check', 'Check')))
+PLATES['5a'] = ('Plate_5a_Koppen_1991_2020', ('KOPPEN-GEIGER CLIMATES', ''), (('koppen', 'Koppen-Geiger'),))
 def panels5a():
-    A = ('MAP A - KOPPEN-GEIGER CLIMATES 1991-2020', [('Coastlines', 'A_coast'), ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'),
+    A = ('MAP - KOPPEN-GEIGER CLIMATES 1991-2020', [('Coastlines', 'A_coast'), ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'),
          ('Climate classes', 'A_fill')], True, True)
-    B = ('MAP B - CHECK AGAINST THE IOAA NORMALS', [('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'),
-         ('Agreement', 'B_fill')], True, False)
-    return [A, B]
+    return [A]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():

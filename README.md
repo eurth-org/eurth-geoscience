@@ -62,7 +62,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 2a | Climate Atlas of Eurth: annual total precipitation and aridity | `climatology/` | `ioaa-plate2a` |
 | IOAA Plate 2b | Climate Atlas of Eurth: seasonality of precipitation | `climatology/` | `ioaa-plate2b` |
 | IOAA Plate 2c | Climate Atlas of Eurth: groundwater recharge and aquifer renewal | `climatology/` | `ioaa-plate2c` |
-| IOAA Plate 5a | Climate Atlas of Eurth: Köppen–Geiger classification 1991–2020 and its check | `climatology/` | `ioaa-plate5a` |
+| IOAA Plate 5a | Climate Atlas of Eurth: Köppen–Geiger classification 1991–2020 | `climatology/` | `ioaa-plate5a` |
 
 ---
 
@@ -566,12 +566,11 @@ IGS SIM 2026–16 (`hydro_cls.npy`; karst 0.75 … practically none 0.08) × slo
 11 % of precipitation, as in Döll and Fiedler 2008). Renewal time of each aquifer system of SIM 2026–16 = stored
 groundwater / recharge; renewable groundwater by nation. Outputs `ioaa_recharge.npz`, `ioaa_recharge.json`.
 
-**Plate 5a, Köppen–Geiger classification 1991–2020** (`ioaa_koppen_model.py`, `ioaa_p5a_map.py`): map A is the
-Köppen map of Eurth (`cls2.npy`), the classification of record, with the shares of the 30 classes. Map B checks it
-against the IOAA normals: the classes are computed again from the monthly temperature of Plate 1 and precipitation
-of Plate 2b with the rules of Beck et al. (2018, 2023; C/D boundary 0 °C). Temperature and precipitation are made
-consistent with the map (see the model revision below): main climate and full class agree on 100 % of the land
-with the revised Köppen map of 19 December 2026 (`cls3.npy`, see below).
+**Plate 5a, Köppen–Geiger classification 1991–2020** (`ioaa_koppen_model.py`, `ioaa_p5a_map.py`): the Köppen
+map of Eurth (revision of 19 December 2026, `cls3.npy`), the classification of record, on one full-width map with the
+shares of the 30 classes. The plate no longer shows the comparison with the climate model; the check is still run by
+`ioaa_koppen_model.py` (classes computed again from the monthly temperature of Plate 1 and precipitation of Plate 2b
+with the rules of Beck et al. 2018, 2023; C/D boundary 0 °C): main climate and full class agree on 100 % of the land.
 Outputs `ioaa_koppen.npz`, `ioaa_koppen.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
