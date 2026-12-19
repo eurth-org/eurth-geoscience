@@ -469,3 +469,13 @@ removed; global mean 1011 hPa. Ground above 1500 m is masked. ITCZ = trough of l
 within 22° of the equator, away from desert heat lows (Köppen B), smoothed along the longitude.
 Centres of action are the dominant closed highs and lows, matched between the two months and named
 after the nearest sea or land of `map_labels.json`. Outputs `ioaa_slp.npz`, `ioaa_slp_centres.json`.
+
+**Model revision (December 2026): southern ice sheet and coasts.** The relief grid `e_final.npy` holds the
+southern ice sheet at a flat 6.1–6.6 km, also where the map's elevation bands (`lv_new.npy`) put it at
+0–50 m to 2000–4000 m. With the lapse rate this made the ice 20–40 °C too cold, and the land calibration
+then lifted all other land uniformly by +6.4 °C, so coasts and islands at middle latitudes ended up 4–5 °C
+warmer than the sea around them in summer. Now: (1) on the ice sheet the climate uses the elevation of
+the map's bands (as the EBM does), saved as `ioaa_elev.npy` and used by all IOAA plates; (2) the remaining
+land offset (+3.0 °C inland, ocean −0.7 °C) grows with the distance from the sea (e-folding 150 km), so
+coasts follow the sea. Global, land and ocean means are unchanged (15.3 / 11.0 / 16.5 °C); the hemispheres
+now match the EBM (NH 16.3, SH 14.3 °C). Plates 1a–1c and 3a were regenerated.

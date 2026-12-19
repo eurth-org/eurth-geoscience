@@ -123,7 +123,9 @@ for t, a, b in ROWS:
     fig.text(X1, y, t, fontsize=8.6, color=INK); fig.text(X1+0.22, y, f"{a:.1f}", fontsize=8.6, color='#c6311f', fontweight='bold', ha='right')
     fig.text(X1+0.30, y, f"{b:.1f}", fontsize=8.6, color='#555', ha='right'); y -= 0.0165
 fig.add_artist(plt.Line2D([X1, X1+0.36], [y+0.008, y+0.008], transform=fig.transFigure, color=INK, lw=0.9)); y -= 0.006
-fig.text(X1, y, f"Eurth extremes of the annual mean: {S['max_ann']:.1f} °C (warmest place) and {S['min_ann']:.1f} °C (top of the ice sheet);\n"
+_im = np.unravel_index(np.argmin(np.where(LAND, ANN, 99)), ANN.shape)
+_where = 'summits of the high northern mountains' if _im[0] < H/2 else 'top of the southern ice sheet'
+fig.text(X1, y, f"Eurth extremes of the annual mean: {S['max_ann']:.1f} °C (warmest place) and {S['min_ann']:.1f} °C ({_where});\n"
          f"largest annual range {S['max_range']:.0f} °C, in the continental interiors of high northern latitudes.\n"
          "Eurth is about 0.9 °C warmer than the Earth: more land in the tropics and subtropics and a smaller southern ice sheet.\n"
          "Earth: observed values (Copernicus/C3S and NOAA, 1991–2020).", fontsize=7.4, color='#444', va='top', linespacing=1.35)
