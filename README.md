@@ -53,6 +53,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
 | IOAA Plate 1c | Climate Atlas of Eurth: temperature extremes (1991–2020) | `climatology/` | `ioaa-plate1c` |
+| IOAA Plate 3a | Climate Atlas of Eurth: sea-level pressure in January and July, centres of action, ITCZ | `climatology/` | `ioaa-plate3a` |
 
 ---
 
@@ -459,3 +460,12 @@ The temperature model limits monthly means to physical bounds that the linear co
 amplification overshoots (soft limits: hottest monthly mean about 41 °C, as in the Earth's hottest
 deserts; coldest about −70 °C, as on the Antarctic plateau). The limits are applied inside the
 calibration, so the global mean and the land–ocean difference are unchanged.
+
+**Plate 3a, sea-level pressure and ITCZ** (`ioaa_slp_model.py`, `ioaa_p3a_map.py`): diagnostic model
+(no dynamics). SLP = the Earth's zonal-mean SLP for the month + a thermal term (−k(lat) × the
+large-scale anomaly of the sea-level temperature of Plate 1 from its zonal mean, k up to 1.2 hPa/K
+in middle latitudes) + oceanic subtropical highs and subpolar winter lows, with their zonal mean
+removed; global mean 1011 hPa. Ground above 1500 m is masked. ITCZ = trough of lowest pressure
+within 22° of the equator, away from desert heat lows (Köppen B), smoothed along the longitude.
+Centres of action are the dominant closed highs and lows, matched between the two months and named
+after the nearest sea or land of `map_labels.json`. Outputs `ioaa_slp.npz`, `ioaa_slp_centres.json`.
