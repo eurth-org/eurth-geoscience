@@ -154,14 +154,15 @@ dsea8 = ndi.distance_transform_edt(L8)
 MONS = 'JFMAMJJASOND'
 ports = []
 for p in PL:
-    x8, y8 = int(p['x']), int(p['y'])
+    x8, y8 = int(p['x']*2), int(p['y']*2)                       # places are on the 4000 x 2000 grid
     if not (0 <= x8 < 8000 and 0 <= y8 < 4000) or dsea8[y8, x8] > 8: continue
     cx, cy = x8//4, y8//4; r = 2
     win = (slice(max(cy - r, 0), cy + r + 1), slice(max(cx - r, 0), cx + r + 1))
     mon = [(MED[m][win] >= 0.15).any() for m in range(12)]
     b = BERG[win]; b = int(b[b > 0].min()) if (b > 0).any() else 0
     if not any(mon) and b == 0: continue
-    nat = int(NAT[y8, x8]) if NAT[y8, x8] > 0 else int(np.bincount(NAT[max(y8-12,0):y8+13, max(x8-12,0):x8+13].ravel(), minlength=2)[1:].argmax() + 1)
+    n2y, n2x = y8//2, x8//2                                   # nations.npy is 2000 x 4000
+    nat = int(NAT[n2y, n2x]) if NAT[n2y, n2x] > 0 else int(np.bincount(NAT[max(n2y-6,0):n2y+7, max(n2x-6,0):n2x+7].ravel(), minlength=2)[1:].argmax() + 1)
     ports.append(dict(name=p['name'], nation=NATN[nat - 1] if nat > 0 else '', lat=float(90 - (y8 + 0.5)*180/4000),
                       months=''.join(MONS[m] if mon[m] else '·' for m in range(12)), n=int(sum(mon)), berg=b))
 ports.sort(key=lambda d: (-d['n'], d['berg'] if d['berg'] else 9, d['name']))

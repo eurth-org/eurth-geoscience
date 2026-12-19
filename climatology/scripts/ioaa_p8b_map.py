@@ -223,8 +223,8 @@ P_ = DS['ports']; allyear = [p for p in P_ if p['n'] == 12]; seas = [p for p in 
 seas.sort(key=lambda p: (-p['lat'] if p['lat'] > 0 else p['lat']))
 seas = sorted(seas, key=lambda p: -abs(p['lat']))
 fig.text(X1, y, "F. COASTAL PLACES WITH AN ICE SEASON", fontsize=10, fontweight='bold', color=INK, va='center'); y -= 0.015
-fig.text(X1, y, f"Months with sea ice (15 % or more) within 30 km in the median year, and icebergs (F frequent, O occasional, X extreme). "
-         f"{len(allyear)} more places, all north of {min(p['lat'] for p in allyear):.0f}° N, have ice all year.", fontsize=6.4, color='#444', va='center'); y -= 0.013
+fig.text(X1, y, f"Months with sea ice (15 % or more) within 30 km in the median year, and icebergs (F frequent, O occasional, X extreme). " +
+         (f"{len(allyear)} more place{'s' if len(allyear) > 1 else ''}, all north of {min(p['lat'] for p in allyear):.0f}° N, {'have' if len(allyear) > 1 else 'has'} ice all year." if allyear else ""), fontsize=6.4, color='#444', va='center'); y -= 0.013
 ncol = 3; per = int(np.ceil(len(seas)/ncol)); per = min(per, 22)
 BL = {0: '', 1: 'F', 2: 'O', 3: 'X'}
 for c in range(ncol):
