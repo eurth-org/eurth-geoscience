@@ -18,6 +18,15 @@ def panel3(P, title, vis_open):
     return (title, [('Centres of action (H, L)', P+'centres'), ('ITCZ', P+'itcz'), ('Isobar labels', P+'labels'), ('Isobars', P+'iso'),
                     ('Coastlines', P+'coast'), ('Graticule', P+'grid'), ('Map frame and coordinates', P+'frame'),
                     ('Ground above 1500 m', P+'mask'), ('Colour fill', P+'fill')], True, vis_open)
+PLATES['3b'] = ('Plate_3b_Surface_Winds', ('SURFACE WINDS, JANUARY', 'SURFACE WINDS, JULY'), (('jan', 'January'), ('jul', 'July')))
+def panel3b(P, title, vis_open):
+    return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
+                    ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
+OVL = {'3b': [('Local winds (numbers)', 'local'), ('Monsoon areas', 'monsoon'), ('ITCZ', 'itcz'), ('Streamlines', 'stream'),
+              ('Mean wind speed (60%)', 'fill')],
+       '3a': [('Centres of action (H, L)', 'centres'), ('ITCZ', 'itcz'), ('Isobar labels', 'labels'), ('1012 hPa isobar', 'bold'),
+              ('Isobars', 'iso'), ('Colour fill (70%)', 'fill')],
+       '1x': [('Isotherm labels', 'labels'), ('Bold isotherm', 'bold'), ('Isotherms', 'iso'), ('Colour fill (70%)', 'fill')]}
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -26,14 +35,12 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
     Image.new('RGBA', (4800, 3400), (255, 255, 255, 255)).save(f'{d}/bg.png')
     build(f'IOAA_{name}_Map.psd', (4800, 3400), d, [
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
-                          ('D. Planetary values', 'table'), ('C. Temperature by latitude', 'profile'),
+                          ('Panel D (table)', 'table'), ('Panel C', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *((panel3('A_', 'MAP A - ' + ta, True), panel3('B_', 'MAP B - ' + tb, False)) if k == '3a' else
+        *((panel3b('A_', 'MAP A - ' + ta, True), panel3b('B_', 'MAP B - ' + tb, False)) if k == '3b' else
+          (panel3('A_', 'MAP A - ' + ta, True), panel3('B_', 'MAP B - ' + tb, False)) if k == '3a' else
           (panel('A_', 'MAP A - ' + ta, True), panel('B_', 'MAP B - ' + tb, False, 'Lines of equal range' if k == '1a' else 'Isotherms'))),
         ('Background', 'bg')])
     for key, lab in ovs:
         build(f'IOAA_{name}_{key.capitalize()}_Overlay.psd', (8000, 4000), f'layers_ioaa{k}_{key}_overlay', [
-            (f'{lab.upper()} OVERLAY', ([('Centres of action (H, L)', 'centres'), ('ITCZ', 'itcz'), ('Isobar labels', 'labels'), ('1012 hPa isobar', 'bold'),
-                                         ('Isobars', 'iso'), ('Colour fill (70%)', 'fill')] if k == '3a' else
-                                        [('Isotherm labels', 'labels'), ('Bold isotherm', 'bold'), ('Isotherms', 'iso'),
-                                         ('Colour fill (70%)', 'fill')]), True, True)])
+            (f'{lab.upper()} OVERLAY', OVL.get(k, OVL['1x']), True, True)])
