@@ -55,6 +55,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 1c | Climate Atlas of Eurth: temperature extremes (1991–2020) | `climatology/` | `ioaa-plate1c` |
 | IOAA Plate 3a | Climate Atlas of Eurth: sea-level pressure in January and July, centres of action, ITCZ | `climatology/` | `ioaa-plate3a` |
 | IOAA Plate 3b | Climate Atlas of Eurth: surface winds, monsoons and local winds | `climatology/` | `ioaa-plate3b` |
+| IOAA Plate 3c | Climate Atlas of Eurth: upper atmosphere (jets, storm tracks, general circulation) and wind energy | `climatology/` | `ioaa-plate3c` |
 
 ---
 
@@ -491,3 +492,15 @@ the oceans. Katabatic flow on the southern ice sheet (downslope, turned 40° lef
 Monsoons after Ramage (1971). Local winds of the foehn, bora and sirocco types are located from the relief
 (`ioaa_elev.npy`), the winds and the temperatures and named after the nearest place or sea. Outputs
 `ioaa_wind.npz`, `ioaa_wind.json`.
+
+**Plate 3c, upper atmosphere and wind energy** (`ioaa_upper_model.py`, `ioaa_p3c_map.py`): wind at 250 hPa =
+surface wind of Plate 3b + thermal wind of the 1000–250 hPa layer (u_T = −(R/f) ln 4 ∂T/∂y, v_T = (R/f) ln 4 ∂T/∂x,
+from the temperatures of Plate 1 at about 600 km scale, ×1.3 for the smoothing) + the subtropical jet at the edge
+of the Hadley cell (24 m/s at 28° in winter, 10 m/s at 40° in summer); zonal means then match the Earth's (winter
+jets 48–53 m/s near 29°). Jet axes: strongest wind in the 20–38° and 40–70° bands above 25 m/s. Storm tracks: Eady
+growth rate 0.31 f |∂u/∂z|/N, the most baroclinic 30 million km² in winter and 15 in summer per hemisphere.
+General-circulation diagram from the ITCZ, subtropical highs and subpolar lows of Plate 3a. Wind at 100 m from the
+10 m mean speed with the power law (exponent 0.10 ice, 0.11 sea, 0.13 deserts, 0.15 land, 0.22 forests), power
+density for a Rayleigh distribution, capacity factor 0.075 v − 0.225; technical potential 5 MW/km² on 10 % of the
+area with ≥ 6.5 m/s on land (below 3000 m, not ice) and ≥ 7.5 m/s offshore within 100 km, by national zone.
+Outputs `ioaa_upper.npz`, `ioaa_upper.json`.
