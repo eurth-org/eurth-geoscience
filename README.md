@@ -69,6 +69,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 7b | Climate Atlas of Eurth: drought | `climatology/` | `ioaa-plate7b` |
 | IOAA Plate 8a | Climate Atlas of Eurth: snow | `climatology/` | `ioaa-plate8a` |
 | IOAA Plate 8b | Climate Atlas of Eurth: ice | `climatology/` | `ioaa-plate8b` |
+| IOAA Plate 9a | Climate Atlas of Eurth: tornadoes | `climatology/` | `ioaa-plate9a` |
 
 ---
 
@@ -635,6 +636,12 @@ sheet on a south polar stereographic grid, with the plastic profile of Nye (1952
 with snow insulation, and mountain glaciers. Icebergs drifting from the calving coasts with wind, gyres and eddies, with
 the frequent, occasional and extreme classes. Table of coastal places with an ice season. Outputs `ioaa_ice.npz`,
 `ioaa_ice.json`.
+
+**Plate 9a, tornadoes** (`ioaa_tornado_model.py`, `ioaa_p9a_map.py`): ingredients method (Brooks and others, 2003;
+Tippett and others, 2012), month by month: moisture from the rain or from warm seas, CAPE against 500 hPa with the
+elevated mixed layer of high dry plateaus upwind, 0-6 km shear from Plates 3b-3c, cloud base, poleward low-level flow and
+thunderstorm days; about 1,600 tornadoes a year (14 % EF2+). Maps: tornado days within 80 km, EF2+ days, peak month,
+ingredients in January and July. Tornado alleys: Variota Tornado Alley, Helsium Tornado Alley, Akiiryan Tornado Alley, Kíziáuke Tornado Alley, Occident Tornado Alley, Mesothalassa Tornado Alley. Outputs `ioaa_tornado.npz`, `ioaa_tornado.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month

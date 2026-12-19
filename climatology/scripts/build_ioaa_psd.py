@@ -23,6 +23,9 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '9a_days': [('Tornado days (70%)', 'fill')],
+       '9a_significant': [('Significant tornado days (70%)', 'fill')],
+       '9a_alleys': [('Alley names', 'labels'), ('Tornado alleys', 'alleys')],
        '8b_march': [('Ice edge limits (1 in 10, 9 in 10)', 'limits'), ('Median ice edge (15 %)', 'edge'), ('Sea ice concentration', 'fill')],
        '8b_september': [('Ice edge limits (1 in 10, 9 in 10)', 'limits'), ('Median ice edge (15 %)', 'edge'), ('Sea ice concentration', 'fill')],
        '8b_permafrost': [('Permafrost and glaciers (70%)', 'fill')],
@@ -172,6 +175,16 @@ def panels8b():
          ('Graticule', 'C_grid'), ('Map frame and coordinates', 'C_frame'), ('Ice thickness', 'C_fill')], True, False)
     return [mp('A', 'SEA ICE IN MARCH', 'Sea ice concentration', ice('A'), True), mp('B', 'SEA ICE IN SEPTEMBER', 'Sea ice concentration', ice('B')), C,
             mp('D', 'PERMAFROST AND GLACIERS', 'Permafrost and glaciers'), mp('E', 'ICEBERGS', 'Icebergs', [('Greatest sea ice edge', 'E_edge')])]
+PLATES['9a'] = ('Plate_9a_Tornadoes', ('TORNADO DAYS', 'SIGNIFICANT TORNADOES'), (('days', 'Tornado days'), ('significant', 'Significant tornadoes'),
+                 ('alleys', 'Tornado alleys')))
+def panels9a():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'TORNADO DAYS', 'Tornado days', [('Alley names', 'A_labels'), ('Tornado alleys', 'A_alleys')], True),
+            mp('B', 'SIGNIFICANT TORNADOES', 'EF2+ tornado days', [('Tornado alleys', 'B_alleys')]),
+            mp('C', 'PEAK MONTH', 'Peak month', [('Tornado alleys', 'C_alleys')]),
+            mp('D', 'INGREDIENTS IN JANUARY', 'CAPE', [('0-6 km shear', 'D_iso')]), mp('E', 'INGREDIENTS IN JULY', 'CAPE', [('0-6 km shear', 'E_iso')])]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -182,7 +195,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels8b() if k == '8b' else
+        *(panels9a() if k == '9a' else
+          panels8b() if k == '8b' else
           panels8a() if k == '8a' else
           panels7b() if k == '7b' else
           panels7a() if k == '7a' else
