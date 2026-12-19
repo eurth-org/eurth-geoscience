@@ -569,8 +569,8 @@ groundwater / recharge; renewable groundwater by nation. Outputs `ioaa_recharge.
 Köppen map of Eurth (`cls2.npy`), the classification of record, with the shares of the 30 classes. Map B checks it
 against the IOAA normals: the classes are computed again from the monthly temperature of Plate 1 and precipitation
 of Plate 2b with the rules of Beck et al. (2018, 2023; C/D boundary 0 °C). Temperature and precipitation are made
-consistent with the map (see the model revision below): main climate agrees on 97 % of the land, the full class on
-88 %; the rest lies on high plateaus, where the map would need corrections over 15 °C, and along class edges.
+consistent with the map (see the model revision below): main climate agrees on 99 % of the land, the full class on
+99 %; the rest is where the map asks for more than relief and latitude allow (listed in `ioaa_t_conflicts.json`).
 Outputs `ioaa_koppen.npz`, `ioaa_koppen.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
@@ -593,3 +593,9 @@ the source Köppen map with the nearest class, for the map and for the check. Al
   where an arrow runs against its gyre (interior flow over 1.5 m²/s) it is reversed, cold toward the equator, warm toward
   the pole. Four arrows were reversed, among them the southern arm of the Auriel along Tavok's west coast, now the cold
   Várcheia Current of the lore. The plates show the corrected chart (`ioaa_current_chart.png`).
+- *Exact pass (December 2026)*: after the smooth correction, a last pass cell by cell on the 20 km grid of the monthly
+  normals (corrections up to 6 °C) brings class edges inside their thresholds; the dry-season rules and the dryness
+  threshold are met together (regime and annual totals iterated); Cw/Dw rains peak in July (January in the south); land
+  without a class in the source map takes the nearest class in all models. Cells that would need more than 6 °C are
+  conflicts between the Köppen map and relief or latitude, listed with position, area, elevation and the correction
+  needed in `ioaa_t_conflicts.json` (mask `ioaa_t_conflict_mask.npy`).

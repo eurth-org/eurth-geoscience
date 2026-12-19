@@ -22,7 +22,10 @@ lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
 LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 SEA = ~LAND
-K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST); Kc = np.where(LAND, K, -1)
+K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+# land without a class in the source map (lakes, its legend box) takes the nearest class, as in Plate 5a
+_, (_iy, _ix) = ndi.distance_transform_edt(~(K >= 0), return_indices=True); K = np.where(LAND & (K < 0), K[_iy, _ix], K)
+Kc = np.where(LAND, K, -1)
 area = (np.pi*6371/H)*(2*np.pi*6371/W)*cw
 sm = lambda F, s: ndi.gaussian_filter(F, s, mode=('nearest', 'wrap'))
 PA = np.load('ioaa_prec.npz')['ann'].astype(np.float64)
@@ -72,52 +75,65 @@ Qc = (QcJ + QcU)/2
 u_ann = (ns['WD']['uj'] + ns['WD']['uu'])/2
 westc = is_cf & (np.abs(LAT) >= 35) & (np.abs(LAT) <= 65) & (u_ann > 0) & (sm(Qc, 1) > 0.35)
 peak = np.where(westc, winter_peak, peak)
-peak = np.where(is_cs, winter_peak, np.where(is_cw | is_am | is_aw, np.where(dist_month(peak, summer_peak) > 3, summer_peak, peak), peak))
+peak = np.where(is_cs, winter_peak, np.where(is_am | is_aw, np.where(dist_month(peak, summer_peak) > 3, summer_peak, peak), peak))
+# dry-winter climates (Cw, Dw): the rainy peak in July (January in the south), so that the driest month falls in the
+# middle of winter and no summer month is drier than the winter (the August peak of a lagged curve would make the April
+# of a strongly seasonal regime drier than October, which reads as a dry summer)
+peak = np.where(is_cw, np.where(LAT > 0, 6.0, 0.0), peak)
 KG = np.linspace(0, 3.0, 61)
 def months(k, pk):
     w = np.exp(k[None]*np.cos(2*np.pi*(np.arange(12)[:, None, None] - pk[None])/12)); return w/w.sum(0)
-# evaluate the constraints on a grid of k and pick the admissible k nearest to the physical one
-best = kphys.copy(); bestd = np.full((H, W), np.inf)
 summ = lambda mm: (np.where(LAT > 0, ((mm >= 3) & (mm <= 8)), ((mm <= 2) | (mm >= 9))))
 smask = np.stack([summ(np.full((H, W), m)) for m in range(12)])
-for k in KG:
-    kk = np.full((H, W), k)
-    x = months(kk, peak)*PA[None]
-    mn, mx = x.min(0), x.max(0)
-    s_min = np.where(smask, x, np.inf).min(0); s_max = np.where(smask, x, -np.inf).max(0)
-    w_min = np.where(~smask, x, np.inf).min(0); w_max = np.where(~smask, x, -np.inf).max(0)
-    cs_ok = (s_min < 40) & (s_min < w_max/3); cw_ok = s_max >= 10*w_min
-    ok = np.ones((H, W), bool)
-    ok &= ~is_af | (mn >= 60)
-    ok &= ~is_am | ((mn < 60) & (mn >= 100 - PA/25))
-    ok &= ~is_aw | ((mn < 60) & (mn < 100 - PA/25))
-    ok &= ~is_cs | cs_ok
-    ok &= ~is_cw | cw_ok
-    ok &= ~is_cf | (~cs_ok & ~cw_ok)
-    d = np.abs(k - kphys) + np.where(ok, 0, 100)
-    upd = d < bestd; best[upd] = k; bestd[upd] = d[upd]
-violations = int((LAND & (bestd >= 100)).sum())
-KK = sm(np.where(LAND, best, kphys), 0.7)
-# the class rules again after the slight smoothing
-KK = np.where(LAND & (bestd < 100), np.where(np.abs(KK - best) > 0.1, best, KK), KK)
-PMON = months(KK, peak)*PA[None]
+def select(PA):
+    """the admissible k nearest to the physical one, for the annual totals PA (constraints evaluated on a grid of k)"""
+    best = kphys.copy(); bestd = np.full((H, W), np.inf)
+    for k in KG:
+        kk = np.full((H, W), k)
+        x = months(kk, peak)*PA[None]
+        mn = x.min(0)
+        s_min = np.where(smask, x, np.inf).min(0); s_max = np.where(smask, x, -np.inf).max(0)
+        w_min = np.where(~smask, x, np.inf).min(0); w_max = np.where(~smask, x, -np.inf).max(0)
+        cs_ok = (s_min < 40) & (s_min < w_max/3); cw_ok = s_max >= 10*w_min
+        ok = np.ones((H, W), bool)
+        ok &= ~is_af | (mn >= 60)
+        ok &= ~is_am | ((mn < 60) & (mn >= 100 - PA/25))
+        ok &= ~is_aw | ((mn < 60) & (mn < 100 - PA/25))
+        ok &= ~is_cs | cs_ok
+        ok &= ~is_cw | (cw_ok & ~cs_ok)                                    # 's' is tested first (Beck et al.)
+        ok &= ~is_cf | (~cs_ok & ~cw_ok)
+        d = np.abs(k - kphys) + np.where(ok, 0, 100)
+        upd = d < bestd; best[upd] = k; bestd[upd] = d[upd]
+    return best, bestd
 # ---------------------------------------------------------------- dryness threshold with the actual seasons
 # Plate 2a met the Koppen dryness threshold with the season of the class letter; with the monthly regime the threshold
 # of Beck et al. (2018) is evaluated as the check of Plate 5a does it (summer or winter rain from the >= 70 % shares).
 # The whole year is scaled where needed: other climates above the threshold, BS between its half and it, BW below half.
-_summ = np.stack([summ(np.full((H, W), m)) for m in range(12)])
-_R = PMON.sum(0); _Ps = np.where(_summ, PMON, 0).sum(0)
+# Scaling the year can break a monthly rule (a 40 mm summer month of Cs, the 60 mm month of Af and Am), so the regime
+# and the totals are adjusted together until both hold; on land k is used cell by cell, without smoothing.
 _MAT = MON.mean(0)
-PTHB = 10*np.where(_R - _Ps >= 0.7*_R, 2*_MAT, np.where(_Ps >= 0.7*_R, 2*_MAT + 28, 2*_MAT + 14))
 _isE = np.isin(Kc, [28, 29]) | (MON.max(0) <= 10)
 _isBW = np.isin(Kc, [3, 5]); _isBS = np.isin(Kc, [4, 6])
-_tgt = np.where(LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS, np.maximum(_R, 1.05*PTHB),
-        np.where(LAND & _isBS, np.clip(_R, 0.53*PTHB, 0.96*PTHB), np.where(LAND & _isBW, np.minimum(_R, np.maximum(0.47*PTHB, 1)), _R)))
-_tgt = np.where(PTHB > 20, _tgt, _R)                                     # too cold for a dry climate by this rule: unchanged
-_f = np.where(_R > 0, _tgt/np.maximum(_R, 1e-6), 1.0)
-print('dryness threshold: annual totals changed on %.1f %% of land (median factor of the changed cells %.2f)' % (
-    100*float(area[LAND & (np.abs(_f - 1) > 0.01)].sum()/area[LAND].sum()), float(np.median(_f[LAND & (np.abs(_f - 1) > 0.01)])) if (LAND & (np.abs(_f - 1) > 0.01)).any() else 1))
-PMON = PMON*_f[None]
+def dryness(PMON):
+    _R = PMON.sum(0); _Ps = np.where(smask, PMON, 0).sum(0)
+    PTHB = 10*np.where(_R - _Ps >= 0.7*_R, 2*_MAT, np.where(_Ps >= 0.7*_R, 2*_MAT + 28, 2*_MAT + 14))
+    _tgt = np.where(LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS, np.maximum(_R, 1.05*PTHB),
+            np.where(LAND & _isBS, np.clip(_R, 0.53*PTHB, 0.96*PTHB), np.where(LAND & _isBW, np.minimum(_R, np.maximum(0.47*PTHB, 1)), _R)))
+    _tgt = np.where(PTHB > 20, _tgt, _R)                                 # too cold for a dry climate by this rule: unchanged
+    return np.where(_R > 0, _tgt/np.maximum(_R, 1e-6), 1.0)
+PA0 = PA.copy()
+for it in range(6):
+    best, bestd = select(PA)
+    KK = np.where(LAND, best, sm(kphys, 0.7))
+    PMON = months(KK, peak)*PA[None]
+    _f = dryness(PMON)
+    nch = float(area[LAND & (np.abs(_f - 1) > 0.005)].sum()/area[LAND].sum()*100)
+    print('regime and totals, pass %d: totals changed on %.2f %% of land' % (it + 1, nch))
+    if nch < 0.01: break
+    PA = PA*_f
+violations = int((LAND & (bestd >= 100)).sum())
+_fa = PA/np.maximum(PA0, 1e-6)
+print('dryness threshold: annual totals changed on %.1f %% of land' % (100*float(area[LAND & (np.abs(_fa - 1) > 0.01)].sum()/area[LAND].sum())))
 # the annual totals of Plate 2a follow (and its aridity index and statistics)
 ns2 = dict(ns); ns2['P'] = PMON.sum(0).astype(np.float64)
 _tail = src[src.index('# ---------------------------------------------------------------- Koppen consistency'):src.index('# scale toward')] + \

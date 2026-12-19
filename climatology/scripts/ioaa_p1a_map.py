@@ -143,7 +143,7 @@ NOTES = ('Equirectangular projection; sphere of radius 6 371 km. Temperatures fr
          "model (2° grid) calibrated on the Earth, run on Eurth's geography at the 1991–2020 mean CO₂ (375 ppm);\n"
          'Eurth value = observed Earth + model difference. Downscaled to 10 km (land–sea contrast, 6.5 °C/km on\n'
          'the relief); seasons amplified inland and on coasts downwind of continents. Then, as in atlases built\n'
-         'from station data, made consistent with the Köppen map of Eurth (smooth corrections, at most 15 °C).\n'
+         'from station data, made consistent with the Köppen map of Eurth (smooth corrections, then cell by cell).\n'
          'Plates 1b (January and July) and 1c (extremes) complete the temperature set.')
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
