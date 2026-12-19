@@ -112,7 +112,7 @@ del _ann
 #     have monthly means of 39-41 C (Death Valley, Lut), the top of the Antarctic plateau about -68 C in winter
 #     ice surfaces (ice caps of the Koppen map and the southern ice sheet) cannot warm the air above about -1 C in
 #     the monthly mean: the energy goes into melting (Antarctic coasts: warmest month about 0 C)
-_K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+_K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 ICE_T = ndi.gaussian_filter(((land_hr > 0.5) & ((_K == 29) | (lat_hr[:, None] < -62))).astype(np.float32), 2)
 _ICE_IDX = np.nonzero(ICE_T > 0.01)
 def limits(TM):
@@ -148,7 +148,7 @@ TM = limits(TM0 + OFF[None]); del TM0
 print('calibration offset: land interior %+.2f, ocean %+.2f' % (float(np.median(OFF[L & (wl > 0.95)])), float(np.median(OFF[~L]))))
 # ---------------------------------------------------------------- consistency with the Koppen map of Eurth (map of record)
 # As in climate atlases built from station data (WorldClim, CRU) and in reanalyses, the physical field above is the first
-# guess and the observations correct it: on Eurth the observations are the Koppen map (cls2.npy). Each land cell must meet
+# guess and the observations correct it: on Eurth the observations are the Koppen map (cls3.npy). Each land cell must meet
 # the temperature thresholds of its class (Beck et al. 2018): coldest month >= 18 C (A), > 0 C (C), <= 0 C (D), warmest
 # month > 10 C (A-D) or <= 10 C (E; EF <= 0 C), warmest >= 22 C (a) or < 22 C with >= 4 months >= 10 C (b) or fewer (c, d),
 # coldest < -38 C (d), annual mean >= 18 C (Bh) or < 18 C (Bk). The correction is a shift plus a change of the annual
@@ -249,14 +249,14 @@ MONR = np.stack([cv2.resize(TM[m], (2000, 1000), interpolation=cv2.INTER_AREA) f
 def exact_pass(MONR, LIM=6.0):
     h, w = MONR.shape[1:]
     Lr = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0
-    Kr = cv2.resize(np.load('cls2.npy').astype(np.int16), (w, h), interpolation=cv2.INTER_NEAREST)
+    Kr = cv2.resize(np.load('cls3.npy').astype(np.int16), (w, h), interpolation=cv2.INTER_NEAREST)
     _, (iy, ix) = ndi.distance_transform_edt(~(Kr >= 0), return_indices=True); Kr = np.where(Lr & (Kr < 0), Kr[iy, ix], Kr)
     lo, hi, n = bound_tables()
     idx = np.where(Lr & (Kr >= 0), Kr, n).astype(np.int16)
     Bd = {k: (lo[k][idx], hi[k][idx]) for k in lo}
     need = lambda x, k: np.where(x < Bd[k][0], Bd[k][0] - x, np.where(x > Bd[k][1], Bd[k][1] - x, 0)).astype(np.float32)
     big = np.zeros((h, w), bool); size = np.zeros((h, w), np.float32)
-    for it in range(8):
+    for it in range(16):
         Ts = np.sort(MONR, axis=0); tc, th, t4 = Ts[0], Ts[11], Ts[8]; mat = MONR.mean(0); del Ts
         a_, b_ = need(tc, 'c'), need(th, 'h')
         mag = np.maximum(np.abs(a_), np.abs(b_))

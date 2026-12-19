@@ -7,7 +7,7 @@
          the sea, e-folding 1800 km, rained out by ascent over the relief), more on windward slopes, less in their lee;
    Clausius-Clapeyron factor of the temperature of Plate 1 (cold air holds little water); storm tracks stronger and
    nearer the equator in winter; windward coasts in the storm tracks get more frontal rain.
-2. Consistency with the Koppen map of Eurth (cls2.npy, the lore map): the Koppen dryness threshold
+2. Consistency with the Koppen map of Eurth (cls3.npy, the lore map): the Koppen dryness threshold
    Pth = 20 T + 280 (summer rain), + 140 (even) or + 0 (winter rain) mm must hold: BW below Pth/2, BS between Pth/2
    and Pth, all other classes above Pth; tropical rainforest (Af) at least 1700 mm, monsoon (Am) 1600, savanna (Aw)
    700-2200 mm; ice caps (EF) at most 300 mm.
@@ -25,7 +25,7 @@ lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
 LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 SEA = ~LAND
-K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 # land without a class in the source map (lakes, its legend box) takes the nearest class, as in Plate 5a
 _, (_iy, _ix) = ndi.distance_transform_edt(~(K >= 0), return_indices=True); K = np.where(LAND & (K < 0), K[_iy, _ix], K)
 ELV = np.where(LAND, cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA), 0)

@@ -19,7 +19,7 @@ PM = np.load('ioaa_prec_mon.npz')['mon'].astype(np.float64)
 lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
 LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 ICE = LAND & ((K == 29) | (LAT < -62))
 CLS = cv2.resize(np.load(opn('hydro_cls.npy')).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST)
 SYS = cv2.resize(np.load(opn('hydro_sys.npy')).astype(np.int32), (W, H), interpolation=cv2.INTER_NEAREST)

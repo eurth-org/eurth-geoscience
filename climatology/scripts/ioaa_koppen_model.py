@@ -1,6 +1,6 @@
 """IOAA Climate Atlas of Eurth, Plate 5a: Koppen-Geiger classification, 1991-2020.
 
-The map of record is the Koppen map of Eurth (cls2.npy, the lore map). As a check, the classification is computed
+The map of record is the Koppen map of Eurth (cls3.npy, the lore map). As a check, the classification is computed
 again from the IOAA normals (monthly temperature of Plate 1, monthly precipitation of Plate 2b) with the rules of
 Beck et al. (2018, 2023): E if the warmest month <= 10 C (EF <= 0 C); else B if the annual precipitation is below
 10 x Pth (Pth = 2 MAT + 0 / 14 / 28 cm for winter / even / summer rain; BW below half; h if MAT >= 18 C);
@@ -17,7 +17,7 @@ T = np.load('ioaa_t.npz'); MON = T['mon'].astype(np.float64); _, H, W = MON.shap
 PM = np.load('ioaa_prec_mon.npz')['mon'].astype(np.float64)
 lat = 90 - (np.arange(H) + 0.5)*180/H; LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 # land cells without a class (the legend box and small lakes of the source map) take the nearest class
 from scipy import ndimage as ndi
 _, (_iy, _ix) = ndi.distance_transform_edt(~(K >= 0), return_indices=True)

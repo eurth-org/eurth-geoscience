@@ -569,8 +569,8 @@ groundwater / recharge; renewable groundwater by nation. Outputs `ioaa_recharge.
 Köppen map of Eurth (`cls2.npy`), the classification of record, with the shares of the 30 classes. Map B checks it
 against the IOAA normals: the classes are computed again from the monthly temperature of Plate 1 and precipitation
 of Plate 2b with the rules of Beck et al. (2018, 2023; C/D boundary 0 °C). Temperature and precipitation are made
-consistent with the map (see the model revision below): main climate agrees on 99 % of the land, the full class on
-99 %; the rest is where the map asks for more than relief and latitude allow (listed in `ioaa_t_conflicts.json`).
+consistent with the map (see the model revision below): main climate and full class agree on 100 % of the land
+with the revised Köppen map of 19 December 2026 (`cls3.npy`, see below).
 Outputs `ioaa_koppen.npz`, `ioaa_koppen.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
@@ -599,3 +599,10 @@ the source Köppen map with the nearest class, for the map and for the check. Al
   without a class in the source map takes the nearest class in all models. Cells that would need more than 6 °C are
   conflicts between the Köppen map and relief or latitude, listed with position, area, elevation and the correction
   needed in `ioaa_t_conflicts.json` (mask `ioaa_t_conflict_mask.npy`).
+- *Köppen map revision (19 December 2026, `climatology/data/cls3.npy.gz`)*: where the map of 14 December 2026
+  (`cls2.npy`, kept for the IGS sheets) asked for more than relief and latitude allow, the cell takes the class of the
+  IOAA normals, iterated until model and map agree everywhere: about 1.0 million km² (0.9 % of the land), mainly
+  extreme-cold plateaus Dfd/Dsd/Dwd → Dfc/Dsc/Dwc, cold deserts too cold for the dryness rule BSk/BWk → Dsc,
+  continental classes on subtropical coasts and lowlands Dfa/Dfb/Dwb → Cfa/Cfb/Cwb, warm classes on high mountains,
+  and 16,000 km² of land without a class (lakes of the source map). Tavok's classes are unchanged. All IOAA plates use
+  the revised map; Plate 5a: same class on 100 % of the land.

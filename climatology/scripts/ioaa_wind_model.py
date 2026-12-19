@@ -21,7 +21,7 @@ LAT = lat[:, None]*np.ones((1, W))
 ELV = cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 ELV = np.where(LAND, ELV, 0)
-K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 TMON = np.load('ioaa_t.npz')['mon'].astype(np.float32)
 TJ, TU = TMON[0], TMON[6]
 Re = 6.371e6; RHO = 1.22; OM = 7.292e-5

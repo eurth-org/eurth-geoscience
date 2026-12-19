@@ -18,7 +18,7 @@ lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
 ELV = cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 ELV = np.where(LAND, ELV, 0)
-K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 DES = ((K >= 3) & (K <= 6)).astype(np.float32)                         # Koppen B (arid and semi-arid)
 cosl = np.cos(np.radians(lat))[:, None]*np.ones((1, W))
 # zonal-mean sea-level pressure of the Earth (hPa), January and July, every 10 degrees from 90 N to 90 S
