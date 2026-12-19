@@ -23,6 +23,8 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '5b_groups': [('Group boundaries', 'bnd'), ('Main groups (70%)', 'fill')],
+       '5b_transitions': [('Transition belts', 'belt')],
        '2c_recharge': [('Recharge (70%)', 'fill')],
        '2c_aquifers': [('System numbers', 'num'), ('System outlines', 'sys'), ('Renewal time (70%)', 'fill')],
        '2b': [('Fill (70%)', 'fill')],
@@ -105,6 +107,13 @@ def panels5a():
     A = ('MAP - KOPPEN-GEIGER CLIMATES 1991-2020', [('Coastlines', 'A_coast'), ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'),
          ('Climate classes', 'A_fill')], True, True)
     return [A]
+PLATES['5b'] = ('Plate_5b_Groups_Transitions', ('MAIN CLIMATE GROUPS', 'TRANSITION BELTS'), (('groups', 'Main groups'), ('transitions', 'Transitions')))
+def panels5b():
+    A = ('MAP A - MAIN CLIMATE GROUPS 1991-2020', [('Coastlines', 'A_coast'), ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'),
+         ('Group boundaries', 'A_bnd'), ('Main groups', 'A_fill')], True, True)
+    B = ('MAP B - TRANSITION BELTS WITH +2 C', [('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'),
+         ('Transition belts', 'B_belt'), ('Main groups (pale)', 'B_fill')], True, False)
+    return [A, B]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -115,7 +124,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels5a() if k == '5a' else
+        *(panels5b() if k == '5b' else
+          panels5a() if k == '5a' else
           panels2c() if k == '2c' else
           panels2b() if k == '2b' else
           panels2a() if k == '2a' else

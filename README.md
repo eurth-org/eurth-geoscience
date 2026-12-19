@@ -63,6 +63,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 2b | Climate Atlas of Eurth: seasonality of precipitation | `climatology/` | `ioaa-plate2b` |
 | IOAA Plate 2c | Climate Atlas of Eurth: groundwater recharge and aquifer renewal | `climatology/` | `ioaa-plate2c` |
 | IOAA Plate 5a | Climate Atlas of Eurth: Köppen–Geiger classification 1991–2020 | `climatology/` | `ioaa-plate5a` |
+| IOAA Plate 5b | Climate Atlas of Eurth: Köppen–Geiger main groups and transitions with +2 °C | `climatology/` | `ioaa-plate5b` |
 
 ---
 
@@ -572,6 +573,16 @@ shares of the 30 classes. The plate no longer shows the comparison with the clim
 `ioaa_koppen_model.py` (classes computed again from the monthly temperature of Plate 1 and precipitation of Plate 2b
 with the rules of Beck et al. 2018, 2023; C/D boundary 0 °C): main climate and full class agree on 100 % of the land.
 Outputs `ioaa_koppen.npz`, `ioaa_koppen.json`.
+
+**Plate 5b, main groups and transitions** (`ioaa_groups_model.py`, `ioaa_p5b_map.py`): map A shows the five main
+groups of the Köppen map (A 18.6 %, B 22.5 %, C 13.4 %, D 31.0 %, E 14.5 % of the land);
+map B the transition belts with +2 °C of global warming (link with Plate 12). Warming pattern simplified from CMIP6 at
+the +2 °C global warming level (land +3.1 °C, sea +1.7 °C, Arctic land +4.8 °C; winters warm more at middle and
+high latitudes); precipitation +3 %/°C poleward of 50°, +2 %/°C in the deep tropics, −2.5 %/°C in the subtropics.
+Since the normals of Plate 1 sit just inside the classes of the map (smallest correction), the group boundaries are
+moved instead of reclassifying cells: each threshold moves by the change of its variable over its large-scale gradient
+(climate velocity, Loarie and others 2009); ice caps are kept. Belts: E→D 1.2 %, D→C 6.5 %,
+C→A 2.7 %, →B 4.9 % of the land (15.3 % in all). Outputs `ioaa_groups.npz`, `ioaa_groups.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
