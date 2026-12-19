@@ -22,7 +22,9 @@ PLATES['3b'] = ('Plate_3b_Surface_Winds', ('SURFACE WINDS, JANUARY', 'SURFACE WI
 def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
-OVL = {'2b': [('Fill (70%)', 'fill')],
+OVL = {'2c_recharge': [('Recharge (70%)', 'fill')],
+       '2c_aquifers': [('System numbers', 'num'), ('System outlines', 'sys'), ('Renewal time (70%)', 'fill')],
+       '2b': [('Fill (70%)', 'fill')],
        '2a_precipitation': [('Isohyet labels', 'labels'), ('Isohyets', 'iso'), ('Precipitation (70%)', 'fill')],
        '2a_aridity': [('Aridity classes (70%)', 'fill')],
        '4c_salinity': [('Isohaline labels', 'labels'), ('Isohalines', 'iso'), ('Salinity (70%)', 'fill')],
@@ -89,6 +91,14 @@ def panels2b():
          ('No marked rainy season (hatching)', 'B_even'), ('Wettest month', 'B_fill')], True, False)
     C = [(f'MAP {p} - ' + t, [('Coastlines', f'{p}_coast'), ('Precipitation', f'{p}_fill')], True, False) for p, t in (('C', 'JANUARY'), ('D', 'JULY'))]
     return [A, B] + C
+PLATES['2c'] = ('Plate_2c_Groundwater_Recharge', ('GROUNDWATER RECHARGE', 'AQUIFER RENEWAL'),
+                 (('recharge', 'Groundwater recharge'), ('aquifers', 'Aquifer renewal')))
+def panels2c():
+    A = ('MAP A - GROUNDWATER RECHARGE', [('Coastlines', 'A_coast'), ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'), ('Sea', 'A_sea'),
+         ('Recharge', 'A_fill')], True, True)
+    B = ('MAP B - RENEWAL OF THE AQUIFER SYSTEMS', [('System numbers', 'B_num'), ('System outlines', 'B_sys'), ('Coastlines', 'B_coast'),
+         ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'), ('Renewal time', 'B_fill')], True, False)
+    return [A, B]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -99,7 +109,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels2b() if k == '2b' else
+        *(panels2c() if k == '2c' else
+          panels2b() if k == '2b' else
           panels2a() if k == '2a' else
           panels4c() if k == '4c' else
           panels4b() if k == '4b' else

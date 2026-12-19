@@ -61,6 +61,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 4c | Climate Atlas of Eurth: deep circulation, salinity and fisheries | `climatology/` | `ioaa-plate4c` |
 | IOAA Plate 2a | Climate Atlas of Eurth: annual total precipitation and aridity | `climatology/` | `ioaa-plate2a` |
 | IOAA Plate 2b | Climate Atlas of Eurth: seasonality of precipitation | `climatology/` | `ioaa-plate2b` |
+| IOAA Plate 2c | Climate Atlas of Eurth: groundwater recharge and aquifer renewal | `climatology/` | `ioaa-plate2c` |
 
 ---
 
@@ -553,4 +554,12 @@ January and July; its first harmonic gives the month and strength of the rainy s
 the sun), as a regime curve exp(k cos(2π(m − peak)/12)) scaled to the annual totals of Plate 2a. k is moved to the
 nearest value that satisfies the Köppen class (Af, Am, Aw; Cs/Ds dry summer; Cw/Dw dry winter; Cf/Df neither).
 Seasonality index of Walsh and Lawler (1981); dry months after Gaussen. Monthly precipitation saved in
-`ioaa_prec_mon.npz` (for Plate 2c).
+`ioaa_prec_mon.npz` (used by Plate 2c).
+
+**Plate 2c, groundwater recharge** (`ioaa_recharge_model.py`, `ioaa_p2c_map.py`): monthly soil-water balance
+(Thornthwaite and Mather) with snow (degree-day melt) on the monthly precipitation of Plate 2b and temperatures of
+Plate 1, soil store 150 mm (100 mm on rocks with practically no groundwater), storm runoff set so that 37 % of the
+land precipitation becomes runoff and recharge (Earth). Recharge = surplus × share of the IAH aquifer class of
+IGS SIM 2026–16 (`hydro_cls.npy`; karst 0.75 … practically none 0.08) × slope and frozen-ground factors (about
+11 % of precipitation, as in Döll and Fiedler 2008). Renewal time of each aquifer system of SIM 2026–16 = stored
+groundwater / recharge; renewable groundwater by nation. Outputs `ioaa_recharge.npz`, `ioaa_recharge.json`.

@@ -172,7 +172,7 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Physical first 
          "carried inland by the winds of Plate 3b, rained out on windward slopes, with less in the lee. Made\n"
          "consistent with the Köppen map of Eurth: dryness threshold 20 T + 280/140/0 mm (BW below half, BS\n"
          "below, other climates above it). Means scaled to the Earth's (GPCP) + 2 % for the warmer climate.\n"
-         "Aridity index P/PET (UNEP 1992), PET by Thornthwaite. Plates 2b (seasons) and 2c (snow) complete the set.")
+         "Aridity index P/PET (UNEP 1992), PET by Thornthwaite. Plates 2b (seasons) and 2c (groundwater recharge) complete the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
 for r_ in ["Thornthwaite, C.W., 1948, An approach toward a rational classification of climate: Geographical\n   Review, v. 38, p. 55–94.",
