@@ -62,6 +62,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 2a | Climate Atlas of Eurth: annual total precipitation and aridity | `climatology/` | `ioaa-plate2a` |
 | IOAA Plate 2b | Climate Atlas of Eurth: seasonality of precipitation | `climatology/` | `ioaa-plate2b` |
 | IOAA Plate 2c | Climate Atlas of Eurth: groundwater recharge and aquifer renewal | `climatology/` | `ioaa-plate2c` |
+| IOAA Plate 5a | Climate Atlas of Eurth: Köppen–Geiger classification 1991–2020 and its check | `climatology/` | `ioaa-plate5a` |
 
 ---
 
@@ -563,3 +564,11 @@ land precipitation becomes runoff and recharge (Earth). Recharge = surplus × sh
 IGS SIM 2026–16 (`hydro_cls.npy`; karst 0.75 … practically none 0.08) × slope and frozen-ground factors (about
 11 % of precipitation, as in Döll and Fiedler 2008). Renewal time of each aquifer system of SIM 2026–16 = stored
 groundwater / recharge; renewable groundwater by nation. Outputs `ioaa_recharge.npz`, `ioaa_recharge.json`.
+
+**Plate 5a, Köppen–Geiger classification 1991–2020** (`ioaa_koppen_model.py`, `ioaa_p5a_map.py`): map A is the
+Köppen map of Eurth (`cls2.npy`), the classification of record, with the shares of the 30 classes. Map B checks it
+against the IOAA normals: the classes are computed again from the monthly temperature of Plate 1 and precipitation
+of Plate 2b with the rules of Beck et al. (2018, 2023; C/D boundary 0 °C). Precipitation follows the map by
+construction, so the check tests the temperatures: main climate agrees on 68 % of the land, the full class on 47 %;
+most differences are continental (D) climates of the map that the temperatures give as temperate (milder winters)
+or polar (cooler summers). Outputs `ioaa_koppen.npz`, `ioaa_koppen.json`.

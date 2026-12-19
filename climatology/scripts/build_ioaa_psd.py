@@ -22,7 +22,8 @@ PLATES['3b'] = ('Plate_3b_Surface_Winds', ('SURFACE WINDS, JANUARY', 'SURFACE WI
 def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
-OVL = {'2c_recharge': [('Recharge (70%)', 'fill')],
+OVL = {'5a': [('Fill (70%)', 'fill')],
+       '2c_recharge': [('Recharge (70%)', 'fill')],
        '2c_aquifers': [('System numbers', 'num'), ('System outlines', 'sys'), ('Renewal time (70%)', 'fill')],
        '2b': [('Fill (70%)', 'fill')],
        '2a_precipitation': [('Isohyet labels', 'labels'), ('Isohyets', 'iso'), ('Precipitation (70%)', 'fill')],
@@ -99,6 +100,13 @@ def panels2c():
     B = ('MAP B - RENEWAL OF THE AQUIFER SYSTEMS', [('System numbers', 'B_num'), ('System outlines', 'B_sys'), ('Coastlines', 'B_coast'),
          ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'), ('Renewal time', 'B_fill')], True, False)
     return [A, B]
+PLATES['5a'] = ('Plate_5a_Koppen_1991_2020', ('KOPPEN-GEIGER CLIMATES', 'CHECK'), (('koppen', 'Koppen-Geiger'), ('check', 'Check')))
+def panels5a():
+    A = ('MAP A - KOPPEN-GEIGER CLIMATES 1991-2020', [('Coastlines', 'A_coast'), ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'),
+         ('Climate classes', 'A_fill')], True, True)
+    B = ('MAP B - CHECK AGAINST THE IOAA NORMALS', [('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'),
+         ('Agreement', 'B_fill')], True, False)
+    return [A, B]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -109,7 +117,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels2c() if k == '2c' else
+        *(panels5a() if k == '5a' else
+          panels2c() if k == '2c' else
           panels2b() if k == '2b' else
           panels2a() if k == '2a' else
           panels4c() if k == '4c' else
