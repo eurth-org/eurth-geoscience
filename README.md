@@ -51,6 +51,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–16 | Hydrogeological Map of Eurth (aquifers, major aquifer systems, groundwater quality) | `economic-geology/` | `hydrogeology` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
+| IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
 
 ---
 
@@ -435,3 +436,7 @@ of 6.5 °C/km on the relief; the seasonal contrast over land grows with distance
 and a simple ocean-current term warms east coasts and cools west coasts in the subtropics
 (the reverse in middle-high latitudes). `ioaa_t.npz` also keeps January, July and the monthly
 means for Plates 1b and 1c.
+
+**Plate 1b, temperature: January and July** (`ioaa_p1b_map.py`): the January and July means of
+`ioaa_t.npz` on one colour scale, zonal profiles of both months (land and sea, land only), and
+monthly means by hemisphere and over land with the extremes of the monthly mean. Eurth values only.
