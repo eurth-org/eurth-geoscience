@@ -70,6 +70,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 8a | Climate Atlas of Eurth: snow | `climatology/` | `ioaa-plate8a` |
 | IOAA Plate 8b | Climate Atlas of Eurth: ice | `climatology/` | `ioaa-plate8b` |
 | IOAA Plate 9a | Climate Atlas of Eurth: tornadoes | `climatology/` | `ioaa-plate9a` |
+| IOAA Plate 9b | Climate Atlas of Eurth: hail, wind and lightning | `climatology/` | `ioaa-plate9b` |
 
 ---
 
@@ -642,6 +643,13 @@ Tippett and others, 2012), month by month: moisture from the rain or from warm s
 elevated mixed layer of high dry plateaus upwind, 0-6 km shear from Plates 3b-3c, cloud base, poleward low-level flow and
 thunderstorm days; about 1,600 tornadoes a year (14 % EF2+). Maps: tornado days within 80 km, EF2+ days, peak month,
 ingredients in January and July. Tornado alleys: Variota Tornado Alley, Helsium Tornado Alley, Akiiryan Tornado Alley, Kíziáuke Tornado Alley, Occident Tornado Alley, Mesothalassa Tornado Alley. Outputs `ioaa_tornado.npz`, `ioaa_tornado.json`.
+
+**Plate 9b, hail, wind and lightning** (`ioaa_severe_model.py` with the shared monthly ingredients of
+`ioaa_ingredients.py`, `ioaa_p9b_map.py`): lightning from CAPE x rain rate (Romps and others, 2014), twenty times weaker
+over the sea, scaled to the Earth's 2.8 flashes per km2 a year (45 flashes a second; land 8.8, sea 1.0; greatest
+hotspot 214); large hail of 5 cm or more (CAPE, shear, freezing level); damaging gusts of 93 km/h or more; derecho
+corridors (Johns and Hirt, 1987) with their tracks; CAPE x shear in January and July (Craven and Brooks, 2004); tables
+of nations, derecho corridors and lightning hotspots. Outputs `ioaa_severe.npz`, `ioaa_severe.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month

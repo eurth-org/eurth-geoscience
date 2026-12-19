@@ -23,6 +23,9 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '9b_lightning': [('Lightning (70%)', 'fill')],
+       '9b_hail': [('Large hail days (70%)', 'fill')],
+       '9b_wind': [('Derecho corridor names', 'labels'), ('Derecho corridors and tracks', 'corr'), ('Damaging wind days (70%)', 'fill')],
        '9a_days': [('Tornado days (70%)', 'fill')],
        '9a_significant': [('Significant tornado days (70%)', 'fill')],
        '9a_alleys': [('Alley names', 'labels'), ('Tornado alleys', 'alleys')],
@@ -185,6 +188,15 @@ def panels9a():
             mp('B', 'SIGNIFICANT TORNADOES', 'EF2+ tornado days', [('Tornado alleys', 'B_alleys')]),
             mp('C', 'PEAK MONTH', 'Peak month', [('Tornado alleys', 'C_alleys')]),
             mp('D', 'INGREDIENTS IN JANUARY', 'CAPE', [('0-6 km shear', 'D_iso')]), mp('E', 'INGREDIENTS IN JULY', 'CAPE', [('0-6 km shear', 'E_iso')])]
+PLATES['9b'] = ('Plate_9b_Hail_Wind_Lightning', ('LIGHTNING', 'LARGE HAIL'), (('lightning', 'Lightning'), ('hail', 'Large hail'), ('wind', 'Damaging winds')))
+def panels9b():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'LIGHTNING', 'Flash density', [('Hotspots', 'A_labels')], True), mp('B', 'LARGE HAIL', 'Large hail days'),
+            mp('C', 'DAMAGING WINDS AND DERECHOS', 'Damaging wind days', [('Derecho tracks', 'C_arrows'), ('Derecho corridors', 'C_corr')]),
+            mp('D', 'SEVERE STORM ENVIRONMENT JANUARY', 'CAPE x shear', [('20,000 line', 'D_iso')]),
+            mp('E', 'SEVERE STORM ENVIRONMENT JULY', 'CAPE x shear', [('20,000 line', 'E_iso')])]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -195,7 +207,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels9a() if k == '9a' else
+        *(panels9b() if k == '9b' else
+          panels9a() if k == '9a' else
           panels8b() if k == '8b' else
           panels8a() if k == '8a' else
           panels7b() if k == '7b' else
