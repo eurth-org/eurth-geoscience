@@ -54,6 +54,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
 | IOAA Plate 1c | Climate Atlas of Eurth: temperature extremes (1991–2020) | `climatology/` | `ioaa-plate1c` |
 | IOAA Plate 3a | Climate Atlas of Eurth: sea-level pressure in January and July, centres of action, ITCZ | `climatology/` | `ioaa-plate3a` |
+| IOAA Plate 3b | Climate Atlas of Eurth: surface winds, monsoons and local winds | `climatology/` | `ioaa-plate3b` |
 
 ---
 
@@ -479,3 +480,14 @@ the map's bands (as the EBM does), saved as `ioaa_elev.npy` and used by all IOAA
 land offset (+3.0 °C inland, ocean −0.7 °C) grows with the distance from the sea (e-folding 150 km), so
 coasts follow the sea. Global, land and ocean means are unchanged (15.3 / 11.0 / 16.5 °C); the hemispheres
 now match the EBM (NH 16.3, SH 14.3 °C). Plates 1a–1c and 3a were regenerated.
+
+**Plate 3b, surface winds** (`ioaa_wind_model.py`, `ioaa_p3b_map.py`): wind at 10 m from the sea-level pressure of
+Plate 3a with the steady linear boundary-layer balance V = A G/(r + i f) (geostrophic flow turned across the
+isobars by friction, about 20° over the sea and 35° over land; pressure-gradient flow at the equator). A is set by
+latitude so that the zonal-mean wind over the oceans matches the Earth's (trades about −5 m/s, westerlies 4.5 m/s
+in the north and 8.5 m/s in the south); land roughness 0.5–0.6. Mean speed = sqrt(|V|² + s²), s = transient wind
+of the passing weather systems (2.5 m/s in the tropics, 6.5 m/s in the storm tracks), scaled to a mean of 7 m/s over
+the oceans. Katabatic flow on the southern ice sheet (downslope, turned 40° left, up to 10 m/s in July).
+Monsoons after Ramage (1971). Local winds of the foehn, bora and sirocco types are located from the relief
+(`ioaa_elev.npy`), the winds and the temperatures and named after the nearest place or sea. Outputs
+`ioaa_wind.npz`, `ioaa_wind.json`.
