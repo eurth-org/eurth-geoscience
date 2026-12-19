@@ -80,7 +80,7 @@ _, (_iy, _ix) = ndi.distance_transform_edt(~np.isfinite(SA), return_indices=True
 def filled(F): return F[_iy, _ix]                                       # land filled with the nearest sea, for contouring
 landimg = np.zeros((H, W, 4), np.float32); landimg[LAND] = (0.85, 0.83, 0.78, 1.0)
 from PIL import Image as _I
-_c = np.asarray(_I.open('ocean_currents.png').convert('RGB')).astype(int)
+_c = np.asarray(_I.open('ioaa_current_chart.png').convert('RGB')).astype(int)
 _c = cv2.resize(_c.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST).astype(int)
 _r, _g, _b = _c[..., 0], _c[..., 1], _c[..., 2]
 _bg = (np.abs(_c - [219, 227, 236]).sum(2) < 14)
@@ -166,11 +166,11 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fon
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. SST = air temperature over the sea of\n"
-         "Plate 1 + the air-sea difference (+0.6 to +1.8 °C, largest in winter) + the currents of the IOAA current\n"
-         "chart (warm currents +2.5 °C on their axis, cold currents −2 to −3.5 °C, stronger in summer, over about\n"
-         "300 km), floored at −1.8 °C, the freezing point of sea water. February and August are the coldest and\n"
-         "warmest months of the sea in most of the world, a month after the air. The 26.5 °C isotherm bounds\n"
-         "the seas warm enough for tropical cyclones (Plate 10). Plates 4b (currents) and 4c complete the set.")
+         "Plate 1 + the air-sea difference (+0.6 to +1.8 °C, largest in winter) + the currents of the IOAA chart,\n"
+         "checked against the wind-driven gyres (Plate 4b): warm +2.5 °C on their axis, cold −2 to −3.5 °C (more\n"
+         "in summer), over about 300 km; floored at −1.8 °C, the freezing point of sea water. February and August\n"
+         "are the coldest and warmest months of the sea, a month after the air. The 26.5 °C isotherm bounds the\n"
+         "seas warm enough for tropical cyclones (Plate 10). Plates 4b (currents) and 4c complete the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
 for r_ in ["Gray, W.M., 1968, Global view of the origin of tropical disturbances and storms: Monthly\n   Weather Review, v. 96, p. 669–700.",

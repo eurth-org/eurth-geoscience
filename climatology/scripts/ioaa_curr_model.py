@@ -1,7 +1,8 @@
 """IOAA Climate Atlas of Eurth, Plate 4b: currents, gyres and upwelling.
 
 1. Named currents: the arrows of the IOAA current chart (ocean_currents.png; red warm, blue cold, black neither),
-   vectorised (skeleton; the arrowhead end gives the direction) and named after the chart's labels. Mean speeds by
+   vectorised and checked against the wind-driven gyres (ioaa_current_chart.py: an arrow that runs against its gyre is
+   reversed and becomes cold toward the equator, warm toward the pole), named after the chart's labels or the lore. Mean speeds by
    type, as on the Earth: western boundary currents 1.2 m/s, equatorial currents 0.5, countercurrents 0.35,
    eastern boundary currents 0.25, other drifts 0.2-0.3 m/s.
 2. Gyres: Sverdrup balance of the annual wind stress of Plate 3b, psi(x) = (1/rho beta) * integral from the eastern
@@ -147,56 +148,16 @@ FR = GR > 1.3
 FR = skeletonize(ndi.binary_closing(FR, iterations=2)) & (GR > 1.3)
 _l, _n = ndi.label(FR, structure=np.ones((3, 3))); _sz = ndi.sum(FR, _l, range(1, _n + 1))
 FR = np.isin(_l, 1 + np.nonzero(_sz >= 20)[0])                       # fronts at least about 400 km long
-# ---------------------------------------------------------------- named currents from the chart
-C = np.asarray(Image.open('ocean_currents.png').convert('RGB')).astype(int)
-C = cv2.resize(C.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST).astype(int)
-r, g, b = C[..., 0], C[..., 1], C[..., 2]
-COL = dict(warm=(r > 190) & (g < 90) & (b < 90), cold=(b > 190) & (r < 90) & (g < 120), neutral=(r < 60) & (g < 60) & (b < 60))
-LAB = {  # labels of the chart (2000 x 1000 pixels, as drawn), with their colour
-    'Argic Subpolar': ('neutral', [(833, 53), (298, 144), (1330, 114), (1915, 140)]), 'North Adlantic': ('neutral', [(1328, 168)]),
-    'Kataigidon': ('cold', [(1422, 140)]), 'Auraid': ('cold', [(1062, 207)]), 'Kezonai': ('cold', [(838, 300)]),
-    'Middle Adlantic': ('neutral', [(1175, 333)]), 'North Oriental': ('neutral', [(75, 298), (1908, 302)]), 'Cashari': ('warm', [(425, 270)]),
-    'Monran': ('cold', [(330, 365)]), 'Trebol': ('warm', [(430, 445)]), 'Turtle': ('warm', [(815, 412)]), 'Napu': ('warm', [(1728, 441)]),
-    'North Equatorial': ('neutral', [(1195, 477), (1910, 462)]), 'Equatorial Countercurrent': ('neutral', [(990, 497), (1870, 497)]),
-    'South Equatorial': ('neutral', [(1150, 516), (1900, 539)]), 'Ailénor': ('warm', [(680, 640)]), 'Tenarua': ('cold', [(1140, 655)]),
-    'Wampanoag': ('cold', [(757, 738)]), 'South Oriental': ('neutral', [(115, 696), (1725, 688)]), 'Auriel': ('warm', [(588, 822)]),
-    'Antargic Subpolar': ('neutral', [(262, 815), (958, 858), (1685, 848)])}
+# ---------------------------------------------------------------- named currents from the chart (checked against the gyres)
+from ioaa_current_chart import chart
+_arr, _masks, _w, _c, _V = chart(WD, LAND, H, W)
 sx, sy = W/2000, H/1000
 ARROWS = []
-for kind, M in COL.items():
-    lab, n = ndi.label(M, structure=np.ones((3, 3)))
-    for k, s in enumerate(ndi.find_objects(lab), 1):
-        if s is None: continue
-        if np.hypot(s[0].stop - s[0].start, s[1].stop - s[1].start) < 45: continue
-        m = lab[s] == k
-        sk = skeletonize(m)
-        ys, xs = np.nonzero(sk)
-        if len(ys) < 20: continue
-        nb = ndi.convolve(sk.astype(int), np.ones((3, 3), int), mode='constant')
-        ends = [(y, x) for y, x in zip(ys, xs) if nb[y, x] == 2]
-        if len(ends) < 2:
-            d2 = (ys[:, None] - ys[None])**2 + (xs[:, None] - xs[None])**2 if len(ys) < 3000 else None
-            continue
-        # the two ends farthest apart
-        E = np.array(ends); D = ((E[:, None] - E[None])**2).sum(-1); a, bb = np.unravel_index(np.argmax(D), D.shape)
-        e1, e2 = E[a], E[bb]
-        def mass(e): y0, x0 = e; return m[max(0, y0-7):y0+8, max(0, x0-7):x0+8].sum()
-        head, tail = (e1, e2) if mass(e1) > mass(e2) else (e2, e1)
-        hy, hx = head + np.array([s[0].start, s[1].start]); ty_, tx_ = tail + np.array([s[0].start, s[1].start])
-        py, px = ys + s[0].start, xs + s[1].start
-        # name: nearest chart label of the same colour within 260 px of the arrow
-        best, bd = None, 1e9
-        for nm, (c, pts) in LAB.items():
-            if c != kind: continue
-            for (lx, ly) in pts:
-                d = np.min(np.hypot(px - lx*sx, py - ly*sy))
-                if d < bd: best, bd = nm, d
-        name = best if bd < 130*sx else None
-        dxk = ((hx - tx_ + W/2) % W - W/2)*km*np.cos(np.radians(lat[int((hy + ty_)/2)])); dyk = -(hy - ty_)*km
-        bearing = float((np.degrees(np.arctan2(dxk, dyk)) + 360) % 360)
-        ARROWS.append(dict(kind=kind, name=name, head=[int(hy), int(hx)], tail=[int(ty_), int(tx_)], n=int(len(py)),
-                           lat=float(lat[int(np.median(py))]), lon=float(lon[int(np.median(px))]), bearing=bearing,
-                           length_km=float(len(py)*km*0.9), path=[[int(a_), int(b_)] for a_, b_ in zip(py[::6], px[::6])]))
+for a in _arr:
+    py, px, kind, name = a['py'], a['px'], a['chart_kind'], a['name']
+    ARROWS.append(dict(kind=a['kind'], chart_kind=kind, flipped=a['flipped'], name=name, head=a['head'], tail=a['tail'], n=a['n'],
+                       lat=a['lat'], lon=a['lon'], bearing=a['bearing'], length_km=a['length_km'],
+                       path=[[int(a_), int(b_)] for a_, b_ in zip(py[::6], px[::6])]))
 # speed by type
 def classify(a):
     la = a['lat']; br = a['bearing']; zonal = (60 < br < 120) or (240 < br < 300)

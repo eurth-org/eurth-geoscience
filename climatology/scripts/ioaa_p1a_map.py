@@ -139,12 +139,12 @@ fig.text(X0+0.011, y, "Anna Kurosawa-Ferrante, Davide Ono Lindqvist,\nand Sofia 
 fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fontsize=7.6, fontstyle='italic', color='#333', va='top'); y -= 0.011
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
-NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Temperatures from a seasonal\n"
-         "energy-balance model (2° grid) calibrated on the Earth, run on Eurth's geography at the\n"
-         "1991–2020 mean CO₂ (375 ppm); Eurth value = observed Earth + model difference Eurth − Earth,\n"
-         "also by latitude. Downscaled to 10 km with the model's land–sea contrast and a lapse rate of\n"
-         "6.5 °C/km on the relief; seasonal contrast amplified with distance from the sea.\n"
-         "Plates 1b (January and July) and 1c (extremes) complete the temperature set.")
+NOTES = ('Equirectangular projection; sphere of radius 6 371 km. Temperatures from a seasonal energy-balance\n'
+         "model (2° grid) calibrated on the Earth, run on Eurth's geography at the 1991–2020 mean CO₂ (375 ppm);\n"
+         'Eurth value = observed Earth + model difference. Downscaled to 10 km (land–sea contrast, 6.5 °C/km on\n'
+         'the relief); seasons amplified inland and on coasts downwind of continents. Then, as in atlases built\n'
+         'from station data, made consistent with the Köppen map of Eurth (smooth corrections, at most 15 °C).\n'
+         'Plates 1b (January and July) and 1c (extremes) complete the temperature set.')
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
 for r_ in ["North-Ito, G.R., Cahalan, R.F., and Coakley, J.A., 1981, Energy balance climate models:\n   Reviews of Geophysics and Space Physics, v. 19, p. 91–121.",

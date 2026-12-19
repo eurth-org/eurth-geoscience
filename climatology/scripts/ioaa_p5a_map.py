@@ -135,10 +135,10 @@ pairs = KST['diff_pairs']
 names = {'A': 'tropical', 'B': 'arid', 'C': 'temperate', 'D': 'continental', 'E': 'polar'}
 ptxt = "; ".join(f"{names[k[0]]} on the map, {names[k[-1]]} in the normals {v:.0f} %" for k, v in list(pairs.items())[:4])
 fig.text(X1, y, f"Main climate agrees on {KST['same'] + KST['same_main']:.0f} % of the land, the full class on {KST['same']:.0f} %. Where the main climate differs:\n{ptxt}.\n"
-         "Most differences lie in the continental (D) climates of the north: the map has colder winters (D, not C) and warmer summers\n"
-         "(D, not E) than the temperatures of Plate 1, that is, a more continental climate than the energy-balance model gives.\n"
-         "The map remains the classification of record; the precipitation plates follow it exactly. Map A fills the legend box\n"
-         "of the source map with the surrounding ice cap; the check covers it too.", fontsize=7.2, color='#444', va='top', linespacing=1.35)
+         "The map is more continental than the energy-balance model alone (colder winters, warmer summers in the D climates):\n"
+         "the temperatures of Plate 1 were corrected toward it, by at most 15 °C, and the precipitation plates follow it. What\n"
+         "remains lies on high plateaus, where the map would need more than that, and along the edges of the classes.\n"
+         "Map A fills the legend box of the source map with the surrounding ice cap; the check covers it too.", fontsize=7.2, color='#444', va='top', linespacing=1.35)
 # ---------- title block ----------
 mark('table', fig)
 X0 = 0.77; y = 0.455
@@ -152,9 +152,9 @@ fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Map A is the Köppen–Geiger map of Eurth,\n"
          "the classification of record. Map B checks it against the IOAA normals: the classes computed again from\n"
          "the monthly temperature of Plate 1 and precipitation of Plate 2b with the rules of Beck et al. (2018,\n"
-         "2023; C/D boundary at 0 °C). Precipitation was made consistent with the map, so the check tests the\n"
-         "temperatures. Land without a class in the source map (its legend box) takes the nearest class.\n"
-         "Plate 5b (classification and vegetation) completes the set.")
+         "2023; C/D boundary at 0 °C). Temperature and precipitation were made consistent with the map; the rest\n"
+         "differs where that needs more than 15 °C (high plateaus) and at class edges. Land without a class in the\n"
+         "source map (its legend box) takes the nearest class. Plate 5b (classification and vegetation) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
 for r_ in ["Beck, H.E., and others, 2023, High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on\n   constrained CMIP6 projections: Scientific Data, v. 10, 724.",

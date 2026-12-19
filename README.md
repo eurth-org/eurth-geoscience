@@ -568,13 +568,28 @@ groundwater / recharge; renewable groundwater by nation. Outputs `ioaa_recharge.
 **Plate 5a, Köppen–Geiger classification 1991–2020** (`ioaa_koppen_model.py`, `ioaa_p5a_map.py`): map A is the
 Köppen map of Eurth (`cls2.npy`), the classification of record, with the shares of the 30 classes. Map B checks it
 against the IOAA normals: the classes are computed again from the monthly temperature of Plate 1 and precipitation
-of Plate 2b with the rules of Beck et al. (2018, 2023; C/D boundary 0 °C). Precipitation follows the map by
-construction, so the check tests the temperatures: main climate agrees on 68 % of the land, the full class on 47 %;
-most differences are continental (D) climates of the map that the temperatures give as temperate (milder winters)
-or polar (cooler summers). Outputs `ioaa_koppen.npz`, `ioaa_koppen.json`.
+of Plate 2b with the rules of Beck et al. (2018, 2023; C/D boundary 0 °C). Temperature and precipitation are made
+consistent with the map (see the model revision below): main climate agrees on 97 % of the land, the full class on
+88 %; the rest lies on high plateaus, where the map would need corrections over 15 °C, and along class edges.
+Outputs `ioaa_koppen.npz`, `ioaa_koppen.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
-about 0 °C); before, the continentality term gave summers up to 16 °C on parts of the ice sheet. The cap is applied
+about 0 °C); before, the continentality term gave summers up to 16 °C on parts of the ice sheet. (Now at most −1 °C.) The cap is applied
 inside the calibration, so the global, land and ocean means are unchanged. Plate 5a also fills the legend box of
 the source Köppen map with the nearest class, for the map and for the check. All IOAA plates were regenerated.
+
+**Model revision (December 2026): consistency with the Köppen map, rains of the westerlies, currents and gyres.**
+- *Temperature (Plate 1)*: the seasonal contrast is also amplified on coasts downwind of continents (70 % of the
+  westerly fetch over land, 30–70°). Then, as in atlases built from station data and in reanalyses, the physical field
+  is the first guess and the Köppen map of Eurth the observation: smooth corrections of the coldest and warmest month
+  (alternating projections, at most 15 °C) make every land cell meet the temperature thresholds of its class.
+- *Precipitation (Plates 2a, 2b)*: storm tracks about 25 % stronger and 3° nearer the equator in winter; subsidence of
+  the subtropical highs limited to about 15–35°; more frontal rain on windward coasts of the storm tracks; on land near
+  the sea the Clausius–Clapeyron factor follows the sea more than the seasonal land temperature; Cf/Df coasts facing the
+  westerlies (35–65°) have their rainy peak in winter; the dryness threshold is checked with the monthly regime as in
+  Plate 5a and Plate 2a updated with it.
+- *Currents (Plates 4a–4c)*: `ioaa_current_chart.py` checks the arrows of the current chart against the Sverdrup flow:
+  where an arrow runs against its gyre (interior flow over 1.5 m²/s) it is reversed, cold toward the equator, warm toward
+  the pole. Four arrows were reversed, among them the southern arm of the Auriel along Tavok's west coast, now the cold
+  Várcheia Current of the lore. The plates show the corrected chart (`ioaa_current_chart.png`).
