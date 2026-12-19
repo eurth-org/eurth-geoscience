@@ -85,11 +85,12 @@ PIPELINES = {
     'ioaa-plate9a': ([('clim', 'ioaa_tornado_model.py'), ('clim', 'ioaa_p9a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate9b': ([('clim', 'ioaa_severe_model.py'), ('clim', 'ioaa_p9b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate10a': ([('clim', 'ioaa_cyclone_model.py'), ('clim', 'ioaa_p10a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
+    'ioaa-plate13': ([('clim', 'ioaa_solar_model.py'), ('clim', 'ioaa_p13_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate10b': ([('clim', 'ioaa_cyclone_model.py'), ('clim', 'ioaa_cyclone_risk_model.py'), ('clim', 'ioaa_p10b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-temperature': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1a_map.py'), ('clim', 'ioaa_p1b_map.py'), ('clim', 'ioaa_p1c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
 }
 ORDER = ['tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage',
-         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'oilgas', 'coal', 'geothermal', 'hydrogeology', 'climate', 'ioaa-plate1a', 'ioaa-plate1b', 'ioaa-plate1c', 'ioaa-plate3a', 'ioaa-plate3b', 'ioaa-plate3c', 'ioaa-plate4a', 'ioaa-plate4b', 'ioaa-plate4c', 'ioaa-plate2a', 'ioaa-plate2b', 'ioaa-plate2c', 'ioaa-plate5a', 'ioaa-plate5b', 'ioaa-plate6', 'ioaa-plate7a', 'ioaa-plate7b', 'ioaa-plate8a', 'ioaa-plate8b', 'ioaa-plate9a', 'ioaa-plate9b', 'ioaa-plate10a', 'ioaa-plate10b']
+         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'oilgas', 'coal', 'geothermal', 'hydrogeology', 'climate', 'ioaa-plate1a', 'ioaa-plate1b', 'ioaa-plate1c', 'ioaa-plate3a', 'ioaa-plate3b', 'ioaa-plate3c', 'ioaa-plate4a', 'ioaa-plate4b', 'ioaa-plate4c', 'ioaa-plate2a', 'ioaa-plate2b', 'ioaa-plate2c', 'ioaa-plate5a', 'ioaa-plate5b', 'ioaa-plate6', 'ioaa-plate7a', 'ioaa-plate7b', 'ioaa-plate8a', 'ioaa-plate8b', 'ioaa-plate9a', 'ioaa-plate9b', 'ioaa-plate10a', 'ioaa-plate10b', 'ioaa-plate13']
 
 
 def place(src, dst):

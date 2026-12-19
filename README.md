@@ -73,6 +73,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 9b | Climate Atlas of Eurth: hail, wind and lightning | `climatology/` | `ioaa-plate9b` |
 | IOAA Plate 10a | Climate Atlas of Eurth: tropical cyclone basins and tracks | `climatology/` | `ioaa-plate10a` |
 | IOAA Plate 10b | Climate Atlas of Eurth: tropical cyclone impacts and risk | `climatology/` | `ioaa-plate10b` |
+| IOAA Plate 13 | Climate Atlas of Eurth: solar radiation and sunshine hours | `climatology/` | `ioaa-plate13` |
 
 ---
 
@@ -669,6 +670,14 @@ the coasts (as the NOAA hurricane return periods), 100-year wind, 100-year storm
 by nation and coastal places at risk, and a name list for each basin from the places of the nations it reaches (letters
 without a place name take a name built from the letter trigrams of the region). Outputs `ioaa_cyclone_risk.npz`,
 `ioaa_cyclone_risk.json`.
+
+**Plate 13, solar radiation and sunshine hours** (`ioaa_solar_model.py`, `ioaa_p13_map.py`): radiation at the top of
+the atmosphere by month (FAO-56, the orbit of the energy-balance model); relative sunshine from the monthly rain and
+temperature (warm showers leave sunny spells; dull frontal skies poleward of 30 degrees); irradiation by Angstrom and
+Prescott (land mean 1,656 kWh/m2 a year, 495-2,932); sunshine hours (land mean 2,678); photovoltaic output at the best
+tilt with the heat loss of the cells (PVOUT, as the Global Solar Atlas); June and December daily irradiation; solar
+potential by nation (1 % of open land at 50 MWp/km2, 15,382 TWh a year) beside the wind of Plate 3c; the sunniest and
+dullest places. Outputs `ioaa_solar.npz`, `ioaa_solar.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month

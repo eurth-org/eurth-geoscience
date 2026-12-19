@@ -23,6 +23,9 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '13_irradiation': [('Irradiation (70%)', 'fill')],
+       '13_sunshine': [('Sunshine hours (70%)', 'fill')],
+       '13_pvout': [('Photovoltaic output (70%)', 'fill')],
        '10b_hurricanes': [('Hurricane return period', 'fill')],
        '10b_major': [('Major hurricane return period', 'fill')],
        '10b_surge': [('100-year surge and surge zone', 'fill')],
@@ -219,6 +222,14 @@ def panels10b():
     return [mp('A', 'HURRICANES RETURN PERIOD', 'Return period', [('Basins', 'A_basins')], True), mp('B', 'MAJOR HURRICANES RETURN PERIOD', 'Return period', [('Basins', 'B_basins')]),
             mp('C', 'STORM SURGE', 'Surge'), ('CHART D - ACCUMULATED CYCLONE ENERGY', [('Chart frame', 'D_frame'), ('Bars', 'D_fill')], True, False),
             mp('E', '100-YEAR WIND', 'Wind')]
+PLATES['13'] = ('Plate_13_Solar', ('IRRADIATION', 'SUNSHINE'), (('irradiation', 'Irradiation'), ('sunshine', 'Sunshine hours'), ('pvout', 'Photovoltaic output')))
+def panels13():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'GLOBAL HORIZONTAL IRRADIATION', 'Irradiation', (), True), mp('B', 'SUNSHINE HOURS', 'Sunshine hours'),
+            mp('C', 'PHOTOVOLTAIC OUTPUT', 'PVOUT', [('Land suited to solar farms', 'C_suit')]),
+            mp('D', 'DAILY IRRADIATION JUNE', 'Irradiation'), mp('E', 'DAILY IRRADIATION DECEMBER', 'Irradiation')]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -229,7 +240,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels10b() if k == '10b' else
+        *(panels13() if k == '13' else
+          panels10b() if k == '10b' else
           panels10a() if k == '10a' else
           panels9b() if k == '9b' else
           panels9a() if k == '9a' else
