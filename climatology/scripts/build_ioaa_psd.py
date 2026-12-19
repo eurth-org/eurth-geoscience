@@ -22,11 +22,19 @@ PLATES['3b'] = ('Plate_3b_Surface_Winds', ('SURFACE WINDS, JANUARY', 'SURFACE WI
 def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
-OVL = {'3b': [('Local winds (numbers)', 'local'), ('Monsoon areas', 'monsoon'), ('ITCZ', 'itcz'), ('Streamlines', 'stream'),
+OVL = {'3c': [('Jet stream axes', 'jets'), ('Streamlines', 'stream'), ('Storm tracks', 'tracks'), ('Wind speed at 250 hPa (60%)', 'fill')],
+       '3c_wind100': [('Technical potential areas', 'potential'), ('Wind speed at 100 m (70%)', 'fill')],
+       '3b': [('Local winds (numbers)', 'local'), ('Monsoon areas', 'monsoon'), ('ITCZ', 'itcz'), ('Streamlines', 'stream'),
               ('Mean wind speed (60%)', 'fill')],
        '3a': [('Centres of action (H, L)', 'centres'), ('ITCZ', 'itcz'), ('Isobar labels', 'labels'), ('1012 hPa isobar', 'bold'),
               ('Isobars', 'iso'), ('Colour fill (70%)', 'fill')],
        '1x': [('Isotherm labels', 'labels'), ('Bold isotherm', 'bold'), ('Isotherms', 'iso'), ('Colour fill (70%)', 'fill')]}
+PLATES['3c'] = ('Plate_3c_Upper_Wind_Energy', ('WINDS AT 250 hPa, JANUARY', 'WINDS AT 250 hPa, JULY'),
+                 (('jan', 'January 250 hPa'), ('jul', 'July 250 hPa'), ('wind100', 'Wind at 100 m')))
+def panel3c(P, title, vis_open):
+    return (title, [('Jet stream axes', P+'jets'), ('Streamlines', P+'stream'), ('Storm tracks', P+'tracks'), ('Isotach labels', P+'labels'),
+                    ('Isotachs', P+'iso'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'), ('Map frame and coordinates', P+'frame'),
+                    ('Wind speed at 250 hPa', P+'fill')], True, vis_open)
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -37,10 +45,11 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *((panel3b('A_', 'MAP A - ' + ta, True), panel3b('B_', 'MAP B - ' + tb, False)) if k == '3b' else
+        *((panel3c('A_', 'MAP A - ' + ta, True), panel3c('B_', 'MAP B - ' + tb, False)) if k == '3c' else
+          (panel3b('A_', 'MAP A - ' + ta, True), panel3b('B_', 'MAP B - ' + tb, False)) if k == '3b' else
           (panel3('A_', 'MAP A - ' + ta, True), panel3('B_', 'MAP B - ' + tb, False)) if k == '3a' else
           (panel('A_', 'MAP A - ' + ta, True), panel('B_', 'MAP B - ' + tb, False, 'Lines of equal range' if k == '1a' else 'Isotherms'))),
         ('Background', 'bg')])
     for key, lab in ovs:
         build(f'IOAA_{name}_{key.capitalize()}_Overlay.psd', (8000, 4000), f'layers_ioaa{k}_{key}_overlay', [
-            (f'{lab.upper()} OVERLAY', OVL.get(k, OVL['1x']), True, True)])
+            (f'{lab.upper()} OVERLAY', OVL.get(f'{k}_{key}', OVL.get(k, OVL['1x'])), True, True)])
