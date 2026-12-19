@@ -1,0 +1,107 @@
+"""IOAA Climate Atlas of Eurth, Plate 2b: seasonality of precipitation (monthly precipitation, 1991-2020 normals).
+
+1. Physical monthly guess, as for Plate 2a but month by month: the ITCZ between its January and July positions,
+   pressure, storm tracks, moisture transport and winds interpolated between January and July, monsoon rain in
+   the summer half-year, Clausius-Clapeyron factor of the monthly temperature of Plate 1.
+2. Its first annual harmonic gives the month of the rainy peak and the concentration k of a regime curve
+   w(m) = exp(k cos(2 pi (m - peak)/12)), normalised to the annual total of Plate 2a.
+3. The curve is made consistent with the Koppen map of Eurth (cls2.npy) by moving k to the nearest value that
+   satisfies the class: Af all months >= 60 mm; Am driest month < 60 and >= 100 - P/25; Aw driest month below both;
+   Cs, Ds rainy peak in winter, driest summer month < 40 mm and < 1/3 of the wettest winter month; Cw, Dw peak in
+   summer, wettest summer month >= 10 x driest winter month; Cf, Df neither of these two.
+Seasonality index of Walsh and Lawler (1981): SI = (1/R) sum |x_m - R/12|.
+"""
+import numpy as np, json, cv2
+from scipy import ndimage as ndi
+
+T = np.load('ioaa_t.npz'); MON = T['mon'].astype(np.float32); _, H, W = MON.shape
+lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
+LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
+LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+SEA = ~LAND
+K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST); Kc = np.where(LAND, K, -1)
+area = (np.pi*6371/H)*(2*np.pi*6371/W)*cw
+sm = lambda F, s: ndi.gaussian_filter(F, s, mode=('nearest', 'wrap'))
+PA = np.load('ioaa_prec.npz')['ann'].astype(np.float64)
+# ---------------------------------------------------------------- physical monthly guess (re-uses the Plate 2a model)
+src = open('ioaa_prec_model.py').read()
+ns = {}
+exec(src.split('# ---------------------------------------------------------------- Koppen consistency')[0], ns)
+QJ, QU, LJ, LU = ns['QJ'], ns['QU'], ns['LJ'], ns['LU']
+SLP, UP, gauss, warm, MON_ = ns['SLP'], ns['UP'], ns['gauss'], ns['warm'], ns['MON_']
+_ij, _iu = SLP['itcz_jan'].astype(float)[None, :], SLP['itcz_jul'].astype(float)[None, :]
+hsJ, hsU, stJ, stU = ns['hsJ'], ns['hsU'], ns['stJ'], ns['stU']
+SSTf, land = ns['SSTf'], ns['land']
+PM = np.zeros((12, H, W), np.float32)
+for m in range(12):
+    ph = np.cos(np.pi*m/6.0); wj = (1 + ph)/2                              # 1 in January, 0 in July
+    it = gauss(LAT - ((_ij + _iu)/2 + ph*(_ij - _iu)/2), 5.0)
+    hs_ = wj*hsJ + (1 - wj)*hsU; st_ = wj*stJ + (1 - wj)*stU
+    mon_w = MON_*np.where(LAT > 0, 1 - wj, wj)
+    P0 = 420 + 1300*it*(0.4 + 0.6*warm) + 1100*st_ + 700*mon_w - 520*hs_*(1 - np.clip(it, 0, 1))
+    cc = np.clip(np.exp(0.055*(np.where(LAND, MON[m], SSTf) - 15)), np.where(LAND, 0.08, 0.40), 1.6)
+    Pl = wj*land(P0, QJ, LJ) + (1 - wj)*land(P0, QU, LU)
+    PM[m] = np.maximum(np.where(SEA, P0, Pl)*cc, 5)
+PM = np.stack([sm(p, 2) for p in PM])
+# ---------------------------------------------------------------- regime curve: peak month and concentration
+ang = 2*np.pi*np.arange(12)/12
+c1 = np.tensordot(np.cos(ang), PM, 1); s1 = np.tensordot(np.sin(ang), PM, 1); mean = PM.mean(0)
+peak = (np.arctan2(s1, c1) % (2*np.pi))*12/(2*np.pi)                      # month (0 = January), fractional
+amp = 2*np.hypot(c1, s1)/12/np.maximum(mean, 1e-3)                        # relative first-harmonic amplitude
+kphys = np.clip(np.arcsinh(amp*1.2), 0, 3.0)
+# the rains lag the sun: summer rains peak about a month after the solstice (August, February), winter storms in
+# early winter (December, June) -- the physical guess, built from January and July only, cannot show the lag
+summer_peak = np.where(LAT > 0, 7.0, 1.0); winter_peak = np.where(LAT > 0, 11.5, 5.5)
+in_summer = np.where(LAT > 0, (peak > 3) & (peak < 9), (peak < 3) | (peak > 9))
+peak = (peak + np.where(in_summer, 0.8, -0.8)) % 12
+def dist_month(a, b): d = np.abs(a - b) % 12; return np.minimum(d, 12 - d)
+is_cs = np.isin(Kc, [10, 11, 12, 20, 21, 22, 23]); is_cw = np.isin(Kc, [13, 14, 15, 24, 25, 26, 27])
+is_cf = np.isin(Kc, [7, 8, 9, 16, 17, 18, 19]); is_af, is_am, is_aw = Kc == 0, Kc == 1, Kc == 2
+peak = np.where(is_cs, winter_peak, np.where(is_cw | is_am | is_aw, np.where(dist_month(peak, summer_peak) > 3, summer_peak, peak), peak))
+KG = np.linspace(0, 3.0, 61)
+def months(k, pk):
+    w = np.exp(k[None]*np.cos(2*np.pi*(np.arange(12)[:, None, None] - pk[None])/12)); return w/w.sum(0)
+# evaluate the constraints on a grid of k and pick the admissible k nearest to the physical one
+best = kphys.copy(); bestd = np.full((H, W), np.inf)
+summ = lambda mm: (np.where(LAT > 0, ((mm >= 3) & (mm <= 8)), ((mm <= 2) | (mm >= 9))))
+smask = np.stack([summ(np.full((H, W), m)) for m in range(12)])
+for k in KG:
+    kk = np.full((H, W), k)
+    x = months(kk, peak)*PA[None]
+    mn, mx = x.min(0), x.max(0)
+    s_min = np.where(smask, x, np.inf).min(0); s_max = np.where(smask, x, -np.inf).max(0)
+    w_min = np.where(~smask, x, np.inf).min(0); w_max = np.where(~smask, x, -np.inf).max(0)
+    cs_ok = (s_min < 40) & (s_min < w_max/3); cw_ok = s_max >= 10*w_min
+    ok = np.ones((H, W), bool)
+    ok &= ~is_af | (mn >= 60)
+    ok &= ~is_am | ((mn < 60) & (mn >= 100 - PA/25))
+    ok &= ~is_aw | ((mn < 60) & (mn < 100 - PA/25))
+    ok &= ~is_cs | cs_ok
+    ok &= ~is_cw | cw_ok
+    ok &= ~is_cf | (~cs_ok & ~cw_ok)
+    d = np.abs(k - kphys) + np.where(ok, 0, 100)
+    upd = d < bestd; best[upd] = k; bestd[upd] = d[upd]
+violations = int((LAND & (bestd >= 100)).sum())
+KK = sm(np.where(LAND, best, kphys), 0.7)
+# the class rules again after the slight smoothing
+KK = np.where(LAND & (bestd < 100), np.where(np.abs(KK - best) > 0.1, best, KK), KK)
+PMON = months(KK, peak)*PA[None]
+# ---------------------------------------------------------------- indices
+R = PMON.sum(0)
+SI = np.abs(PMON - R[None]/12).sum(0)/np.maximum(R, 1e-3)
+WET = np.argmax(PMON, 0)
+dry = (PMON < 2*np.maximum(MON, 0)) | (PMON < 10)                         # Gaussen: P < 2 T (mm, C)
+NDRY = dry.sum(0)
+SIC = np.digitize(SI, [0.2, 0.4, 0.6, 0.8, 1.0, 1.2])                     # 7 Walsh-Lawler classes
+def amean(F, m): return float((F*area)[m].sum()/area[m].sum())
+st = dict(si_land=amean(SI, LAND), si_sea=amean(SI, SEA), ndry_land=amean(NDRY.astype(float), LAND),
+          jan_glob=amean(PMON[0], np.ones_like(LAND)), jul_glob=amean(PMON[6], np.ones_like(LAND)),
+          jan_land=amean(PMON[0], LAND), jul_land=amean(PMON[6], LAND), koppen_violations=violations,
+          si_class_land={k: 100*float(area[LAND & (SIC == k)].sum()/area[LAND].sum()) for k in range(7)},
+          wet_summer_land=100*float(area[LAND & summ(WET)].sum()/area[LAND].sum()),
+          max_month=float(PMON.max()), max_month_at=[float(lat[np.unravel_index(np.argmax(PMON.max(0)), (H, W))[0]]),
+                                                       float(lon[np.unravel_index(np.argmax(PMON.max(0)), (H, W))[1]])],
+          rainless_land=100*float(area[LAND & (NDRY == 12)].sum()/area[LAND].sum()))
+np.savez_compressed('ioaa_prec_mon.npz', mon=PMON.astype(np.float16), si=SI.astype(np.float32), wet=WET.astype(np.int8), ndry=NDRY.astype(np.int8))
+json.dump(dict(stats=st), open('ioaa_prec_mon.json', 'w'), indent=1)
+print({k: (round(v, 2) if isinstance(v, float) else v) for k, v in st.items()})

@@ -60,6 +60,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 4b | Climate Atlas of Eurth: currents, gyres and upwelling | `climatology/` | `ioaa-plate4b` |
 | IOAA Plate 4c | Climate Atlas of Eurth: deep circulation, salinity and fisheries | `climatology/` | `ioaa-plate4c` |
 | IOAA Plate 2a | Climate Atlas of Eurth: annual total precipitation and aridity | `climatology/` | `ioaa-plate2a` |
+| IOAA Plate 2b | Climate Atlas of Eurth: seasonality of precipitation | `climatology/` | `ioaa-plate2b` |
 
 ---
 
@@ -545,3 +546,11 @@ shadow, and a Clausius–Clapeyron factor of Plate 1. Then made consistent with 
 rank inside the class), other climates above Pth, Af ≥ 1700, Am ≥ 1600, Aw 700–2200, EF ≤ 300 mm. Means scaled to
 the Earth's (about 1000 mm globe, 770 mm land, GPCP) + 2 %. Aridity index P/PET (UNEP), PET by Thornthwaite.
 Outputs `ioaa_prec.npz`, `ioaa_prec.json`.
+
+**Plate 2b, seasonality of precipitation** (`ioaa_prec_season_model.py`, `ioaa_p2b_map.py`): monthly physical guess
+from the Plate 2a model with the ITCZ, pressure, storm tracks, moisture transport and winds interpolated between
+January and July; its first harmonic gives the month and strength of the rainy season (lagged about a month behind
+the sun), as a regime curve exp(k cos(2π(m − peak)/12)) scaled to the annual totals of Plate 2a. k is moved to the
+nearest value that satisfies the Köppen class (Af, Am, Aw; Cs/Ds dry summer; Cw/Dw dry winter; Cf/Df neither).
+Seasonality index of Walsh and Lawler (1981); dry months after Gaussen. Monthly precipitation saved in
+`ioaa_prec_mon.npz` (for Plate 2c).
