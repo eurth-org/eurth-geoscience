@@ -10,6 +10,7 @@ month, w if the driest winter month < 1/10 of the wettest summer month, f otherw
 b: >= 4 months >= 10 C, c: 1-3 months >= 10 C, d (D only): coldest < -38 C.
 Precipitation (Plate 2) was made consistent with the map; the check therefore tests mainly the temperatures.
 """
+from ioaa_kmap import kmap
 import numpy as np, json, cv2
 from classes import C, IDX
 
@@ -17,7 +18,7 @@ T = np.load('ioaa_t.npz'); MON = T['mon'].astype(np.float64); _, H, W = MON.shap
 PM = np.load('ioaa_prec_mon.npz')['mon'].astype(np.float64)
 lat = 90 - (np.arange(H) + 0.5)*180/H; LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = kmap(W, H)
 # land cells without a class (the legend box and small lakes of the source map) take the nearest class
 from scipy import ndimage as ndi
 _, (_iy, _ix) = ndi.distance_transform_edt(~(K >= 0), return_indices=True)

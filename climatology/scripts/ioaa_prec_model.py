@@ -15,6 +15,7 @@
    warmer climate.
 Also the aridity index P/PET (UNEP 1992), PET by Thornthwaite (1948) from the monthly temperatures of Plate 1.
 """
+from ioaa_kmap import kmap
 import numpy as np, json, cv2, os, re
 from scipy import ndimage as ndi
 
@@ -25,7 +26,7 @@ lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
 LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 SEA = ~LAND
-K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = kmap(W, H)
 # land without a class in the source map (lakes, its legend box) takes the nearest class, as in Plate 5a
 _, (_iy, _ix) = ndi.distance_transform_edt(~(K >= 0), return_indices=True); K = np.where(LAND & (K < 0), K[_iy, _ix], K)
 ELV = np.where(LAND, cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA), 0)

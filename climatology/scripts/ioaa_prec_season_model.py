@@ -14,6 +14,7 @@
    shares, as in Plate 5a) and the annual totals are scaled where needed; Plate 2a is updated with them.
 Seasonality index of Walsh and Lawler (1981): SI = (1/R) sum |x_m - R/12|.
 """
+from ioaa_kmap import kmap
 import numpy as np, json, cv2
 from scipy import ndimage as ndi
 
@@ -22,7 +23,7 @@ lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
 LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 SEA = ~LAND
-K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = kmap(W, H)
 # land without a class in the source map (lakes, its legend box) takes the nearest class, as in Plate 5a
 _, (_iy, _ix) = ndi.distance_transform_edt(~(K >= 0), return_indices=True); K = np.where(LAND & (K < 0), K[_iy, _ix], K)
 Kc = np.where(LAND, K, -1)
@@ -133,6 +134,12 @@ for it in range(12):
     # in dry climates a summer (or winter) share within 1.5 % of the 70 % limit of the dryness rule is moved just clear
     # of it, so that rounding cannot change the threshold; elsewhere the higher of the two thresholds is used
     _R0 = PMON.sum(0); _sh = np.where(smask, PMON, 0).sum(0)/np.maximum(_R0, 1e-6)
+    # cold deserts (mean annual temperature below about -5 C) are dry by the rule only with summer rains, which is also
+    # what the continental interiors of the Earth have (Gobi, the Tibetan and Yakutian basins): their share goes to 72 %
+    _p0 = 10*np.where(1 - _sh >= 0.7, 2*_MAT, np.where(_sh >= 0.7, 2*_MAT + 28, 2*_MAT + 14))
+    _cold = LAND & (_isBW | _isBS) & (_p0 < 60) & (_sh < 0.72)
+    _a = np.where(_cold, 0.72/np.maximum(_sh, 1e-3), 1.0); _b = np.where(_cold, 0.28/np.maximum(1 - _sh, 1e-3), 1.0)
+    PMON = np.where(smask, PMON*_a[None], PMON*_b[None]); _sh = np.where(_cold, 0.72, _sh)
     for lim in (0.7, 0.3):
         near = LAND & (_isBW | _isBS) & (np.abs(_sh - lim) < 0.015)      # dry climates only: they have no season letter
         tgt = np.where(_sh >= lim, lim + 0.015, lim - 0.015)
