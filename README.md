@@ -65,6 +65,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 5a | Climate Atlas of Eurth: Köppen–Geiger classification 1991–2020 | `climatology/` | `ioaa-plate5a` |
 | IOAA Plate 5b | Climate Atlas of Eurth: Köppen–Geiger main groups and transitions with +2 °C | `climatology/` | `ioaa-plate5b` |
 | IOAA Plate 6 | Climate Atlas of Eurth: biomes and ecoregions | `climatology/` | `ioaa-plate6` |
+| IOAA Plate 7a | Climate Atlas of Eurth: UNEP aridity index and desertification risk | `climatology/` | `ioaa-plate7a` |
 
 ---
 
@@ -595,6 +596,14 @@ the political map, `data/map_features_2026.json`); the 40 largest are listed. Ma
 zones (shelves with a coldest month of 20 °C or more, away from upwelling and large rivers, `data/shelf.npy.gz` from the
 political map) and kelp zones on cool shelves. Lore: the UBPSSIF Underwater Marine Sanctuary and Dobbarrier Reef
 (`data/protected_lore.json`). Outputs `ioaa_biome.npz`, `ioaa_biome.json`.
+
+**Plate 7a, UNEP aridity index** (`ioaa_arid_model.py`, `ioaa_p7a_map.py`): AI = P / PET with PET by Thornthwaite (1948),
+the method of the UNEP World Atlas of Desertification (1992), from Plates 1 and 2a. Hyper-arid 5.4 %, arid 6.8 %,
+semi-arid 15.8 %, dry sub-humid 11.0 % of the land: drylands 39.1 % (Earth 41.3 %, Millennium Ecosystem
+Assessment 2005); cold lands and ice not classified. Desertification risk, in the manner of the USDA-NRCS
+vulnerability map (Eswaran and Reich 1998): a score on the drylands from aridity, rain concentrated in 8 or more dry
+months, aeolian sands (SIM 2026–8) and the belts turning arid with +2 °C (Plate 5b); 17.7 % of the land at high or very
+high risk. Tables of nations. Outputs `ioaa_arid.npz`, `ioaa_arid.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month

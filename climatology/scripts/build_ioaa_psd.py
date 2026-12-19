@@ -23,6 +23,8 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '7a_aridity': [('Aridity classes (70%)', 'fill')],
+       '7a_risk': [('Desertification risk (75%)', 'fill')],
        '6_biomes': [('Mangroves', 'mangrove'), ('Biomes (70%)', 'fill')],
        '6_ecoregions': [('Ecoregion names', 'num'), ('Protected areas', 'protected'), ('Coral reefs and kelp', 'marine'), ('Ecoregion boundaries', 'eco')],
        '5b_groups': [('Group boundaries', 'bnd'), ('Main groups (70%)', 'fill')],
@@ -124,6 +126,13 @@ def panels6():
          ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'), ('Mangroves', 'B_mangrove'), ('Coral reefs and kelp', 'B_marine'),
          ('Ecoregion boundaries', 'B_eco'), ('Biomes (pale)', 'B_fill')], True, False)
     return [A, B]
+PLATES['7a'] = ('Plate_7a_Aridity', ('ARIDITY INDEX', 'DESERTIFICATION RISK'), (('aridity', 'Aridity index'), ('risk', 'Desertification risk')))
+def panels7a():
+    A = ('MAP A - ARIDITY INDEX (UNEP)', [('Coastlines', 'A_coast'), ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'),
+         ('Aridity classes', 'A_fill')], True, True)
+    B = ('MAP B - RISK OF DESERTIFICATION', [('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'),
+         ('Risk classes', 'B_fill'), ('Land, hyper-arid and not rated', 'B_base')], True, False)
+    return [A, B]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -134,7 +143,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels6() if k == '6' else
+        *(panels7a() if k == '7a' else
+          panels6() if k == '6' else
           panels5b() if k == '5b' else
           panels5a() if k == '5a' else
           panels2c() if k == '2c' else
