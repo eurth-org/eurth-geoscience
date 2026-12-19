@@ -1,0 +1,982 @@
+{
+"oceans": [
+{
+"name": "South Oriental Ocean",
+"x": 7632.0,
+"y": 2762.5
+},
+{
+"name": "North Oriental Ocean",
+"x": 1211.0,
+"y": 739.5
+},
+{
+"name": "Argic Ocean",
+"x": 6529.5,
+"y": 183.0
+},
+{
+"name": "Argic Ocean",
+"x": 3251.5,
+"y": 162.0
+},
+{
+"name": "Antargic Ocean",
+"x": 6765.0,
+"y": 3549.0
+},
+{
+"name": "Adlantic Ocean",
+"x": 4945.0,
+"y": 1444.0
+},
+{
+"name": "Adisi Ocean",
+"x": 3636.0,
+"y": 2890.5
+}
+],
+"sub-continents": [
+{
+"name": "Occident",
+"x": 5842.0,
+"y": 1031.0
+},
+{
+"name": "Burania",
+"x": 6607.0,
+"y": 767.0
+},
+{
+"name": "Amutia",
+"x": 6236.5,
+"y": 1479.0
+},
+{
+"name": "Azania",
+"x": 5959.5,
+"y": 1825.0
+},
+{
+"name": "Mesothalassa",
+"x": 2409.5,
+"y": 2104.0
+},
+{
+"name": "Marenesia Minor",
+"x": 6619.5,
+"y": 2746.0
+},
+{
+"name": "Marenesia Major",
+"x": 4946.0,
+"y": 2778.5
+},
+{
+"name": "Orient",
+"x": 6682.0,
+"y": 1328.0
+}
+],
+"continents": [
+{
+"name": "Thalassa",
+"x": 816.5,
+"y": 2015.0
+},
+{
+"name": "Europa",
+"x": 6474.0,
+"y": 1092.5
+},
+{
+"name": "Marenesia",
+"x": 5350.0,
+"y": 2545.5
+},
+{
+"name": "Aurelia",
+"x": 2204.5,
+"y": 2636.0
+},
+{
+"name": "Argis",
+"x": 3526.5,
+"y": 600.5
+},
+{
+"name": "Antargis",
+"x": 5713.0,
+"y": 3833.0
+},
+{
+"name": "Alharu",
+"x": 2458.0,
+"y": 1582.5
+}
+],
+"points of interest (14px)": [
+{
+"name": "▣ San Isidro",
+"x": 3498.5,
+"y": 1684.0
+},
+{
+"name": "▣ Yuzhnobreg",
+"x": 2783.5,
+"y": 658.5
+},
+{
+"name": "▣ Baiyigon",
+"x": 2914.0,
+"y": 1806.5
+},
+{
+"name": "▣ Myeimyo",
+"x": 2976.5,
+"y": 1747.5
+},
+{
+"name": "Cherezran ▣",
+"x": 2947.0,
+"y": 862.0
+},
+{
+"name": "Zelemkhovo ▣",
+"x": 2961.0,
+"y": 880.0
+},
+{
+"name": "▣ Velltrae",
+"x": 6450.0,
+"y": 663.0
+},
+{
+"name": "▣ Kral-Ozer",
+"x": 2806.0,
+"y": 642.0
+},
+{
+"name": "▣ Yuhmora",
+"x": 2792.5,
+"y": 768.0
+},
+{
+"name": "▣ Velimirgrad",
+"x": 2907.5,
+"y": 663.5
+},
+{
+"name": "Svetoravija ▣",
+"x": 3037.5,
+"y": 846.0
+},
+{
+"name": "▣ Sveti Pavlograd",
+"x": 2867.0,
+"y": 592.5
+},
+{
+"name": "▣ Sora",
+"x": 6635.5,
+"y": 686.0
+},
+{
+"name": "⚓ Port Kanimo",
+"x": 2971.5,
+"y": 645.5
+},
+{
+"name": "▣ Moritzhafen",
+"x": 3535.5,
+"y": 895.0
+},
+{
+"name": "▣ Kamnitz",
+"x": 3605.0,
+"y": 833.0
+},
+{
+"name": "▣ Broditz",
+"x": 3580.5,
+"y": 700.0
+},
+{
+"name": "Virbau ▣",
+"x": 3500.0,
+"y": 832.0
+},
+{
+"name": "▣ Ashbourne",
+"x": 1902.5,
+"y": 1374.0
+},
+{
+"name": "▣ Lêkrem",
+"x": 2668.0,
+"y": 1772.0
+},
+{
+"name": "▣ Pūnprông",
+"x": 2806.5,
+"y": 1840.5
+},
+{
+"name": "▣ Saodān",
+"x": 2908.5,
+"y": 1856.0
+},
+{
+"name": "▣ Mākrōng",
+"x": 2825.0,
+"y": 1898.5
+},
+{
+"name": "▣ St. John’s",
+"x": 1930.0,
+"y": 1415.0
+},
+{
+"name": "Sequoyah ▣",
+"x": 1819.0,
+"y": 1346.5
+},
+{
+"name": "▣ Duweiveigh",
+"x": 1639.5,
+"y": 1541.5
+},
+{
+"name": "▣ Esviria",
+"x": 3449.0,
+"y": 934.0
+},
+{
+"name": "▣ Mozaki",
+"x": 1557.5,
+"y": 1717.0
+},
+{
+"name": "▣ Kamehama",
+"x": 1634.0,
+"y": 1733.0
+},
+{
+"name": "▣ Seylos",
+"x": 2306.0,
+"y": 2720.5
+},
+{
+"name": "▣ Astros",
+"x": 2339.5,
+"y": 2746.0
+},
+{
+"name": "▣ Waskaganish",
+"x": 2383.5,
+"y": 2636.5
+},
+{
+"name": "▣ Salernum",
+"x": 2478.5,
+"y": 2733.0
+},
+{
+"name": "Teller’s Bay ▣",
+"x": 2416.0,
+"y": 2666.0
+},
+{
+"name": "▣ Néos Petrion",
+"x": 2340.5,
+"y": 2782.0
+},
+{
+"name": "▣ Ohara",
+"x": 1557.5,
+"y": 1805.0
+},
+{
+"name": "Herstadt ▣",
+"x": 3456.5,
+"y": 885.0
+},
+{
+"name": "Eestan ▣",
+"x": 3881.0,
+"y": 997.0
+},
+{
+"name": "▣ Oslezik",
+"x": 3377.5,
+"y": 869.0
+},
+{
+"name": "▣ Gangris",
+"x": 6170.0,
+"y": 1142.5
+},
+{
+"name": "▣ Efedon",
+"x": 6142.5,
+"y": 1238.0
+},
+{
+"name": "Kharpesikion ▣",
+"x": 6225.5,
+"y": 1230.5
+},
+{
+"name": "Sankt Wendel ▣",
+"x": 3868.0,
+"y": 626.0
+},
+{
+"name": "Trusshaven ▣",
+"x": 3969.0,
+"y": 681.0
+},
+{
+"name": "▣  Vlorenz",
+"x": 3987.0,
+"y": 643.0
+},
+{
+"name": "▣ San Aurelio",
+"x": 3400.5,
+"y": 1543.0
+},
+{
+"name": "▣ Puerto Kalayaan",
+"x": 3394.5,
+"y": 1741.5
+},
+{
+"name": "▣ Kronenburg",
+"x": 3910.5,
+"y": 1129.5
+},
+{
+"name": "▣ Chatara",
+"x": 3330.5,
+"y": 2112.0
+},
+{
+"name": "▣ Magnitostroy",
+"x": 3350.5,
+"y": 675.5
+},
+{
+"name": "▣ Bruggedorp",
+"x": 3352.5,
+"y": 827.5
+},
+{
+"name": "▣ Tuatava",
+"x": 3446.0,
+"y": 776.0
+},
+{
+"name": "▣ Klimatos",
+"x": 6132.0,
+"y": 1045.0
+},
+{
+"name": "▣ Klaustron",
+"x": 6248.5,
+"y": 1178.0
+},
+{
+"name": "▣ Origa",
+"x": 3380.0,
+"y": 2092.5
+},
+{
+"name": "▣ Zhyaesje",
+"x": 6584.5,
+"y": 1151.5
+},
+{
+"name": "▣ Zefesk",
+"x": 6648.5,
+"y": 1168.0
+},
+{
+"name": "Santa Eulàlia ▣",
+"x": 6027.0,
+"y": 1312.0
+},
+{
+"name": "Inteamna ▣",
+"x": 6951.5,
+"y": 813.0
+},
+{
+"name": "Pascanmarjat ▣",
+"x": 6956.0,
+"y": 615.5
+},
+{
+"name": "Nécy ▣",
+"x": 6118.5,
+"y": 1300.5
+},
+{
+"name": "Constantinos ▣",
+"x": 6060.5,
+"y": 1336.0
+},
+{
+"name": "▣ Sinora",
+"x": 2258.0,
+"y": 2938.0
+},
+{
+"name": "Pontaleia ▣",
+"x": 2392.0,
+"y": 2947.0
+},
+{
+"name": "▣ Insaxu",
+"x": 6565.5,
+"y": 1103.0
+},
+{
+"name": "▣ Arpinum",
+"x": 6552.0,
+"y": 761.5
+},
+{
+"name": "Priverium ▣",
+"x": 6574.5,
+"y": 803.0
+},
+{
+"name": "Lordinium ▣",
+"x": 6679.5,
+"y": 770.0
+},
+{
+"name": "▣ Calsaricannium",
+"x": 6505.0,
+"y": 780.0
+},
+{
+"name": "▣ Casinum",
+"x": 6845.0,
+"y": 678.0
+},
+{
+"name": "▣ Torhaavan",
+"x": 2101.5,
+"y": 2880.0
+},
+{
+"name": "▣ Kolvaar",
+"x": 2013.5,
+"y": 2860.0
+},
+{
+"name": "▣ Kalmis",
+"x": 1922.5,
+"y": 2869.0
+},
+{
+"name": "▣ Alyyn",
+"x": 1802.0,
+"y": 2768.5
+},
+{
+"name": "▣ Surakhava",
+"x": 6847.5,
+"y": 1133.0
+},
+{
+"name": "▣ Perceleum",
+"x": 6366.5,
+"y": 794.0
+},
+{
+"name": "▣ Circeii",
+"x": 6367.0,
+"y": 896.0
+},
+{
+"name": "▣ Běimén",
+"x": 2215.5,
+"y": 1295.0
+},
+{
+"name": "Satricum ▣",
+"x": 6348.5,
+"y": 866.0
+},
+{
+"name": "▣ Goroguru",
+"x": 6851.5,
+"y": 1099.5
+},
+{
+"name": "▣ Savaya",
+"x": 6887.0,
+"y": 1119.5
+},
+{
+"name": "▣ Xishxue",
+"x": 6487.5,
+"y": 1173.0
+},
+{
+"name": "▣ Marakkanuru",
+"x": 3135.0,
+"y": 2345.0
+},
+{
+"name": "▣ Ambaram",
+"x": 3061.5,
+"y": 2376.0
+},
+{
+"name": "▣ Bahruda",
+"x": 3109.5,
+"y": 2529.0
+},
+{
+"name": "▣ Porto Alvor",
+"x": 1512.5,
+"y": 1645.0
+},
+{
+"name": "▣ Aberfal",
+"x": 2573.5,
+"y": 2217.0
+},
+{
+"name": "Valecosta ▣",
+"x": 1417.5,
+"y": 1579.0
+},
+{
+"name": "Jamford ▣",
+"x": 5466.5,
+"y": 1227.0
+},
+{
+"name": "Pudding ▣",
+"x": 5598.0,
+"y": 1264.0
+},
+{
+"name": "Marbleswick ▣",
+"x": 5610.0,
+"y": 1195.0
+},
+{
+"name": "Kameura ▣",
+"x": 1495.0,
+"y": 2620.0
+},
+{
+"name": "▣ Serravista",
+"x": 1472.5,
+"y": 1615.0
+},
+{
+"name": "▣ Fabrateria  Vetus",
+"x": 6652.5,
+"y": 807.5
+},
+{
+"name": "▣ Anxur",
+"x": 6668.5,
+"y": 862.0
+},
+{
+"name": "▣ Amphithea",
+"x": 6387.0,
+"y": 1157.5
+},
+{
+"name": "▣ Samis",
+"x": 6316.0,
+"y": 1032.0
+},
+{
+"name": "▣ Kymitzos",
+"x": 6329.0,
+"y": 1207.5
+},
+{
+"name": "▣ Keppala City",
+"x": 3233.5,
+"y": 2198.5
+},
+{
+"name": "Madur ▣",
+"x": 3285.0,
+"y": 2143.0
+},
+{
+"name": "⍟ Cavult Metropolis",
+"x": 3375.0,
+"y": 1616.5
+},
+{
+"name": "Byalgrad ⍟",
+"x": 2723.5,
+"y": 646.0
+},
+{
+"name": "Otramsk ⍟",
+"x": 2888.0,
+"y": 646.0
+},
+{
+"name": "Kisveta ⍟",
+"x": 2065.0,
+"y": 1391.0
+},
+{
+"name": "Silberg ⍟",
+"x": 2151.5,
+"y": 1437.0
+},
+{
+"name": "Savienība ⍟",
+"x": 2174.0,
+"y": 1340.0
+},
+{
+"name": "⍟ Anatevka",
+"x": 3568.5,
+"y": 820.0
+},
+{
+"name": "⍟ Torong",
+"x": 2799.0,
+"y": 1874.5
+},
+{
+"name": "⍟ Antium",
+"x": 6352.5,
+"y": 839.0
+},
+{
+"name": "⍟ Shinkaigan",
+"x": 2108.5,
+"y": 2172.5
+},
+{
+"name": "⍟ Tyyrik",
+"x": 1931.5,
+"y": 2832.5
+},
+{
+"name": "⍟ Achilleia",
+"x": 2305.0,
+"y": 2903.0
+},
+{
+"name": "⍟ Sint Maree",
+"x": 982.0,
+"y": 3059.0
+},
+{
+"name": "⍟ Teruma",
+"x": 880.5,
+"y": 2978.0
+},
+{
+"name": "⍟ Durven",
+"x": 3862.5,
+"y": 965.0
+},
+{
+"name": "⍟ Kagura",
+"x": 612.0,
+"y": 2983.5
+},
+{
+"name": "Sankt Maren ⍟",
+"x": 901.5,
+"y": 3055.0
+},
+{
+"name": "Nanteru ⍟",
+"x": 212.5,
+"y": 3322.0
+},
+{
+"name": "Besalu ⍟",
+"x": 2266.5,
+"y": 2382.0
+},
+{
+"name": "Oxkutzcab ⍟",
+"x": 2527.5,
+"y": 2134.0
+},
+{
+"name": "Okirana ⍟",
+"x": 373.5,
+"y": 2700.0
+},
+{
+"name": "Arakai ⍟",
+"x": 81.5,
+"y": 2446.0
+},
+{
+"name": "Tavares ⍟",
+"x": 1882.0,
+"y": 1357.0
+},
+{
+"name": "⍟ Pachetan",
+"x": 2718.5,
+"y": 2856.0
+},
+{
+"name": "⍟ Argentan",
+"x": 6093.5,
+"y": 1274.5
+},
+{
+"name": "⍟ Zexkhe",
+"x": 6614.0,
+"y": 1131.0
+},
+{
+"name": "⍟ Valiennes",
+"x": 4007.0,
+"y": 709.0
+},
+{
+"name": "⍟ Treipoduri",
+"x": 2489.5,
+"y": 2680.5
+},
+{
+"name": "Zhaber ⍟",
+"x": 3369.0,
+"y": 890.0
+},
+{
+"name": "Montelago ⍟",
+"x": 1515.0,
+"y": 1597.5
+},
+{
+"name": "⍟ Valakilea",
+"x": 6800.5,
+"y": 1150.0
+},
+{
+"name": "⍟ Nowostolicna",
+"x": 3422.0,
+"y": 689.0
+},
+{
+"name": "⍟ Sonnenburg",
+"x": 4017.0,
+"y": 1118.5
+},
+{
+"name": "⍟ Lysina",
+"x": 6284.5,
+"y": 1114.5
+},
+{
+"name": "Sumen Batuk ⍟",
+"x": 3215.0,
+"y": 2118.0
+},
+{
+"name": "⚓ Shelby",
+"x": 5479.5,
+"y": 1256.0
+},
+{
+"name": "⚓ Pemberleigh",
+"x": 5535.5,
+"y": 1336.0
+}
+],
+"mountain labels": [
+{
+"name": "Yeetland",
+"x": 4458.5,
+"y": 489.5
+},
+{
+"name": "Nusantara Island Chain",
+"x": 5879.5,
+"y": 2433.5
+},
+{
+"name": "Agrillian Mts.",
+"x": 4775.0,
+"y": 2465.0
+},
+{
+"name": "Kishkami Range",
+"x": 4781.0,
+"y": 2842.5
+},
+{
+"name": "Wananga Mts.",
+"x": 1816.0,
+"y": 2200.5
+},
+{
+"name": "Gelmir Mts.",
+"x": 3724.5,
+"y": 504.0
+},
+{
+"name": "Matryaus Range",
+"x": 6632.0,
+"y": 460.5
+},
+{
+"name": "Moros Mts.",
+"x": 2209.5,
+"y": 1808.0
+},
+{
+"name": "Paran Desert",
+"x": 2354.5,
+"y": 1548.0
+},
+{
+"name": "Cashari Island",
+"x": 1667.5,
+"y": 1449.0
+},
+{
+"name": "Ourano- distrision Mts.",
+"x": 5926.0,
+"y": 836.5
+},
+{
+"name": "Dacvoro Mts.",
+"x": 5819.5,
+"y": 1088.5
+},
+{
+"name": "Byphean Mts.",
+"x": 5857.0,
+"y": 1224.0
+},
+{
+"name": "Tapatepetli Mts.",
+"x": 2782.5,
+"y": 2227.5
+},
+{
+"name": "La Cordillera del Sol",
+"x": 2399.0,
+"y": 2132.0
+},
+{
+"name": "Kur Mts.",
+"x": 5947.0,
+"y": 1680.0
+},
+{
+"name": "Akiiryan Range",
+"x": 6514.5,
+"y": 1060.5
+},
+{
+"name": "Yetis Mts.",
+"x": 4216.5,
+"y": 511.5
+},
+{
+"name": "Argic Range",
+"x": 2647.5,
+"y": 557.0
+},
+{
+"name": "Black Mountains",
+"x": 2753.0,
+"y": 548.5
+},
+{
+"name": "Kongshaug Peaks",
+"x": 3281.5,
+"y": 436.5
+},
+{
+"name": "▲ Makapu Mt",
+"x": 1518.5,
+"y": 2297.0
+},
+{
+"name": "Storvitinden Mnt. ▲",
+"x": 982.5,
+"y": 1807.5
+},
+{
+"name": "Storvitinden Mnt. ▲",
+"x": 2063.5,
+"y": 1349.5
+},
+{
+"name": "▲ Hare Mnt.",
+"x": 857.5,
+"y": 2168.5
+},
+{
+"name": "Dhiikala Mts.",
+"x": 1790.5,
+"y": 2382.5
+},
+{
+"name": "Shfakien Mts.",
+"x": 2247.0,
+"y": 2516.0
+},
+{
+"name": "▲ Mt Silesto",
+"x": 7338.5,
+"y": 1386.0
+},
+{
+"name": "▲ Mt Dhiive",
+"x": 1839.5,
+"y": 2447.0
+},
+{
+"name": "Pico del Alba ▲",
+"x": 2304.5,
+"y": 2115.0
+},
+{
+"name": "▲ Mt. Lazarus",
+"x": 4866.5,
+"y": 2839.5
+},
+{
+"name": "▲ Mrakgora Mt.",
+"x": 2804.0,
+"y": 580.5
+},
+{
+"name": "Mt Cernier ▲",
+"x": 2484.0,
+"y": 2825.0
+},
+{
+"name": "▲ Mt Skathfjall",
+"x": 4290.0,
+"y": 493.5
+},
+{
+"name": "▲ Mt Monjara",
+"x": 6876.5,
+"y": 1340.5
+}
+]
+}

@@ -23,6 +23,8 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '6_biomes': [('Mangroves', 'mangrove'), ('Biomes (70%)', 'fill')],
+       '6_ecoregions': [('Ecoregion names', 'num'), ('Protected areas', 'protected'), ('Coral reefs and kelp', 'marine'), ('Ecoregion boundaries', 'eco')],
        '5b_groups': [('Group boundaries', 'bnd'), ('Main groups (70%)', 'fill')],
        '5b_transitions': [('Transition belts', 'belt')],
        '2c_recharge': [('Recharge (70%)', 'fill')],
@@ -114,6 +116,14 @@ def panels5b():
     B = ('MAP B - TRANSITION BELTS WITH +2 C', [('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'),
          ('Transition belts', 'B_belt'), ('Main groups (pale)', 'B_fill')], True, False)
     return [A, B]
+PLATES['6'] = ('Plate_6_Biomes_Ecoregions', ('BIOMES', 'ECOREGIONS'), (('biomes', 'Biomes'), ('ecoregions', 'Ecoregions')))
+def panels6():
+    A = ('MAP A - TERRESTRIAL BIOMES', [('Coastlines', 'A_coast'), ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'),
+         ('Mangroves', 'A_mangrove'), ('Biomes', 'A_fill')], True, True)
+    B = ('MAP B - ECOREGIONS AND MARINE BIOMES', [('Ecoregion numbers', 'B_num'), ('Protected areas', 'B_protected'), ('Coastlines', 'B_coast'),
+         ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'), ('Mangroves', 'B_mangrove'), ('Coral reefs and kelp', 'B_marine'),
+         ('Ecoregion boundaries', 'B_eco'), ('Biomes (pale)', 'B_fill')], True, False)
+    return [A, B]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -124,7 +134,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels5b() if k == '5b' else
+        *(panels6() if k == '6' else
+          panels5b() if k == '5b' else
           panels5a() if k == '5a' else
           panels2c() if k == '2c' else
           panels2b() if k == '2b' else

@@ -64,6 +64,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 2c | Climate Atlas of Eurth: groundwater recharge and aquifer renewal | `climatology/` | `ioaa-plate2c` |
 | IOAA Plate 5a | Climate Atlas of Eurth: Köppen–Geiger classification 1991–2020 | `climatology/` | `ioaa-plate5a` |
 | IOAA Plate 5b | Climate Atlas of Eurth: Köppen–Geiger main groups and transitions with +2 °C | `climatology/` | `ioaa-plate5b` |
+| IOAA Plate 6 | Climate Atlas of Eurth: biomes and ecoregions | `climatology/` | `ioaa-plate6` |
 
 ---
 
@@ -583,6 +584,17 @@ Since the normals of Plate 1 sit just inside the classes of the map (smallest co
 moved instead of reclassifying cells: each threshold moves by the change of its variable over its large-scale gradient
 (climate velocity, Loarie and others 2009); ice caps are kept. Belts: E→D 1.2 %, D→C 6.5 %,
 C→A 2.7 %, →B 4.9 % of the land (15.3 % in all). Outputs `ioaa_groups.npz`, `ioaa_groups.json`.
+
+**Plate 6, biomes and ecoregions** (`ioaa_biome_model.py`, `ioaa_p6_map.py`): the 14 terrestrial biomes of WWF (Olson
+and others 2001) from the Köppen map (the ground colour of the political map), the relief and the IOAA normals
+(precipitation, dry months and the dryness threshold refine forests, savannas and steppe; mountains above the tree
+line are montane grasslands; flooded grasslands on seasonal lowlands along rivers; mangroves on low, wet tropical coasts
+with a sea of 20 °C or more). Largest: temperate broadleaf and mixed forests 15.6 %, temperate grasslands, savannas and shrublands 13.3 %, rock and ice 12.8 %, deserts and xeric shrublands 12.8 %, tropical and subtropical grasslands, savannas and shrublands 8.9 %.
+200 ecoregions of 60,000 km² or more, named after the mountain ranges, deserts and nations they contain (labels of
+the political map, `data/map_features_2026.json`); the 40 largest are listed. Marine biomes from Plate 4: coral reef
+zones (shelves with a coldest month of 20 °C or more, away from upwelling and large rivers, `data/shelf.npy.gz` from the
+political map) and kelp zones on cool shelves. Lore: the UBPSSIF Underwater Marine Sanctuary and Dobbarrier Reef
+(`data/protected_lore.json`). Outputs `ioaa_biome.npz`, `ioaa_biome.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month

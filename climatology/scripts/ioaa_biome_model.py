@@ -1,0 +1,217 @@
+"""IOAA Climate Atlas of Eurth, Plate 6: biomes and ecoregions (after WWF, Olson and others 2001; Dinerstein and others 2017).
+
+1. Terrestrial biomes: the 14 biomes of WWF, from the Koppen map of record (cls3.npy, the ground colour of the political
+   map comes from it), the relief and the IOAA normals (annual precipitation, dry months, dryness threshold):
+   - Rock and ice: EF.  Tundra: ET (polar).  Montane grasslands and shrublands: ET in mountains equatorward of 60
+     degrees, dry climates above 3,000 m, cool highland climates (Cwc, Csc, Cfc) above 2,800 m in the tropics.
+   - Boreal forests (taiga): Dfc, Dfd, Dwc, Dwd, Dsc, Dsd.
+   - Temperate conifer forests: Dsb, Cfc, Cwc, Csc; Csb above 800 m; Cfb with more than 2,000 mm (temperate rainforests);
+     Dfb above 1,500 m.
+   - Temperate broadleaf and mixed forests: Cfa, Cfb, Dfa, Dfb, Dwa, Dwb, Cwb poleward of 30 degrees, Cwa with less than
+     1,300 mm poleward of 35 degrees.
+   - Temperate grasslands (steppe): BSk below 3,000 m, Dsa, and C or D climates whose precipitation is within 40 % of the
+     dryness threshold (forest steppe).
+   - Mediterranean forests, woodlands and scrub: Csa, Csb (below 800 m).
+   - Tropical and subtropical moist broadleaf forests: Af, Am, Aw with 1,800 mm or more and at most 4 dry months; Cwa
+     with 1,300 mm or more; Cfa equatorward of 30 degrees with 1,500 mm or more.
+   - Tropical and subtropical dry broadleaf forests: Aw with 1,000-1,800 mm and at most 7 dry months.
+   - Tropical and subtropical coniferous forests: Cwb equatorward of 30 degrees (pine-oak forests).
+   - Tropical and subtropical grasslands and savannas: other Aw, BSh below 3,000 m.
+   - Deserts and xeric shrublands: BWh, BWk below 3,500 m, BS with less than 250 mm.
+   - Flooded grasslands and savannas: lowlands (0-50 m) within 40 km of a river or lake, with 3 or more dry months and
+     600-1,800 mm, in tropical or subtropical climates (Sudd, Pantanal, Okavango type).
+   - Mangroves: low, wet (1,200 mm or more) tropical coasts (within 6 km of the sea) where the coldest month of the sea is
+     20 C or more, in sheltered bays or near river mouths.
+2. Ecoregions: each biome split into connected regions (cleaned at 20 km), named after the mountain range, desert,
+   sub-continent or nation they contain (labels of the political map).
+3. Marine biomes (link with Plate 4), as the zones where they grow (within 20-25 km of the coast): coral reefs on shelves with a coldest-month sea surface of 20 C or more, out of
+   upwelling and away from large river mouths; kelp forests on cool shelves (warmest month 20 C or less, coldest 2 C or
+   more) with upwelling or along cold currents; and the reefs named in the lore (Dobbarrier Reef).
+4. Protected areas: those of the lore (UBPSSIF Underwater Marine Sanctuary).
+"""
+from ioaa_kmap import kmap
+import numpy as np, json, cv2
+from scipy import ndimage as ndi
+from classes import C, IDX
+
+H8, W8 = 4000, 8000
+K = np.load('cls3.npy').astype(np.int16)
+lv = np.load('lv_new.npy')
+LAND = lv >= 1
+_, (_iy, _ix) = ndi.distance_transform_edt(~(K >= 0), return_indices=True)
+K = np.where(LAND & (K < 0), K[_iy, _ix], K)
+up = lambda A, interp=cv2.INTER_LINEAR: cv2.resize(A.astype(np.float32), (W8, H8), interpolation=interp)
+ELEV = up(np.load('ioaa_elev.npy'))
+PR = np.load('ioaa_prec.npz'); P = up(PR['ann']); PTH = up(PR['pth'])
+NDRY = up(np.load('ioaa_prec_mon.npz')['ndry'])
+S = np.load('ioaa_sst.npz'); _sm = np.nan_to_num(S['mon'].astype(np.float32), nan=-2)
+SSTc = up(_sm.min(0)); SSTw = up(_sm.max(0)); del _sm
+CU = np.load('ioaa_curr.npz'); UPW = up(cv2.dilate((np.nan_to_num(CU['upm'], nan=0) > 0).astype(np.uint8), np.ones((5, 5), np.uint8)))   # upwelling coasts
+RIV = np.load('../geo_rivers8.npy') & LAND
+SHELF = np.load('shelf.npy')
+lat = 90 - (np.arange(H8) + 0.5)*180/H8; LAT = lat[:, None]*np.ones((1, W8), np.float32); AL = np.abs(LAT)
+cw = np.cos(np.radians(LAT)); area = (np.pi*6371/H8)*(2*np.pi*6371/W8)*cw
+km = 5.0                                                                    # about 5 km per pixel (N-S)
+code = np.array([c[0] for c in C] + ['-'])[np.where(K >= 0, K, len(C))]
+isin = lambda *c: np.isin(code, list(c))
+B_ = [None, 'Tropical and subtropical moist broadleaf forests', 'Tropical and subtropical dry broadleaf forests',
+      'Tropical and subtropical coniferous forests', 'Temperate broadleaf and mixed forests', 'Temperate conifer forests',
+      'Boreal forests and taiga', 'Tropical and subtropical grasslands, savannas and shrublands',
+      'Temperate grasslands, savannas and shrublands', 'Flooded grasslands and savannas', 'Montane grasslands and shrublands',
+      'Tundra', 'Mediterranean forests, woodlands and scrub', 'Deserts and xeric shrublands', 'Mangroves', 'Rock and ice']
+NOUN = [None, 'moist forests', 'dry forests', 'pine-oak forests', 'broadleaf and mixed forests', 'conifer forests', 'taiga',
+        'savannas', 'steppe', 'flooded savannas', 'montane grasslands', 'tundra', 'Mediterranean woodlands', 'desert', 'mangroves', 'ice']
+BIO = np.zeros((H8, W8), np.int8)
+# temperate and boreal
+BIO[isin('Cfa', 'Cfb', 'Dfa', 'Dfb', 'Dwa', 'Dwb')] = 4
+BIO[isin('Cwb') & (AL >= 30)] = 4
+BIO[isin('Cwa') & (AL >= 35) & (P < 1300)] = 4
+BIO[isin('Dsb', 'Cfc', 'Cwc', 'Csc')] = 5
+BIO[isin('Csb') & (ELEV > 800)] = 5
+BIO[isin('Cfb') & (P > 2000)] = 5
+BIO[isin('Dfb') & (ELEV > 1500)] = 5
+BIO[isin('Dfc', 'Dfd', 'Dwc', 'Dwd', 'Dsc', 'Dsd')] = 6
+BIO[isin('Csa') | isin('Csb') & (ELEV <= 800)] = 12
+BIO[isin('BSk') | isin('Dsa')] = 8
+forest_steppe = isin('Cfa', 'Cfb', 'Dfa', 'Dfb', 'Dwa', 'Dwb', 'Cwa') & (P < 1.4*np.maximum(PTH, 1)) & (BIO == 4)
+BIO[forest_steppe] = 8
+# tropical
+BIO[isin('Af', 'Am')] = 1
+aw = isin('Aw/As')
+BIO[aw & (P >= 1800) & (NDRY <= 4)] = 1
+BIO[aw & (P >= 1000) & (P < 1800) & (NDRY <= 7) | aw & (P >= 1800) & (NDRY > 4)] = 2
+BIO[aw & ((P < 1000) | (NDRY > 7))] = 7
+BIO[isin('Cwa') & (P >= 1300)] = 1
+BIO[isin('Cwa') & (P < 1300) & (AL < 35)] = 2
+BIO[isin('Cfa') & (AL < 30) & (P >= 1500)] = 1
+BIO[isin('Cwb') & (AL < 30)] = 3
+BIO[isin('BSh')] = 7
+# dry
+BIO[isin('BWh', 'BWk')] = 13
+BIO[isin('BSh', 'BSk') & (P < 250)] = 13
+# polar and mountains
+BIO[isin('ET')] = 11
+BIO[isin('EF')] = 15
+mont = (isin('ET') & (ELEV > 1200) & (AL < 60)) | (isin('BSk', 'BWk', 'BSh') & (ELEV > 3000) & ~(isin('BWk') & (ELEV < 3500))) \
+       | (isin('Cwc', 'Csc', 'Cfc') & (ELEV > 2800) & (AL < 35))
+BIO[mont] = 10
+# flooded grasslands
+seasonal = isin('Aw/As', 'Am', 'BSh', 'Cwa', 'Cwb')
+lowflat = ndi.gaussian_filter((lv == 1).astype(np.float32), 6) > 0.9
+near_riv = ndi.distance_transform_edt(~RIV)*km < 40
+fl = LAND & seasonal & lowflat & near_riv & (NDRY >= 3) & (P >= 600) & (P <= 1800)
+fl = ndi.binary_opening(fl, iterations=3)
+_l, _n = ndi.label(fl)
+if _n:
+    _s = ndi.sum(np.ones_like(_l), _l, range(1, _n + 1)); fl &= np.isin(_l, 1 + np.where(_s >= 400)[0])
+BIO[fl] = 9
+# mangroves
+SEA = ~LAND
+dsea = ndi.distance_transform_edt(LAND)*km
+seafrac = ndi.uniform_filter(SEA.astype(np.float32), 13)
+mouth = ndi.distance_transform_edt(~(RIV & (dsea < 15)))*km < 60
+sst_near = ndi.grey_dilation(np.where(SEA, SSTc, -9), size=9)
+mouth = ndi.distance_transform_edt(~(RIV & (dsea < 10)))*km < 50
+man = LAND & (dsea <= 6) & (lv <= 1) & (sst_near >= 20) & (AL < 30) & ((seafrac < 0.5) | mouth) & (P >= 1200) & np.isin(BIO, [1, 2, 7, 9, 13])
+_l, _n = ndi.label(man, structure=np.ones((3, 3)))
+if _n: man &= np.isin(_l, 1 + np.where(ndi.sum(np.ones_like(_l), _l, range(1, _n + 1)) >= 5)[0])
+BIO[man] = 14
+BIO[~LAND] = 0
+BIO[LAND & (BIO == 0)] = 4                                                      # anything left (rare): broadleaf
+# small specks join their surroundings
+for b in range(1, 16):
+    m = BIO == b
+    if not m.any() or b in (9, 14): continue
+    lab_, n_ = ndi.label(m)
+    sz = ndi.sum(np.ones_like(lab_), lab_, range(1, n_ + 1))
+    small = np.isin(lab_, 1 + np.where(sz < 40)[0])
+    if small.any():
+        BIO[small] = 0
+_, (_iy, _ix) = ndi.distance_transform_edt(~((BIO > 0) | ~LAND), return_indices=True)
+BIO = np.where(LAND & (BIO == 0), BIO[_iy, _ix], BIO)
+BIO[~LAND] = 0
+# ---------------------------------------------------------------- marine biomes
+doff = ndi.distance_transform_edt(SEA)*km                                     # sea: distance from the coast
+big_mouth = ndi.distance_transform_edt(~(RIV & (dsea < 15) & (ndi.uniform_filter(RIV.astype(np.float32), 21) > 0.04)))*km < 80
+REEF = SEA & SHELF & (doff <= 20) & (SSTc >= 20) & (SSTw <= 31) & (UPW < 0.5) & ~big_mouth
+KELP = SEA & SHELF & (doff <= 25) & (SSTw <= 20) & (SSTc >= 2) & ((UPW > 0.5) | (SSTc <= 12)) & (AL >= 25) & (AL <= 60)
+for M in (REEF, KELP):
+    M[:] = ndi.binary_opening(M, iterations=1)
+PRO = json.load(open('protected_lore.json'))
+PROT = np.zeros((H8, W8), np.uint8)
+for a in PRO['areas']: cv2.fillPoly(PROT, [np.array(a['polygon'], np.int32).reshape(-1, 1, 2)], 1)
+for r in PRO['reefs']: cv2.circle(REEF.view(np.uint8), (r['x'], r['y']), 18, 1, -1)
+REEF &= SEA
+# ---------------------------------------------------------------- ecoregions
+FEAT = json.load(open('map_features_2026.json'))
+LBL = json.load(open('../map_labels.json'))
+NAT = cv2.resize(np.load('../nations.npy').astype(np.int16), (W8, H8), interpolation=cv2.INTER_NEAREST)
+NATN = json.load(open('../nations_oil.json'))['names']
+clean = lambda s_: s_.replace('▲', '').replace('▣', '').replace('⚓', '').replace('  ', ' ').strip()
+mts = [(q['x'], q['y'], clean(q['name'])) for q in FEAT.get('mountain labels', []) if not clean(q['name']).startswith('Mt') and 'Mnt' not in q['name']
+       and 'Island' not in q['name'] and 'Yeetland' not in q['name']]
+subs = [(q['x'], q['y'], q['name']) for q in FEAT.get('sub-continents', [])]
+conts = [(q['x'], q['y'], q['name']) for q in FEAT.get('continents', [])]
+f4 = 2                                                                         # 4000 x 2000 grid
+B4 = cv2.resize(BIO, (W8//f4, H8//f4), interpolation=cv2.INTER_NEAREST)
+a4 = cv2.resize(area.astype(np.float32), (W8//f4, H8//f4), interpolation=cv2.INTER_AREA)*f4*f4
+ECO = np.zeros(B4.shape, np.int32); ECOS = []
+for b in range(1, 16):
+    m = ndi.binary_opening(B4 == b, iterations=1)
+    lab_, n_ = ndi.label(m, structure=np.ones((3, 3)))
+    if n_ == 0: continue
+    sz = ndi.sum(a4, lab_, range(1, n_ + 1))
+    for k in np.where(sz >= 60000)[0] + 1:                                     # main ecoregions: 60,000 km2 or more
+        mm = lab_ == k
+        ys, xs = np.nonzero(mm)
+        e_id = len(ECOS) + 1; ECO[mm] = e_id
+        cy, cx = int(np.median(ys)), int(np.median(xs))
+        if not mm[cy, cx]:
+            i = np.argmin((ys - cy)**2 + (xs - cx)**2); cy, cx = int(ys[i]), int(xs[i])
+        inside = lambda lst: [nm for x, y, nm in lst if 0 <= int(y)//f4 < mm.shape[0] and 0 <= int(x)//f4 < mm.shape[1]
+                               and ndi.binary_dilation(mm[max(0, int(y)//f4-15):int(y)//f4+16, max(0, int(x)//f4-15):int(x)//f4+16]).any()]
+        mt = inside(mts)
+        nat = np.bincount(NAT[::f4, ::f4][mm].ravel(), minlength=len(NATN) + 1); nat[0] = 0
+        nname = NATN[int(nat.argmax()) - 1] if nat.max() > 0.4*mm.sum() else None
+        def nearest(lst):
+            d = [(((cx*f4 - x + W8/2) % W8 - W8/2)**2 + (cy*f4 - y)**2, nm) for x, y, nm in lst]; return min(d)[1]
+        lat_c0 = 90 - (cy*f4 + 0.5)*180/H8
+        natlbl = [(q_['x']*2, q_['y']*2, q_['name'].title() if q_['name'].isupper() else q_['name']) for q_ in LBL['nations']]
+        dom = NATN[int(nat.argmax()) - 1] if nat.max() > 0 else None
+        if b == 15: q = 'Antargis' if lat_c0 < -55 else nearest(conts)
+        elif b in (5, 10, 3, 6, 11) and mt: q = mt[0]
+        elif b == 13 and any('Desert' in n for n in mt): q = [n for n in mt if 'Desert' in n][0]
+        elif dom: q = dom.split(' (')[0]
+        else: q = nearest(natlbl).split(' (')[0]
+        lat_c = 90 - (cy*f4 + 0.5)*180/H8
+        name = q if ('Desert' in q and b == 13) else (f"{q} ice sheet" if b == 15 else f"{q} {NOUN[b]}")
+        ECOS.append(dict(id=e_id, biome=b, name=name, area_km2=float(sz[k-1]), x=int(cx*f4), y=int(cy*f4), lat=float(lat_c),
+                         lon=float((cx*f4 + 0.5)/W8*360 - 180)))
+# unique names: the same name twice gets a direction
+from collections import Counter
+cnt = Counter(e['name'] for e in ECOS)
+for nm, c_ in cnt.items():
+    if c_ < 2: continue
+    grp = [e for e in ECOS if e['name'] == nm]
+    for e in grp:
+        others = [o for o in grp if o is not e]
+        mx = np.mean([o['x'] for o in others]); my = np.mean([o['y'] for o in others])
+        dx, dy = e['x'] - mx, my - e['y']
+        dirn = ('Northern' if dy > 0 else 'Southern') if abs(dy) > abs(dx)*0.5 else ('Eastern' if dx > 0 else 'Western')
+        e['name'] = f"{dirn} {nm}"
+cnt = Counter(e['name'] for e in ECOS)
+for nm, c_ in cnt.items():
+    if c_ > 1:
+        for i, e in enumerate([e for e in ECOS if e['name'] == nm]): e['name'] = f"{nm} {['', 'II', 'III', 'IV', 'V', 'VI'][min(i, 5)]}".strip()
+ECOS.sort(key=lambda e: -e['area_km2'])
+# ---------------------------------------------------------------- statistics
+landA = area[LAND].sum()
+share = {B_[b]: 100*float(area[BIO == b].sum()/landA) for b in range(1, 16)}
+st = dict(share=share, reef_zone_km2=float(area[REEF].sum()), kelp_zone_km2=float(area[KELP].sum()), mangrove_km2=float(area[BIO == 14].sum()),
+          protected=[dict(name=a['name'], kind=a['kind'], area_km2=float(area[PROT > 0].sum())) for a in PRO['areas']],
+          n_eco=len(ECOS))
+np.savez_compressed('ioaa_biome.npz', bio=BIO, reef=REEF, kelp=KELP, prot=PROT.astype(bool), eco=ECO.astype(np.int16))
+json.dump(dict(stats=st, biomes=B_[1:], ecoregions=ECOS), open('ioaa_biome.json', 'w'), indent=1, ensure_ascii=False)
+print({k: round(v, 1) for k, v in share.items()})
+print('reef %.0f kkm2, kelp %.0f kkm2, mangroves %.0f kkm2, ecoregions %d' % (st['reef_zone_km2']/1e3, st['kelp_zone_km2']/1e3, st['mangrove_km2']/1e3, len(ECOS)))
+for e in ECOS[:45]: print(e['id'], e['name'], round(e['area_km2']/1e3), 'kkm2')
