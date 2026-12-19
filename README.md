@@ -59,6 +59,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 4a | Climate Atlas of Eurth: sea surface temperature (annual, February, August, anomaly and currents) | `climatology/` | `ioaa-plate4a` |
 | IOAA Plate 4b | Climate Atlas of Eurth: currents, gyres and upwelling | `climatology/` | `ioaa-plate4b` |
 | IOAA Plate 4c | Climate Atlas of Eurth: deep circulation, salinity and fisheries | `climatology/` | `ioaa-plate4c` |
+| IOAA Plate 2a | Climate Atlas of Eurth: annual total precipitation and aridity | `climatology/` | `ioaa-plate2a` |
 
 ---
 
@@ -534,3 +535,13 @@ the precipitation plate). Deep water: winter surface density (Gill polynomial) �
 bottom water on freezing shelves; schematic deep western boundary currents by least-cost routes below 3000 m.
 Fisheries: production index scaled to 140 g C/m²/yr; marine catch 79.7 Mt/yr (FAO 2024, year 2022) shared by
 production and shelf weight, by national zone. Outputs `ioaa_deep.npz`, `ioaa_deep.json`.
+
+**Plate 2a, annual total precipitation** (`ioaa_prec_model.py`, `ioaa_p2a_map.py`): physical first guess for the two
+half-years (ITCZ moving between its January and July positions; storm tracks from the Eady growth rate; drying
+under the subtropical highs; more over warm seas; monsoon areas) times, over land, the moisture carried inland by
+the winds of Plate 3b (semi-Lagrangian, e-folding 1800 km, rained out by ascent), with windward enhancement and lee
+shadow, and a Clausius–Clapeyron factor of Plate 1. Then made consistent with the Köppen map of Eurth
+(`cls2.npy`): Pth = 20 T + 280 / 140 / 0 mm; BW below Pth/2, BS between Pth/2 and Pth (the first guess keeps its
+rank inside the class), other climates above Pth, Af ≥ 1700, Am ≥ 1600, Aw 700–2200, EF ≤ 300 mm. Means scaled to
+the Earth's (about 1000 mm globe, 770 mm land, GPCP) + 2 %. Aridity index P/PET (UNEP), PET by Thornthwaite.
+Outputs `ioaa_prec.npz`, `ioaa_prec.json`.

@@ -22,7 +22,9 @@ PLATES['3b'] = ('Plate_3b_Surface_Winds', ('SURFACE WINDS, JANUARY', 'SURFACE WI
 def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
-OVL = {'4c_salinity': [('Isohaline labels', 'labels'), ('Isohalines', 'iso'), ('Salinity (70%)', 'fill')],
+OVL = {'2a_precipitation': [('Isohyet labels', 'labels'), ('Isohyets', 'iso'), ('Precipitation (70%)', 'fill')],
+       '2a_aridity': [('Aridity classes (70%)', 'fill')],
+       '4c_salinity': [('Isohaline labels', 'labels'), ('Isohalines', 'iso'), ('Salinity (70%)', 'fill')],
        '4c_deep': [('Sources of deep water', 'sources'), ('Deep western boundary currents', 'paths'), ('Depth (60%)', 'fill')],
        '4c_fisheries': [('Fishing grounds', 'grounds'), ('Primary production (70%)', 'fill')],
        '4b_currents': [('Gyre centres', 'gyres'), ('Current chart', 'chart'), ('Sverdrup transport (55%)', 'fill')],
@@ -70,6 +72,13 @@ def panels4c():
     B = ('MAP B - DEEP CIRCULATION', [('Sources of deep water', 'B_sources'), ('Deep western boundary currents', 'B_paths'), ('Coastlines', 'B_coast'),
          ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'), ('Land', 'B_land'), ('Depth', 'B_fill')], True, False)
     return [A, B]
+PLATES['2a'] = ('Plate_2a_Precipitation_Annual', ('ANNUAL PRECIPITATION', 'ARIDITY'),
+                 (('precipitation', 'Annual precipitation'), ('aridity', 'Aridity')))
+def panels2a():
+    A = ('MAP A - ANNUAL PRECIPITATION', [('Isohyet labels', 'A_labels'), ('Isohyets', 'A_iso'), ('Coastlines', 'A_coast'), ('Graticule', 'A_grid'),
+         ('Map frame and coordinates', 'A_frame'), ('Precipitation', 'A_fill')], True, True)
+    B = ('MAP B - ARIDITY', [('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'), ('Aridity classes', 'B_fill')], True, False)
+    return [A, B]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -80,7 +89,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels4c() if k == '4c' else
+        *(panels2a() if k == '2a' else
+          panels4c() if k == '4c' else
           panels4b() if k == '4b' else
           panels4a() if k == '4a' else
           (panel3c('A_', 'MAP A - ' + ta, True), panel3c('B_', 'MAP B - ' + tb, False)) if k == '3c' else
