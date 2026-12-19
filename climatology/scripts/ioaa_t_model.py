@@ -85,20 +85,28 @@ fcont=1+1.3*(1-np.exp(-dsea/800.0))
 _ann=TM.mean(0)
 TM=_ann[None]+(TM-_ann[None])*fcont[None]
 del _ann
+# c2) physical limits of monthly means that the linear amplification overshoots: the hottest deserts of the Earth
+#     have monthly means of 39-41 C (Death Valley, Lut), the top of the Antarctic plateau about -68 C in winter
+def limits(TM):
+    TM = np.where(TM > 34, 34 + 7*np.tanh((TM - 34)/7), TM)
+    return np.where(TM < -50, -50 - 20*np.tanh((-50 - TM)/20), TM)
 # ---------------------------------------------------------------- calibration to Eurth's 1991-2020 means (global, and the land-ocean difference)
 cosl = np.cos(np.radians(lat_hr))[:, None]*np.ones((1, W))
 L = land_hr > 0.5
 target = R['eurth_1991_2020']
 wl = ndi.gaussian_filter(L.astype(np.float32), 3)          # smooth weight, no step at the coast
 fl = float(cosl[L].sum()/cosl.sum())
-for it in range(4):
+TM0 = TM.copy(); OFF = np.zeros_like(TM[0])
+for it in range(8):
+    TM = limits(TM0 + OFF[None])
     ann = TM.mean(0)
     ml = float((ann*cosl)[L].sum()/cosl[L].sum()); mo = float((ann*cosl)[~L].sum()/cosl[~L].sum())
     # keep Eurth's global mean (15.27 C) and its land-ocean difference (land 10.8, ocean 16.3)
     dd = (target['land'] - target['ocean']) - (ml - mo)
     dg = target['glob'] - (fl*ml + (1 - fl)*mo)
     dl, do = dg + (1 - fl)*dd, dg - fl*dd
-    TM += (wl*dl + (1 - wl)*do)[None]
+    OFF += wl*dl + (1 - wl)*do
+TM = limits(TM0 + OFF[None]); del TM0
 ann = TM.mean(0)
 glob = float((ann*cosl).sum()/cosl.sum())
 nh = float((ann*cosl)[lat_hr > 0].sum()/cosl[lat_hr > 0].sum()); sh = float((ann*cosl)[lat_hr < 0].sum()/cosl[lat_hr < 0].sum())

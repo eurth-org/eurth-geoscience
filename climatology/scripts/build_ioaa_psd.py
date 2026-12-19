@@ -6,7 +6,9 @@ exec(open('build_psd.py' if os.path.exists('build_psd.py') else '../build_psd.py
 PLATES = {'1a': ('Plate_1a_Temperature_Annual', ('ANNUAL MEAN TEMPERATURE', 'ANNUAL RANGE'),
                  (('ann', 'Annual mean'), ('range', 'Annual range'))),
           '1b': ('Plate_1b_Temperature_Jan_Jul', ('JANUARY MEAN TEMPERATURE', 'JULY MEAN TEMPERATURE'),
-                 (('jan', 'January'), ('jul', 'July')))}
+                 (('jan', 'January'), ('jul', 'July'))),
+          '1c': ('Plate_1c_Temperature_Extremes', ('MEAN DAILY MAXIMUM, WARMEST MONTH', 'MEAN DAILY MINIMUM, COLDEST MONTH'),
+                 (('tmax', 'Mean daily maximum'), ('tmin', 'Mean daily minimum')))}
 def panel(P, title, vis_open, line='Isotherms'):
     return (title, [('Isotherm labels' if line == 'Isotherms' else 'Range labels', P+'labels'), (line, P+'iso'), ('Coastlines', P+'coast'),
                     ('Graticule', P+'grid'), ('Map frame and coordinates', P+'frame'), ('Colour fill', P+'fill')], True, vis_open)
