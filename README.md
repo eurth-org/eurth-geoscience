@@ -50,6 +50,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–15 | Geothermal Resources of Eurth (temperature at 3 km, fields, resource areas) | `economic-geology/` | `geothermal` |
 | 2026–16 | Hydrogeological Map of Eurth (aquifers, major aquifer systems, groundwater quality) | `economic-geology/` | `hydrogeology` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
+| IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 
 ---
 
@@ -419,3 +420,18 @@ The map sheets, overlays and data are published under
 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 
 For the Eurth project, see [eurth.org](https://eurth.org/).
+
+## IOAA Climate Atlas of Eurth
+
+The climate plates are published by the IOAA (Ionian Oceanic and Atmospheric
+Administration, Department of Environment); its emblem is in `branding/IOAA/`.
+
+**Plate 1a, temperature: annual mean and range** (`climatology/scripts/ioaa_t_model.py`,
+`ioaa_p1a_map.py`): the seasonal energy-balance model (`ebm.py`, calibrated on the Earth)
+runs on Eurth's and Earth's geography at the 1991–2020 mean CO₂. Eurth = observed Earth +
+model difference, for the global mean, the land–ocean contrast and by latitude. The 2°
+monthly fields are downscaled to 10 km with the model's land–sea contrast and a lapse rate
+of 6.5 °C/km on the relief; the seasonal contrast over land grows with distance from the sea,
+and a simple ocean-current term warms east coasts and cools west coasts in the subtropics
+(the reverse in middle-high latitudes). `ioaa_t.npz` also keeps January, July and the monthly
+means for Plates 1b and 1c.
