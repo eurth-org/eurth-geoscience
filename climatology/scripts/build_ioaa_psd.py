@@ -23,6 +23,12 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '8a_january': [('Snow cover in January (70%)', 'fill')],
+       '8a_july': [('Snow cover in July (70%)', 'fill')],
+       '8a_days': [('Days with snow on the ground (70%)', 'fill')],
+       '8a_depth': [('Mean maximum snow depth (70%)', 'fill')],
+       '8a_snowline': [('Snow line (70%)', 'fill')],
+
        '7b_frequency': [('Severe drought frequency (70%)', 'fill')],
        '7b_balance': [('Water balance (70%)', 'fill')],
        '7a_aridity': [('Aridity classes (70%)', 'fill')],
@@ -142,6 +148,15 @@ def panels7b():
     B = ('MAP B - ANNUAL WATER BALANCE', [('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'),
          ('Water balance', 'B_fill')], True, False)
     return [A, B]
+PLATES['8a'] = ('Plate_8a_Snow', ('SNOW JANUARY', 'SNOW JULY'), (('january', 'Snow January'), ('july', 'Snow July'), ('days', 'Snow days'),
+                 ('depth', 'Snow depth'), ('snowline', 'Snow line')))
+def panels8a():
+    def mp(p, t, fill, extra=()):
+        return (f'MAP {p} - {t}', list(extra) + [('Permanent snow and ice outline', f'{p}_perm'), ('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, p == 'A')
+    return [mp('A', 'SNOW COVER IN JANUARY', 'Probability'), mp('B', 'SNOW COVER IN JULY', 'Probability'),
+            mp('C', 'DAYS WITH SNOW ON THE GROUND', 'Days'), mp('D', 'MEAN MAXIMUM SNOW DEPTH', 'Depth'),
+            mp('E', 'PERMANENT SNOW LINE', 'Snow line', [('Snow line heights of the ranges, km', 'E_labels')])]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -152,7 +167,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels7b() if k == '7b' else
+        *(panels8a() if k == '8a' else
+          panels7b() if k == '7b' else
           panels7a() if k == '7a' else
           panels6() if k == '6' else
           panels5b() if k == '5b' else

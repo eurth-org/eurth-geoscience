@@ -67,6 +67,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 6 | Climate Atlas of Eurth: biomes and ecoregions | `climatology/` | `ioaa-plate6` |
 | IOAA Plate 7a | Climate Atlas of Eurth: UNEP aridity index and desertification risk | `climatology/` | `ioaa-plate7a` |
 | IOAA Plate 7b | Climate Atlas of Eurth: drought | `climatology/` | `ioaa-plate7b` |
+| IOAA Plate 8a | Climate Atlas of Eurth: snow | `climatology/` | `ioaa-plate8a` |
 
 ---
 
@@ -613,6 +614,15 @@ years (less than 60 % of the normal precipitation) per century, land mean 13; ma
 (surplus on 37 % of the land). Drought scale for roleplay bulletins in the style of the U.S. Drought Monitor (D0–D4 by
 percentile and SPEI) with the share of the normal 12-month precipitation at which each level begins, by climate; tables
 of nations. Outputs `ioaa_drought.npz`, `ioaa_drought.json`.
+
+**Plate 8a, snow** (`ioaa_snow_model.py` with the C core `ioaa_snow_core.c`, `ioaa_p8a_map.py`): degree-day snowpack
+model on the 2000 x 4000 grid (temperatures of Plate 1 brought to the true relief at 6.5 C/km, precipitation of Plate 2;
+snow below +1 C with a day-to-day spread, melt 3 mm per degree-day), 5-day steps over an ensemble of 9 years that are
+colder or warmer and wetter or drier by the year-to-year spread of the place. Maps A-B: probability of snow on the
+ground (2.5 cm, 1 inch) in January and July; C: days with snow on the ground (land mean 31); D: mean maximum depth;
+E: climatic snow line (equilibrium line), with the land above it. Ice caps (EF of Plate 5a) are permanent snow and ice
+(12.9 % of the land, Earth about 10 %). Tables of the mountain ranges and of the nations. Outputs `ioaa_snow.npz`,
+`ioaa_snow.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
