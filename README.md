@@ -56,6 +56,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 3a | Climate Atlas of Eurth: sea-level pressure in January and July, centres of action, ITCZ | `climatology/` | `ioaa-plate3a` |
 | IOAA Plate 3b | Climate Atlas of Eurth: surface winds, monsoons and local winds | `climatology/` | `ioaa-plate3b` |
 | IOAA Plate 3c | Climate Atlas of Eurth: upper atmosphere (jets, storm tracks, general circulation) and wind energy | `climatology/` | `ioaa-plate3c` |
+| IOAA Plate 4a | Climate Atlas of Eurth: sea surface temperature (annual, February, August, anomaly and currents) | `climatology/` | `ioaa-plate4a` |
 
 ---
 
@@ -504,3 +505,10 @@ General-circulation diagram from the ITCZ, subtropical highs and subpolar lows o
 density for a Rayleigh distribution, capacity factor 0.075 v − 0.225; technical potential 5 MW/km² on 10 % of the
 area with ≥ 6.5 m/s on land (below 3000 m, not ice) and ≥ 7.5 m/s offshore within 100 km, by national zone.
 Outputs `ioaa_upper.npz`, `ioaa_upper.json`.
+
+**Plate 4a, sea surface temperature** (`ioaa_sst_model.py`, `ioaa_p4a_map.py`): SST = air temperature over the
+sea of Plate 1 + the air-sea difference (+0.6 to +1.8 °C, largest in winter) + the currents of the IOAA current
+chart `ocean_currents.png` (red arrows warm, +2.5 °C on the axis; blue arrows cold, −2 °C in winter to −3.5 °C in
+summer; Gaussian fall-off of 300 km; the coloured names of the chart are filtered out by size), soft ceiling near
+30.5 °C, floor −1.8 °C. February and August maps, the 26.5 °C isotherm, and the anomaly from the zonal mean of the
+seas with the current chart drawn over it. Outputs `ioaa_sst.npz` (with monthly SST), `ioaa_sst.json`.

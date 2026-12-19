@@ -22,7 +22,9 @@ PLATES['3b'] = ('Plate_3b_Surface_Winds', ('SURFACE WINDS, JANUARY', 'SURFACE WI
 def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
-OVL = {'3c': [('Jet stream axes', 'jets'), ('Streamlines', 'stream'), ('Storm tracks', 'tracks'), ('Wind speed at 250 hPa (60%)', 'fill')],
+OVL = {'4a': [('Isotherm labels', 'labels'), ('26.5 °C isotherm', 'bold'), ('Isotherms', 'iso'), ('SST (70%)', 'fill')],
+       '4a_anom': [('Current chart', 'chart'), ('SST anomaly (70%)', 'fill')],
+       '3c': [('Jet stream axes', 'jets'), ('Streamlines', 'stream'), ('Storm tracks', 'tracks'), ('Wind speed at 250 hPa (60%)', 'fill')],
        '3c_wind100': [('Technical potential areas', 'potential'), ('Wind speed at 100 m (70%)', 'fill')],
        '3b': [('Local winds (numbers)', 'local'), ('Monsoon areas', 'monsoon'), ('ITCZ', 'itcz'), ('Streamlines', 'stream'),
               ('Mean wind speed (60%)', 'fill')],
@@ -35,6 +37,16 @@ def panel3c(P, title, vis_open):
     return (title, [('Jet stream axes', P+'jets'), ('Streamlines', P+'stream'), ('Storm tracks', P+'tracks'), ('Isotach labels', P+'labels'),
                     ('Isotachs', P+'iso'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'), ('Map frame and coordinates', P+'frame'),
                     ('Wind speed at 250 hPa', P+'fill')], True, vis_open)
+PLATES['4a'] = ('Plate_4a_SST', ('ANNUAL MEAN SST', 'ANOMALY AND CURRENTS'),
+                 (('ann', 'Annual SST'), ('feb', 'February SST'), ('aug', 'August SST'), ('anom', 'SST anomaly')))
+def panels4a():
+    A = ('MAP A - ANNUAL MEAN SST', [('Land', 'A_land'), ('26.5 °C isotherm', 'A_iso265'), ('Isotherm labels', 'A_labels'), ('Isotherms', 'A_iso'),
+         ('Coastlines', 'A_coast'), ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'), ('SST', 'A_fill')], True, True)
+    B = ('MAP B - ANOMALY AND CURRENTS', [('Current chart', 'B_chart'), ('Coastlines', 'B_coast'), ('Graticule', 'B_grid'),
+         ('Map frame and coordinates', 'B_frame'), ('Land', 'B_land'), ('SST anomaly', 'B_fill')], True, False)
+    C = [(f'MAP {p} - ' + t, [('Coastlines', f'{p}_coast'), ('Land', f'{p}_land'), ('Sea at the freezing point', f'{p}_ice'),
+         ('26.5 °C isotherm', f'{p}_iso265'), ('Isotherms', f'{p}_iso'), ('SST', f'{p}_fill')], True, False) for p, t in (('C', 'FEBRUARY'), ('D', 'AUGUST'))]
+    return [A, B] + C
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -43,9 +55,10 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
     Image.new('RGBA', (4800, 3400), (255, 255, 255, 255)).save(f'{d}/bg.png')
     build(f'IOAA_{name}_Map.psd', (4800, 3400), d, [
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
-                          ('Panel D (table)', 'table'), ('Panel C', 'profile'),
+                          ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *((panel3c('A_', 'MAP A - ' + ta, True), panel3c('B_', 'MAP B - ' + tb, False)) if k == '3c' else
+        *(panels4a() if k == '4a' else
+          (panel3c('A_', 'MAP A - ' + ta, True), panel3c('B_', 'MAP B - ' + tb, False)) if k == '3c' else
           (panel3b('A_', 'MAP A - ' + ta, True), panel3b('B_', 'MAP B - ' + tb, False)) if k == '3b' else
           (panel3('A_', 'MAP A - ' + ta, True), panel3('B_', 'MAP B - ' + tb, False)) if k == '3a' else
           (panel('A_', 'MAP A - ' + ta, True), panel('B_', 'MAP B - ' + tb, False, 'Lines of equal range' if k == '1a' else 'Isotherms'))),
