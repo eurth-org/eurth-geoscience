@@ -11,7 +11,7 @@
    come from the observed Earth plus the model difference Eurth - Earth. The land offset grows with the distance from
    the sea (e-folding 150 km): coasts and small islands follow the sea around them.
 6. Consistency with the Koppen map of Eurth (the map of record): smooth corrections of the coldest and warmest month
-   (at most 15 C) so that each land cell meets the temperature thresholds of its class.
+   (at most 15 C), then an exact pass on the 20 km grid (at most 6 C); conflicts listed in ioaa_t_conflicts.json.
 Outputs ioaa_t.npz (annual mean, warmest and coldest month, January, July, monthly means at 1000 x 2000) and
 ioaa_t_zonal.json (latitude profiles of Eurth and Earth).
 """
@@ -157,11 +157,8 @@ print('calibration offset: land interior %+.2f, ocean %+.2f' % (float(np.median(
 # back within the bounds of its class, and shrunk by 15 % at each step, so that cells that already meet their class keep
 # the physical values). Corrections are limited to 15 C: beyond that the map contradicts the relief (hot desert or
 # rainforest classes on plateaus 3-4 km high) and the cell keeps the physical value.
-def koppen_consistency(TM):
+def bound_tables():
     from classes import C as KC
-    Kc = _K.copy()
-    _, (iy, ix) = ndi.distance_transform_edt(~(Kc >= 0), return_indices=True)
-    Kc = np.where(L & (Kc < 0), Kc[iy, ix], Kc); del iy, ix
     inf = 1e9; n = len(KC)
     lo = {k: np.full(n + 1, -inf, np.float32) for k in ('c', 'h', '4', 'm')}
     hi = {k: np.full(n + 1, inf, np.float32) for k in ('c', 'h', '4', 'm')}
@@ -189,6 +186,15 @@ def koppen_consistency(TM):
                 else: hi['4'][i] = 10 - g
                 if G == 'D' and t == 'c': lo['c'][i] = -38 + g
                 if t == 'd': hi['c'][i] = -38 - g
+    return lo, hi, n
+
+
+def koppen_consistency(TM):
+    from classes import C as KC
+    Kc = _K.copy()
+    _, (iy, ix) = ndi.distance_transform_edt(~(Kc >= 0), return_indices=True)
+    Kc = np.where(L & (Kc < 0), Kc[iy, ix], Kc); del iy, ix
+    lo, hi, n = bound_tables()
     idx = np.where(L & (Kc >= 0), Kc, n).astype(np.int16)
     B = {k: (lo[k][idx], hi[k][idx]) for k in lo}
     m8 = L.astype(np.float32); den = np.maximum(ndi.gaussian_filter(m8, 3), 1e-3)
@@ -233,9 +239,65 @@ ann = TM.mean(0)
 glob = float((ann*cosl).sum()/cosl.sum())
 nh = float((ann*cosl)[lat_hr > 0].sum()/cosl[lat_hr > 0].sum()); sh = float((ann*cosl)[lat_hr < 0].sum()/cosl[lat_hr < 0].sum())
 warm = TM.max(0); cold = TM.min(0)
+# ---------------------------------------------------------------- exact pass on the grid of the monthly normals
+# The monthly normals (1000 x 2000, used by Plates 2-5) average 2 x 2 cells of the 10 km grid, which can mix two classes
+# along their edges, and the smooth correction above leaves some edge cells just outside their class. A last pass,
+# cell by cell and without smoothing, brings them inside (corrections up to 6 C). Cells that would need more are
+# conflicts between the Koppen map and the relief (high plateaus mapped as hot or tropical climates): they keep the
+# physical value and are listed in ioaa_t_conflicts.json.
+MONR = np.stack([cv2.resize(TM[m], (2000, 1000), interpolation=cv2.INTER_AREA) for m in range(12)]).astype(np.float32)
+def exact_pass(MONR, LIM=6.0):
+    h, w = MONR.shape[1:]
+    Lr = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0
+    Kr = cv2.resize(np.load('cls2.npy').astype(np.int16), (w, h), interpolation=cv2.INTER_NEAREST)
+    _, (iy, ix) = ndi.distance_transform_edt(~(Kr >= 0), return_indices=True); Kr = np.where(Lr & (Kr < 0), Kr[iy, ix], Kr)
+    lo, hi, n = bound_tables()
+    idx = np.where(Lr & (Kr >= 0), Kr, n).astype(np.int16)
+    Bd = {k: (lo[k][idx], hi[k][idx]) for k in lo}
+    need = lambda x, k: np.where(x < Bd[k][0], Bd[k][0] - x, np.where(x > Bd[k][1], Bd[k][1] - x, 0)).astype(np.float32)
+    big = np.zeros((h, w), bool); size = np.zeros((h, w), np.float32)
+    for it in range(8):
+        Ts = np.sort(MONR, axis=0); tc, th, t4 = Ts[0], Ts[11], Ts[8]; mat = MONR.mean(0); del Ts
+        a_, b_ = need(tc, 'c'), need(th, 'h')
+        mag = np.maximum(np.abs(a_), np.abs(b_))
+        if it == 0: big = mag > LIM; size = mag
+        ok = ~big
+        mid = (th + tc)/2; half = np.maximum((th - tc)/2, 0.5)
+        c0, c1 = np.where(ok, (a_ + b_)/2, 0), np.where(ok, (b_ - a_)/2, 0)
+        for m in range(12): MONR[m] += c0 + c1*np.clip((MONR[m] - mid)/half, -1, 1)
+        Ts = np.sort(MONR, axis=0); t4 = Ts[8]; mat = MONR.mean(0); del Ts
+        d = need(t4, '4'); d = np.where(d != 0, d, need(mat, 'm'))
+        big |= (np.abs(d) > LIM) & (it == 0); size = np.maximum(size, np.abs(d)*(it == 0))
+        MONR += np.where(~big, d, 0)[None]
+    Ts = np.sort(MONR, axis=0)
+    r = Lr & (Kr >= 0) & ((need(Ts[0], 'c') != 0) | (need(Ts[11], 'h') != 0) | (need(Ts[8], '4') != 0) | (need(MONR.mean(0), 'm') != 0))
+    return MONR, r, big & Lr & (Kr >= 0), size, Kr
+MONR, _rest, _conf, _size, _Kr = exact_pass(MONR)
+_cw = np.cos(np.radians(90 - (np.arange(1000) + 0.5)*0.18))[:, None]*np.ones((1, 2000))
+_Lr = _Kr >= 0
+print('exact pass: temperature thresholds still unmet on %.2f %% of land (conflicts with the relief %.2f %%)' % (
+    100*(_cw*_rest).sum()/(_cw*_Lr).sum(), 100*(_cw*_conf).sum()/(_cw*_Lr).sum()))
+# list of the conflicts: connected areas, with position, size, elevation, class and the correction they would need
+from classes import C as _KC
+_el = cv2.resize(elev*1000, (2000, 1000), interpolation=cv2.INTER_AREA)
+_lab, _n = ndi.label(_conf, structure=np.ones((3, 3)))
+CONF = []
+for k, sl in enumerate(ndi.find_objects(_lab), 1):
+    mm = _lab[sl] == k; ii, jj = np.nonzero(mm); ii = ii + sl[0].start; jj = jj + sl[1].start
+    area = float((_cw[ii, jj]*(20.0*20.0)).sum())
+    if area < 2000: continue
+    cls_ = np.bincount(_Kr[ii, jj]).argmax()
+    CONF.append(dict(lat=float(90 - (ii.mean() + 0.5)*0.18), lon=float(-180 + (jj.mean() + 0.5)*0.18), area_km2=area,
+                     elev_median=float(np.median(_el[ii, jj])), elev_max=float(_el[ii, jj].max()), koppen=_KC[cls_][0],
+                     classes={_KC[c][0]: int(v) for c, v in enumerate(np.bincount(_Kr[ii, jj], minlength=len(_KC))) if v},
+                     correction_needed=float(np.median(_size[ii, jj])), correction_max=float(_size[ii, jj].max())))
+CONF.sort(key=lambda d: -d['area_km2'])
+json.dump(dict(conflicts=CONF, rest_pct=100*float((_cw*_rest).sum()/(_cw*_Lr).sum()), conflict_pct=100*float((_cw*_conf).sum()/(_cw*_Lr).sum())),
+          open('ioaa_t_conflicts.json', 'w'), indent=1)
+np.save('ioaa_t_conflict_mask.npy', _conf)
 np.savez_compressed('ioaa_t.npz', ann=ann.astype(np.float16), warm=warm.astype(np.float16), cold=cold.astype(np.float16),
                     jan=TM[0].astype(np.float16), jul=TM[6].astype(np.float16),
-                    mon=np.stack([cv2.resize(TM[m], (2000, 1000), interpolation=cv2.INTER_AREA) for m in range(12)]).astype(np.float16))
+                    mon=MONR.astype(np.float16))
 # ---------------------------------------------------------------- latitude profiles (zonal means of the annual mean)
 zE = (ann*1).mean(1)
 annT = mT.mean(0); offT = 14.38 - gmean(annT)               # Earth: model shifted to the observed 1991-2020 mean
