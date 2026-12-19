@@ -22,7 +22,8 @@ PLATES['3b'] = ('Plate_3b_Surface_Winds', ('SURFACE WINDS, JANUARY', 'SURFACE WI
 def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
-OVL = {'2a_precipitation': [('Isohyet labels', 'labels'), ('Isohyets', 'iso'), ('Precipitation (70%)', 'fill')],
+OVL = {'2b': [('Fill (70%)', 'fill')],
+       '2a_precipitation': [('Isohyet labels', 'labels'), ('Isohyets', 'iso'), ('Precipitation (70%)', 'fill')],
        '2a_aridity': [('Aridity classes (70%)', 'fill')],
        '4c_salinity': [('Isohaline labels', 'labels'), ('Isohalines', 'iso'), ('Salinity (70%)', 'fill')],
        '4c_deep': [('Sources of deep water', 'sources'), ('Deep western boundary currents', 'paths'), ('Depth (60%)', 'fill')],
@@ -79,6 +80,15 @@ def panels2a():
          ('Map frame and coordinates', 'A_frame'), ('Precipitation', 'A_fill')], True, True)
     B = ('MAP B - ARIDITY', [('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'), ('Aridity classes', 'B_fill')], True, False)
     return [A, B]
+PLATES['2b'] = ('Plate_2b_Precipitation_Seasonality', ('SEASONALITY', 'WETTEST MONTH'),
+                 (('si', 'Seasonality index'), ('wet', 'Wettest month'), ('jan', 'January precipitation'), ('jul', 'July precipitation')))
+def panels2b():
+    A = ('MAP A - SEASONALITY OF PRECIPITATION', [('Coastlines', 'A_coast'), ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'),
+         ('Seasonality index', 'A_fill')], True, True)
+    B = ('MAP B - WETTEST MONTH', [('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'),
+         ('No marked rainy season (hatching)', 'B_even'), ('Wettest month', 'B_fill')], True, False)
+    C = [(f'MAP {p} - ' + t, [('Coastlines', f'{p}_coast'), ('Precipitation', f'{p}_fill')], True, False) for p, t in (('C', 'JANUARY'), ('D', 'JULY'))]
+    return [A, B] + C
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -89,7 +99,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels2a() if k == '2a' else
+        *(panels2b() if k == '2b' else
+          panels2a() if k == '2a' else
           panels4c() if k == '4c' else
           panels4b() if k == '4b' else
           panels4a() if k == '4a' else
