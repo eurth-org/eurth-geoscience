@@ -23,6 +23,8 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '7b_frequency': [('Severe drought frequency (70%)', 'fill')],
+       '7b_balance': [('Water balance (70%)', 'fill')],
        '7a_aridity': [('Aridity classes (70%)', 'fill')],
        '7a_risk': [('Desertification risk (75%)', 'fill')],
        '6_biomes': [('Mangroves', 'mangrove'), ('Biomes (70%)', 'fill')],
@@ -133,6 +135,13 @@ def panels7a():
     B = ('MAP B - RISK OF DESERTIFICATION', [('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'),
          ('Risk classes', 'B_fill'), ('Land, hyper-arid and not rated', 'B_base')], True, False)
     return [A, B]
+PLATES['7b'] = ('Plate_7b_Drought', ('SEVERE DROUGHTS', 'WATER BALANCE'), (('frequency', 'Severe droughts'), ('balance', 'Water balance')))
+def panels7b():
+    A = ('MAP A - FREQUENCY OF SEVERE DROUGHTS', [('Coastlines', 'A_coast'), ('Graticule', 'A_grid'), ('Map frame and coordinates', 'A_frame'),
+         ('Frequency', 'A_fill')], True, True)
+    B = ('MAP B - ANNUAL WATER BALANCE', [('Coastlines', 'B_coast'), ('Graticule', 'B_grid'), ('Map frame and coordinates', 'B_frame'),
+         ('Water balance', 'B_fill')], True, False)
+    return [A, B]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -143,7 +152,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels7a() if k == '7a' else
+        *(panels7b() if k == '7b' else
+          panels7a() if k == '7a' else
           panels6() if k == '6' else
           panels5b() if k == '5b' else
           panels5a() if k == '5a' else

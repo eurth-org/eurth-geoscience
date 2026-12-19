@@ -66,6 +66,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 5b | Climate Atlas of Eurth: Köppen–Geiger main groups and transitions with +2 °C | `climatology/` | `ioaa-plate5b` |
 | IOAA Plate 6 | Climate Atlas of Eurth: biomes and ecoregions | `climatology/` | `ioaa-plate6` |
 | IOAA Plate 7a | Climate Atlas of Eurth: UNEP aridity index and desertification risk | `climatology/` | `ioaa-plate7a` |
+| IOAA Plate 7b | Climate Atlas of Eurth: drought | `climatology/` | `ioaa-plate7b` |
 
 ---
 
@@ -604,6 +605,14 @@ Assessment 2005); cold lands and ice not classified. Desertification risk, in th
 vulnerability map (Eswaran and Reich 1998): a score on the drylands from aridity, rain concentrated in 8 or more dry
 months, aeolian sands (SIM 2026–8) and the belts turning arid with +2 °C (Plate 5b); 17.7 % of the land at high or very
 high risk. Tables of nations. Outputs `ioaa_arid.npz`, `ioaa_arid.json`.
+
+**Plate 7b, drought** (`ioaa_drought_model.py`, `ioaa_p7b_map.py`): the year-to-year variation of the rains from their
+amount, as on the Earth (CV = 5.06 P^-0.463: 60 % at 100 mm, 28 % at 500 mm, 15 % at 2,000 mm; higher where the rains
+fall in one season), with annual totals following a gamma distribution as for the SPI and SPEI. Map A: severe drought
+years (less than 60 % of the normal precipitation) per century, land mean 13; map B: annual water balance P − PET
+(surplus on 37 % of the land). Drought scale for roleplay bulletins in the style of the U.S. Drought Monitor (D0–D4 by
+percentile and SPEI) with the share of the normal 12-month precipitation at which each level begins, by climate; tables
+of nations. Outputs `ioaa_drought.npz`, `ioaa_drought.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
