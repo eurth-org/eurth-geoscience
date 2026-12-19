@@ -6,6 +6,8 @@ from matplotlib.colors import ListedColormap, BoundaryNorm, LinearSegmentedColor
 from matplotlib.patches import Rectangle
 import matplotlib.patheffects as pe
 from scipy import ndimage as ndi
+from ioaa_layers import tag, mark, export
+PANEL = ''
 plt.rcParams['font.family'] = 'Fira Sans'
 INK = '#1a1a1a'; NAVY = '#0a3566'
 halo = [pe.withStroke(linewidth=1.6, foreground='white')]
@@ -32,24 +34,26 @@ fig.text(0.077, 0.983, "Ionian Oceanic and Atmospheric Administration", fontsize
 fig.text(0.077, 0.970, "Department of Environment  ·  National Centers for Environmental Information", fontsize=9.5, color='#555', va='center')
 fig.text(0.985, 0.983, "Climate Atlas of Eurth  ·  Plate 1a", fontsize=13, color=INK, va='center', ha='right')
 fig.text(0.985, 0.970, "Temperature, sheet 1 of 3", fontsize=9.5, color='#555', va='center', ha='right')
+mark('header', fig)
 # ---------- maps ----------
 def frame(ax):
     ax.set_xlim(0, W); ax.set_ylim(H, 0)
-    for lon in range(-180, 181, 30): ax.axvline((lon+180)/360*W, color='#4a5a68', lw=0.3, alpha=0.4, zorder=3)
-    for lat in range(-90, 91, 30): ax.axhline((90-lat)/180*H, color='#4a5a68', lw=0.3, alpha=0.4, zorder=3)
+    for lon in range(-180, 181, 30): tag(PANEL+'grid', ax.axvline((lon+180)/360*W, color='#4a5a68', lw=0.3, alpha=0.4, zorder=3))
+    for lat in range(-90, 91, 30): tag(PANEL+'grid', ax.axhline((90-lat)/180*H, color='#4a5a68', lw=0.3, alpha=0.4, zorder=3))
     ax.set_xticks([(l+180)/360*W for l in range(-180, 181, 60)])
     ax.set_xticklabels([f"{abs(l)}°{'W' if l < 0 else ('E' if l > 0 else '')}" for l in range(-180, 181, 60)], fontsize=7.5, color='#333')
     ax.set_yticks([(90-l)/180*H for l in range(-90, 91, 30)])
     ax.set_yticklabels([f"{abs(l)}°{'N' if l > 0 else ('S' if l < 0 else '')}" for l in range(-90, 91, 30)], fontsize=7.5, color='#333')
     ax.tick_params(length=3, width=0.5, color='#333', direction='out')
     for s_ in ax.spines.values(): s_.set_linewidth(0.9)
-    ax.contour(np.arange(W)+0.5, np.arange(H)+0.5, LAND.astype(float), levels=[0.5], colors='#1f2a33', linewidths=0.4, zorder=4)
+    tag(PANEL+'coast', ax.contour(np.arange(W)+0.5, np.arange(H)+0.5, LAND.astype(float), levels=[0.5], colors='#1f2a33', linewidths=0.4, zorder=4))
+    tag(PANEL+'frame', ax)
 def iso(ax, F, levels, bold=None, fmt='%d', col='#262626'):
     Fs = cv2.resize(ndi.gaussian_filter(F, 5), (W//2, H//2), interpolation=cv2.INTER_AREA)
     xx = np.linspace(0, W, W//2); yy = np.linspace(0, H, H//2)
-    cs = ax.contour(xx, yy, Fs, levels=levels, colors=col, linewidths=0.35, alpha=0.75, zorder=5)
+    cs = ax.contour(xx, yy, Fs, levels=levels, colors=col, linewidths=0.35, alpha=0.75, zorder=5); tag(PANEL+'iso', cs)
     lw = [bold] if bold is not None else []
-    if lw: ax.contour(xx, yy, Fs, levels=lw, colors=col, linewidths=0.9, zorder=5)
+    if lw: tag(PANEL+'iso', ax.contour(xx, yy, Fs, levels=lw, colors=col, linewidths=0.9, zorder=5))
     # label only the long lines, a few labels each
     for lev, col_ in zip(cs.levels, cs.collections if hasattr(cs, 'collections') else [None]*len(cs.levels)):
         pass
@@ -60,19 +64,21 @@ def iso(ax, F, levels, bold=None, fmt='%d', col='#262626'):
             for k in range(len(sgm)//2, len(sgm), 900)[:2]:
                 x, y = sgm[k]; dx, dy = sgm[min(k+3, len(sgm)-1)] - sgm[max(k-3, 0)]
                 ang = np.degrees(np.arctan2(-dy, dx)); ang = ang-180 if ang > 90 else (ang+180 if ang < -90 else ang)
-                ax.text(x, y, fmt % lev, fontsize=4.8, color=col, rotation=ang, ha='center', va='center', zorder=6,
-                        fontweight='bold' if lev == bold else 'normal', path_effects=[pe.withStroke(linewidth=2.2, foreground='white')])
+                tag(PANEL+'labels', ax.text(x, y, fmt % lev, fontsize=4.8, color=col, rotation=ang, ha='center', va='center', zorder=6,
+                        fontweight='bold' if lev == bold else 'normal', path_effects=[pe.withStroke(linewidth=2.2, foreground='white')]))
 MW = 0.462; MH = MW*FW/FH/2
 # (a) annual mean
+PANEL = 'A_'
 axA = fig.add_axes([0.030, 0.575, MW, MH])
-axA.imshow(ANN, extent=(0, W, H, 0), cmap=CM_T, norm=NM_T, interpolation='nearest', zorder=1)
+tag('A_fill', axA.imshow(ANN, extent=(0, W, H, 0), cmap=CM_T, norm=NM_T, interpolation='nearest', zorder=1))
 iso(axA, ANN, np.arange(-60, 41, 5), bold=0)
 frame(axA)
 fig.text(0.030, 0.575+MH+0.012, "A. ANNUAL MEAN TEMPERATURE", fontsize=11, fontweight='bold', color=INK, va='bottom')
 fig.text(0.030+MW, 0.575+MH+0.012, "isotherms every 5 °C; 0 °C in bold", fontsize=8, color='#555', va='bottom', ha='right')
 # (b) annual range
+PANEL = 'B_'
 axB = fig.add_axes([0.515, 0.575, MW, MH])
-axB.imshow(RNG, extent=(0, W, H, 0), cmap=CM_R, norm=NM_R, interpolation='nearest', zorder=1)
+tag('B_fill', axB.imshow(RNG, extent=(0, W, H, 0), cmap=CM_R, norm=NM_R, interpolation='nearest', zorder=1))
 iso(axB, RNG, np.arange(5, 61, 5), bold=20, col='#1b1b1b')
 frame(axB)
 fig.text(0.515, 0.575+MH+0.012, "B. ANNUAL RANGE (CONTINENTALITY)", fontsize=11, fontweight='bold', color=INK, va='bottom')
@@ -85,6 +91,7 @@ def cbar(x0, cmap, norm, levels, label, ticks):
     cax.text(0.5, -2.6, label, transform=cax.transAxes, ha='center', va='top', fontsize=8.5, color='#333')
 cbar(0.030, CM_T, NM_T, LEV_T, "Annual mean surface air temperature (°C), at the height of the land surface", LEV_T[::2])
 cbar(0.515, CM_R, NM_R, LEV_R, "Mean temperature of the warmest month minus that of the coldest month (°C)", LEV_R)
+mark('legend', fig)
 # ---------- latitude profile ----------
 PR = fig.add_axes([0.045, 0.085, 0.27, 0.35])
 lat = np.array(Z['lat']); ze = np.array(Z['eurth']); zl = np.array([np.nan if v is None else v for v in Z['eurth_land']])
@@ -98,6 +105,7 @@ PR.set_xlabel("Annual mean temperature (°C)", fontsize=8.5)
 PR.legend(fontsize=7.4, loc='lower right', frameon=False)
 fig.text(0.045, 0.455, "C. TEMPERATURE BY LATITUDE", fontsize=11, fontweight='bold', color=INK)
 fig.text(0.045, 0.442, "Zonal means of the annual mean, Eurth and Earth", fontsize=8, color='#555')
+mark('profile', fig)
 # ---------- planetary values ----------
 X1 = 0.36; y = 0.455
 fig.text(X1, y, "D. PLANETARY VALUES", fontsize=11, fontweight='bold', color=INK); y -= 0.013
@@ -120,6 +128,7 @@ fig.text(X1, y, f"Eurth extremes of the annual mean: {S['max_ann']:.1f} °C (war
          "Eurth is about 0.9 °C warmer than the Earth: more land in the tropics and subtropics and a smaller southern ice sheet.\n"
          "Earth: observed values (Copernicus/C3S and NOAA, 1991–2020).", fontsize=7.4, color='#444', va='top', linespacing=1.35)
 # ---------- title block ----------
+mark('table', fig)
 X0 = 0.77; y = 0.455
 fig.text(X0, y, "TEMPERATURE", fontsize=20, fontweight='bold', color=INK, va='top'); y -= 0.026
 fig.text(X0, y, "Plate 1a. Annual Mean and Annual Range\nNormals 1991–2020", fontsize=12.5, color=INK, va='top', linespacing=1.25); y -= 0.042
@@ -142,18 +151,22 @@ for r_ in ["North-Ito, G.R., Cahalan, R.F., and Coakley, J.A., 1981, Energy bala
     fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
+mark('title', fig)
 fig.add_artist(plt.Line2D([0.0, 1], [0.012, 0.012], transform=fig.transFigure, color=INK, lw=0.8))
 fig.text(0.5, 0.005, "IONIAN OCEANIC AND ATMOSPHERIC ADMINISTRATION  ·  CLIMATE ATLAS OF EURTH  ·  PLATE 1a", fontsize=7, color='#555', ha='center', va='center')
+mark('footer', fig)
+export(fig, 'layers_ioaa1a_sheet')
 fig.savefig('ioaa_plate1a_temperature_annual.png', dpi=200, facecolor='white')
 # ---------- overlays (8000 x 4000, for the political map) ----------
 for name, F, cm, nm, lev, bold in (('ann', ANN, CM_T, NM_T, np.arange(-60, 41, 5), 0), ('range', RNG, CM_R, NM_R, np.arange(5, 61, 5), 20)):
     f2 = plt.figure(figsize=(40, 20), dpi=200); a2 = f2.add_axes([0, 0, 1, 1]); a2.axis('off')
     rgba = cm(nm(F)); rgba[..., 3] = 0.7
-    a2.imshow(rgba, extent=(0, W, H, 0), interpolation='nearest')
+    tag('fill', a2.imshow(rgba, extent=(0, W, H, 0), interpolation='nearest'))
     Fs = cv2.resize(ndi.gaussian_filter(F, 2.5), (W//2, H//2), interpolation=cv2.INTER_AREA)
-    cs = a2.contour(np.linspace(0, W, W//2), np.linspace(0, H, H//2), Fs, levels=lev, colors='#262626', linewidths=0.6, alpha=0.8)
-    a2.clabel(cs, fmt='%d', fontsize=7, inline=True)
+    cs = a2.contour(np.linspace(0, W, W//2), np.linspace(0, H, H//2), Fs, levels=lev, colors='#262626', linewidths=0.6, alpha=0.8); tag('iso', cs)
+    tag('labels', a2.clabel(cs, fmt='%d', fontsize=7, inline=True))
     a2.contour(np.linspace(0, W, W//2), np.linspace(0, H, H//2), Fs, levels=[bold], colors='#262626', linewidths=1.4)
-    a2.set_xlim(0, W); a2.set_ylim(H, 0)
+    a2.set_xlim(0, W); a2.set_ylim(H, 0); mark('bold', f2)
+    export(f2, f'layers_ioaa1a_{name}_overlay')
     f2.savefig(f'ioaa_plate1a_{name}_overlay.png', dpi=200, transparent=True); plt.close(f2)
 print('done')
