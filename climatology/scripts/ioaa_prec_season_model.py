@@ -5,7 +5,7 @@
    the summer half-year, Clausius-Clapeyron factor of the monthly temperature of Plate 1.
 2. Its first annual harmonic gives the month of the rainy peak and the concentration k of a regime curve
    w(m) = exp(k cos(2 pi (m - peak)/12)), normalised to the annual total of Plate 2a.
-3. The curve is made consistent with the Koppen map of Eurth (cls2.npy) by moving k to the nearest value that
+3. The curve is made consistent with the Koppen map of Eurth (cls3.npy) by moving k to the nearest value that
    satisfies the class: Af all months >= 60 mm; Am driest month < 60 and >= 100 - P/25; Aw driest month below both;
    Cs, Ds rainy peak in winter, driest summer month < 40 mm and < 1/3 of the wettest winter month; Cw, Dw peak in
    summer, wettest summer month >= 10 x driest winter month; Cf, Df neither of these two, with the peak in winter on
@@ -22,7 +22,7 @@ lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
 LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 SEA = ~LAND
-K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 # land without a class in the source map (lakes, its legend box) takes the nearest class, as in Plate 5a
 _, (_iy, _ix) = ndi.distance_transform_edt(~(K >= 0), return_indices=True); K = np.where(LAND & (K < 0), K[_iy, _ix], K)
 Kc = np.where(LAND, K, -1)
@@ -94,14 +94,16 @@ def select(PA):
         mn = x.min(0)
         s_min = np.where(smask, x, np.inf).min(0); s_max = np.where(smask, x, -np.inf).max(0)
         w_min = np.where(~smask, x, np.inf).min(0); w_max = np.where(~smask, x, -np.inf).max(0)
-        cs_ok = (s_min < 40) & (s_min < w_max/3); cw_ok = s_max >= 10*w_min
+        # small margins (about 3 %) keep the rules true after rounding of the stored normals
+        cs_in = (s_min < 39) & (s_min < 0.97*w_max/3); cs_out = (s_min >= 41) | (s_min >= 1.03*w_max/3)
+        cw_in = s_max >= 10.3*w_min; cw_out = s_max < 9.7*w_min
         ok = np.ones((H, W), bool)
-        ok &= ~is_af | (mn >= 60)
-        ok &= ~is_am | ((mn < 60) & (mn >= 100 - PA/25))
-        ok &= ~is_aw | ((mn < 60) & (mn < 100 - PA/25))
-        ok &= ~is_cs | cs_ok
-        ok &= ~is_cw | (cw_ok & ~cs_ok)                                    # 's' is tested first (Beck et al.)
-        ok &= ~is_cf | (~cs_ok & ~cw_ok)
+        ok &= ~is_af | (mn >= 61)
+        ok &= ~is_am | ((mn < 59) & (mn >= 101 - PA/25))
+        ok &= ~is_aw | ((mn < 59) & (mn < 99 - PA/25))
+        ok &= ~is_cs | cs_in
+        ok &= ~is_cw | (cw_in & cs_out)                                    # 's' is tested first (Beck et al.)
+        ok &= ~is_cf | (cs_out & cw_out)
         d = np.abs(k - kphys) + np.where(ok, 0, 100)
         upd = d < bestd; best[upd] = k; bestd[upd] = d[upd]
     return best, bestd
@@ -116,20 +118,31 @@ _isE = np.isin(Kc, [28, 29]) | (MON.max(0) <= 10)
 _isBW = np.isin(Kc, [3, 5]); _isBS = np.isin(Kc, [4, 6])
 def dryness(PMON):
     _R = PMON.sum(0); _Ps = np.where(smask, PMON, 0).sum(0)
-    PTHB = 10*np.where(_R - _Ps >= 0.7*_R, 2*_MAT, np.where(_Ps >= 0.7*_R, 2*_MAT + 28, 2*_MAT + 14))
-    _tgt = np.where(LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS, np.maximum(_R, 1.05*PTHB),
+    def pth(sh): return 10*np.where(1 - sh >= 0.7, 2*_MAT, np.where(sh >= 0.7, 2*_MAT + 28, 2*_MAT + 14))
+    _sh = _Ps/np.maximum(_R, 1e-6)
+    PTHB = pth(_sh); PHI = np.maximum(pth(_sh - 0.01), pth(_sh + 0.01))
+    _tgt = np.where(LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS, np.maximum(_R, 1.05*PHI),
             np.where(LAND & _isBS, np.clip(_R, 0.53*PTHB, 0.96*PTHB), np.where(LAND & _isBW, np.minimum(_R, np.maximum(0.47*PTHB, 1)), _R)))
-    _tgt = np.where(PTHB > 20, _tgt, _R)                                 # too cold for a dry climate by this rule: unchanged
+    _tgt = np.where(PHI > 0, _tgt, _R)                                   # too cold for a dry climate by this rule: unchanged
     return np.where(_R > 0, _tgt/np.maximum(_R, 1e-6), 1.0)
 PA0 = PA.copy()
-for it in range(6):
+for it in range(12):
     best, bestd = select(PA)
     KK = np.where(LAND, best, sm(kphys, 0.7))
     PMON = months(KK, peak)*PA[None]
+    # in dry climates a summer (or winter) share within 1.5 % of the 70 % limit of the dryness rule is moved just clear
+    # of it, so that rounding cannot change the threshold; elsewhere the higher of the two thresholds is used
+    _R0 = PMON.sum(0); _sh = np.where(smask, PMON, 0).sum(0)/np.maximum(_R0, 1e-6)
+    for lim in (0.7, 0.3):
+        near = LAND & (_isBW | _isBS) & (np.abs(_sh - lim) < 0.015)      # dry climates only: they have no season letter
+        tgt = np.where(_sh >= lim, lim + 0.015, lim - 0.015)
+        a_ = np.where(near, tgt/np.maximum(_sh, 1e-6), 1.0); b_ = np.where(near, (1 - tgt)/np.maximum(1 - _sh, 1e-6), 1.0)
+        PMON = np.where(smask, PMON*a_[None], PMON*b_[None])
+        _sh = np.where(near, tgt, _sh)
     _f = dryness(PMON)
-    nch = float(area[LAND & (np.abs(_f - 1) > 0.005)].sum()/area[LAND].sum()*100)
-    print('regime and totals, pass %d: totals changed on %.2f %% of land' % (it + 1, nch))
-    if nch < 0.01: break
+    nch = float(area[LAND & (np.abs(_f - 1) > 0.001)].sum()/area[LAND].sum()*100)
+    print('regime and totals, pass %d: totals changed on %.3f %% of land' % (it + 1, nch))
+    if nch == 0: break
     PA = PA*_f
 violations = int((LAND & (bestd >= 100)).sum())
 _fa = PA/np.maximum(PA0, 1e-6)

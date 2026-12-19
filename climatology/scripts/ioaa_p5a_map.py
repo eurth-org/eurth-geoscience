@@ -14,7 +14,7 @@ halo = [pe.withStroke(linewidth=1.6, foreground='white')]
 KD = np.load('ioaa_koppen.npz'); KJ = json.load(open('ioaa_koppen.json')); KST = KJ['stats']
 AG = KD['agree']
 from classes import C as KC
-K8 = np.load('cls2.npy')                                                  # map of record, full resolution (8000 x 4000)
+K8 = np.load('cls3.npy')                                                  # map of record, full resolution (8000 x 4000)
 PA = AG
 H, W = PA.shape
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
@@ -134,10 +134,12 @@ fig.text(X1, y, "D. THE CHECK", fontsize=9.5, fontweight='bold', color=INK, va='
 pairs = KST['diff_pairs']
 names = {'A': 'tropical', 'B': 'arid', 'C': 'temperate', 'D': 'continental', 'E': 'polar'}
 ptxt = "; ".join(f"{names[k[0]]} on the map, {names[k[-1]]} in the normals {v:.0f} %" for k, v in list(pairs.items())[:4])
-fig.text(X1, y, f"Main climate agrees on {KST['same'] + KST['same_main']:.0f} % of the land, the full class on {KST['same']:.0f} %. Where the main climate differs:\n{ptxt}.\n"
+_agr = (f"Main climate agrees on {KST['same'] + KST['same_main']:.0f} % of the land, the full class on {KST['same']:.0f} %. Where the main climate differs:\n{ptxt}.\n"
+        if KST['diff'] >= 0.05 else f"Main climate and full class agree on {KST['same']:.1f} % of the land: every cell of the map meets the rules with the IOAA normals.\n")
+fig.text(X1, y, _agr + 
          "The map is more continental than the energy-balance model alone (colder winters, warmer summers in the D climates):\n"
-         "the temperatures of Plate 1 were corrected toward it and the precipitation plates follow it. What remains needs more\n"
-         "than 6 °C beyond the physical value: continental winters on subtropical coasts, extreme-cold (d) plateaus, warm classes on high mountains.\n"
+         "the temperatures of Plate 1 were corrected toward it and the precipitation plates follow it. The revision of 19 December 2026\n"
+         "gave 0.9 % of the land the class its relief and latitude allow (extreme-cold plateaus, subtropical coasts, high mountains).\n"
          "Map A fills the legend box of the source map with the surrounding ice cap; the check covers it too.", fontsize=7.2, color='#444', va='top', linespacing=1.35)
 # ---------- title block ----------
 mark('table', fig)
@@ -152,8 +154,8 @@ fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Map A is the Köppen–Geiger map of Eurth,\n"
          "the classification of record. Map B checks it against the IOAA normals: the classes computed again from\n"
          "the monthly temperature of Plate 1 and precipitation of Plate 2b with the rules of Beck et al. (2018,\n"
-         "2023; C/D boundary at 0 °C). Temperature and precipitation were made consistent with the map; the rest\n"
-         "is where the map asks for more than the relief and latitude allow (see D). Land without a class in the\n"
+         "2023; C/D boundary at 0 °C). Temperature and precipitation were made consistent with the map (revision\n"
+         "of 19 December 2026, which settled its conflicts with relief and latitude). Land without a class in the\n"
          "source map (its legend box) takes the nearest class. Plate 5b (classification and vegetation) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085

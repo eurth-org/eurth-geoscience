@@ -24,7 +24,7 @@ LAT = lat[:, None]*np.ones((1, W))
 ELV = cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 ELV = np.where(LAND, ELV, 0).astype(np.float64)
-K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 WD = np.load('ioaa_wind.npz'); SLP = np.load('ioaa_slp.npz')
 Re = 6.371e6; OM = 7.292e-5; RD = 287.0; LN = np.log(1000/250)
 dy = np.pi*Re/H; dx = 2*np.pi*Re/W*np.cos(np.radians(LAT))

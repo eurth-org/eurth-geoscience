@@ -69,7 +69,7 @@ MW = 0.462; MH = MW*FW/FH/2
 
 
 # ---------- diurnal range and extremes ----------
-K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+K = cv2.resize(np.load('cls3.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 ELV = np.load('ioaa_elev.npy').astype(np.float32); ELV = np.where(LAND, ELV, 0)
 DTRC = {'Af': 8, 'Am': 8.5, 'Aw/As': 11, 'BWh': 16, 'BSh': 14, 'BWk': 16, 'BSk': 13, 'Cfa': 9, 'Cfb': 8, 'Cfc': 6,
         'Csa': 12, 'Csb': 11, 'Csc': 9, 'Cwa': 10, 'Cwb': 12, 'Cwc': 11, 'Dfa': 11, 'Dfb': 10, 'Dfc': 9, 'Dfd': 9,
