@@ -100,9 +100,21 @@ TM=_ann[None]+(TM-_ann[None])*fcont[None]
 del _ann
 # c2) physical limits of monthly means that the linear amplification overshoots: the hottest deserts of the Earth
 #     have monthly means of 39-41 C (Death Valley, Lut), the top of the Antarctic plateau about -68 C in winter
+#     ice surfaces (ice caps of the Koppen map and the southern ice sheet) cannot warm the air much above 0 C in
+#     summer: the energy goes into melting (Antarctic coasts: warmest month about 0 C)
+_K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+ICE_T = ndi.gaussian_filter(((land_hr > 0.5) & ((_K == 29) | (lat_hr[:, None] < -62))).astype(np.float32), 2)
+_ICE_IDX = np.nonzero(ICE_T > 0.01)
 def limits(TM):
-    TM = np.where(TM > 34, 34 + 7*np.tanh((TM - 34)/7), TM)
-    return np.where(TM < -50, -50 - 20*np.tanh((-50 - TM)/20), TM)
+    TM = np.array(TM, dtype=np.float32, copy=True)
+    for m in range(TM.shape[0]):                                          # month by month: less memory
+        t = TM[m]
+        hi = t > 34; t[hi] = 34 + 7*np.tanh((t[hi] - 34)/7)
+        lo = t < -50; t[lo] = -50 - 20*np.tanh((-50 - t[lo])/20)
+        v = t[_ICE_IDX]; w = ICE_T[_ICE_IDX]
+        c = np.where(v > -2, -2 + 3*np.tanh((v + 2)/3), v)
+        t[_ICE_IDX] = v*(1 - w) + c*w
+    return TM
 # ---------------------------------------------------------------- calibration to Eurth's 1991-2020 means (global, and the land-ocean difference)
 cosl = np.cos(np.radians(lat_hr))[:, None]*np.ones((1, W))
 L = land_hr > 0.5

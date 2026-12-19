@@ -572,3 +572,9 @@ of Plate 2b with the rules of Beck et al. (2018, 2023; C/D boundary 0 °C). Prec
 construction, so the check tests the temperatures: main climate agrees on 68 % of the land, the full class on 47 %;
 most differences are continental (D) climates of the map that the temperatures give as temperate (milder winters)
 or polar (cooler summers). Outputs `ioaa_koppen.npz`, `ioaa_koppen.json`.
+
+**Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
+air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
+about 0 °C); before, the continentality term gave summers up to 16 °C on parts of the ice sheet. The cap is applied
+inside the calibration, so the global, land and ocean means are unchanged. Plate 5a also fills the legend box of
+the source Köppen map with the nearest class, for the map and for the check. All IOAA plates were regenerated.
