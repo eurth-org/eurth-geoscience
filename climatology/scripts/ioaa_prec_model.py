@@ -1,0 +1,142 @@
+"""IOAA Climate Atlas of Eurth, Plate 2a: annual total precipitation, 1991-2020 normals.
+
+1. Physical first guess (January and July, averaged):
+   sea:  rain of the ITCZ (Plate 3a) and of the storm tracks (Eady growth rate, Plate 3c), suppressed under the
+         subtropical highs (Plate 3a), more over warm seas (SST, Plate 4a);
+   land: the same sources times the moisture carried inland by the wind of Plate 3b (semi-Lagrangian transport from
+         the sea, e-folding 1800 km, rained out by ascent over the relief), more on windward slopes, less in their lee;
+   Clausius-Clapeyron factor of the temperature of Plate 1 (cold air holds little water).
+2. Consistency with the Koppen map of Eurth (cls2.npy, the lore map): the Koppen dryness threshold
+   Pth = 20 T + 280 (summer rain), + 140 (even) or + 0 (winter rain) mm must hold: BW below Pth/2, BS between Pth/2
+   and Pth, all other classes above Pth; tropical rainforest (Af) at least 1700 mm, monsoon (Am) 1600, savanna (Aw)
+   700-2200 mm; ice caps (EF) at most 300 mm.
+3. Means scaled to the Earth's (GPCP: about 1000 mm a year over the globe, 770 over land) + 2 % for Eurth's 0.9 C
+   warmer climate.
+Also the aridity index P/PET (UNEP 1992), PET by Thornthwaite (1948) from the monthly temperatures of Plate 1.
+"""
+import numpy as np, json, cv2, os, re
+from scipy import ndimage as ndi
+
+def opn(f): return f if os.path.exists(f) else '../' + f
+T = np.load('ioaa_t.npz'); MON = T['mon'].astype(np.float32); _, H, W = MON.shape
+TANN = MON.mean(0)
+lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
+LAT = lat[:, None]*np.ones((1, W)); cw = np.cos(np.radians(LAT))
+LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+SEA = ~LAND
+K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+ELV = np.where(LAND, cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA), 0)
+km = 180.0/H*111.2
+area = (np.pi*6371/H)*(2*np.pi*6371/W)*cw
+sm = lambda F, s: ndi.gaussian_filter(F, s, mode=('nearest', 'wrap'))
+SLP = np.load('ioaa_slp.npz'); UP = np.load('ioaa_upper.npz'); WD = np.load('ioaa_wind.npz'); SD = np.load('ioaa_sst.npz')
+SST = np.nan_to_num(SD['ann'].astype(float), nan=np.nan)
+SSTf = np.where(np.isfinite(SST), SST, sm(np.nan_to_num(SST, nan=10), 1))
+# ---------------------------------------------------------------- moisture transport over land
+dx = 2*np.pi*6371e3/W*cw; dy = np.pi*6371e3/H
+STEP = 100e3
+def transport(u, v, n_iter=45, L=1800e3, hscale=2200.0):
+    s = np.hypot(u, v) + 1e-6
+    ex, ey = u/s, v/s
+    ii, jj = np.mgrid[0:H, 0:W].astype(np.float32)
+    # upwind point 100 km away
+    uj = (jj - ex*STEP/dx).astype(np.float32) % W
+    ui = np.clip(ii + ey*STEP/dy, 0, H - 1).astype(np.float32)
+    hs = sm(ELV, 2)
+    hu = cv2.remap(hs.astype(np.float32), uj, ui, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+    climb = np.maximum(hs - hu, 0)
+    decay = np.exp(-STEP/L)*np.exp(-climb/hscale)
+    Q = SEA.astype(np.float32)
+    for _ in range(n_iter):
+        Qu = cv2.remap(Q, uj, ui, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        Q = np.where(SEA, 1.0, Qu*decay).astype(np.float32)
+    lift = np.clip((hs - hu)/600.0, -1, 1.5)                                 # windward ascent (+), lee descent (-)
+    return Q, lift
+QJ, LJ = transport(WD['uj'], WD['vj']); QU, LU = transport(WD['uu'], WD['vu'])
+# ---------------------------------------------------------------- sources
+def gauss(x, w): return np.exp(-(x/w)**2)
+# the ITCZ moves between its January and July positions through the year: the half-year around each month is used
+_ij, _iu = SLP['itcz_jan'].astype(float)[None, :], SLP['itcz_jul'].astype(float)[None, :]
+def itc_half(start):
+    acc = 0
+    for m in range(6):
+        ph = np.cos(np.pi*((start + m) % 12)/6.0)                         # 1 in January, -1 in July
+        acc = acc + gauss(LAT - ((_ij + _iu)/2 + ph*(_ij - _iu)/2), 5.0)
+    return acc/6.0*1.6
+itJ, itU = itc_half(10), itc_half(4)                                      # November-April and May-October
+hsJ = np.clip((sm(SLP['jan'].astype(float), 8) - 1013)/7.0, 0, 1.5); hsU = np.clip((sm(SLP['jul'].astype(float), 8) - 1013)/7.0, 0, 1.5)
+stJ = np.clip((UP['ej'].astype(float) - 0.3)/0.9, 0, 1.2); stU = np.clip((UP['eu'].astype(float) - 0.3)/0.9, 0, 1.2)
+MON_ = WD['monsoon'].astype(float)
+warm = np.clip((SSTf - 18)/10.0, 0, 1.2)
+def source(it, hs_, st_, mon_w):
+    return 420 + 1300*it*(0.4 + 0.6*warm) + 1100*st_ + 700*mon_w - 520*hs_*(1 - np.clip(it, 0, 1))
+PJ0 = source(itJ, hsJ, stJ, MON_*(LAT < 0)); PU0 = source(itU, hsU, stU, MON_*(LAT > 0))
+cc = np.clip(np.exp(0.055*(np.where(LAND, TANN, SSTf) - 15)), np.where(LAND, 0.08, 0.40), 1.6)    # Clausius-Clapeyron (the sea never dries out)
+def land(P0, Q, lift):
+    return P0*(0.15 + 0.85*Q)*(1 + 0.9*np.clip(lift, 0, None) + 0.45*np.clip(lift, None, 0))
+P = np.where(SEA, (PJ0 + PU0)/2, (land(PJ0, QJ, LJ) + land(PU0, QU, LU))/2)*cc
+P = np.maximum(sm(P, 2), 25)
+# ---------------------------------------------------------------- Koppen consistency
+code = {i: c for i, c in enumerate(['Af', 'Am', 'Aw', 'BWh', 'BSh', 'BWk', 'BSk', 'Cfa', 'Cfb', 'Cfc', 'Csa', 'Csb', 'Csc', 'Cwa', 'Cwb', 'Cwc',
+                                    'Dfa', 'Dfb', 'Dfc', 'Dfd', 'Dsa', 'Dsb', 'Dsc', 'Dsd', 'Dwa', 'Dwb', 'Dwc', 'Dwd', 'ET', 'EF'])}
+Kc = np.where(LAND, K, -1)
+summer = np.isin(Kc, [1, 2, 13, 14, 15, 24, 25, 26, 27]) | (np.isin(Kc, [3, 4]) & (np.abs(LAT) < 25))
+winter = np.isin(Kc, [10, 11, 12, 20, 21, 22, 23])
+PTH = 20*TANN + np.where(summer, 280, np.where(winter, 0, 140))
+PTH = np.maximum(PTH, 60)
+def koppen(P):
+    Q = P.copy()
+    BW = np.isin(Kc, [3, 5]); BS = np.isin(Kc, [4, 6]); B = BW | BS
+    r = Q/np.maximum(PTH, 1)                                               # the physical guess keeps its rank within the class
+    Q = np.where(BW, np.maximum(PTH*0.46*np.clip(r/1.6, 0.04, 1), 10), Q)
+    Q = np.where(BS, PTH*(0.54 + 0.42*np.clip(r/2.2, 0, 1)), Q)
+    nonB = LAND & ~B & (Kc >= 0)
+    Q = np.where(nonB, np.maximum(Q, 1.05*PTH), Q)
+    Q = np.where(Kc == 0, np.maximum(Q, 1700), Q); Q = np.where(Kc == 1, np.maximum(Q, 1600), Q)
+    Q = np.where(Kc == 2, np.clip(Q, 700, 2200), Q)
+    Q = np.where(Kc == 29, np.minimum(Q, 300), Q)
+    return Q
+# scale toward the Earth's means (+2 % for the warmer climate), then enforce the classes; repeat
+TG, TL = 1000*1.02, 770*1.02
+for it in range(6):
+    Pk = koppen(P)
+    gl = float((Pk*area).sum()/area.sum()); ll = float((Pk*area)[LAND].sum()/area[LAND].sum())
+    lo = float((Pk*area)[SEA].sum()/area[SEA].sum())
+    so = (TG*area.sum() - TL*area[LAND].sum())/area[SEA].sum()/lo
+    P = np.where(LAND, P*(TL/ll)**0.8, P*so)
+P = koppen(P)
+P = np.where(LAND, koppen(np.maximum(sm(P, 1), 15)), P)
+# ---------------------------------------------------------------- PET (Thornthwaite) and aridity
+Tm = np.maximum(MON, 0)
+I = ((Tm/5.0)**1.514).sum(0); a = 6.75e-7*I**3 - 7.71e-5*I**2 + 1.792e-2*I + 0.49239
+days = np.array([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]); doy = np.cumsum(days) - days/2
+PET = np.zeros((H, W))
+phi = np.radians(LAT)
+for m in range(12):
+    dec = 0.409*np.sin(2*np.pi*doy[m]/365 - 1.39)
+    ws = np.arccos(np.clip(-np.tan(phi)*np.tan(dec), -1, 1)); N = 24/np.pi*ws
+    pe = np.where(Tm[m] > 0, 16*(10*Tm[m]/np.maximum(I, 1e-3))**a, 0)
+    pe = np.where(MON[m] > 26.5, -415.85 + 32.24*MON[m] - 0.43*MON[m]**2, pe)
+    PET += pe*(N/12)*(days[m]/30)
+AI = np.where(LAND, P/np.maximum(PET, 1), np.nan)
+ARC = np.full((H, W), -1, np.int8)
+for k, (a_, b_) in enumerate(((0, 0.05), (0.05, 0.2), (0.2, 0.5), (0.5, 0.65), (0.65, 99))): ARC[LAND & (AI >= a_) & (AI < b_)] = k
+ARC[LAND & (((TANN < -5) & (PET < 300)) | (Kc == 29) | (LAT < -60))] = 5     # cold and ice: not classified (UNEP)
+# ---------------------------------------------------------------- statistics
+def mean(F, m): return float((F*area)[m].sum()/area[m].sum())
+P_land_vol = float((P*area)[LAND].sum()*1e-3*1e6/1e9)                        # km3 per year (mm x km2)
+iw = np.unravel_index(np.argmax(np.where(LAND, P, 0)), P.shape); idr = np.unravel_index(np.argmin(np.where(LAND & (Kc != 29), P, 1e9)), P.shape)
+dry = LAND & (ARC >= 0) & (ARC <= 3)
+cls_share = {n: 100*float(area[LAND & (ARC == k)].sum()/area[LAND].sum()) for k, n in enumerate(['hyper-arid', 'arid', 'semi-arid', 'dry sub-humid', 'humid', 'cold'])}
+viol = 0
+B = np.isin(Kc, [3, 4, 5, 6])
+viol += int((LAND & ~B & (Kc >= 0) & (P < PTH)).sum()) + int((np.isin(Kc, [3, 5]) & (P > 0.5*PTH)).sum())
+st = dict(glob=mean(P, np.ones_like(LAND)), land=mean(P, LAND), ocean=mean(P, SEA), land_km3=P_land_vol,
+          wettest=float(P[iw]), wettest_at=[float(lat[iw[0]]), float(lon[iw[1]])], driest=float(P[idr]), driest_at=[float(lat[idr[0]]), float(lon[idr[1]])],
+          drylands_pct=100*float(area[dry].sum()/area[LAND].sum()), aridity_shares=cls_share, koppen_violations=viol,
+          pet_land=mean(PET, LAND))
+zl = lambda F, m: [float(F[r][m[r]].mean()) if m[r].sum() > 10 else None for r in range(0, H, 5)]
+np.savez_compressed('ioaa_prec.npz', ann=P.astype(np.float32), pet=PET.astype(np.float32), ai=AI.astype(np.float32), arc=ARC, pth=PTH.astype(np.float32))
+json.dump(dict(stats=st, zonal=dict(lat=lat[::5].tolist(), land=zl(P, LAND), ocean=zl(P, SEA), all=[float(v) for v in P[::5].mean(1)])),
+          open('ioaa_prec.json', 'w'), indent=1)
+print({k: (round(v, 1) if isinstance(v, float) else v) for k, v in st.items()})
