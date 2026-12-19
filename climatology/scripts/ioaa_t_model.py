@@ -4,9 +4,11 @@
 2. Monthly means are brought to sea level (+6.5 K/km of the 2-degree cell's mean elevation).
 3. Downscaling to 2000 x 4000: bicubic interpolation plus a land-sea term (the model's own contrast between land and
    sea at each latitude and month, applied to the full-resolution coastline), then the lapse rate (6.5 K/km) on the
-   full-resolution relief.
+   full-resolution relief. On the southern ice sheet the relief grid is replaced by the map's elevation bands (the grid
+   held it at a flat 6.1-6.6 km, which made the ice 20-40 C too cold and, through step 4, lifted all other land by +6 C).
 4. Land and ocean means are matched to Eurth's 1991-2020 values (ebm_results.json: land 10.8, ocean 16.3 C), which
-   come from the observed Earth plus the model difference Eurth - Earth.
+   come from the observed Earth plus the model difference Eurth - Earth. The land offset grows with the distance from
+   the sea (e-folding 150 km): coasts and small islands follow the sea around them.
 Outputs ioaa_t.npz (annual mean, warmest and coldest month, January, July, monthly means at 1000 x 2000) and
 ioaa_t_zonal.json (latitude profiles of Eurth and Earth).
 """
@@ -32,6 +34,17 @@ H, W = 2000, 4000
 lv = np.load('lv_new.npy'); land_hr8 = lv >= 1
 land_hr = cv2.resize(land_hr8.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
 elev = np.load('e_final.npy').astype(np.float32)/1000.0          # km, 2000 x 4000
+# the relief grid holds the southern ice sheet at a flat 6.1-6.6 km, also where the map's elevation bands (lv_new) put it
+# at 0-50 m, 50-500 m, 500-2000 m or 2000-4000 m. On the ice the elevation is taken from the map's bands (mid-points,
+# smoothed over about 50 km), as in the EBM; elsewhere the relief agrees with the bands and is kept.
+_lv = cv2.resize(lv.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST)
+_mid = np.array([0, 0.025, 0.275, 1.25, 3.0, 5.0, 6.75, 8.25], np.float32)[np.clip(_lv, 0, 7)]
+_lat = 90 - (np.arange(H) + 0.5)*180/H
+_ice = (_lv >= 1) & (_lat[:, None] < -50) & (elev > 5.5)
+_ms = ndi.gaussian_filter(_mid, 5)/np.maximum(ndi.gaussian_filter((_lv >= 1).astype(np.float32), 5), 1e-3)
+elev = np.where(_ice, _ms, elev).astype(np.float32)
+print('ice-sheet pixels re-levelled:', int(_ice.sum()), 'mean elevation %.2f km' % float(elev[_ice].mean()))
+np.save('ioaa_elev.npy', (elev*1000).astype(np.float32))          # elevation used by all IOAA plates (m)
 up = lambda a: cv2.resize(a.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
 land_up = up(landc)
 lat_hr = 90 - (np.arange(H) + 0.5)*180/H
@@ -94,10 +107,13 @@ def limits(TM):
 cosl = np.cos(np.radians(lat_hr))[:, None]*np.ones((1, W))
 L = land_hr > 0.5
 target = R['eurth_1991_2020']
-wl = ndi.gaussian_filter(L.astype(np.float32), 3)          # smooth weight, no step at the coast
+# land offset: coasts follow the adjacent sea (weight rising with the distance from the sea, e-folding 150 km), so small
+# islands and maritime coasts are not lifted above the sea around them
+wl = ndi.gaussian_filter(L.astype(np.float32), 3)*(1 - np.exp(-ndi.distance_transform_edt(L)*10.0/150.0))
+
 fl = float(cosl[L].sum()/cosl.sum())
 TM0 = TM.copy(); OFF = np.zeros_like(TM[0])
-for it in range(8):
+for it in range(40):
     TM = limits(TM0 + OFF[None])
     ann = TM.mean(0)
     ml = float((ann*cosl)[L].sum()/cosl[L].sum()); mo = float((ann*cosl)[~L].sum()/cosl[~L].sum())
@@ -107,6 +123,7 @@ for it in range(8):
     dl, do = dg + (1 - fl)*dd, dg - fl*dd
     OFF += wl*dl + (1 - wl)*do
 TM = limits(TM0 + OFF[None]); del TM0
+print('calibration offset: land interior %+.2f, ocean %+.2f' % (float(np.median(OFF[L & (wl > 0.95)])), float(np.median(OFF[~L]))))
 ann = TM.mean(0)
 glob = float((ann*cosl).sum()/cosl.sum())
 nh = float((ann*cosl)[lat_hr > 0].sum()/cosl[lat_hr > 0].sum()); sh = float((ann*cosl)[lat_hr < 0].sum()/cosl[lat_hr < 0].sum())

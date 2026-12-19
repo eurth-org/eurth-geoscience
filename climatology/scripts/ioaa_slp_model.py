@@ -15,7 +15,7 @@ from scipy import ndimage as ndi
 T = np.load('ioaa_t.npz'); MON = T['mon'].astype(np.float32)          # 12 x 1000 x 2000
 _, H, W = MON.shape
 lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
-ELV = cv2.resize(np.load('e_final.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
+ELV = cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 ELV = np.where(LAND, ELV, 0)
 K = cv2.resize(np.load('cls2.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
