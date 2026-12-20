@@ -679,7 +679,8 @@ a year, and a 100-year synthetic record of tracks (deep-layer steering and beta 
 potential intensity that falls after 6 days of life, decay with shear, over land and over cool water):
 87 storms, 51 hurricanes and 11 major hurricanes a year. Basins: North Oriental Ocean basin (typhoons, 34 a year, peak September); Adlantic Ocean basin (hurricanes, 23 a year, peak September); South Oriental Ocean basin (cyclones, 15 a year, peak February); Adisi Ocean basin (cyclones, 11 a year, peak February). Maps of genesis, track
 density with 10 years of tracks, potential intensity, shear in the season and the strongest storm in a century; season
-bars by basin and the Saffir-Simpson scale. Outputs `ioaa_cyclone.npz`, `ioaa_cyclone.json`.
+bars by basin and the Saffir-Simpson scale. Outputs `ioaa_cyclone.npz`, `ioaa_cyclone.json`. Storms keep the hemisphere of their genesis and die within 4 degrees of the equator, where the Coriolis force
+vanishes: no track crosses it (Dec 2026).
 
 **Plate 10b, tropical cyclone impacts and risk** (`ioaa_cyclone_risk_model.py`, `ioaa_p10b_map.py`): a 1,000-year
 synthetic record with the model of Plate 10a; return periods of hurricanes and major hurricanes passing within 93 km of

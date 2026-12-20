@@ -45,6 +45,7 @@ def simulate(YEARS, seed):
     SSTs = [np.nan_to_num(s, nan=-2) for s in SST]
     TRK = []                                                     # list of (step, x, y, V, alive)
     fy = np.sign(lat)
+    hem0 = np.sign(lat[np.clip(py.astype(int), 0, H - 1)]); hem0[hem0 == 0] = 1   # hemisphere of genesis: storms do not cross the equator
     for s in range(160):                                         # up to 40 days
         iy = np.clip(py.astype(int), 0, H - 1); ix = px.astype(int) % W
         mm = (mo + (s*6)//(24*30)) % 12
@@ -53,7 +54,7 @@ def simulate(YEARS, seed):
         u_up = np.choose(mm, [UUP[m_][iy, ix] for m_ in range(12)]); v_up = np.choose(mm, [VUP[m_][iy, ix] for m_ in range(12)])
         sst = np.choose(mm, [SSTs[m_][iy, ix] for m_ in range(12)]); vp = np.choose(mm, [VPOT[m_][iy, ix] for m_ in range(12)])
         sh = np.hypot(u_up - u_sf, v_up - v_sf)
-        hem = np.sign(lat[iy]); hem[hem == 0] = 1
+        hem = hem0
         NU = 0.9*NU + rng.normal(0, 0.6, N); NV = 0.9*NV + rng.normal(0, 0.6, N)          # red noise of the steering
         us_ = 0.55*u_sf + 0.30*u_up - 1.0 + NU; vs_ = 0.15*v_sf + 0.30*v_up + 2.5*hem + NV
         land = LAND[iy, ix]
@@ -62,7 +63,7 @@ def simulate(YEARS, seed):
         V = np.where(alive, V + (target - V)*np.minimum(rate, 1) + rng.normal(0, 0.7, N)*alive, V)
         vmax = np.maximum(vmax, np.where(alive, V, 0))
         TRK.append(np.stack([px.copy(), py.copy(), V.copy(), alive.copy()]).astype(np.float32))
-        dead = (V < 13) & (s > 2) | ((np.abs(lat[iy]) > 30) & (sst < 18)) | (np.abs(lat[iy]) > 60)
+        dead = (V < 13) & (s > 2) | ((np.abs(lat[iy]) > 30) & (sst < 18)) | (np.abs(lat[iy]) > 60) | (lat[iy]*hem0 < 4.0)   # no Coriolis force near the equator: the vortex dies
         alive &= ~dead
         if not alive.any(): break
         px = (px + us_*dt/1e3/kmx[iy, 0]) % W; py = np.clip(py - vs_*dt/1e3/kmy, 0, H - 1)
