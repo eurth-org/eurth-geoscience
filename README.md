@@ -77,6 +77,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 17 | Climate Atlas of Eurth: space weather and aurorae | `climatology/` | `ioaa-plate17` |
 | IOAA Plate 18 | Climate Atlas of Eurth: ozone and UV index | `climatology/` | `ioaa-plate18` |
 | IOAA Plate 11 | Climate Atlas of Eurth: the Last Glacial Maximum | `climatology/` | `ioaa-plate11` |
+| IOAA Plate 12 | Climate Atlas of Eurth: State of the Climate in 2026 | `climatology/` | `ioaa-plate12` |
 
 ---
 
@@ -705,6 +706,14 @@ and grown by the plastic profile of Nye: Antargis Ice Sheet (17.2 million km2), 
 level -65 m, the fixed point of the ice volume (not the Earth's -120 m), with 33.6 million km2 of exposed shelf and
 the land bridges; glacial biomes and permafrost; pluvial lakes in the closed basins of the drylands; Holocene optimum
 (6 ka) from the insolation of Berger (1978) with the green deserts. Outputs `ioaa_lgm.npz`, `ioaa_lgm.json`.
+
+**Plate 12, State of the Climate in 2026** (`ioaa_soc_model.py`, `ioaa_p12_map.py`): a model year in the manner of the
+NOAA/AMS reports. Global temperature 1850-2026 from a two-box energy-balance model with an industrial history like the
+Earth's: 2026 at +0.61 C on 1991-2020 and +1.30 C on 1850-1900, the 3rd warmest year. The Oriental Oscillation, the Eurth
+"El Nino" of the Oriental Ocean (93 degrees wide on the equator, weaker than ENSO): cold event at the end of 2026
+(index -1.0 C). Maps of the temperature and precipitation anomalies of the year (warming pattern, the
+oscillation's teleconnections, random weather with the seed 2026), notable events, and the tropical cyclones of the
+year from the model of Plates 10a-10b, named from the lists of Plate 10b. Outputs `ioaa_soc.npz`, `ioaa_soc.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
