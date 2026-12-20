@@ -27,7 +27,7 @@ cosl=np.cos(np.radians(lat))
 _GJ=json.load(open('nations.geojson'))['features']
 _KEEP_HYPHEN={'Ymutz-Mizlan','Flaca-Vul','Damak-Var','Sa-Ma-Khom','Centennia-Cardina','Ide-Jima'}
 _ACC={'Cruciastada':'Cruciastâda','Kiziauke':'Kíziáuke','Niederoestereich':'Niederöstereich',
-      'Eemsmerschen':'Rutenland'}                                   # renamed in Dec 2026; the GeoJSON keeps the old id
+      'Eemsmerschen':'Rutenland','Lenelia':'Mejilia'}               # renamed in Dec 2026; the GeoJSON keeps the old id
 def _disp(i): return _ACC.get(i,i if i in _KEEP_HYPHEN else i.replace('-',' '))
 NATN=[_disp(f['properties']['id']) for f in _GJ]
 NATL=np.zeros((H,W),np.int16)
