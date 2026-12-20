@@ -79,6 +79,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 11 | Climate Atlas of Eurth: the Last Glacial Maximum | `climatology/` | `ioaa-plate11` |
 | IOAA Plate 12 | Climate Atlas of Eurth: State of the Climate in 2026 | `climatology/` | `ioaa-plate12` |
 | IOAA Plate 14 | Climate Atlas of Eurth: degree days and growing season | `climatology/` | `ioaa-plate14` |
+| IOAA Plate 15 | Climate Atlas of Eurth: tides | `climatology/` | `ioaa-plate15` |
 
 ---
 
@@ -721,6 +722,13 @@ normals on the true relief with a day-to-day spread; heating and cooling degree 
 3,972 and 1,208 C-days), growing degree days (base 10 C), frost-free season, USDA plant hardiness zones, the
 share of the land that suits maize, rice, cotton, wine grapes, citrus and coffee, and tables of nations and capitals.
 Outputs `ioaa_degree.npz`, `ioaa_degree.json`.
+
+**Plate 15, tides** (`ioaa_tide_model.py` with the C solver `ioaa_tide_core.c`, `ioaa_p15_map.py`): the Mun is the Moon,
+so the forcing is the Earth's; linear shallow-water equations on a 0.5-degree grid for M2, S2, K1 and O1 (equilibrium
+tide with Love numbers, self-attraction and loading, bottom friction, internal-tide loss), on the depths of Plate 4c and
+the IGS shelf. M2 co-tidal chart with 18 amphidromic points (open-ocean M2 0.21 m), spring range at the coast (largest
+9.8 m), tide type by the form factor, tidal currents, the K1 tide, the greatest tides and tidal-stream sites, and the
+tides of the ports. Outputs `ioaa_tide.npz`, `ioaa_tide.json` (raw solution `ioaa_tide_raw.npz`).
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month

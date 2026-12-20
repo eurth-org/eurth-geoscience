@@ -23,6 +23,8 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '15_m2': [('Amphidromic points', 'amph'), ('Co-tidal lines', 'iso'), ('M2 amplitude', 'fill')],
+       '15_range': [('Coastal spring range', 'fill')],
        '14_hdd': [('Heating degree days (70%)', 'fill')],
        '14_cdd': [('Cooling degree days (70%)', 'fill')],
        '14_zones': [('Plant hardiness zones (70%)', 'fill')],
@@ -283,6 +285,13 @@ def panels14():
                 ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
     return [mp('A', 'HEATING DEGREE DAYS', 'HDD', (), True), mp('B', 'COOLING DEGREE DAYS', 'CDD'), mp('C', 'GROWING DEGREE DAYS', 'GDD'),
             mp('D', 'FROST-FREE SEASON', 'Days'), mp('E', 'PLANT HARDINESS ZONES', 'Zones')]
+PLATES['15'] = ('Plate_15_Tides', ('M2 TIDE', 'TIDAL RANGE'), (('m2', 'M2 co-tidal chart'), ('range', 'Coastal tidal range')))
+def panels15():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'M2 TIDE', 'Amplitude', [('Amphidromic points', 'A_amph'), ('Co-tidal lines', 'A_iso')], True), mp('B', 'TIDAL RANGE AT THE COAST', 'Spring range', [('Range labels', 'B_labels')]),
+            mp('C', 'TIDE TYPE', 'Form factor'), mp('D', 'TIDAL CURRENTS', 'Current'), mp('E', 'DIURNAL TIDE K1', 'Amplitude')]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -293,7 +302,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels14() if k == '14' else
+        *(panels15() if k == '15' else
+          panels14() if k == '14' else
           panels12() if k == '12' else
           panels11() if k == '11' else
           panels18() if k == '18' else
