@@ -671,7 +671,9 @@ is unchanged, the planet total rises to about 1,665 tornadoes a year.
 over the sea, scaled to the Earth's 2.8 flashes per km2 a year (45 flashes a second; land 8.8, sea 1.0; greatest
 hotspot 214); large hail of 5 cm or more (CAPE, shear, freezing level); damaging gusts of 93 km/h or more; derecho
 corridors (Johns and Hirt, 1987) with their tracks; CAPE x shear in January and July (Craven and Brooks, 2004); tables
-of nations, derecho corridors and lightning hotspots. Outputs `ioaa_severe.npz`, `ioaa_severe.json`.
+of nations, derecho corridors and lightning hotspots. Outputs `ioaa_severe.npz`, `ioaa_severe.json`. Lore (Dec 2026, request of Verraine): the subtropical jet over Cashari Island and the moist southern flow give Verraine
+about 3.5 times the lightning, 9 times the large hail and twice the damaging gusts of the plain model (about 41 flashes
+per km² a year, 1 hail day and 2 wind days on average, the planet's largest hail maximum); the rest is unchanged.
 
 **Plate 10a, tropical cyclone basins and tracks** (`ioaa_cyclone_model.py` with the genesis and track model of
 `ioaa_cyclone_sim.py`, `ioaa_p10a_map.py`): genesis potential index of Emanuel and Nolan (2004) month by month
