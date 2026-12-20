@@ -44,7 +44,7 @@ NM = 9; ZK = norm.ppf((np.arange(NM) + 0.5)/NM); SIG = 0.5
 CONC = np.zeros((12, NM, H, W), np.float16)
 for m in range(12):
     ice = SEA & (SST[m] <= -1.75)
-    V = np.where(ice, -1.8 - edt_km(ice)/200.0, SST[m])
+    V = np.where(ice, -1.8 - edt_km(ice | LAND)/200.0, SST[m])          # km to open water only: the coast is no edge (landfast ice, Dec 2026)
     for k, z in enumerate(ZK):
         v = V + z*SIG
         c = np.where(SEA & (v <= -1.75), np.clip(0.15 + 0.85*(-1.75 - v)/0.75, 0.15, 1.0), 0)
@@ -181,3 +181,12 @@ print('extent N', [round(v, 1) for v in ext['north']]); print('extent S', [round
 print('sheet %.1f Mkm2, vol %.1f Mkm3, SLE %.0f m, max thk %.0f, mean %.0f, max surf %.0f' % (sheet_area/1e6, vol/1e6, sle, np.nanmax(THK), np.nanmean(THK), np.nanmax(SURF)))
 print('permafrost', {k: round(v/1e6, 2) for k, v in pf_area.items()}, 'glaciers kkm2', round(glac_area/1e3))
 print('bergs', berg_lim, 'ports', len(ports)); print([(p['name'], p['nation'], p['months'], p['berg']) for p in ports[:30]])
+# ------------------------------------------------------------ monthly ice for other tools (climatology/data/sea_ice, Dec 2026)
+import os
+_out = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', 'data', 'sea_ice'); os.makedirs(_out, exist_ok=True)
+_pct = np.clip(np.round(MED*100), 0, 100).astype(np.uint8)
+np.savez_compressed(os.path.join(_out, 'sea_ice_monthly.npz'), conc_pct=_pct, prob_pct=np.clip(np.round(PROB*100), 0, 100).astype(np.uint8),
+                    icemon=ICEMON.astype(np.uint8))
+for _i, _n in enumerate(['01_jan', '02_feb', '03_mar', '04_apr', '05_may', '06_jun', '07_jul', '08_aug', '09_sep', '10_oct', '11_nov', '12_dec']):
+    cv2.imwrite(os.path.join(_out, f'conc_{_n}.png'), _pct[_i])
+cv2.imwrite(os.path.join(_out, 'icemon.png'), ICEMON.astype(np.uint8))

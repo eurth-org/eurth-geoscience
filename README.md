@@ -660,7 +660,9 @@ sheet on a south polar stereographic grid, with the plastic profile of Nye (1952
 54 m of sea-level equivalent, flow lines. Permafrost (continuous, discontinuous, sporadic) from the ground temperature
 with snow insulation, and mountain glaciers. Icebergs drifting from the calving coasts with wind, gyres and eddies, with
 the frequent, occasional and extreme classes. Table of coastal places with an ice season. Outputs `ioaa_ice.npz`,
-`ioaa_ice.json`.
+`ioaa_ice.json`. Dec 2026: the ice no longer thins toward the coasts (the distance that sets the concentration is measured to open
+water only, so ice is full against the shore in winter); the monthly ice is published for other tools in
+`climatology/data/sea_ice/` (twelve concentration maps, months with ice, its README).
 
 **Plate 9a, tornadoes** (`ioaa_tornado_model.py`, `ioaa_p9a_map.py`): ingredients method (Brooks and others, 2003;
 Tippett and others, 2012), month by month: moisture from the rain or from warm seas, CAPE against 500 hPa with the
