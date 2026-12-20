@@ -23,6 +23,8 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '20_danger': [('Fire danger days', 'fill')],
+       '20_burned': [('Burned area', 'fill')],
        '19_storms': [('Sandstorm days', 'fill')],
        '19_aod': [('Dust optical depth', 'fill')],
        '16_rise': [('Relative sea-level rise (coast)', 'fill')],
@@ -312,6 +314,13 @@ def panels19():
     return [mp('A', 'SANDSTORM DAYS', 'Days', [('Desert names', 'A_labels')], True),
             mp('B', 'SEASONAL DUST PATHWAYS', 'Optical depth', [('June-August plume and transport', 'B_jul'), ('December-February plume and transport', 'B_jan')]),
             mp('C', 'DUST SOURCES', 'Sources'), mp('D', 'SANDSTORM SEASON', 'Peak month'), mp('E', 'DUST DEPOSITION', 'Deposition')]
+PLATES['20'] = ('Plate_20_Wildfires', ('FIRE WEATHER', 'BURNED AREA'), (('danger', 'Fire weather'), ('burned', 'Burned area')))
+def panels20():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'FIRE WEATHER', 'Danger days', (), True), mp('B', 'TYPICAL BURNED AREA', 'Burned share', [('Fire region names', 'B_labels')]),
+            mp('C', 'FIRE REGIME', 'Regime'), mp('D', 'FIRE SEASON', 'Peak month'), mp('E', 'FIRE RETURN INTERVAL', 'Return interval')]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -322,7 +331,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels19() if k == '19' else
+        *(panels20() if k == '20' else
+          panels19() if k == '19' else
           panels16() if k == '16' else
           panels15() if k == '15' else
           panels14() if k == '14' else

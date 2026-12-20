@@ -82,6 +82,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 15 | Climate Atlas of Eurth: tides | `climatology/` | `ioaa-plate15` |
 | IOAA Plate 16 | Climate Atlas of Eurth: sea level and coastal vulnerability | `climatology/` | `ioaa-plate16` |
 | IOAA Plate 19 | Climate Atlas of Eurth: dust and sandstorms | `climatology/` | `ioaa-plate19` |
+| IOAA Plate 20 | Climate Atlas of Eurth: wildfires | `climatology/` | `ioaa-plate20` |
 
 ---
 
@@ -745,6 +746,13 @@ raised by soil moisture, with Weibull winds from Plate 3b and haboobs from the s
 944 Tg a year (scaled to the Earth's 1,700 Tg by arid land). Two-size semi-Lagrangian transport with settling and
 washout gives the dust optical depth (planet mean 0.010), the seasonal plumes and the deposition (317 Tg a year to the sea).
 Sandstorm days (WMO, visibility under 1 km) up to 96 a year; the Paran Desert emits 688 Tg. Outputs `ioaa_dust.npz`, `ioaa_dust.json`.
+
+**Plate 20, wildfires** (`ioaa_fire_model.py` with the C core `ioaa_fwi_core.c`, `ioaa_p20_map.py`): the Canadian Fire
+Weather Index (Van Wagner, 1987) run day by day over five years of stochastic daily weather built from the normals of
+Plates 1, 2b and 3b; days of very high or extreme danger (FWI 21.3 or more, EFFIS), land mean 79 a year. Burned area from the
+daily severity rating and the fuel of the biomes of Plate 6, scaled to the Earth's 4.5 million km² by biome area:
+3.6 million km² a year (3.1 % of the land); fire regime, season and return interval; fire regions are the
+ecoregions of Plate 6 (largest: Ralzawr savannas, 412 thousand km² a year). Outputs `ioaa_fire.npz`, `ioaa_fire.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
