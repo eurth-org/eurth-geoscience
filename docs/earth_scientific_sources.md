@@ -1,0 +1,538 @@
+# Earth scientific sources of the Eurth maps
+
+The real (Earth) scientific literature behind the references printed on the IGS sheets (Scientific Investigations Maps, SIM 2026) and the IOAA Climate Atlas of Eurth plates. On the maps these works appear in their Ionian form (see the IGS citation system); here they are given as published on the Earth. December 2026.
+
+Entries marked † are the closest Earth analogue: the Ionian citation has no exact Earth counterpart (different authors, title or journal). The tectonic map's self-citation (Matsumoto-Rinaldi and others, 2026) is an IGS work and has no Earth source.
+
+## Contents
+
+1. [IGS Scientific Investigations Maps](#1-igs-scientific-investigations-maps)
+2. [IOAA Climate Atlas of Eurth](#2-ioaa-climate-atlas-of-eurth)
+3. [Also cited in the map text](#3-also-cited-in-the-map-text)
+4. [Bibliography (alphabetical)](#4-bibliography-alphabetical)
+
+## 1. IGS Scientific Investigations Maps
+
+### SIM 2026–1. Tectonic Map of Eurth
+
+- DeMets, C., Gordon, R.G., and Argus, D.F., 2010, Geologically current plate motions: Geophysical Journal International, v. 181, p. 1–80.
+- Forsyth, D., and Uyeda, S., 1975, On the relative importance of the driving forces of plate motion: Geophysical Journal of the Royal Astronomical Society, v. 43, p. 163–200.
+- † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743.
+- McKenzie, D.P., and Morgan, W.J., 1969, Evolution of triple junctions: Nature, v. 224, p. 125–133.
+- Morgan, W.J., 1968, Rises, trenches, great faults, and crustal blocks: Journal of Geophysical Research, v. 73, p. 1959–1982.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+
+### SIM 2026–2. Volcanic Activity Map of Eurth
+
+- Coffin, M.F., and Eldholm, O., 1994, Large igneous provinces: crustal structure, dimensions, and external consequences: Reviews of Geophysics, v. 32, p. 1–36.
+- Global Volcanism Program, 2024, Volcanoes of the World, version 5.2: Washington, D.C., Smithsonian Institution.
+- † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743.
+- Morgan, W.J., 1971, Convection plumes in the lower mantle: Nature, v. 230, p. 42–43.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- Syracuse, E.M., and Abers, G.A., 2006, Global compilation of variations in slab depth beneath arc volcanoes and implications: Geochemistry, Geophysics, Geosystems, v. 7, Q05017.
+- Wilson, J.T., 1963, A possible origin of the Hawaiian Islands: Canadian Journal of Physics, v. 41, p. 863–870.
+
+### SIM 2026–3. Heat Flow Map of Eurth
+
+- Davies, J.H., 2013, Global map of solid Earth surface heat flow: Geochemistry, Geophysics, Geosystems, v. 14, p. 4608–4622.
+- † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743.
+- Lucazeau, F., 2019, Analysis and mapping of an updated terrestrial heat flow data set: Geochemistry, Geophysics, Geosystems, v. 20, p. 4001–4024.
+- Pollack, H.N., Hurter, S.J., and Johnson, J.R., 1993, Heat flow from the Earth's interior: Analysis of the global data set: Reviews of Geophysics, v. 31, p. 267–280.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- Stein, C.A., and Stein, S., 1992, A model for the global variation in oceanic depth and heat flow with lithospheric age: Nature, v. 359, p. 123–129.
+
+### SIM 2026–4. Seismicity and Seismic Hazard Map of Eurth
+
+- Giardini, D., 1999, The Global Seismic Hazard Assessment Program (GSHAP)—1992/1999: Annali di Geofisica, v. 42, p. 957–974.
+- Gutenberg, B., and Richter, C.F., 1944, Frequency of earthquakes in California: Bulletin of the Seismological Society of America, v. 34, p. 185–188.
+- † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- Syracuse, E.M., and Abers, G.A., 2006, Global compilation of variations in slab depth beneath arc volcanoes and implications: Geochemistry, Geophysics, Geosystems, v. 7, Q05017.
+- Wells, D.L., and Coppersmith, K.J., 1994, New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement: Bulletin of the Seismological Society of America, v. 84, p. 974–1002.
+
+### SIM 2026–5. Age of the Ocean Floor of Eurth
+
+- † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743.
+- Müller, R.D., Sdrolias, M., Gaina, C., and Roest, W.R., 2008, Age, spreading rates, and spreading asymmetry of the world's ocean crust: Geochemistry, Geophysics, Geosystems, v. 9, Q04006.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- Seton, M., Müller, R.D., Zahirovic, S., and others, 2020, A global data set of present-day oceanic crustal age and seafloor spreading parameters: Geochemistry, Geophysics, Geosystems, v. 21, e2020GC009214.
+- Vine, F.J., and Matthews, D.H., 1963, Magnetic anomalies over oceanic ridges: Nature, v. 199, p. 947–949.
+
+### SIM 2026–6. Magnetic Anomaly Map of Eurth
+
+- Cande, S.C., and Kent, D.V., 1995, Revised calibration of the geomagnetic polarity timescale for the Late Cretaceous and Cenozoic: Journal of Geophysical Research, v. 100, p. 6093–6095.
+- Heirtzler, J.R., Dickson, G.O., Herron, E.M., Pitman, W.C., and Le Pichon, X., 1968, Marine magnetic anomalies, geomagnetic field reversals, and motions of the ocean floor and continents: Journal of Geophysical Research, v. 73, p. 2119–2136.
+- Maus, S., Barckhausen, U., and others, 2009, EMAG2: A 2-arc min resolution Earth Magnetic Anomaly Grid compiled from satellite, airborne, and marine magnetic measurements: Geochemistry, Geophysics, Geosystems, v. 10, Q08005.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- Vine, F.J., and Matthews, D.H., 1963, Magnetic anomalies over oceanic ridges: Nature, v. 199, p. 947–949.
+
+### SIM 2026–7. Tsunami Hazard Map of Eurth
+
+- † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743.
+- Okada, Y., 1985, Surface deformation due to shear and tensile faults in a half-space: Bulletin of the Seismological Society of America, v. 75, p. 1135–1154.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- Satake, K., 2015, Tsunamis, in Schubert, G., ed., Treatise on Geophysics, 2nd ed., v. 4: Oxford, Elsevier, p. 477–504.
+- Synolakis, C.E., 1987, The runup of solitary waves: Journal of Fluid Mechanics, v. 185, p. 523–545.
+
+### SIM 2026–8. Geologic Map of Eurth
+
+- Chorlton, L.B., 2007, Generalized geology of the world: bedrock domains and major faults in GIS format: Geological Survey of Canada, Open File 5529.
+- † Bouysse, P., coord., 2009–2014, Geological map of the world at 1:35 000 000, 3rd edition: Paris, Commission for the Geological Map of the World (CGMW) and UNESCO.
+- † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+
+### SIM 2026–9. Geologic Provinces of Eurth
+
+- Chorlton, L.B., 2007, Generalized geology of the world: bedrock domains and major faults in GIS format: Geological Survey of Canada, Open File 5529.
+- † Bouysse, P., coord., 2009–2014, Geological map of the world at 1:35 000 000, 3rd edition: Paris, Commission for the Geological Map of the World (CGMW) and UNESCO.
+- † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+
+### SIM 2026–10. The Crust of Eurth
+
+- † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743.
+- Laske, G., Masters, G., Ma, Z., and Pasyanos, M., 2013, Update on CRUST1.0—A 1-degree global model of Earth's crust: Geophysical Research Abstracts, v. 15, EGU2013-2658.
+- Mohorovičić, A., 1910, Potres od 8. X. 1909: Godišnje izvješće Zagrebačkog meteorološkog opservatorija za godinu 1909, v. 9, p. 1–56.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- † Szwillus, W., Afonso, J.C., Ebbing, J., and Mooney, W.D., 2019, Global crustal thickness and velocity structure from geostatistical analysis of seismic data: Journal of Geophysical Research, Solid Earth, v. 124, p. 1626–1652.
+
+### SIM 2026–11. Gravity Anomalies of Eurth
+
+- Pavlis, N.K., Holmes, S.A., Kenyon, S.C., and Factor, J.K., 2012, The development and evaluation of the Earth Gravitational Model 2008 (EGM2008): Journal of Geophysical Research, v. 117, B04406.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- Sandwell, D.T., Müller, R.D., Smith, W.H.F., Garcia, E., and Francis, R., 2014, New global marine gravity model from CryoSat-2 and Jason-1 reveals buried tectonic structure: Science, v. 346, p. 65–67.
+- Watts, A.B., 2001, Isostasy and flexure of the lithosphere: Cambridge, Cambridge University Press, 458 p.
+
+### SIM 2026–12. Sediment Thickness of Eurth
+
+- Divins, D.L., 2003, Total sediment thickness of the world's oceans and marginal seas: Boulder, Colorado, NOAA National Geophysical Data Center.
+- Laske, G., Masters, G., Ma, Z., and Pasyanos, M., 2013, Update on CRUST1.0—A 1-degree global model of Earth's crust: Geophysical Research Abstracts, v. 15, EGU2013-2658.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- Straume, E.O., Gaina, C., Medvedev, S., and others, 2019, GlobSed: Updated total sediment thickness in the world's oceans: Geochemistry, Geophysics, Geosystems, v. 20, p. 1756–1772.
+
+### SIM 2026–13. Mineral Resources of Eurth
+
+- Cox, D.P., and Singer, D.A., eds., 1986, Mineral deposit models: U.S. Geological Survey Bulletin 1693, 379 p.
+- Hein, J.R., Mizell, K., Koschinsky, A., and Conrad, T.A., 2013, Deep-ocean mineral deposits as a source of critical metals for high- and green-technology applications: Ore Geology Reviews, v. 51, p. 1–14.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- Singer, D.A., 1995, World class base and precious metal deposits—A quantitative analysis: Economic Geology, v. 90, p. 88–104.
+
+### SIM 2026–14a. Oil and Gas of Eurth
+
+- Halbouty, M.T., ed., 2003, Giant oil and gas fields of the decade 1990–1999: American Association of Petroleum Geologists Memoir 78, 340 p.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- American Petroleum Institute, Manual of Petroleum Measurement Standards, Chapter 9—Density determination (API gravity): Washington, D.C., API.
+- Society of Petroleum Engineers and others (WPC, AAPG, SPEE, SEG, SPWLA, EAGE), 2018, Petroleum Resources Management System, revised June 2018: SPE, 57 p.
+
+### SIM 2026–14b. Coal and Uranium of Eurth
+
+- OECD Nuclear Energy Agency and International Atomic Energy Agency, 2023, Uranium 2022: Resources, Production and Demand (the 'Red Book'): Paris, OECD Publishing, NEA No. 7634.
+- International Atomic Energy Agency, 2019, World thorium occurrences, deposits and resources: IAEA-TECDOC-1877, 164 p.
+- International Organization for Standardization, 2005, ISO 11760:2005, Classification of coals: Geneva, ISO.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+
+### SIM 2026–15. Geothermal Resources of Eurth
+
+- † Huttrer, G.W., 2021, Geothermal power generation in the world 2015–2020 update report: Proceedings World Geothermal Congress 2020+1, Reykjavik, Iceland (with the country update reports of the International Geothermal Association).
+- Lund, J.W., and Toth, A.N., 2021, Direct utilization of geothermal energy 2020 worldwide review: Geothermics, v. 90, 101915.
+- Stefansson, V., 2005, World geothermal assessment: Proceedings World Geothermal Congress 2005, Antalya, Turkey, 6 p.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+
+### SIM 2026–16. Hydrogeology of Eurth
+
+- Gleeson, T., Befus, K.M., Jasechko, S., Luijendijk, E., and Cardenas, M.B., 2016, The global volume and distribution of modern groundwater: Nature Geoscience, v. 9, p. 161–167.
+- † UNESCO, 1983, International legend for hydrogeological maps (revised edition): Paris, UNESCO, Technical Documents in Hydrology; with Struckmeier, W.F., and Margat, J., 1995, Hydrogeological maps—A guide and a standard legend: International Association of Hydrogeologists, International Contributions to Hydrogeology, v. 17.
+- BGR and UNESCO, 2008, Groundwater resources of the world, 1:25 000 000 (WHYMAP): Hannover, Federal Institute for Geosciences and Natural Resources; Paris, UNESCO.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+
+## 2. IOAA Climate Atlas of Eurth
+
+### Plate 1a. Annual Mean and Annual Range
+
+- North, G.R., Cahalan, R.F., and Coakley, J.A., 1981, Energy balance climate models: Reviews of Geophysics and Space Physics, v. 19, p. 91–121.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 1b. January and July
+
+- North, G.R., Cahalan, R.F., and Coakley, J.A., 1981, Energy balance climate models: Reviews of Geophysics and Space Physics, v. 19, p. 91–121.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 1c. Extremes
+
+- North, G.R., Cahalan, R.F., and Coakley, J.A., 1981, Energy balance climate models: Reviews of Geophysics and Space Physics, v. 19, p. 91–121.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 2a. Annual Total
+
+- Thornthwaite, C.W., 1948, An approach toward a rational classification of climate: Geographical Review, v. 38, p. 55–94.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 2b. Seasonality
+
+- Walsh, R.P.D., and Lawler, D.M., 1981, Rainfall seasonality: description, spatial patterns and change through time: Weather, v. 36, p. 201–208.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 2c. Groundwater Recharge
+
+- Döll, P., and Fiedler, K., 2008, Global-scale modeling of groundwater recharge: Hydrology and Earth System Sciences, v. 12, p. 863–885.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 3a. Sea-Level Pressure and the ITCZ
+
+- Hoskins, B.J., and Karoly, D.J., 1981, The steady linear response of a spherical atmosphere to thermal and orographic forcing: Journal of the Atmospheric Sciences, v. 38, p. 1179–1196.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 3b. Surface Winds
+
+- Ramage, C.S., 1971, Monsoon Meteorology: New York, Academic Press, International Geophysics Series, v. 15, 296 p.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 3c. Upper Atmosphere and Wind Energy
+
+- Lindzen, R.S., and Farrell, B., 1980, A simple approximate result for the maximum growth rate of baroclinic instabilities: Journal of the Atmospheric Sciences, v. 37, p. 1648–1654.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 4a. Sea Surface Temperature
+
+- Gray, W.M., 1968, Global view of the origin of tropical disturbances and storms: Monthly Weather Review, v. 96, p. 669–700.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 4b. Currents, Gyres and Upwelling
+
+- Sverdrup, H.U., 1947, Wind-driven currents in a baroclinic ocean: Proceedings of the National Academy of Sciences, v. 33, p. 318–326.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 4c. Deep Circulation, Salinity and Fisheries
+
+- FAO, 2024, The State of World Fisheries and Aquaculture 2024: Rome, Food and Agriculture Organization of the United Nations, 264 p.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 5a. Köppen–Geiger Classification
+
+- Beck, H.E., and others, 2023, High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections: Scientific Data, v. 10, 724.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p.
+
+### Plate 5b. Main Groups and Transitions  and +2 °C
+
+- Beck, H.E., and others, 2018, Present and future Köppen-Geiger climate classification maps at 1-km resolution: Scientific Data, v. 5, 180214.
+- IPCC, 2021, Climate Change 2021: The Physical Science Basis, Working Group I contribution to the Sixth Assessment Report: Cambridge University Press, chapters 4 and 8, and Atlas.
+- Loarie, S.R., and others, 2009, The velocity of climate change: Nature, v. 462, p. 1052–1055.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+
+### Plate 6. Biomes and Ecoregions
+
+- Olson, D.M., and others, 2001, Terrestrial ecoregions of the world: a new map of life on Earth: BioScience, v. 51, p. 933–938.
+- Dinerstein, E., and others, 2017, An ecoregion-based approach to protecting half the terrestrial realm: BioScience, v. 67, p. 534–545.
+- Spalding, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal and shelf areas: BioScience, v. 57, p. 573–583.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI.
+
+### Plate 7a. UNEP Aridity Index
+
+- UNEP, 1992, World Atlas of Desertification: London, Edward Arnold, 69 p.
+- Thornthwaite, C.W., 1948, An approach toward a rational classification of climate: Geographical Review, v. 38, p. 55–94.
+- Eswaran, H., and Reich, P., 1998, Desertification: a global assessment and risks to sustainability: Proceedings of the 16th International Congress of Soil Science, Montpellier.
+- Millennium Ecosystem Assessment, 2005, Ecosystems and Human Well-being: Desertification Synthesis: Washington, D.C., World Resources Institute, 26 p.
+
+### Plate 7b. Drought
+
+- McKee, T.B., Doesken, N.J., and Kleist, J., 1993, The relationship of drought frequency and duration to time scales: 8th Conference on Applied Climatology, AMS, p. 179–184.
+- Vicente-Serrano, S.M., Beguería, S., and López-Moreno, J.I., 2010, A multiscalar drought index sensitive to global warming, the SPEI: Journal of Climate, v. 23, p. 1696–1718.
+- Svoboda, M., and others, 2002, The Drought Monitor: Bulletin of the American Meteorological Society, v. 83, p. 1181–1190.
+- Nicholson, S.E., 1980, The nature of rainfall fluctuations in subtropical West Africa: Monthly Weather Review, v. 108, p. 473–487.
+
+### Plate 8a. Snow
+
+- Hock, R., 2003, Temperature index melt modelling in mountain areas: Journal of Hydrology, v. 282, p. 104–115.
+- Robinson, D.A., Dewey, K.F., and Heim, R.R., 1993, Global snow cover monitoring, an update: Bulletin of the American Meteorological Society, v. 74, p. 1689–1696.
+- Ohmura, A., Kasser, P., and Funk, M., 1992, Climate at the equilibrium line of glaciers: Journal of Glaciology, v. 38, p. 397–411.
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: snowfall and snow depth normals.
+
+### Plate 8b. Ice
+
+- Nye, J.F., 1952, The mechanics of glacier flow: Journal of Glaciology, v. 2, p. 82–93.
+- Brown, J., Ferrians, O.J., Heginbottom, J.A., and Melnikov, E.S., 1997, Circum-Arctic map of permafrost and ground-ice conditions: U.S. Geological Survey Circum-Pacific Map CP-45.
+- Fetterer, F., and others, 2017, Sea Ice Index, version 3: National Snow and Ice Data Center.
+- Fretwell, P., and others, 2013, Bedmap2, improved ice bed, surface and thickness datasets for Antarctica: The Cryosphere, v. 7, p. 375–393.
+
+### Plate 9a. Tornadoes
+
+- Brooks, H.E., Doswell, C.A., and Kay, M.P., 2003, Climatological estimates of local daily tornado probability for the United States: Weather and Forecasting, v. 18, p. 626–640.
+- Brooks, H.E., Lee, J.W., and Craven, J.P., 2003, The spatial distribution of severe thunderstorm and tornado environments from global reanalysis data: Atmospheric Research, v. 67, p. 73–94.
+- Tippett, M.K., Sobel, A.H., and Camargo, S.J., 2012, Association of U.S. tornado occurrence with monthly environmental parameters: Geophysical Research Letters, v. 39, L02801.
+- Wind Science and Engineering Center, 2006, A recommendation for an Enhanced Fujita scale: Texas Tech University, 95 p.
+
+### Plate 9b. Hail, wind and lightning
+
+- Christian, H.J., and others, 2003, Global frequency and distribution of lightning as observed from space by the Optical Transient Detector: Journal of Geophysical Research, v. 108, 4005.
+- Romps, D.M., Seeley, J.T., Vollaro, D., and Molinari, J., 2014, Projected increase in lightning strikes in the United States due to global warming: Science, v. 346, p. 851–854.
+- Craven, J.P., and Brooks, H.E., 2004, Baseline climatology of sounding derived parameters associated with deep moist convection: National Weather Digest, v. 28, p. 13–24.
+- Johns, R.H., and Hirt, W.D., 1987, Derechos, widespread convectively induced windstorms: Weather and Forecasting, v. 2, p. 32–49.
+
+### Plate 10a. Tropical cyclones: basins and tracks
+
+- Emanuel, K.A., and Nolan, D.S., 2004, Tropical cyclone activity and the global climate system: 26th Conference on Hurricanes and Tropical Meteorology, AMS, p. 240–241.
+- Emanuel, K., Ravela, S., Vivant, E., and Risi, C., 2006, A statistical deterministic approach to hurricane risk assessment: Bulletin of the AMS, v. 87, p. 299–314.
+- DeMaria, M., and Kaplan, J., 1994, Sea surface temperature and the maximum intensity of Atlantic tropical cyclones: Journal of Climate, v. 7, p. 1324–1334.
+- Knapp, K.R., and others, 2010, The International Best Track Archive for Climate Stewardship (IBTrACS): Bulletin of the AMS, v. 91, p. 363–376.
+
+### Plate 10b. Tropical cyclones: impacts and risk
+
+- Bell, G.D., and others, 2000, Climate assessment for 1999: Bulletin of the American Meteorological Society, v. 81, p. S1–S50.
+- Jelesnianski, C.P., Chen, J., and Shaffer, W.A., 1992, SLOSH, Sea, Lake, and Overland Surges from Hurricanes: NOAA Technical Report NWS 48, 71 p.
+- Keim, B.D., Muller, R.A., and Stone, G.W., 2007, Spatiotemporal patterns and return periods of tropical storm and hurricane strikes from Texas to Maine: Journal of Climate, v. 20, p. 3498–3509.
+- World Meteorological Organization, 2023, Typhoon Committee Operational Manual: WMO/TD 196.
+
+### Plate 11. The Last Glacial Maximum, 21,000 years ago
+
+- Tierney, J.E., and others, 2020, Glacial cooling and climate sensitivity revisited: Nature, v. 584, p. 569–573.
+- Kageyama, M., and others, 2017, The PMIP4 contribution to CMIP6, Part 4: Geoscientific Model Development, v. 10, p. 4035–4055.
+- Clark, P.U., and others, 2009, The Last Glacial Maximum: Science, v. 325, p. 710–714.
+- Berger, A., 1978, Long-term variations of daily insolation and Quaternary climatic changes: Journal of the Atmospheric Sciences, v. 35, p. 2362–2367.
+
+### Plate 12. State of the Climate in 2026
+
+- Blunden, J., and Boyer, T., eds., 2024, State of the Climate in 2023: Bulletin of the American Meteorological Society, v. 105, no. 8, p. S1–S484.
+- Held, I.M., and others, 2010, Probing the fast and slow components of global warming by returning abruptly to preindustrial forcing: Journal of Climate, v. 23, p. 2418–2427.
+- Bjerknes, J., 1969, Atmospheric teleconnections from the equatorial Pacific: Monthly Weather Review, v. 97, p. 163–172.
+- World Meteorological Organization, 2025, State of the Global Climate 2024: WMO-No. 1368.
+
+### Plate 13. Solar radiation and sunshine hours
+
+- Allen, R.G., Pereira, L.S., Raes, D., and Smith, M., 1998, Crop evapotranspiration: FAO Irrigation and Drainage Paper 56, 300 p.
+- Prescott, J.A., 1940, Evaporation from a water surface in relation to solar radiation: Transactions of the Royal Society of South Australia, v. 64, p. 114–118.
+- Solargis and World Bank, 2019, Global Solar Atlas 2.0: technical report, 39 p.
+- Sengupta, M., and others, 2018, The National Solar Radiation Data Base (NSRDB): Renewable and Sustainable Energy Reviews, v. 89, p. 51–60.
+
+### Plate 14. Degree days and growing season
+
+- Arguez, A., and others, 2012, NOAA's 1981–2010 U.S. climate normals, an overview: Bulletin of the American Meteorological Society, v. 93, p. 1687–1697.
+- Thom, H.C.S., 1954, The rational relationship between heating degree days and temperature: Monthly Weather Review, v. 82, p. 1–6.
+- U.S. Department of Agriculture, 2023, USDA Plant Hardiness Zone Map: Agricultural Research Service.
+- Amerine, M.A., and Winkler, A.J., 1944, Composition and quality of musts and wines of California grapes: Hilgardia, v. 15, p. 493–675.
+
+### Plate 15. Tides
+
+- Egbert, G.D., and Ray, R.D., 2000, Significant dissipation of tidal energy in the deep ocean inferred from satellite altimeter data: Nature, v. 405, p. 775–778.
+- Hendershott, M.C., 1972, The effects of solid earth deformation on global ocean tides: Geophysical Journal of the Royal Astronomical Society, v. 29, p. 389–402.
+- Courtier, A., 1938, Marées: Service Hydrographique de la Marine, Paris, 249 p.
+- NOAA National Ocean Service, 2023, Tides and Currents, tidal datums: Silver Spring, Maryland.
+
+### Plate 16. Sea level and coastal vulnerability
+
+- Thieler, E.R., and Hammar-Klose, E.S., 1999, National assessment of coastal vulnerability to sea-level rise: U.S. Geological Survey Open-File Report 99-593.
+- Peltier, W.R., 2004, Global glacial isostasy and the surface of the ice-age Earth, the ICE-5G (VM2) model and GRACE: Annual Review of Earth and Planetary Sciences, v. 32, p. 111–149.
+- Syvitski, J.P.M., and others, 2009, Sinking deltas due to human activities: Nature Geoscience, v. 2, p. 681–686.
+- McGranahan, G., Balk, D., and Anderson, B., 2007, The rising tide, assessing the risks of climate change and human settlements in low elevation coastal zones: Environment and Urbanization, v. 19, p. 17–37.
+
+### Plate 17. Space weather and aurorae
+
+- Starkov, G.V., 1994, Mathematical model of the auroral boundaries: Geomagnetism and Aeronomy, v. 34, p. 331–336.
+- Newell, P.T., Sotirelis, T., and Wing, S., 2009, Diffuse, monoenergetic, and broadband aurora, the OVATION Prime model: Journal of Geophysical Research, v. 114, A09207.
+- Boteler, D.H., and Pirjola, R.J., 1998, The complex-image method for calculating the magnetic and electric fields produced at the surface of the Earth by the auroral electrojet: Geophysical Journal International, v. 132, p. 31–40.
+- NOAA Space Weather Prediction Center, 2011, NOAA space weather scales: Boulder, Colorado.
+
+### Plate 18. Ozone and UV index
+
+- World Health Organization, 2002, Global solar UV index, a practical guide: Geneva, 28 p.
+- Madronich, S., 2007, Analytic formula for the clear-sky UV index: Photochemistry and Photobiology, v. 83, p. 1537–1538.
+- Farman, J.C., Gardiner, B.G., and Shanklin, J.D., 1985, Large losses of total ozone in Antarctica reveal seasonal ClOx/NOx interaction: Nature, v. 315, p. 207–210.
+- Fioletov, V.E., and others, 2002, Global and zonal total ozone variations estimated from ground-based and satellite measurements: Journal of Geophysical Research, v. 107, 4647.
+
+### Plate 19. Dust and sandstorms
+
+- Ginoux, P., and others, 2001, Sources and distributions of dust aerosols simulated with the GOCART model: Journal of Geophysical Research, v. 106, p. 20255–20273.
+- Marticorena, B., and Bergametti, G., 1995, Modeling the atmospheric dust cycle, 1, design of a soil-derived dust emission scheme: Journal of Geophysical Research, v. 100, p. 16415–16430.
+- Kok, J.F., and others, 2021, Contribution of the world's main dust source regions to the global cycle of desert dust: Atmospheric Chemistry and Physics, v. 21, p. 8169–8193.
+- Jickells, T.D., and others, 2005, Global iron connections between desert dust, ocean biogeochemistry, and climate: Science, v. 308, p. 67–71.
+
+### Plate 20. Wildfires
+
+- Van Wagner, C.E., 1987, Development and structure of the Canadian Forest Fire Weather Index System: Canadian Forestry Service, Forestry Technical Report 35, 37 p.
+- Giglio, L., Randerson, J.T., and van der Werf, G.R., 2013, Analysis of daily, monthly, and annual burned area using the fourth-generation global fire emissions database (GFED4): JGR Biogeosciences, v. 118, p. 317–328.
+- San-Miguel-Ayanz, J., and others, 2012, Comprehensive monitoring of wildfires in Europe, the European Forest Fire Information System (EFFIS): InTech, p. 87–108.
+- Olson, D.M., and others, 2001, Terrestrial ecoregions of the world, a new map of life on Earth: BioScience, v. 51, p. 933–938.
+
+## 3. Also cited in the map text
+
+Works cited in the notes or legends of the plates but not in their reference lists:
+
+- Gillette, D.A., Adams, J., Endo, A., Smith, D., and Kihl, R., 1980, Threshold velocities for input of soil particles into the air by desert soils: Journal of Geophysical Research, v. 85, p. 5621–5630. *(Plate 19)*
+- Kaplan, J., and DeMaria, M., 1995, A simple empirical model for predicting the decay of tropical cyclone winds after landfall: Journal of Applied Meteorology, v. 34, p. 2499–2512. *(Plate 10a)*
+- Bagnouls, F., and Gaussen, H., 1957, Les climats biologiques et leur classification: Annales de Géographie, v. 66, p. 193–220. *(Plate 2b)*
+
+Earth data sets named in the comparisons with the Earth:
+
+- Copernicus Climate Change Service (C3S) and NOAA climate data, 1991–2020 *(Plate 1a (Earth comparison))*
+- GPCP, Global Precipitation Climatology Project, and UNEP aridity data *(Plates 2a, 7a (Earth comparison))*
+- NSIDC Sea Ice Index, 1991–2020 medians *(Plate 8b (Earth comparison))*
+- NOAA hurricane return periods (Miami, New Orleans) *(Plate 10b (Earth comparison))*
+- NOAA U.S. climate normals (New York, Minneapolis degree days) *(Plate 14 (Earth comparison))*
+- NOAA South Pole ozone record *(Plate 18 (Earth comparison))*
+- GFED4s, Global Fire Emissions Database (burned area) *(Plate 20 (Earth comparison))*
+
+## 4. Bibliography (alphabetical)
+
+145 distinct works. After each one, the maps that use it.
+
+- Allen, R.G., Pereira, L.S., Raes, D., and Smith, M., 1998, Crop evapotranspiration: FAO Irrigation and Drainage Paper 56, 300 p. *(Plate 13)*
+- American Petroleum Institute, Manual of Petroleum Measurement Standards, Chapter 9—Density determination (API gravity): Washington, D.C., API. *(SIM 2026–14a)*
+- Amerine, M.A., and Winkler, A.J., 1944, Composition and quality of musts and wines of California grapes: Hilgardia, v. 15, p. 493–675. *(Plate 14)*
+- Arguez, A., and others, 2012, NOAA's 1981–2010 U.S. climate normals, an overview: Bulletin of the American Meteorological Society, v. 93, p. 1687–1697. *(Plate 14)*
+- Bagnouls, F., and Gaussen, H., 1957, Les climats biologiques et leur classification: Annales de Géographie, v. 66, p. 193–220. *(Plate 2b)*
+- Beck, H.E., and others, 2018, Present and future Köppen-Geiger climate classification maps at 1-km resolution: Scientific Data, v. 5, 180214. *(Plate 5b)*
+- Beck, H.E., and others, 2023, High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections: Scientific Data, v. 10, 724. *(Plate 5a)*
+- Bell, G.D., and others, 2000, Climate assessment for 1999: Bulletin of the American Meteorological Society, v. 81, p. S1–S50. *(Plate 10b)*
+- Berger, A., 1978, Long-term variations of daily insolation and Quaternary climatic changes: Journal of the Atmospheric Sciences, v. 35, p. 2362–2367. *(Plate 11)*
+- BGR and UNESCO, 2008, Groundwater resources of the world, 1:25 000 000 (WHYMAP): Hannover, Federal Institute for Geosciences and Natural Resources; Paris, UNESCO. *(SIM 2026–16)*
+- Bjerknes, J., 1969, Atmospheric teleconnections from the equatorial Pacific: Monthly Weather Review, v. 97, p. 163–172. *(Plate 12)*
+- Blunden, J., and Boyer, T., eds., 2024, State of the Climate in 2023: Bulletin of the American Meteorological Society, v. 105, no. 8, p. S1–S484. *(Plate 12)*
+- Boteler, D.H., and Pirjola, R.J., 1998, The complex-image method for calculating the magnetic and electric fields produced at the surface of the Earth by the auroral electrojet: Geophysical Journal International, v. 132, p. 31–40. *(Plate 17)*
+- † Bouysse, P., coord., 2009–2014, Geological map of the world at 1:35 000 000, 3rd edition: Paris, Commission for the Geological Map of the World (CGMW) and UNESCO. *(SIM 2026–8, SIM 2026–9)*
+- Brooks, H.E., Doswell, C.A., and Kay, M.P., 2003, Climatological estimates of local daily tornado probability for the United States: Weather and Forecasting, v. 18, p. 626–640. *(Plate 9a)*
+- Brooks, H.E., Lee, J.W., and Craven, J.P., 2003, The spatial distribution of severe thunderstorm and tornado environments from global reanalysis data: Atmospheric Research, v. 67, p. 73–94. *(Plate 9a)*
+- Brown, J., Ferrians, O.J., Heginbottom, J.A., and Melnikov, E.S., 1997, Circum-Arctic map of permafrost and ground-ice conditions: U.S. Geological Survey Circum-Pacific Map CP-45. *(Plate 8b)*
+- Cande, S.C., and Kent, D.V., 1995, Revised calibration of the geomagnetic polarity timescale for the Late Cretaceous and Cenozoic: Journal of Geophysical Research, v. 100, p. 6093–6095. *(SIM 2026–6)*
+- Chorlton, L.B., 2007, Generalized geology of the world: bedrock domains and major faults in GIS format: Geological Survey of Canada, Open File 5529. *(SIM 2026–8, SIM 2026–9)*
+- Christian, H.J., and others, 2003, Global frequency and distribution of lightning as observed from space by the Optical Transient Detector: Journal of Geophysical Research, v. 108, 4005. *(Plate 9b)*
+- Clark, P.U., and others, 2009, The Last Glacial Maximum: Science, v. 325, p. 710–714. *(Plate 11)*
+- Coffin, M.F., and Eldholm, O., 1994, Large igneous provinces: crustal structure, dimensions, and external consequences: Reviews of Geophysics, v. 32, p. 1–36. *(SIM 2026–2)*
+- Courtier, A., 1938, Marées: Service Hydrographique de la Marine, Paris, 249 p. *(Plate 15)*
+- Cox, D.P., and Singer, D.A., eds., 1986, Mineral deposit models: U.S. Geological Survey Bulletin 1693, 379 p. *(SIM 2026–13)*
+- Craven, J.P., and Brooks, H.E., 2004, Baseline climatology of sounding derived parameters associated with deep moist convection: National Weather Digest, v. 28, p. 13–24. *(Plate 9b)*
+- Davies, J.H., 2013, Global map of solid Earth surface heat flow: Geochemistry, Geophysics, Geosystems, v. 14, p. 4608–4622. *(SIM 2026–3)*
+- DeMaria, M., and Kaplan, J., 1994, Sea surface temperature and the maximum intensity of Atlantic tropical cyclones: Journal of Climate, v. 7, p. 1324–1334. *(Plate 10a)*
+- DeMets, C., Gordon, R.G., and Argus, D.F., 2010, Geologically current plate motions: Geophysical Journal International, v. 181, p. 1–80. *(SIM 2026–1)*
+- Dinerstein, E., and others, 2017, An ecoregion-based approach to protecting half the terrestrial realm: BioScience, v. 67, p. 534–545. *(Plate 6)*
+- Divins, D.L., 2003, Total sediment thickness of the world's oceans and marginal seas: Boulder, Colorado, NOAA National Geophysical Data Center. *(SIM 2026–12)*
+- Döll, P., and Fiedler, K., 2008, Global-scale modeling of groundwater recharge: Hydrology and Earth System Sciences, v. 12, p. 863–885. *(Plate 2c)*
+- Egbert, G.D., and Ray, R.D., 2000, Significant dissipation of tidal energy in the deep ocean inferred from satellite altimeter data: Nature, v. 405, p. 775–778. *(Plate 15)*
+- Emanuel, K., Ravela, S., Vivant, E., and Risi, C., 2006, A statistical deterministic approach to hurricane risk assessment: Bulletin of the AMS, v. 87, p. 299–314. *(Plate 10a)*
+- Emanuel, K.A., and Nolan, D.S., 2004, Tropical cyclone activity and the global climate system: 26th Conference on Hurricanes and Tropical Meteorology, AMS, p. 240–241. *(Plate 10a)*
+- Eswaran, H., and Reich, P., 1998, Desertification: a global assessment and risks to sustainability: Proceedings of the 16th International Congress of Soil Science, Montpellier. *(Plate 7a)*
+- FAO, 2024, The State of World Fisheries and Aquaculture 2024: Rome, Food and Agriculture Organization of the United Nations, 264 p. *(Plate 4c)*
+- Farman, J.C., Gardiner, B.G., and Shanklin, J.D., 1985, Large losses of total ozone in Antarctica reveal seasonal ClOx/NOx interaction: Nature, v. 315, p. 207–210. *(Plate 18)*
+- Fetterer, F., and others, 2017, Sea Ice Index, version 3: National Snow and Ice Data Center. *(Plate 8b)*
+- Fioletov, V.E., and others, 2002, Global and zonal total ozone variations estimated from ground-based and satellite measurements: Journal of Geophysical Research, v. 107, 4647. *(Plate 18)*
+- Forsyth, D., and Uyeda, S., 1975, On the relative importance of the driving forces of plate motion: Geophysical Journal of the Royal Astronomical Society, v. 43, p. 163–200. *(SIM 2026–1)*
+- Fretwell, P., and others, 2013, Bedmap2, improved ice bed, surface and thickness datasets for Antarctica: The Cryosphere, v. 7, p. 375–393. *(Plate 8b)*
+- Giardini, D., 1999, The Global Seismic Hazard Assessment Program (GSHAP)—1992/1999: Annali di Geofisica, v. 42, p. 957–974. *(SIM 2026–4)*
+- Giglio, L., Randerson, J.T., and van der Werf, G.R., 2013, Analysis of daily, monthly, and annual burned area using the fourth-generation global fire emissions database (GFED4): JGR Biogeosciences, v. 118, p. 317–328. *(Plate 20)*
+- Gillette, D.A., Adams, J., Endo, A., Smith, D., and Kihl, R., 1980, Threshold velocities for input of soil particles into the air by desert soils: Journal of Geophysical Research, v. 85, p. 5621–5630. *(Plate 19)*
+- Ginoux, P., and others, 2001, Sources and distributions of dust aerosols simulated with the GOCART model: Journal of Geophysical Research, v. 106, p. 20255–20273. *(Plate 19)*
+- Gleeson, T., Befus, K.M., Jasechko, S., Luijendijk, E., and Cardenas, M.B., 2016, The global volume and distribution of modern groundwater: Nature Geoscience, v. 9, p. 161–167. *(SIM 2026–16)*
+- Global Volcanism Program, 2024, Volcanoes of the World, version 5.2: Washington, D.C., Smithsonian Institution. *(SIM 2026–2)*
+- Gray, W.M., 1968, Global view of the origin of tropical disturbances and storms: Monthly Weather Review, v. 96, p. 669–700. *(Plate 4a)*
+- Gutenberg, B., and Richter, C.F., 1944, Frequency of earthquakes in California: Bulletin of the Seismological Society of America, v. 34, p. 185–188. *(SIM 2026–4)*
+- Halbouty, M.T., ed., 2003, Giant oil and gas fields of the decade 1990–1999: American Association of Petroleum Geologists Memoir 78, 340 p. *(SIM 2026–14a)*
+- Hein, J.R., Mizell, K., Koschinsky, A., and Conrad, T.A., 2013, Deep-ocean mineral deposits as a source of critical metals for high- and green-technology applications: Ore Geology Reviews, v. 51, p. 1–14. *(SIM 2026–13)*
+- Heirtzler, J.R., Dickson, G.O., Herron, E.M., Pitman, W.C., and Le Pichon, X., 1968, Marine magnetic anomalies, geomagnetic field reversals, and motions of the ocean floor and continents: Journal of Geophysical Research, v. 73, p. 2119–2136. *(SIM 2026–6)*
+- Held, I.M., and others, 2010, Probing the fast and slow components of global warming by returning abruptly to preindustrial forcing: Journal of Climate, v. 23, p. 2418–2427. *(Plate 12)*
+- Hendershott, M.C., 1972, The effects of solid earth deformation on global ocean tides: Geophysical Journal of the Royal Astronomical Society, v. 29, p. 389–402. *(Plate 15)*
+- Hock, R., 2003, Temperature index melt modelling in mountain areas: Journal of Hydrology, v. 282, p. 104–115. *(Plate 8a)*
+- Hoskins, B.J., and Karoly, D.J., 1981, The steady linear response of a spherical atmosphere to thermal and orographic forcing: Journal of the Atmospheric Sciences, v. 38, p. 1179–1196. *(Plate 3a)*
+- † Huttrer, G.W., 2021, Geothermal power generation in the world 2015–2020 update report: Proceedings World Geothermal Congress 2020+1, Reykjavik, Iceland (with the country update reports of the International Geothermal Association). *(SIM 2026–15)*
+- International Atomic Energy Agency, 2019, World thorium occurrences, deposits and resources: IAEA-TECDOC-1877, 164 p. *(SIM 2026–14b)*
+- International Organization for Standardization, 2005, ISO 11760:2005, Classification of coals: Geneva, ISO. *(SIM 2026–14b)*
+- IPCC, 2021, Climate Change 2021: The Physical Science Basis, Working Group I contribution to the Sixth Assessment Report: Cambridge University Press, chapters 4 and 8, and Atlas. *(Plate 5b)*
+- Jelesnianski, C.P., Chen, J., and Shaffer, W.A., 1992, SLOSH, Sea, Lake, and Overland Surges from Hurricanes: NOAA Technical Report NWS 48, 71 p. *(Plate 10b)*
+- Jickells, T.D., and others, 2005, Global iron connections between desert dust, ocean biogeochemistry, and climate: Science, v. 308, p. 67–71. *(Plate 19)*
+- Johns, R.H., and Hirt, W.D., 1987, Derechos, widespread convectively induced windstorms: Weather and Forecasting, v. 2, p. 32–49. *(Plate 9b)*
+- Kageyama, M., and others, 2017, The PMIP4 contribution to CMIP6, Part 4: Geoscientific Model Development, v. 10, p. 4035–4055. *(Plate 11)*
+- Kaplan, J., and DeMaria, M., 1995, A simple empirical model for predicting the decay of tropical cyclone winds after landfall: Journal of Applied Meteorology, v. 34, p. 2499–2512. *(Plate 10a)*
+- Keim, B.D., Muller, R.A., and Stone, G.W., 2007, Spatiotemporal patterns and return periods of tropical storm and hurricane strikes from Texas to Maine: Journal of Climate, v. 20, p. 3498–3509. *(Plate 10b)*
+- Knapp, K.R., and others, 2010, The International Best Track Archive for Climate Stewardship (IBTrACS): Bulletin of the AMS, v. 91, p. 363–376. *(Plate 10a)*
+- Kok, J.F., and others, 2021, Contribution of the world's main dust source regions to the global cycle of desert dust: Atmospheric Chemistry and Physics, v. 21, p. 8169–8193. *(Plate 19)*
+- Laske, G., Masters, G., Ma, Z., and Pasyanos, M., 2013, Update on CRUST1.0—A 1-degree global model of Earth's crust: Geophysical Research Abstracts, v. 15, EGU2013-2658. *(SIM 2026–10, SIM 2026–12)*
+- Lindzen, R.S., and Farrell, B., 1980, A simple approximate result for the maximum growth rate of baroclinic instabilities: Journal of the Atmospheric Sciences, v. 37, p. 1648–1654. *(Plate 3c)*
+- Loarie, S.R., and others, 2009, The velocity of climate change: Nature, v. 462, p. 1052–1055. *(Plate 5b)*
+- Lucazeau, F., 2019, Analysis and mapping of an updated terrestrial heat flow data set: Geochemistry, Geophysics, Geosystems, v. 20, p. 4001–4024. *(SIM 2026–3)*
+- Lund, J.W., and Toth, A.N., 2021, Direct utilization of geothermal energy 2020 worldwide review: Geothermics, v. 90, 101915. *(SIM 2026–15)*
+- Madronich, S., 2007, Analytic formula for the clear-sky UV index: Photochemistry and Photobiology, v. 83, p. 1537–1538. *(Plate 18)*
+- Marticorena, B., and Bergametti, G., 1995, Modeling the atmospheric dust cycle, 1, design of a soil-derived dust emission scheme: Journal of Geophysical Research, v. 100, p. 16415–16430. *(Plate 19)*
+- Maus, S., Barckhausen, U., and others, 2009, EMAG2: A 2-arc min resolution Earth Magnetic Anomaly Grid compiled from satellite, airborne, and marine magnetic measurements: Geochemistry, Geophysics, Geosystems, v. 10, Q08005. *(SIM 2026–6)*
+- McGranahan, G., Balk, D., and Anderson, B., 2007, The rising tide, assessing the risks of climate change and human settlements in low elevation coastal zones: Environment and Urbanization, v. 19, p. 17–37. *(Plate 16)*
+- McKee, T.B., Doesken, N.J., and Kleist, J., 1993, The relationship of drought frequency and duration to time scales: 8th Conference on Applied Climatology, AMS, p. 179–184. *(Plate 7b)*
+- McKenzie, D.P., and Morgan, W.J., 1969, Evolution of triple junctions: Nature, v. 224, p. 125–133. *(SIM 2026–1)*
+- Millennium Ecosystem Assessment, 2005, Ecosystems and Human Well-being: Desertification Synthesis: Washington, D.C., World Resources Institute, 26 p. *(Plate 7a)*
+- Mohorovičić, A., 1910, Potres od 8. X. 1909: Godišnje izvješće Zagrebačkog meteorološkog opservatorija za godinu 1909, v. 9, p. 1–56. *(SIM 2026–10)*
+- Morgan, W.J., 1968, Rises, trenches, great faults, and crustal blocks: Journal of Geophysical Research, v. 73, p. 1959–1982. *(SIM 2026–1)*
+- Morgan, W.J., 1971, Convection plumes in the lower mantle: Nature, v. 230, p. 42–43. *(SIM 2026–2)*
+- Müller, R.D., Sdrolias, M., Gaina, C., and Roest, W.R., 2008, Age, spreading rates, and spreading asymmetry of the world's ocean crust: Geochemistry, Geophysics, Geosystems, v. 9, Q04006. *(SIM 2026–5)*
+- Newell, P.T., Sotirelis, T., and Wing, S., 2009, Diffuse, monoenergetic, and broadband aurora, the OVATION Prime model: Journal of Geophysical Research, v. 114, A09207. *(Plate 17)*
+- Nicholson, S.E., 1980, The nature of rainfall fluctuations in subtropical West Africa: Monthly Weather Review, v. 108, p. 473–487. *(Plate 7b)*
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI. *(Plate 1a, Plate 1b, Plate 1c, Plate 2a, Plate 2b, Plate 2c, Plate 3a, Plate 3b, Plate 3c, Plate 4a, Plate 4b, Plate 4c, Plate 5a, Plate 5b, Plate 6)*
+- NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: snowfall and snow depth normals. *(Plate 8a)*
+- NOAA National Ocean Service, 2023, Tides and Currents, tidal datums: Silver Spring, Maryland. *(Plate 15)*
+- NOAA Space Weather Prediction Center, 2011, NOAA space weather scales: Boulder, Colorado. *(Plate 17)*
+- North, G.R., Cahalan, R.F., and Coakley, J.A., 1981, Energy balance climate models: Reviews of Geophysics and Space Physics, v. 19, p. 91–121. *(Plate 1a, Plate 1b, Plate 1c)*
+- Nye, J.F., 1952, The mechanics of glacier flow: Journal of Glaciology, v. 2, p. 82–93. *(Plate 8b)*
+- OECD Nuclear Energy Agency and International Atomic Energy Agency, 2023, Uranium 2022: Resources, Production and Demand (the 'Red Book'): Paris, OECD Publishing, NEA No. 7634. *(SIM 2026–14b)*
+- Ohmura, A., Kasser, P., and Funk, M., 1992, Climate at the equilibrium line of glaciers: Journal of Glaciology, v. 38, p. 397–411. *(Plate 8a)*
+- Okada, Y., 1985, Surface deformation due to shear and tensile faults in a half-space: Bulletin of the Seismological Society of America, v. 75, p. 1135–1154. *(SIM 2026–7)*
+- Olson, D.M., and others, 2001, Terrestrial ecoregions of the world, a new map of life on Earth: BioScience, v. 51, p. 933–938. *(Plate 20)*
+- Olson, D.M., and others, 2001, Terrestrial ecoregions of the world: a new map of life on Earth: BioScience, v. 51, p. 933–938. *(Plate 6)*
+- Pavlis, N.K., Holmes, S.A., Kenyon, S.C., and Factor, J.K., 2012, The development and evaluation of the Earth Gravitational Model 2008 (EGM2008): Journal of Geophysical Research, v. 117, B04406. *(SIM 2026–11)*
+- Peltier, W.R., 2004, Global glacial isostasy and the surface of the ice-age Earth, the ICE-5G (VM2) model and GRACE: Annual Review of Earth and Planetary Sciences, v. 32, p. 111–149. *(Plate 16)*
+- Pollack, H.N., Hurter, S.J., and Johnson, J.R., 1993, Heat flow from the Earth's interior: Analysis of the global data set: Reviews of Geophysics, v. 31, p. 267–280. *(SIM 2026–3)*
+- Prescott, J.A., 1940, Evaporation from a water surface in relation to solar radiation: Transactions of the Royal Society of South Australia, v. 64, p. 114–118. *(Plate 13)*
+- Ramage, C.S., 1971, Monsoon Meteorology: New York, Academic Press, International Geophysics Series, v. 15, 296 p. *(Plate 3b)*
+- Robinson, D.A., Dewey, K.F., and Heim, R.R., 1993, Global snow cover monitoring, an update: Bulletin of the American Meteorological Society, v. 74, p. 1689–1696. *(Plate 8a)*
+- Romps, D.M., Seeley, J.T., Vollaro, D., and Molinari, J., 2014, Projected increase in lightning strikes in the United States due to global warming: Science, v. 346, p. 851–854. *(Plate 9b)*
+- San-Miguel-Ayanz, J., and others, 2012, Comprehensive monitoring of wildfires in Europe, the European Forest Fire Information System (EFFIS): InTech, p. 87–108. *(Plate 20)*
+- Sandwell, D.T., Müller, R.D., Smith, W.H.F., Garcia, E., and Francis, R., 2014, New global marine gravity model from CryoSat-2 and Jason-1 reveals buried tectonic structure: Science, v. 346, p. 65–67. *(SIM 2026–11)*
+- Satake, K., 2015, Tsunamis, in Schubert, G., ed., Treatise on Geophysics, 2nd ed., v. 4: Oxford, Elsevier, p. 477–504. *(SIM 2026–7)*
+- Sengupta, M., and others, 2018, The National Solar Radiation Data Base (NSRDB): Renewable and Sustainable Energy Reviews, v. 89, p. 51–60. *(Plate 13)*
+- Seton, M., Müller, R.D., Zahirovic, S., and others, 2020, A global data set of present-day oceanic crustal age and seafloor spreading parameters: Geochemistry, Geophysics, Geosystems, v. 21, e2020GC009214. *(SIM 2026–5)*
+- Singer, D.A., 1995, World class base and precious metal deposits—A quantitative analysis: Economic Geology, v. 90, p. 88–104. *(SIM 2026–13)*
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16)*
+- Society of Petroleum Engineers and others (WPC, AAPG, SPEE, SEG, SPWLA, EAGE), 2018, Petroleum Resources Management System, revised June 2018: SPE, 57 p. *(SIM 2026–14a)*
+- Solargis and World Bank, 2019, Global Solar Atlas 2.0: technical report, 39 p. *(Plate 13)*
+- Spalding, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal and shelf areas: BioScience, v. 57, p. 573–583. *(Plate 6)*
+- Starkov, G.V., 1994, Mathematical model of the auroral boundaries: Geomagnetism and Aeronomy, v. 34, p. 331–336. *(Plate 17)*
+- Stefansson, V., 2005, World geothermal assessment: Proceedings World Geothermal Congress 2005, Antalya, Turkey, 6 p. *(SIM 2026–15)*
+- Stein, C.A., and Stein, S., 1992, A model for the global variation in oceanic depth and heat flow with lithospheric age: Nature, v. 359, p. 123–129. *(SIM 2026–3)*
+- Straume, E.O., Gaina, C., Medvedev, S., and others, 2019, GlobSed: Updated total sediment thickness in the world's oceans: Geochemistry, Geophysics, Geosystems, v. 20, p. 1756–1772. *(SIM 2026–12)*
+- Sverdrup, H.U., 1947, Wind-driven currents in a baroclinic ocean: Proceedings of the National Academy of Sciences, v. 33, p. 318–326. *(Plate 4b)*
+- Svoboda, M., and others, 2002, The Drought Monitor: Bulletin of the American Meteorological Society, v. 83, p. 1181–1190. *(Plate 7b)*
+- Synolakis, C.E., 1987, The runup of solitary waves: Journal of Fluid Mechanics, v. 185, p. 523–545. *(SIM 2026–7)*
+- Syracuse, E.M., and Abers, G.A., 2006, Global compilation of variations in slab depth beneath arc volcanoes and implications: Geochemistry, Geophysics, Geosystems, v. 7, Q05017. *(SIM 2026–2, SIM 2026–4)*
+- Syvitski, J.P.M., and others, 2009, Sinking deltas due to human activities: Nature Geoscience, v. 2, p. 681–686. *(Plate 16)*
+- † Szwillus, W., Afonso, J.C., Ebbing, J., and Mooney, W.D., 2019, Global crustal thickness and velocity structure from geostatistical analysis of seismic data: Journal of Geophysical Research, Solid Earth, v. 124, p. 1626–1652. *(SIM 2026–10)*
+- Thieler, E.R., and Hammar-Klose, E.S., 1999, National assessment of coastal vulnerability to sea-level rise: U.S. Geological Survey Open-File Report 99-593. *(Plate 16)*
+- Thom, H.C.S., 1954, The rational relationship between heating degree days and temperature: Monthly Weather Review, v. 82, p. 1–6. *(Plate 14)*
+- Thornthwaite, C.W., 1948, An approach toward a rational classification of climate: Geographical Review, v. 38, p. 55–94. *(Plate 2a, Plate 7a)*
+- Tierney, J.E., and others, 2020, Glacial cooling and climate sensitivity revisited: Nature, v. 584, p. 569–573. *(Plate 11)*
+- Tippett, M.K., Sobel, A.H., and Camargo, S.J., 2012, Association of U.S. tornado occurrence with monthly environmental parameters: Geophysical Research Letters, v. 39, L02801. *(Plate 9a)*
+- U.S. Department of Agriculture, 2023, USDA Plant Hardiness Zone Map: Agricultural Research Service. *(Plate 14)*
+- UNEP, 1992, World Atlas of Desertification: London, Edward Arnold, 69 p. *(Plate 7a)*
+- † UNESCO, 1983, International legend for hydrogeological maps (revised edition): Paris, UNESCO, Technical Documents in Hydrology; with Struckmeier, W.F., and Margat, J., 1995, Hydrogeological maps—A guide and a standard legend: International Association of Hydrogeologists, International Contributions to Hydrogeology, v. 17. *(SIM 2026–16)*
+- Van Wagner, C.E., 1987, Development and structure of the Canadian Forest Fire Weather Index System: Canadian Forestry Service, Forestry Technical Report 35, 37 p. *(Plate 20)*
+- Vicente-Serrano, S.M., Beguería, S., and López-Moreno, J.I., 2010, A multiscalar drought index sensitive to global warming, the SPEI: Journal of Climate, v. 23, p. 1696–1718. *(Plate 7b)*
+- Vine, F.J., and Matthews, D.H., 1963, Magnetic anomalies over oceanic ridges: Nature, v. 199, p. 947–949. *(SIM 2026–5, SIM 2026–6)*
+- Walsh, R.P.D., and Lawler, D.M., 1981, Rainfall seasonality: description, spatial patterns and change through time: Weather, v. 36, p. 201–208. *(Plate 2b)*
+- Watts, A.B., 2001, Isostasy and flexure of the lithosphere: Cambridge, Cambridge University Press, 458 p. *(SIM 2026–11)*
+- Wells, D.L., and Coppersmith, K.J., 1994, New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement: Bulletin of the Seismological Society of America, v. 84, p. 974–1002. *(SIM 2026–4)*
+- † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10)*
+- Wilson, J.T., 1963, A possible origin of the Hawaiian Islands: Canadian Journal of Physics, v. 41, p. 863–870. *(SIM 2026–2)*
+- Wind Science and Engineering Center, 2006, A recommendation for an Enhanced Fujita scale: Texas Tech University, 95 p. *(Plate 9a)*
+- World Health Organization, 2002, Global solar UV index, a practical guide: Geneva, 28 p. *(Plate 18)*
+- World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p. *(Plate 1a, Plate 1b, Plate 1c, Plate 2a, Plate 2b, Plate 2c, Plate 3a, Plate 3b, Plate 3c, Plate 4a, Plate 4b, Plate 4c, Plate 5a)*
+- World Meteorological Organization, 2023, Typhoon Committee Operational Manual: WMO/TD 196. *(Plate 10b)*
+- World Meteorological Organization, 2025, State of the Global Climate 2024: WMO-No. 1368. *(Plate 12)*
+
+---
+
+Compiled for the Eurth staff · Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0 · https://eurth.org/

@@ -431,6 +431,7 @@ was edited.
 | Text on the sheets | English |
 | Survey | The *Ionian Geological Survey* and its authors and references are fictional, written in the style of a national geological survey |
 | Atlas citations | Since Dec 2026 the IOAA plates cite their sources in the IGS manner: Earth authors become Ionian (Italian, Japanese or hyphenated forms), journals and agencies get their Ionian counterparts (IOAA for NOAA, IGS for USGS, IDA for USDA, WMO-Ionio, Nature Ionica...), years, volumes and pages are kept |
+| Earth sources | [`docs/earth_scientific_sources.md`](docs/earth_scientific_sources.md) lists the real (Earth) publications behind every Ionian citation of the IGS sheets and IOAA plates |
 
 ---
 
