@@ -23,6 +23,8 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '11_paleogeography': [('Ice sheets, exposed shelves, pluvial lakes', 'fill')],
+       '11_cooling': [('Glacial cooling (60%)', 'fill')],
        '18_ozone': [('Total ozone (60%)', 'fill')],
        '18_uv_january': [('UV index January (60%)', 'fill')],
        '18_uv_july': [('UV index July (60%)', 'fill')],
@@ -252,6 +254,14 @@ def panels18():
     E = ('MAP E - ANTARGIS OZONE HOLE', [('220 DU line', 'E_iso'), ('Coastlines', 'E_coast'), ('Graticule', 'E_grid'), ('Map frame and coordinates', 'E_frame'), ('Ozone in October', 'E_fill')], True, False)
     return [mp('A', 'TOTAL OZONE', 'Ozone', [('Isoline labels', 'A_labels'), ('Isolines', 'A_iso')], True), mp('B', 'UV INDEX JANUARY', 'UV index'),
             mp('C', 'UV INDEX JULY', 'UV index'), mp('D', 'EXTREME UV DAYS', 'Days'), E]
+PLATES['11'] = ('Plate_11_Glacial_Maximum', ('PALEOGEOGRAPHY', 'COOLING'), (('paleogeography', 'Paleogeography'), ('cooling', 'Glacial cooling')))
+def panels11():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'EURTH 21,000 YEARS AGO', 'Paleogeography', [('Names, land bridges, lakes', 'A_labels'), ('Coast of today', 'A_today')], True),
+            mp('B', 'GLACIAL COOLING', 'Cooling', [('Ice-sheet margin', 'B_ice')]), mp('C', 'GLACIAL BIOMES', 'Biomes'), mp('D', 'GLACIAL PERMAFROST', 'Permafrost'),
+            mp('E', 'HOLOCENE OPTIMUM', 'Summer anomaly', [('Green deserts', 'E_green')])]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -262,7 +272,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels18() if k == '18' else
+        *(panels11() if k == '11' else
+          panels18() if k == '18' else
           panels17() if k == '17' else
           panels13() if k == '13' else
           panels10b() if k == '10b' else

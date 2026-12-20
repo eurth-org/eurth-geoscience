@@ -1,0 +1,260 @@
+"""IOAA Climate Atlas of Eurth, Plate 11: the Last Glacial Maximum (about 21,000 years ago), with the Holocene climatic
+optimum (about 6,000 years ago) for comparison. The San and the orbit are those of the Earth, so the glacial cycles
+are paced alike (Milankovitch); the boundary conditions follow the PMIP4 protocol (Kageyama and others, 2017).
+
+1. Sea level: on the Earth 120 m lower (Peltier and Fairbanks, 2006), the water locked in the ice sheets. On Eurth the
+   sea level is the one that the glacial ice of section 3 holds (beyond today's ice): 65 m (found by iteration; with 120 m
+   the ice would hold only 82 m, with 65 m it holds 62 m). The continental shelf (depth under 200 m on the IGS map)
+   falls from the coast to a shelf break at 140 m, so the shelf shallower than the sea-level fall becomes land. Land
+   bridges: new land that joins coasts that are now apart.
+2. Cooling: global mean -6 C (Tierney and others, 2020), stronger toward the poles (polar amplification, x 1.5 at the
+   poles) and over land (x 1.25; ocean x 0.8); precipitation 6 % less per degree of cooling (Clausius-Clapeyron),
+   with the storm tracks nearer the equator in winter (up to +80 % at 34 degrees); evaporation falls with the
+   temperature (potential evapotranspiration as T^1.5, after Thornthwaite).
+3. Ice sheets: where the glacial equilibrium line (the degree-day balance of Plate 8a under the glacial climate) lies
+   below the surface, spread over the ablation zone below it (up to 600 m under the line) and grown by the plastic
+   profile of Nye (basal stress 70 kPa); three passes let the ice surface rise into the colder air. Sea-level
+   equivalent: the ice beyond the present ice, x 0.917 / 361.8 million km2.
+4. Glacial biomes from the glacial climate: polar desert and tundra, steppe-tundra (the cold, dry grassland of the
+   ice-age mammoths), taiga, temperate forest, steppe, desert, savanna and rainforest. Permafrost: mean annual
+   temperature below -1 C (sporadic), -3 C (discontinuous), -7 C (continuous), on land free of ice.
+5. Pluvial lakes: closed basins (10 m or more deep) of the present drylands where the cooler glacial climate is
+   wetter (aridity index 1.3 times today's and 0.12 or more); the lake rises from the floor toward the spill point
+   with the glacial wetness (full at an aridity index of 0.4), like Lake Bonneville and Lake Lahontan.
+6. Holocene optimum: insolation of 6,000 years ago (Berger, 1978: eccentricity 0.01868, obliquity 24.105 degrees,
+   perihelion in northern autumn) against today's; summer temperature anomaly 0.04 C per W/m2 over land and 0.015 over
+   the sea; the summer monsoons of the northern hemisphere reach farther (green deserts at 12-30 N).
+"""
+import numpy as np, json, cv2, ctypes, os, subprocess
+from scipy import ndimage as ndi
+from skimage.morphology import reconstruction
+H, W = 1000, 2000
+lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
+LAT = lat[:, None]*np.ones((1, W)); LON = np.ones((H, 1))*lon[None, :]
+area = (np.pi*6371/H)*(2*np.pi*6371/W)*np.cos(np.radians(LAT))
+kmy = 180/H*111.2; kmx = np.maximum(kmy*np.cos(np.radians(LAT)), 1.0)
+L8 = np.load('lv_new.npy') >= 1
+LAND = cv2.resize(L8.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+# ---------------------------------------------------------------- 1. sea level (8000 x 4000)
+import sys
+SEALEVEL = float(os.environ.get('IOAA_LGM_SL', 65))          # the fixed point: the ice of section 3 holds about this much water
+SH8 = np.load('shelf.npy') & ~L8
+d1 = ndi.distance_transform_edt(~L8)                       # to the coast
+d2 = ndi.distance_transform_edt(L8 | SH8)                   # to the shelf edge (open sea beyond the shelf)
+DEP8 = np.where(SH8, 140*d1/np.maximum(d1 + d2, 1), 9999)
+EXP8 = SH8 & (DEP8 < SEALEVEL)
+LG8 = L8 | EXP8
+LGM_LAND = cv2.resize(LG8.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+EXPO = LGM_LAND & ~LAND
+# ---------------------------------------------------------------- 2. glacial climate
+TM = np.load('ioaa_t.npz')['mon'].astype(np.float32); PM = np.load('ioaa_prec_mon.npz')['mon'].astype(np.float32)
+ELV = cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
+pat = -(1 + 3.5*(np.abs(LAT)/90)**2)*np.where(LGM_LAND, 1.2, 0.8)
+s = -6.0/float((pat*area).sum()/area.sum()); DT = (s*pat).astype(np.float32)
+win_n = np.array([1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1], bool)
+TL = TM + DT[None]
+PL_ = np.zeros_like(PM)
+for m in range(12):
+    winter = np.where(LAT >= 0, win_n[m], ~win_n[m])
+    track = 1 + 0.8*np.exp(-((np.abs(LAT) - 34)/7)**2)*winter
+    PL_[m] = np.maximum(PM[m], 0)*np.clip(1 + 0.06*DT, 0.4, 1)*track
+# ---------------------------------------------------------------- 3. ice sheets
+SO = '/tmp/ioaa_snow_core.so'
+subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', os.path.join(os.path.dirname(os.path.realpath(__file__)), 'ioaa_snow_core.c'), '-o', SO, '-lm'], check=True)
+lib = ctypes.CDLL(SO); fp = np.ctypeslib.ndpointer(np.float32, flags='C_CONTIGUOUS')
+lib.ela.argtypes = [ctypes.c_int, fp, fp, fp, ctypes.c_float, ctypes.c_float, ctypes.c_float, fp]
+rng_ = TM.max(0) - TM.min(0); SD = np.clip(2.0 + 0.06*rng_, 2.0, 5.5).astype(np.float32)
+def ela_dz(T, P, mask):
+    idx = np.nonzero(mask.ravel())[0]
+    Tc = np.ascontiguousarray(T.reshape(12, -1)[:, idx].T); Pc = np.ascontiguousarray(P.reshape(12, -1)[:, idx].T)
+    dz = np.zeros(len(idx), np.float32); lib.ela(len(idx), Tc, Pc, SD.ravel()[idx].copy(), 3.0, 0.0065, 0.10, dz)
+    out = np.full(H*W, 9e3, np.float32); out[idx] = dz; return out.reshape(H, W)
+def edt_km(mask):
+    d = np.zeros((H, W), np.float32)
+    for j0 in range(0, H, 50):
+        j1 = min(j0 + 50, H); jm = (j0 + j1)//2; sl = slice(max(j0 - 120, 0), min(j1 + 120, H))
+        dd = ndi.distance_transform_edt(mask[sl], sampling=(kmy, max(kmx[jm, 0], 2.0)))
+        d[j0:j1] = dd[j0 - sl.start:j0 - sl.start + (j1 - j0)]
+    return d
+BED = np.where(LAND, ELV, 0)                                  # exposed shelves near sea level
+SURF = BED.copy(); THK = np.zeros((H, W), np.float32)
+h0 = 70e3/(917*9.81)
+for it in range(3):
+    dz = ela_dz(TL, PL_, LGM_LAND)                           # height offset from the ice surface to the line
+    dz = dz - (SURF - BED)                                    # (temperatures follow the surface: higher ice, colder)
+    acc = LGM_LAND & (dz < 0)
+    lab, n = ndi.label(acc); sz = ndi.sum(area, lab, range(1, n + 1))
+    acc = np.isin(lab, np.nonzero(sz >= 3e4)[0] + 1)
+    reach = LGM_LAND & (dz < 1200)
+    lab2, _ = ndi.label(reach); keep = np.unique(lab2[acc]); ICE = np.isin(lab2, keep[keep > 0]) & reach
+    ICE = ndi.binary_opening(ICE, iterations=1)
+    dkm = edt_km(ICE)
+    NYE = np.sqrt(2*h0*dkm*1000)
+    SURF = np.where(ICE, np.maximum(BED + 50, NYE + np.minimum(BED, 0)), BED)
+    THK = np.where(ICE, np.maximum(SURF - BED, 0), 0).astype(np.float32)
+# present ice (Plate 8b): the Antargis sheet and the ice caps
+PRES = np.load('ioaa_snow.npz')['perm']; PRES = cv2.resize(PRES.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+pres_sle = json.load(open('ioaa_ice.json'))['stats']['sheet_sle_m']
+vol = float((area*THK/1000).sum()); sle_tot = vol*0.917/361.8e6*1000
+# ice sheets by region
+FEAT = json.load(open('map_features_2026.json'))
+REG = [(q['x']/4, q['y']/4, q['name']) for q in FEAT['sub-continents'] + FEAT['continents']]
+lab, n = ndi.label(ICE); sheets = []; SHEETID = np.zeros((H, W), np.int16)
+for i in range(1, n + 1):
+    mm = lab == i; A = float(area[mm].sum())
+    if A < 1.5e5: continue
+    cy, cx = ndi.center_of_mass(mm)
+    near = min(REG, key=lambda q: np.hypot(((q[0] - cx + W/2) % W - W/2)*np.cos(np.radians(lat[int(cy)])), q[1] - cy))[2]
+    v = float((area*THK/1000)[mm].sum()); new = float((area*THK/1000)[mm & ~PRES].sum())
+    sheets.append(dict(name=f"{near} Ice Sheet", area_km2=A, vol_km3=v, max_thk=float(THK[mm].max()), sle=v*0.917/361.8e6*1000,
+                       lat=float(lat[int(cy)]), lon=float(lon[int(cx)]), x=float(cx), y=float(cy), id=i, present_share=100*float(area[mm & PRES].sum()/A)))
+sheets.sort(key=lambda d: -d['vol_km3'])
+seen = {}
+for d in sheets:
+    seen[d['name']] = seen.get(d['name'], 0) + 1
+    if seen[d['name']] > 1: d['name'] = d['name'].replace(' Ice Sheet', f" Ice Sheet {['II', 'III', 'IV', 'V'][seen[d['name']] - 2]}")
+for j, d in enumerate(sheets, 1): SHEETID[lab == d['id']] = j; d['id'] = j
+# ---------------------------------------------------------------- 4. biomes and permafrost
+TA = TL.mean(0); TW = TL.max(0); TC = TL.min(0); PA = PL_.sum(0)
+pth = 20*np.maximum(TA, 0) + 280
+BIO = np.zeros((H, W), np.int8)
+cond = [(TW < 10, 2), ((TW >= 10) & (TW < 15) & (PA < 400), 3), ((TW >= 10) & (TC < -3) & (PA >= 350), 4),
+        ((TC >= -3) & (TW >= 10) & (PA >= 600), 5), ((PA < pth) & (PA >= pth/2), 6), (PA < pth/2, 7),
+        ((TC >= 18) & (PA >= 800) & (PA < 1500), 8), ((TC >= 18) & (PA >= 1500), 9)]
+BIO[LGM_LAND] = 5
+for c, k in cond: BIO[LGM_LAND & c] = k
+BIO[(BIO == 5) & LGM_LAND & (TC >= 18)] = 8
+BIO[ICE] = 1
+BNAME = [None, 'Ice sheets', 'Polar desert and tundra', 'Steppe-tundra', 'Taiga', 'Temperate forest', 'Steppe and grassland',
+         'Desert', 'Savanna and dry forest', 'Tropical rainforest']
+# present biomes on the same rules (for the comparison table)
+TA0 = TM.mean(0); TW0 = TM.max(0); TC0 = TM.min(0); PA0 = np.maximum(PM, 0).sum(0); pth0 = 20*np.maximum(TA0, 0) + 280
+B0 = np.zeros((H, W), np.int8); B0[LAND] = 5
+for c, k in [(TW0 < 10, 2), ((TW0 >= 10) & (TW0 < 15) & (PA0 < 400), 3), ((TW0 >= 10) & (TC0 < -3) & (PA0 >= 350), 4),
+             ((TC0 >= -3) & (TW0 >= 10) & (PA0 >= 600), 5), ((PA0 < pth0) & (PA0 >= pth0/2), 6), (PA0 < pth0/2, 7),
+             ((TC0 >= 18) & (PA0 >= 800) & (PA0 < 1500), 8), ((TC0 >= 18) & (PA0 >= 1500), 9)]:
+    B0[LAND & c] = k
+B0[(B0 == 5) & LAND & (TC0 >= 18)] = 8; B0[PRES & LAND] = 1
+PF = np.zeros((H, W), np.int8)
+PF[LGM_LAND & (TA < -1)] = 3; PF[LGM_LAND & (TA < -3)] = 2; PF[LGM_LAND & (TA < -7)] = 1; PF[ICE] = 0
+pfa = {n_: float(area[PF == k].sum()) for k, n_ in ((1, 'continuous'), (2, 'discontinuous'), (3, 'sporadic'))}
+pf_now = json.load(open('ioaa_ice.json'))['stats']['permafrost_total']
+# ---------------------------------------------------------------- 5. pluvial lakes
+seed = np.where(LAND, ELV.max(), -1).astype(float); seed[~LAND] = -1
+msk = np.where(LAND, ELV, -1).astype(float)
+seed[0, :] = msk[0, :]; seed[-1, :] = msk[-1, :]; seed[:, 0] = msk[:, 0]; seed[:, -1] = msk[:, -1]
+FILL = reconstruction(seed, msk, method='erosion'); DEPR = (FILL - msk)*LAND
+PET = np.load('ioaa_prec.npz')['pet']; AI0 = np.load('ioaa_prec.npz')['ai']
+PETL = PET*((np.maximum(TA, 0) + 5)/(np.maximum(TM.mean(0), 0) + 5))**1.5     # Thornthwaite-like: PET grows as T^1.5
+AIL = PA/np.maximum(PETL, 1)
+labd, nd = ndi.label(DEPR > 10)
+NAT = cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+NATN = json.load(open('../nations_oil.json'))['names']
+LBL = [(q['x']/4, q['y']/4, q['name'].replace('▲', '').strip()) for q in FEAT['mountain labels']] + [(q['x']/4, q['y']/4, q['name']) for q in FEAT['sub-continents']]
+SUBS_ = [(q['x']/4, q['y']/4, q['name']) for q in FEAT['sub-continents'] + FEAT['continents']]
+lakes = []; LAKE = np.zeros((H, W), bool)
+for i in range(1, nd + 1):
+    mm = labd == i; A = float(area[mm].sum())
+    if A < 2e3: continue
+    ai0 = float(np.median(AI0[mm])); ail = float(np.median(AIL[mm]))
+    if ai0 >= 0.5 or ICE[mm].any() or ail < 0.12 or ail < 1.3*ai0: continue
+    # the lake rises in its basin with the glacial wetness: from the floor to the spill point
+    f_ = float(np.clip((ail - 0.05)/0.35, 0.15, 1.0))
+    floor_ = float(msk[mm].min()); level = floor_ + f_*float(FILL[mm].max() - floor_)
+    lk = mm & (msk <= level)
+    if area[lk].sum() < 3e3: continue
+    cy, cx = ndi.center_of_mass(lk)
+    near = min(LBL, key=lambda q: np.hypot(((q[0] - cx + W/2) % W - W/2), q[1] - cy))
+    nn = np.bincount(NAT[lk].ravel(), minlength=len(NATN) + 1); nn[0] = 0
+    nat_ = NATN[int(nn.argmax()) - 1] if nn.max() > 0 else ''
+    base = near[2].replace(' Desert', '').replace(' Mts.', '').replace(' Range', '') if np.hypot(near[0] - cx, near[1] - cy) < 60 else (nat_ or min(SUBS_, key=lambda q: np.hypot(q[0] - cx, q[1] - cy))[2])
+    lakes.append(dict(name=f"Lake {base}", area_km2=float(area[lk].sum()), depth_m=float(level - floor_), nation=nat_, ai_now=ai0, ai_lgm=ail, x=float(cx), y=float(cy), full=f_ >= 0.99))
+    LAKE |= lk
+lakes.sort(key=lambda d: -d['area_km2'])
+seen = {}
+for d in lakes:
+    seen[d['name']] = seen.get(d['name'], 0) + 1
+    if seen[d['name']] > 1: d['name'] = d['name'] + ' ' + ['II', 'III', 'IV', 'V', 'VI', 'VII'][min(seen[d['name']] - 2, 5)]
+# ---------------------------------------------------------------- land bridges
+labn, nn_ = ndi.label(LAND); szn = ndi.sum(area, labn, range(1, nn_ + 1))
+big = np.nonzero(szn >= 2e4)[0] + 1
+labl, nl = ndi.label(LGM_LAND)
+SUBS = [(q['x']/4, q['y']/4, q['name']) for q in FEAT['sub-continents'] + FEAT['continents']]
+bridges = []
+near_d, (ny_, nx_) = ndi.distance_transform_edt(~LAND, return_indices=True)
+own = np.where(LAND, labn, labn[ny_, nx_])                           # each exposed cell belongs to the nearest present land
+for j in range(1, nl + 1):
+    mm = labl == j
+    comps = [c for c in np.unique(labn[mm & LAND]) if c in big]
+    if len(comps) < 2: continue
+    E_ = mm & EXPO
+    for a_ in comps:
+        for b_ in comps:
+            if b_ <= a_: continue
+            touch = E_ & (own == a_) & ndi.binary_dilation(E_ & (own == b_), iterations=1)
+            if touch.sum() < 2: continue
+            ys, xs = np.nonzero(touch); cy, cx = float(ys.mean()), float(xs.mean())
+            def side(c_):
+                m2 = (labn == c_)
+                nn2 = np.bincount(NAT[m2].ravel(), minlength=len(NATN) + 1); nn2[0] = 0
+                if nn2.max() > 0 and szn[c_ - 1] < 3e6:
+                    return NATN[int(nn2.argmax()) - 1]
+                ys2, xs2 = np.nonzero(m2 & (np.hypot(np.arange(H)[:, None] - cy, ((np.arange(W)[None, :] - cx + W/2) % W - W/2)) < 40))
+                if len(ys2):
+                    nn3 = np.bincount(NAT[ys2, xs2], minlength=len(NATN) + 1); nn3[0] = 0
+                    if nn3.max() > 0: return NATN[int(nn3.argmax()) - 1]
+                return min(SUBS, key=lambda q: np.hypot(q[0] - cx, q[1] - cy))[2]
+            sa, sb = side(a_), side(b_)
+            if sa == sb: continue
+            bridges.append(dict(name=f"{sa}–{sb} land bridge", a=sa, b=sb, x=cx, y=cy, lat=float(lat[int(cy)]), lon=float(lon[int(cx)]),
+                                area_a=float(szn[a_ - 1]), area_b=float(szn[b_ - 1])))
+bridges.sort(key=lambda d: -min(d['area_a'], d['area_b']))
+uniq = {}
+for b in bridges:
+    k_ = tuple(sorted((b['a'], b['b'])))
+    if k_ not in uniq: uniq[k_] = b
+bridges = list(uniq.values())[:16]
+# ---------------------------------------------------------------- 6. Holocene optimum (6 ka)
+def insol_month(ecc, obl, lperi):
+    Q = np.zeros((12, H))
+    phi = np.radians(lat)
+    for m in range(12):
+        days = np.arange(m*30.42, (m + 1)*30.42, 1.0)
+        out = np.zeros(H)
+        for dday in days:
+            lam_m = 2*np.pi*(dday - 79)/365.2422                      # mean longitude from the vernal equinox (21 March)
+            lam = lam_m + 2*ecc*np.sin(lam_m - np.radians(lperi + 180)) # true longitude (first order)
+            dec = np.arcsin(np.sin(np.radians(obl))*np.sin(lam))
+            rfac = (1 + ecc*np.cos(lam - np.radians(lperi + 180)))**2/(1 - ecc**2)**2
+            h0 = np.arccos(np.clip(-np.tan(phi)*np.tan(dec), -1, 1))
+            out += 1361/np.pi*rfac*(h0*np.sin(phi)*np.sin(dec) + np.cos(phi)*np.cos(dec)*np.sin(h0))
+        Q[m] = out/len(days)
+    return Q
+Q0 = insol_month(0.0167, 23.44, 102.9); Q6 = insol_month(0.018682, 24.105, 0.87)
+dQ = Q6 - Q0
+dQ_jja = dQ[5:8].mean(0); dQ_djf = dQ[[11, 0, 1]].mean(0)
+sumq = np.where(lat >= 0, dQ_jja, dQ_djf)[:, None]*np.ones((1, W))
+HOL = (sumq*np.where(LAND, 0.04, 0.015)).astype(np.float32)
+HOL = ndi.gaussian_filter(HOL, 2)
+GREEN = LAND & (LAT >= 12) & (LAT <= 30) & (AI0 < 0.2) & (np.load('ioaa_prec.npz')['ann'] < 250)
+green = float(area[GREEN].sum())
+# ---------------------------------------------------------------- stats
+landA0 = float(area[LAND].sum()); landL = float(area[LGM_LAND].sum())
+st = dict(sea_level=-SEALEVEL, dt_global=float((DT*area).sum()/area.sum()), dt_land=float((DT*area)[LGM_LAND].sum()/landL), scale=s,
+          exposed_km2=float(area[EXPO].sum()), land_now=landA0, land_lgm=landL,
+          ice_km2=float(area[ICE].sum()), ice_vol=vol, sle_total=sle_tot, sle_present=pres_sle, sle_excess=sle_tot - pres_sle,
+          sheets=sheets, lakes=lakes[:12], lakes_km2=float(area[LAKE].sum()), bridges=bridges,
+          biomes={BNAME[k]: [float(area[B0 == k].sum()), float(area[BIO == k].sum())] for k in range(1, 10)},
+          permafrost=pfa, permafrost_total=sum(pfa.values()), permafrost_now=pf_now,
+          hol=dict(dq_65n_jun=float(dQ[5][np.argmin(np.abs(lat - 65))]), dq_65s_dec=float(dQ[11][np.argmin(np.abs(lat + 65))]),
+                   dt_max=float(HOL.max()), green_km2=green),
+          earth=dict(src='PMIP4; Tierney and others (2020); Clark and others (2009)', dt=-6.1, sea_level=-120, ice_extra_m=130, ice_km2=40e6))
+np.savez_compressed('ioaa_lgm.npz', exp8=np.packbits(EXP8), lg8shape=np.array(EXP8.shape), lgm_land=LGM_LAND, expo=EXPO, ice=ICE, thk=THK, sheet=SHEETID,
+                    dt=DT, bio=BIO, pf=PF, lake=LAKE, hol=HOL, green=GREEN)
+json.dump(dict(stats=st), open('ioaa_lgm.json', 'w'), indent=1, ensure_ascii=False)
+print({k: (round(v, 2) if isinstance(v, float) else v) for k, v in st.items() if not isinstance(v, (list, dict))})
+for d in sheets: print(d['name'], round(d['area_km2']/1e6, 2), 'Mkm2', round(d['vol_km3']/1e6, 2), 'Mkm3', round(d['max_thk']), round(d['sle'], 1), round(d['lat']), round(d['present_share']))
+print('lakes', [(d['name'], round(d['area_km2']/1e3), d['nation']) for d in lakes[:12]])
+print('bridges', [b['name'] for b in bridges])
+print('biomes', {k: [round(a/1e6, 1), round(b/1e6, 1)] for k, (a, b) in st['biomes'].items()})
+print('hol', st['hol'])

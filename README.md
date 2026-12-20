@@ -76,6 +76,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 13 | Climate Atlas of Eurth: solar radiation and sunshine hours | `climatology/` | `ioaa-plate13` |
 | IOAA Plate 17 | Climate Atlas of Eurth: space weather and aurorae | `climatology/` | `ioaa-plate17` |
 | IOAA Plate 18 | Climate Atlas of Eurth: ozone and UV index | `climatology/` | `ioaa-plate18` |
+| IOAA Plate 11 | Climate Atlas of Eurth: the Last Glacial Maximum | `climatology/` | `ioaa-plate11` |
 
 ---
 
@@ -696,6 +697,14 @@ ocean, so an Antarctic-strength vortex: up to 55 % depletion inside 65 S in Augu
 lowest 133 DU), small spring losses under the disturbed Argic vortex; typical noon UV index in January and July
 (WHO formula with height, snow and the cloud of Plate 13), extreme UV days, WHO scale, nations and places with the
 highest UV. Outputs `ioaa_ozone.npz`, `ioaa_ozone.json`.
+
+**Plate 11, the Last Glacial Maximum** (`ioaa_lgm_model.py`, `ioaa_p11_map.py`): cooling of -6 C on the planet (PMIP4,
+Tierney and others 2020) with polar and land amplification; drier air with the winter storm tracks nearer the equator;
+ice sheets where the glacial snow line (degree days of Plate 8a) lies below the surface, spread over the ablation zone
+and grown by the plastic profile of Nye: Antargis Ice Sheet (17.2 million km2), Argis Ice Sheet (9.6 million km2), Burania Ice Sheet (4.2 million km2), Aurelia Ice Sheet (2.6 million km2), Occident Ice Sheet (0.8 million km2); 35.9 million km2 of ice, 62 m of sea level beyond today's ice. Sea
+level -65 m, the fixed point of the ice volume (not the Earth's -120 m), with 33.6 million km2 of exposed shelf and
+the land bridges; glacial biomes and permafrost; pluvial lakes in the closed basins of the drylands; Holocene optimum
+(6 ka) from the insolation of Berger (1978) with the green deserts. Outputs `ioaa_lgm.npz`, `ioaa_lgm.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
