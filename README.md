@@ -269,8 +269,8 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   Baie d'Ailénor Blend (Brent-type, Cruciastâda), Tull Sour (Dubai-type, Iverica)
   and Pentian Heavy (WCS-type, Pentium). Eurth's totals are calibrated on the
   Earth's (about 1 730 billion barrels of oil and 188 trillion m³ of gas proved),
-  and lore discoveries are added on top (Dec 2026: Magna Graecia, a world-class
-  mixed field of 25 Gboe 2P in Ionio's Manamana Basin; Eurth total now about
+  and lore discoveries are added on top (Dec 2026: Badger's Drift, a world-class
+  mixed field of 25 Gboe 2P in Ionio's Midsomer Basin; Eurth total now about
   1 743 billion barrels and 190 trillion m³; the Bahia del Trébol Basin, with
   the largest field on the planet, assigned to Ymutz-Mizlan); each nation, with its waters to
   200 nautical miles, is calibrated to its reported reserves.

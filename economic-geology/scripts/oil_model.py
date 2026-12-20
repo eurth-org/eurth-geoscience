@@ -123,6 +123,8 @@ for k in keep:
     else: used[nm]=1
     BASINS.append(dict(id=int(k),name=nm,area=area,cx=cx,cy=cy,onshore=on,score=float(bmax[k]),
                        status=int(np.bincount(STAT[m],minlength=4)[1:].argmax()+1)))
+BASIN_LORE={'Manamana Basin':'Midsomer Basin'}       # Dec 2026, staff: Ionio's basin is the Midsomer Basin
+for b in BASINS: b['name']=BASIN_LORE.get(b['name'],b['name'])
 BI={b['id']:b for b in BASINS}
 # ---------------------------------------------------------------- unconventional plays
 fore=pv('BA')&(dConv<900)
@@ -442,18 +444,18 @@ for f in rest:
     old=f['p2']; f['gas2']*=kg; f['p2']=f['oil2']+f['gas2']; r_=f['p2']/max(old,1e-9); f['p1']*=r_; f['p3']*=r_
 for f in FIELDS: f['cls']=3 if f['p2']>=10000 else (2 if f['p2']>=2000 else 1)
 for f in FIELDS: f['hidden']=f['p2']<500       # only giants are drawn; smaller ones still count in the totals
-# Ionio (Dec 2026, lore): a world-class mixed oil and gas field in the Manamana Basin, like the giants of the Permian
+# Ionio (Dec 2026, lore): a world-class mixed oil and gas field in the Midsomer Basin, like the giants of the Permian
 # Basin's best plays: 25 Gboe 2P, half oil, half gas, light sweet. Added after the calibration, so it raises Eurth's
 # total instead of displacing other nations' reserves (with its satellite fields, the 35 % not drawn).
-_bl=lab[(NAT==iI)&(lab>0)]; _man=int(np.bincount(_bl).argmax())          # the main basin of Ionio (Manamana)
+_bl=lab[(NAT==iI)&(lab>0)]; _man=int(np.bincount(_bl).argmax())          # the main basin of Ionio (Midsomer)
 _ys,_xs=np.nonzero(LANDF&(NAT==iI)&(lab==_man))
 _ok=[(float(SED[y,x]),int(x),int(y)) for y,x in zip(_ys,_xs) if all(((x-f['x'])**2+(y-f['y'])**2)>=16**2 for f in FIELDS)]
 _,_wx,_wy=max(_ok)
 _p2=25000.0; _a=1.45; _b=1.35
 FIELDS.append(dict(x=_wx,y=_wy,fluid='mixed',api=42.0,s=0.21,basin=int(lab[_wy,_wx]),off=False,deep=False,oil2=_p2*0.5,gas2=_p2*0.5,
     p2=_p2,p1=_p2/_a,p3=_p2*_b,cls=3,nation='Ionio',lat=float(lat[_wy,_wx]),lon=float((_wx+0.5)/W*360-180),grade='Light sweet',
-    basin_name=BI[int(lab[_wy,_wx])]['name'],lore='Ionio-WC',lname='Magna Graecia',hidden=False))
-print('Magna Graecia field at', _wx, _wy, FIELDS[-1]['basin_name'], 'sediments km', round(float(SED[_wy,_wx]),1))
+    basin_name=BI[int(lab[_wy,_wx])]['name'],lore='Ionio-WC',lname="Badger's Drift",hidden=False))
+print("Badger's Drift field at", _wx, _wy, FIELDS[-1]['basin_name'], 'sediments km', round(float(SED[_wy,_wx]),1))
 # field names: nearest place (or sea offshore, or the nation when no town is near), unique. The field nearest the
 # place keeps its bare name; the others get the direction in which they lie from that field (North, Northeast...), so the
 # endings match the map. "Deep" is used only for deep-water fields, then "Outer"/"Inner" by distance, then numbers.
