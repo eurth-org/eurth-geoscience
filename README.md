@@ -673,7 +673,9 @@ hotspot 214); large hail of 5 cm or more (CAPE, shear, freezing level); damaging
 corridors (Johns and Hirt, 1987) with their tracks; CAPE x shear in January and July (Craven and Brooks, 2004); tables
 of nations, derecho corridors and lightning hotspots. Outputs `ioaa_severe.npz`, `ioaa_severe.json`. Lore (Dec 2026, request of Verraine): the subtropical jet over Cashari Island and the moist southern flow give Verraine
 about 3.5 times the lightning, 9 times the large hail and twice the damaging gusts of the plain model (about 41 flashes
-per km² a year, 1 hail day and 2 wind days on average, the planet's largest hail maximum); the rest is unchanged.
+per km² a year, 1 hail day and 2 wind days on average, the planet's largest hail maximum); the rest is unchanged. Aurora (Dec 2026, lore request): sea breezes off its
+warm gulf meet over the land on summer afternoons, as over Florida: about three times the lightning (about 42 flashes per
+km² a year).
 
 **Plate 10a, tropical cyclone basins and tracks** (`ioaa_cyclone_model.py` with the genesis and track model of
 `ioaa_cyclone_sim.py`, `ioaa_p10a_map.py`): genesis potential index of Emanuel and Nolan (2004) month by month

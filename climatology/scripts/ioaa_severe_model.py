@@ -45,6 +45,10 @@ _N9 = json.load(open('../nations_oil.json'))['names']
 _V9 = cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST) == _N9.index('Verraine') + 1
 _VW = sm((_V9 & LAND).astype(np.float32), 3)*LAND
 FL *= (1 + 2.5*_VW)[None]; HL *= (1 + 8.0*_VW)[None]; WD *= (1 + 1.3*_VW)[None]
+# Aurora (Dec 2026, lore request): sea breezes off its warm gulf (Plates 10a-10b) meet over the land every summer
+# afternoon, as over Florida: about three times the lightning of the plain model.
+_AW = sm(((cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST) == _N9.index('Aurora') + 1) & LAND).astype(np.float32), 3)*LAND
+FL *= (1 + 2.0*_AW)[None]
 DRa = DR.sum(0); A200 = np.pi*200**2
 DR *= 30/float((DRa*area).sum()/A200)                                        # derechos within 200 km per year (sum over planet / circle)
 A80 = np.pi*80**2/1e4
