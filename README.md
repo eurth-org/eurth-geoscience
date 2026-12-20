@@ -680,7 +680,10 @@ potential intensity that falls after 6 days of life, decay with shear, over land
 87 storms, 51 hurricanes and 11 major hurricanes a year. Basins: North Oriental Ocean basin (typhoons, 34 a year, peak September); Adlantic Ocean basin (hurricanes, 23 a year, peak September); South Oriental Ocean basin (cyclones, 15 a year, peak February); Adisi Ocean basin (cyclones, 11 a year, peak February). Maps of genesis, track
 density with 10 years of tracks, potential intensity, shear in the season and the strongest storm in a century; season
 bars by basin and the Saffir-Simpson scale. Outputs `ioaa_cyclone.npz`, `ioaa_cyclone.json`. Storms keep the hemisphere of their genesis and die within 4 degrees of the equator, where the Coriolis force
-vanishes: no track crosses it (Dec 2026).
+vanishes: no track crosses it (Dec 2026). Lore (Dec 2026, request of Aurora): the gulf off Aurora is a shallow warm pool in summer and autumn, like the Gulf
+of Mexico, under an upper ridge (weak shear, easterly steering): about 3 more storms a year form there (June to
+October) and can reach category 4; Aurora gets about 45 hurricane landfalls a century. Storm numbers are no longer
+fixed at 85 a year: the lore storms add to them.
 
 **Plate 10b, tropical cyclone impacts and risk** (`ioaa_cyclone_risk_model.py`, `ioaa_p10b_map.py`): a 1,000-year
 synthetic record with the model of Plate 10a; return periods of hurricanes and major hurricanes passing within 93 km of

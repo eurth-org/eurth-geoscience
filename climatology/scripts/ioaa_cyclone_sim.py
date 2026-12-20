@@ -30,12 +30,26 @@ for m in range(12):
     g *= np.clip(sst - 25.5, 0, 1)*np.clip((np.abs(LAT) - 5)/3, 0, 1)*SEA
     GPI[m] = sm(g, 2)*SEA; VPOT[m] = np.where(sst >= 26.5, vpot, np.minimum(vpot, 28.2 + 55.8*np.exp(0.1813*(sst - 30))))*SEA; SHR[m] = shear
 k = 85/float((GPI.sum(0)*area).sum())
+GEN_AUR = 3.0                                                 # extra storms a year in Aurora's gulf (lore)
 GEN = GPI*k                                                   # storms per km2 per month
+# Aurora (Dec 2026, lore request): the gulf east and south of Aurora is a shallow warm pool in summer and autumn, like the
+# Gulf of Mexico: more storms form there (June to October) and the sea can feed them to category 4. Added after the
+# calibration, so the rest of the planet keeps its storms.
+_NATN = json.load(open('../nations_oil.json'))['names']
+_NAT = cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
+_AUR = LAND & (_NAT == _NATN.index('Aurora') + 1)
+_d = ndi.distance_transform_edt(~_AUR)*kmy
+GULF = sm((SEA & (_d < 700) & (LAT > 15) & (LAT < 33)).astype(np.float32), 3)*SEA
+GGEN = sm((SEA & (_d < 450) & (LAT > 24) & (LAT < 32)).astype(np.float32), 3)*SEA   # where the extra storms form: off Aurora's coast
+for m in range(5, 10):
+    w = GULF*(1.0 if 6 <= m <= 8 else 0.6)
+    VPOT[m] = np.maximum(VPOT[m], 88.0*w)
+    GEN[m] += GGEN*(1.0 if 6 <= m <= 8 else 0.6)*GEN_AUR/float((GGEN*area).sum())/4.2
 def simulate(YEARS, seed):
     """Synthetic record of YEARS years (seed of the random generator); returns the fixes (steps x [x, y, V, alive] x storms),
     the lifetime maximum wind, the genesis month of each storm and the generator (for later draws)."""
     rng = np.random.default_rng(seed)
-    N = int(rng.poisson(85*YEARS))
+    N = int(rng.poisson(float((GEN.sum(0)*area).sum())*YEARS))      # 85 a year, plus the lore storms
     flat = GEN.reshape(-1)*area.reshape(1, -1).repeat(12, 0).reshape(-1)
     idx = rng.choice(flat.size, N, p=flat/flat.sum())
     mo = idx//(H*W); rem = idx % (H*W); py = (rem//W + rng.random(N) - 0.5).astype(np.float64); px = (rem % W + rng.random(N) - 0.5).astype(np.float64)
@@ -54,12 +68,15 @@ def simulate(YEARS, seed):
         u_up = np.choose(mm, [UUP[m_][iy, ix] for m_ in range(12)]); v_up = np.choose(mm, [VUP[m_][iy, ix] for m_ in range(12)])
         sst = np.choose(mm, [SSTs[m_][iy, ix] for m_ in range(12)]); vp = np.choose(mm, [VPOT[m_][iy, ix] for m_ in range(12)])
         sh = np.hypot(u_up - u_sf, v_up - v_sf)
+        g_ = GULF[iy, ix]*((mm >= 5) & (mm <= 9))                     # Aurora's gulf: an upper ridge in summer, weak shear and slow steering
+        sh = sh*(1 - 0.75*g_)
         hem = hem0
         NU = 0.9*NU + rng.normal(0, 0.6, N); NV = 0.9*NV + rng.normal(0, 0.6, N)          # red noise of the steering
         us_ = 0.55*u_sf + 0.30*u_up - 1.0 + NU; vs_ = 0.15*v_sf + 0.30*v_up + 2.5*hem + NV
+        us_ = (1 - g_)*us_ + g_*(-4.5 + 0.5*NU); vs_ = (1 - g_)*vs_ + g_*(1.8*hem + 0.5*NV)   # easterlies under the summer ridge: west-northwest
         land = LAND[iy, ix]
         target = np.where(land, 15.0, np.maximum(vp*EFF*np.clip(1 - sh/60, 0.35, 1)*np.exp(-np.maximum(s*dt/86400 - 6.0, 0)/4.0), 0))   # cold wake and dry air after 6 days: e-folding 4 days
-        rate = np.where(land, dt/(10*3600), np.where(target > V, dt/(2.0*86400), dt/(3.0*86400)))
+        rate = np.where(land, dt/(10*3600), np.where(target > V, dt/((2.0 - 1.4*g_)*86400), dt/(3.0*86400)))   # rapid intensification over the gulf
         V = np.where(alive, V + (target - V)*np.minimum(rate, 1) + rng.normal(0, 0.7, N)*alive, V)
         vmax = np.maximum(vmax, np.where(alive, V, 0))
         TRK.append(np.stack([px.copy(), py.copy(), V.copy(), alive.copy()]).astype(np.float32))
