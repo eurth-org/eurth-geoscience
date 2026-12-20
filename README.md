@@ -267,10 +267,12 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   of API gravity, and sulphur), unconventional plays (oil sands, shale) and four
   benchmark crudes: Ionian Light Sweet (WTI-type, Ionio, Nuova Fortuna hub),
   Baie d'Ailénor Blend (Brent-type, Cruciastâda), Tull Sour (Dubai-type, Iverica)
-  and Pentian Heavy (WCS-type, Pentium). Eurth's totals equal the Earth's
-  (about 1 730 billion barrels of oil and 188 trillion m³ of gas proved); each
-  nation, with its waters to 200 nautical miles, is calibrated to its reported
-  reserves.
+  and Pentian Heavy (WCS-type, Pentium). Eurth's totals are calibrated on the
+  Earth's (about 1 730 billion barrels of oil and 188 trillion m³ of gas proved),
+  and lore discoveries are added on top (Dec 2026: Magna Graecia, a world-class
+  mixed field of 25 Gboe 2P in Ionio's Manamana Basin; Eurth total now about
+  1 743 billion barrels and 190 trillion m³); each nation, with its waters to
+  200 nautical miles, is calibrated to its reported reserves.
 - `data/oil_reported_2026.json`: reported reserves and production of the nations
   (Eurth wiki) and the IGS targets. `data/nations.geojson`: the outlines of all
   116 nations from the interactive map (eurth-map/public/nations.geojson), used by
