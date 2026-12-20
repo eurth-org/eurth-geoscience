@@ -77,7 +77,7 @@ H8, W8 = BIO.shape
 L8 = np.load('lv_new.npy') >= 1
 BCOL = np.array([(232, 240, 247), (30, 125, 45), (172, 190, 70), (95, 160, 120), (115, 175, 95), (40, 100, 92), (105, 140, 155),
                  (232, 196, 88), (242, 228, 160), (95, 175, 205), (196, 158, 128), (186, 206, 206), (222, 122, 72), (248, 226, 188),
-                 (196, 36, 140), (250, 251, 252)], np.uint8)
+                 (96, 40, 196), (250, 251, 252)], np.uint8)      # mangroves violet (Dec 2026: distinct from the coral reefs)
 BNAME = [None] + BJ['biomes']
 SH = BS['share']
 NB = len(BNAME) - 1
@@ -92,8 +92,8 @@ PANEL = 'A_'
 ax = fig.add_axes([0.030, 0.575, MW, MH])
 img = BCOL[BIO]
 tag('A_fill', ax.imshow(img, extent=(0, W, H, 0), interpolation='antialiased', zorder=1))
-mg = np.zeros((H8, W8, 4), np.uint8); mm = cv2.dilate((BIO == 14).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
-mg[mm & L8] = (*BCOL[14], 255)
+mg = np.zeros((H8, W8, 4), np.uint8); mm = cv2.dilate((BIO == 14).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+mg[mm] = (*BCOL[14], 255)
 tag('A_mangrove', ax.imshow(mg, extent=(0, W, H, 0), interpolation='antialiased', zorder=2))
 frame(ax)
 fig.text(0.030, 0.575+MH+0.012, "A. TERRESTRIAL BIOMES", fontsize=11, fontweight='bold', color=INK, va='bottom')
@@ -111,8 +111,9 @@ mar = np.zeros((H8, W8, 4), np.uint8)
 mar[cv2.dilate(KELP.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0] = (120, 90, 30, 235)
 mar[cv2.dilate(REEF.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0] = (236, 84, 104, 245)
 tag('B_marine', ax.imshow(mar, extent=(0, W, H, 0), interpolation='antialiased', zorder=3))
-mg2 = np.zeros((H8, W8, 4), np.uint8); mg2[mm & L8] = (*BCOL[14], 255)
-tag('B_mangrove', ax.imshow(mg2, extent=(0, W, H, 0), interpolation='antialiased', zorder=3))
+mg2 = np.zeros((H8, W8, 4), np.uint8); mm2 = cv2.dilate((BIO == 14).astype(np.uint8), np.ones((13, 13), np.uint8)) > 0
+mg2[mm2] = (*BCOL[14], 255)
+tag('B_mangrove', ax.imshow(mg2, extent=(0, W, H, 0), interpolation='antialiased', zorder=4))
 PRO = json.load(open('protected_lore.json'))
 from matplotlib.patches import Polygon as _Poly
 for a in PRO['areas']:
@@ -201,7 +202,7 @@ plt.close(fig)
 f2 = plt.figure(figsize=(40, 20), dpi=200); a2 = f2.add_axes([0, 0, 1, 1]); a2.axis('off')
 rg = np.zeros((H8, W8, 4), np.uint8); rg[..., :3] = BCOL[BIO]; rg[..., 3] = np.where(L8, 178, 0)
 tag('fill', a2.imshow(rg, extent=(0, W, H, 0), interpolation='nearest'))
-mg3 = np.zeros((H8, W8, 4), np.uint8); mg3[(BIO == 14) & L8] = (*BCOL[14], 255)
+mg3 = np.zeros((H8, W8, 4), np.uint8); mg3[cv2.dilate((BIO == 14).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0] = (*BCOL[14], 255)
 tag('mangrove', a2.imshow(mg3, extent=(0, W, H, 0), interpolation='nearest'))
 a2.set_xlim(0, W); a2.set_ylim(H, 0); mark('misc', f2)
 export(f2, 'layers_ioaa6_biomes_overlay'); f2.savefig('ioaa_plate6_biomes_overlay.png', dpi=200, transparent=True); plt.close(f2)

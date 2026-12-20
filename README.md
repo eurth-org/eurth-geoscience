@@ -625,7 +625,8 @@ zones (shelves with a coldest month of 20 °C or more, away from upwelling and l
 political map) and kelp zones on cool shelves. Lore: the UBPSSIF Underwater Marine Sanctuary and Dobbarrier Reef
 (`data/protected_lore.json`). Outputs `ioaa_biome.npz`, `ioaa_biome.json`. Lore requests for the regional flora are in `climatology/data/biome_lore.json`: in Tavok the Cfb cells are temperate
 conifer forest (fir and spruce, Pacific Northwest type) and the Csb cells temperate broadleaf and mixed forest; climate and
-rainfall are unchanged.
+rainfall are unchanged. Dec 2026: mangroves drawn in violet, wider, so that they stand apart from the coral reefs; lore request of Aurora:
+mangroves on the sheltered southern coasts of Aurora (south of 27 N, on its warm gulf, like southern Florida), about 4,600 km².
 
 **Plate 7a, UNEP aridity index** (`ioaa_arid_model.py`, `ioaa_p7a_map.py`): AI = P / PET with PET by Thornthwaite (1948),
 the method of the UNEP World Atlas of Desertification (1992), from Plates 1 and 2a. Hyper-arid 5.4 %, arid 6.8 %,

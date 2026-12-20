@@ -124,6 +124,14 @@ mouth = ndi.distance_transform_edt(~(RIV & (dsea < 10)))*km < 50
 man = LAND & (dsea <= 6) & (lv <= 1) & (sst_near >= 20) & (AL < 30) & ((seafrac < 0.5) | mouth) & (P >= 1200) & np.isin(BIO, [1, 2, 7, 9, 13])
 _l, _n = ndi.label(man, structure=np.ones((3, 3)))
 if _n: man &= np.isin(_l, 1 + np.where(ndi.sum(np.ones_like(_l), _l, range(1, _n + 1)) >= 5)[0])
+# Aurora (Dec 2026, lore request): mangroves on the sheltered southern coasts of Aurora, on its warm gulf (Plates 10a-10b),
+# like those of southern Florida at 25-27 N: low coasts and estuaries south of 27 N with a warm sea, even with a drier year.
+_NA = json.load(open('../nations_oil.json'))['names']
+_AU = cv2.resize(np.load('../nations.npy').astype(np.int16), (LAND.shape[1], LAND.shape[0]), interpolation=cv2.INTER_NEAREST) == _NA.index('Aurora') + 1
+_LT = (90 - (np.arange(LAND.shape[0]) + 0.5)*180/LAND.shape[0])[:, None]
+man_au = LAND & _AU & (dsea <= 8) & (lv <= 1) & (sst_near >= 20) & (_LT < 27) & (P >= 600) & ~np.isin(BIO, [15])
+man |= man_au
+print('Aurora mangroves km2', round(float(area[man_au].sum())))
 BIO[man] = 14
 BIO[~LAND] = 0
 BIO[LAND & (BIO == 0)] = 4                                                      # anything left (rare): broadleaf
