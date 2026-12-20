@@ -21,13 +21,13 @@ cosl=np.cos(np.radians(lat))
 # Land: nation outlines (GeoJSON of the interactive map), plus the territories traced from
 # screenshots (Ionio, its RP expansion, Aldace's expansion). Sea: each nation gets the waters closer to its coast than
 # to any other coast, out to 200 nautical miles (370 km), like an exclusive economic zone.
-# Nation outlines: the GeoJSON of the interactive map (eurth-map/public/nations.geojson, 116 nations traced from the
+# Nation outlines: the GeoJSON of the interactive map (eurth-map/public/nations.geojson, 123 nations of 20-12-2026 traced from the
 # borders layer, longitude/latitude). Larger nations are drawn first so enclaves stay on top. Coastal land the tracing
 # just misses (< 3 cells from a nation) goes to the nearest one.
 _GJ=json.load(open('nations.geojson'))['features']
 _KEEP_HYPHEN={'Ymutz-Mizlan','Flaca-Vul','Damak-Var','Sa-Ma-Khom','Centennia-Cardina','Ide-Jima'}
 _ACC={'Cruciastada':'Cruciastâda','Kiziauke':'Kíziáuke','Niederoestereich':'Niederöstereich',
-      'Eemsmerschen':'Rutenland','Lenelia':'Mejilia'}               # renamed in Dec 2026; the GeoJSON keeps the old id
+      'Eemsmerschen':'Rutenland','Lenelia':'Mejilia','Irivet':'Īrīvet'}   # renamed in Dec 2026; the GeoJSON keeps the old id
 def _disp(i): return _ACC.get(i,i if i in _KEEP_HYPHEN else i.replace('-',' '))
 NATN=[_disp(f['properties']['id']) for f in _GJ]
 NATL=np.zeros((H,W),np.int16)
@@ -39,7 +39,7 @@ for _i in sorted(range(len(_GJ)),key=lambda i:-_GJ[i]['properties']['tracedAreaK
         for _h in _rr[1:]: cv2.fillPoly(_m,[_h],0,shift=4)
     NATL[_m>0]=_i+1
 # nations missing from the GeoJSON: the land mass at a seed point, plus unclaimed islets within 10 cells
-_EXTRA=[('Sonnenland',(1973,586))]                                       # island of Sonnenburg and Kronenburg
+_EXTRA=[(n,p) for n,p in [('Sonnenland',(1973,586))] if n not in NATN]   # island of Sonnenburg and Kronenburg (in the GeoJSON since 20-12-2026)
 _ll,_=ndi.label(LAND)
 for _nm,(_sx,_sy) in _EXTRA:
     _isl=(_ll==_ll[_sy,_sx])&(NATL==0)
