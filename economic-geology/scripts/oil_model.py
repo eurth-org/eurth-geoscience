@@ -495,6 +495,11 @@ for f in FIELDS:
     if f.get('lore')=='Ayubi': f['name']='Alhafa North'; f['hidden']=False
     if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland','Aurora','Baltica','Tazuaq','Garindina','Ionio-WC'): f['name']=f['lname']; f['hidden']=False
     if f.get('lore')=='Kezanoi' and not f['off']: f['name']='Prokupcevo Plain'; f['hidden']=False
+# Ymutz-Mizlan (Dec 2026, staff): the unclaimed land and waters of the Bahia del Trébol Basin belong to Ymutz-Mizlan,
+# with its giant fields. Assigned after the calibration and the naming, so the fields keep their size and name, and
+# Ymutz-Mizlan's reserves become its old report plus these fields.
+for f in FIELDS:
+    if f['nation'] is None and f['basin_name']=='Bahia del Trébol Basin': f['nation']='Ymutz-Mizlan'
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):
     return dict(name=nm_fn,api=api,s=s,hub=hub)
