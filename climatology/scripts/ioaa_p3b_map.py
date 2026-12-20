@@ -180,15 +180,15 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Wind at 10 m fr
          "of Plate 3a with the steady boundary-layer balance (geostrophic flow turned across the isobars by\n"
          "friction, about 20° over the sea and 35° over land), scaled by latitude to the Earth's mean trades and\n"
          "westerlies. Mean speed includes the passing weather systems (mean over the oceans 7 m/s, as on\n"
-         "the Earth). Katabatic flow on the southern ice sheet; monsoons after Ramage (1971); local winds\n"
+         "the Earth). Katabatic flow on the southern ice sheet; monsoons after Ramazzotti (1971); local winds\n"
          "located from relief, winds and temperatures (Plates 1 and 3a) and named after the nearest place.\n"
          "Plate 3c (upper atmosphere and wind energy) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Ramage, C.S., 1971, Monsoon Meteorology: New York, Academic Press, International\n   Geophysics Series, v. 15, 296 p.",
-           "IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p.",
-           "WMO-Ionio, 2017, Guidelines on the calculation of climate normals: World Meteorological\n   Organization of Ionio, No. 1203, 29 p."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155
+for r_ in ['Ramazzotti, C.S., 1971, Monsoon Meteorology: Ionio, Academic Press,\n   International Geophysics Series, v. 15, 296 p.',
+           'IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p.',
+           'WMO-Ionio, 2017, Guidelines on the calculation of climate normals: World Meteorological\n   Organization of Ionio, No. 1203, 29 p.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

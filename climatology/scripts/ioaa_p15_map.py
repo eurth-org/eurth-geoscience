@@ -152,7 +152,7 @@ def small(x_, key, img, ttl, sub):
 small_img = lambda F, b, c: cv2.resize(oceanimg(F, b, c), (2000, 1000), interpolation=cv2.INTER_AREA)
 TCOL = [(70, 120, 190), (130, 180, 210), (240, 190, 110), (210, 90, 60)]
 imgC = small_img(TD['type'].astype(np.float32) + 0.5, [1, 2, 3], TCOL)
-small(0.035, 'C_', imgC, "C. TIDE TYPE", "form factor (K1 + O1)/(M2 + S2) (Courtier, 1938)")
+small(0.035, 'C_', imgC, "C. TIDE TYPE", "form factor (K1 + O1)/(M2 + S2) (Cortese, 1938)")
 leg(0.035, SY-0.030, TCOL, ['Semidiurnal (two equal tides)', 'Mixed, mainly semidiurnal', 'Mixed, mainly diurnal', 'Diurnal (one tide a day)'], 2, 0.118, fs=6.4)
 fig.text(0.035, SY-0.058, "Coasts: " + ", ".join(f"{k} {v:.0f} %" for k, v in DS['type_coast'].items()) + ".", fontsize=6.0, color='#444', va='top')
 UB = [0.02, 0.05, 0.1, 0.2, 0.4, 0.7, 1.0]
@@ -213,11 +213,11 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. The Mun is iden
          "closed. Amphidromes from the winding of the M2 phase over deep water.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Egbert, G.D., and Ray, R.D., 2000, Significant dissipation of tidal energy in the deep ocean\n   inferred from satellite altimeter data: Nature, v. 405, p. 775–778.",
-           "Hendershott, M.C., 1972, The effects of solid earth deformation on global ocean tides:\n   Geophysical Journal of the Royal Astronomical Society, v. 29, p. 389–402.",
-           "Courtier, A., 1938, Marées: Service Hydrographique de la Marine, Paris, 249 p.",
-           "NOAA National Ocean Service, 2023, Tides and Currents, tidal datums: Silver Spring, Maryland."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155 if '\n' in r_ else 0.0095
+for r_ in ['Egberti, G.D., and Rei-Ota, R.D., 2000, Significant dissipation of tidal energy in the deep\n   ocean inferred from satellite altimeter data: Nature Ionica, v. 405, p. 775–778.',
+           'Endrizzi, M.C., 1972, The effects of solid earth deformation on global ocean tides:\n   Geophysical Journal of the Ionian Astronomical Society, v. 29, p. 389–402.',
+           'Cortese, A., 1938, Marées: Ionian Hydrographic Service, San Foca, 249 p.',
+           'IOAA National Ocean Service, 2023, Tides and Currents, tidal datums: Ionio.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

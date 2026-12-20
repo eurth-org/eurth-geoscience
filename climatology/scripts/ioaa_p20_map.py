@@ -101,7 +101,7 @@ ax = fig.add_axes([0.030, 0.575, MW, MH])
 tag('A_fill', ax.imshow(imgA, extent=(0, W, H, 0), interpolation='antialiased', zorder=1))
 frame(ax)
 fig.text(0.030, 0.575+MH+0.012, "A. FIRE WEATHER", fontsize=11, fontweight='bold', color=INK, va='bottom')
-fig.text(0.030+MW, 0.575+MH+0.012, "days a year of very high or extreme fire danger: Fire Weather Index 21.3 or more (EFFIS classes)", fontsize=8, color='#555', va='bottom', ha='right')
+fig.text(0.030+MW, 0.575+MH+0.012, "days a year of very high or extreme fire danger: Fire Weather Index 21.3 or more (IFFIS classes)", fontsize=8, color='#555', va='bottom', ha='right')
 leg(0.030, 0.548, DCOL, ['Under 5', '5–15', '15–30', '30–60', '60–90', '90–120', '120–180', '180–240', '240–300', '300 or more'], 10, 0.045)
 fig.text(0.030, 0.530, f"Land mean {DS['d21_land']:.0f} days. The index measures the weather only: deserts score highest but have little to burn (panel B).", fontsize=6.4, color='#444', va='center')
 # B: burned area
@@ -119,7 +119,7 @@ for d in DS['regions'][:12]:
 fig.text(0.515, 0.575+MH+0.012, "B. TYPICAL BURNED AREA", fontsize=11, fontweight='bold', color=INK, va='bottom')
 fig.text(0.515+MW, 0.575+MH+0.012, "share of the land burned in an average year, per cent", fontsize=8, color='#555', va='bottom', ha='right')
 leg(0.515, 0.548, BCOL, ['Under 0.1', '0.1–0.3', '0.3–1', '1–3', '3–6', '6–10', '10–15', '15–25', '25 or more'], 9, 0.050)
-fig.text(0.515, 0.530, f"{DS['burned_Mkm2']:.1f} million km² a year, {DS['burned_pct']:.1f} % of the land ({DS['savanna_share']:.0f} % in tropical savannas). Earth about {DS['earth_Mkm2']} million km² (GFED4s; Giglio and others, 2013).", fontsize=6.4, color='#444', va='center')
+fig.text(0.515, 0.530, f"{DS['burned_Mkm2']:.1f} million km² a year, {DS['burned_pct']:.1f} % of the land ({DS['savanna_share']:.0f} % in tropical savannas). Earth about {DS['earth_Mkm2']} million km² (GFED4s; Giglioli and others, 2013).", fontsize=6.4, color='#444', va='center')
 mark('legend', fig)
 # ---------- C, D, E ----------
 SW = 0.232; SH = SW*FW/FH/2; SY = 0.322
@@ -201,18 +201,18 @@ fig.text(X0+0.011, y, "Anna Kurosawa-Ferrante, Davide Ono Lindqvist,\nand Sofia 
 fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fontsize=7.6, fontstyle='italic', color='#333', va='top'); y -= 0.011
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
-NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Canadian Fire Weather Index (Van Wagner,\n"
+NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Ionian Fire Weather Index (Van Wagner-Ota,\n"
          "1987) run day by day over five years of daily weather made from the normals of Plates 1, 2b and 3b;\n"
          "noon values, codes restarted after frozen days. Burned area from the daily severity rating and the\n"
          "fuel of the biomes of Plate 6, scaled to the Earth's burned area by biome. Fire regions are the\n"
          "ecoregions of Plate 6. Ignitions are assumed to be everywhere (lightning of Plate 9b and people).")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Van Wagner, C.E., 1987, Development and structure of the Canadian Forest Fire Weather Index\n   System: Canadian Forestry Service, Forestry Technical Report 35, 37 p.",
-           "Giglio, L., Randerson, J.T., and van der Werf, G.R., 2013, Analysis of daily, monthly, and annual\n   burned area using the fourth-generation global fire emissions database (GFED4): JGR Biogeosciences, v. 118, p. 317–328.",
-           "San-Miguel-Ayanz, J., and others, 2012, Comprehensive monitoring of wildfires in Europe, the\n   European Forest Fire Information System (EFFIS): InTech, p. 87–108.",
-           "Olson, D.M., and others, 2001, Terrestrial ecoregions of the world, a new map of life on Earth:\n   BioScience, v. 51, p. 933–938."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155 if r_.count('\n') == 1 else 0.022
+for r_ in ['Van Wagner-Ota, C.E., 1987, Development and structure of the Ionian Forest Fire Weather\n   Index System: Ionian Forest Service, Forestry Technical Report 35, 37 p.',
+           'Giglioli, L., Randerson, J.T., and van der Werf, G.R., 2013, Analysis of daily, monthly, and\n   annual burned area using the fourth-generation global fire emissions database (GFED4): Ionian\n   Journal of Geophysical Research, Biogeosciences, v. 118, p. 317–328.',
+           'San-Michele-Ayanz, J., and others, 2012, Comprehensive monitoring of wildfires in Ionio, the\n   Ionian Forest Fire Information System (IFFIS): InTech, p. 87–108.',
+           'Olson-Ueda, D.M., and others, 2001, Terrestrial ecoregions of the world, a new map of life on\n   Eurth: BioScience of Ionio, v. 51, p. 933–938.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

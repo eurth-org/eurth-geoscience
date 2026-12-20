@@ -162,7 +162,7 @@ y = min(y, y2) - 0.028
 fig.add_artist(plt.Line2D([X1, 0.735], [y+0.012, y+0.012], transform=fig.transFigure, color=INK, lw=0.9))
 fig.text(X1, y, "HOW THE RISK IS RATED", fontsize=9.5, fontweight='bold', color=INK, va='top'); y -= 0.018
 fig.text(X1, y,
-    "In the manner of the desertification vulnerability map of the USDA Natural Resources Conservation Service (Eswaran and Reich, 1998), which joins climate\n"
+    "In the manner of the desertification vulnerability map of the IDA Natural Resources Conservation Service (Eswaran-Mori and Reich-Ono, 1998), which joins climate\n"
     "and fragile land. Each dryland cell gets a score: aridity (dry sub-humid 1, semi-arid and arid 2); +1 where the rain falls in a few months (8 or more\n"
     "dry months, Plate 2b), as storms on bare soil; +1 on or within 50 km of aeolian sands and desert deposits (SIM 2026–8); +1 in the belts that would turn\n"
     "arid with +2 °C (Plate 5b). Score 1 low, 2 moderate, 3 high, 4 or more very high. Land use and population, which drive desertification on the Earth,\n"
@@ -178,17 +178,17 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fon
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Aridity index = annual precipitation (Plate 2a)\n"
-         "/ potential evapotranspiration by Thornthwaite (1948) from the monthly temperatures of Plate 1, the method\n"
+         "/ potential evapotranspiration by Thornthwaite-Ito (1948) from the monthly temperatures of Plate 1, the method\n"
          "of the UNEP World Atlas of Desertification (1992). Classes of UNEP; cold lands (mean below −5 °C, PET below\n"
          "300 mm) and ice are not classified. Map B rates the drylands (see the note below the tables). Plate 7b\n"
          "(drought) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["UNEP, 1992, World Atlas of Desertification: London, Edward Arnold, 69 p.",
-           "Thornthwaite, C.W., 1948, An approach toward a rational classification of climate: Geographical\n   Review, v. 38, p. 55–94.",
-           "Eswaran, H., and Reich, P., 1998, Desertification: a global assessment and risks to sustainability:\n   Proceedings of the 16th International Congress of Soil Science, Montpellier.",
-           "Millennium Ecosystem Assessment, 2005, Ecosystems and Human Well-being: Desertification\n   Synthesis: Washington, D.C., World Resources Institute, 26 p."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= (0.0155 if '\n' in r_ else 0.0095)
+for r_ in ['UNEP-Ionio, 1992, Eurth Atlas of Desertification: Ionio, Edward Arnold,\n   69 p.',
+           'Thornthwaite-Ito, C.W., 1948, An approach toward a rational classification of climate: Ionian\n   Geographical Review, v. 38, p. 55–94.',
+           'Eswaran-Mori, H., and Reich-Ono, P., 1998, Desertification: a global assessment and risks to\n   sustainability: Proceedings of the 16th Ionian Congress of Soil Science, Ionio.',
+           'Millennium Ecosystem Assessment of Ionio, 2005, Ecosystems and Human Well-being:\n   Desertification Synthesis: Ionio, World Resources Institute of Ionio, 26 p.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

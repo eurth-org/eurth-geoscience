@@ -121,7 +121,7 @@ fig.text(0.74, 0.528, f"Surplus on {DS['surplus_pct']:.0f} % of the land (cold l
 mark('legend', fig)
 # ---------- C. drought scale ----------
 X1 = 0.045; y = 0.505
-fig.text(X1, y, "C. DROUGHT SCALE FOR BULLETINS (U.S. DROUGHT MONITOR STYLE)", fontsize=11, fontweight='bold', color=INK); y -= 0.024
+fig.text(X1, y, "C. DROUGHT SCALE FOR BULLETINS (IONIAN DROUGHT MONITOR STYLE)", fontsize=11, fontweight='bold', color=INK); y -= 0.024
 SC = DS['scale']; TB = DS['table']
 cx = [X1, X1+0.21, X1+0.255] + [X1+0.315 + i*0.062 for i in range(5)] + [X1+0.66]
 hdr = ["Climate (Köppen)", "Normal, mm", "Variability"] + [f"{s['code']}" for s in SC] + ["Severe / century"]
@@ -177,11 +177,11 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. The year-to-yea
          "century. Plate 7a (aridity) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["McKee, T.B., Doesken, N.J., and Kleist, J., 1993, The relationship of drought frequency and\n   duration to time scales: 8th Conference on Applied Climatology, AMS, p. 179–184.",
-           "Vicente-Serrano, S.M., Beguería, S., and López-Moreno, J.I., 2010, A multiscalar drought index\n   sensitive to global warming, the SPEI: Journal of Climate, v. 23, p. 1696–1718.",
-           "Svoboda, M., and others, 2002, The Drought Monitor: Bulletin of the American Meteorological\n   Society, v. 83, p. 1181–1190.",
-           "Nicholson, S.E., 1980, The nature of rainfall fluctuations in subtropical West Africa: Monthly\n   Weather Review, v. 108, p. 473–487."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155
+for r_ in ['McKee-Mori, T.B., Doesken, N.J., and Kleist, J., 1993, The relationship of drought\n   frequency and duration to time scales: 8th Conference on Applied Climatology, IMS, p.\n   179–184.',
+           'Vicenti-Serrano, S.M., Beguería, S., and López-Moreno, J.I., 2010, A multiscalar drought index\n   sensitive to global warming, the SPEI: Journal of Climate of Ionio, v. 23, p. 1696–1718.',
+           'Svoboda-Kato, M., and others, 2002, The Drought Monitor: Bulletin of the Ionian\n   Meteorological Society, v. 83, p. 1181–1190.',
+           'Nicolosi, S.E., 1980, The nature of rainfall fluctuations in subtropical Azania: Monthly\n   Weather Review of Ionio, v. 108, p. 473–487.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

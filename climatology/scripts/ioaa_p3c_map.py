@@ -203,7 +203,7 @@ for xx, v in ((cols[2], G['onshore_gw']), (cols[3], G['offshore_gw']), (cols[4],
     fig.text(xx, y, f"{v:,.0f}", fontsize=7.4, color=INK, ha='right', fontweight='bold')
 y -= 0.004; fig.add_artist(plt.Line2D([X1, X1+0.36], [y, y], transform=fig.transFigure, color=INK, lw=0.9)); y -= 0.010
 fig.text(X1, y, f"Mean speed at 100 m: land {G['v100_land']:.1f} m/s, sea {G['v100_sea']:.1f} m/s. For comparison, the Earth had about 1,300 GW of wind power installed\n"
-         "at the end of 2025 (GWEC 2026); the potential listed here is the technical resource, not installed capacity.",
+         "at the end of 2025 (GWEC-Ionio 2026); the potential listed here is the technical resource, not installed capacity.",
          fontsize=6.8, color='#444', va='top', linespacing=1.3)
 # ---------- title block ----------
 mark('table', fig)
@@ -224,10 +224,10 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Wind at 250 hPa
          "land below 3000 m, ≥ 7.5 m/s offshore within 100 km), by national zone. See also SIM 2026–14/15.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Lindzen, R.S., and Farrell, B., 1980, A simple approximate result for the maximum growth rate of\n   baroclinic instabilities: Journal of the Atmospheric Sciences, v. 37, p. 1648–1654.",
-           "IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p.",
-           "WMO-Ionio, 2017, Guidelines on the calculation of climate normals: World Meteorological\n   Organization of Ionio, No. 1203, 29 p."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155
+for r_ in ['Lindzen-Ueda, R.S., and Farelli, B., 1980, A simple approximate result for the maximum growth\n   rate of baroclinic instabilities: Ionian Journal of the Atmospheric Sciences, v. 37, p.\n   1648–1654.',
+           'IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p.',
+           'WMO-Ionio, 2017, Guidelines on the calculation of climate normals: World Meteorological\n   Organization of Ionio, No. 1203, 29 p.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

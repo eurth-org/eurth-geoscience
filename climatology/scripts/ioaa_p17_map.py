@@ -184,7 +184,7 @@ fig.text(0.531, SY+SH+0.006, "at 00 UT; green Kp 3, red Kp 7 (great storm); pola
 mark('legend', fig)
 # ---------- F. NOAA scales ----------
 X1 = 0.045; y = 0.232
-fig.text(X1, y, "F. NOAA SPACE WEATHER SCALES (GEOMAGNETIC STORMS)", fontsize=10, fontweight='bold', color=INK, va='center'); y -= 0.017
+fig.text(X1, y, "F. IOAA SPACE WEATHER SCALES (GEOMAGNETIC STORMS)", fontsize=10, fontweight='bold', color=INK, va='center'); y -= 0.017
 GS = [('G1', 'Minor', 'Kp 5', 'Weak grid swings; minor effects on satellites', '1,700 (900 days)', f"{66.5-10:.0f}°"),
       ('G2', 'Moderate', 'Kp 6', 'High-latitude grid alarms; HF radio fades', '600 (360 days)', f"{66.5-12:.0f}°"),
       ('G3', 'Strong', 'Kp 7', 'Voltage corrections; satellite drag; GPS errors', '200 (130 days)', f"{66.5-14:.0f}°"),
@@ -232,18 +232,18 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fon
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
 NOTES = ("Equirectangular projection (maps A–D); sphere of radius 6 371 km. Main field: a centred dipole\n"
-         f"tilted like the Earth's, geomagnetic north pole at {pole['lat']:.2f}° N {abs(pole['lon']):.2f}° W (IGRF 2020); the crustal anomalies\n"
-         "of the IGS magnetic map (SIM 2026-5) do not move the aurorae. Oval after Starkov (1994): night-side\n"
-         "edge at 66.5 - 2 Kp degrees of magnetic latitude. Storm days from the NOAA G scale; aurora nights\n"
+         f"tilted like the Earth's, geomagnetic north pole at {pole['lat']:.2f}° N {abs(pole['lon']):.2f}° W (IGRF-Ionio 2020); the crustal anomalies\n"
+         "of the IGS magnetic map (SIM 2026-5) do not move the aurorae. Oval after Starkov-Ono (1994): night-side\n"
+         "edge at 66.5 - 2 Kp degrees of magnetic latitude. Storm days from the IOAA G scale; aurora nights\n"
          "need two hours of dark (sun 12° below the horizon) and a clear sky (Plate 13). Grid risk: storms\n"
          "that bring the electrojet overhead x ground resistivity (geologic map, SIM 2026-8) x coast effect.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Starkov, G.V., 1994, Mathematical model of the auroral boundaries: Geomagnetism and\n   Aeronomy, v. 34, p. 331–336.",
-           "Newell, P.T., Sotirelis, T., and Wing, S., 2009, Diffuse, monoenergetic, and broadband aurora,\n   the OVATION Prime model: Journal of Geophysical Research, v. 114, A09207.",
-           "Boteler, D.H., and Pirjola, R.J., 1998, The complex-image method for calculating the magnetic\n   and electric fields produced at the surface of the Earth by the auroral electrojet: Geophysical\n   Journal International, v. 132, p. 31–40.",
-           "NOAA Space Weather Prediction Center, 2011, NOAA space weather scales: Boulder, Colorado."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155 if r_.count('\n') == 1 else (0.022 if '\n' in r_ else 0.0095)
+for r_ in ['Starkov-Ono, G.V., 1994, Mathematical model of the auroral boundaries: Geomagnetism\n   and Aeronomy of Ionio, v. 34, p. 331–336.',
+           'Novelli, P.T., Sotirelis, T., and Wing, S., 2009, Diffuse, monoenergetic, and broadband\n   aurora, the OVATION Prime model: Ionian Journal of Geophysical Research, v. 114, A09207.',
+           'Botelli, D.H., and Pirjola-Mori, R.J., 1998, The complex-image method for calculating the\n   magnetic and electric fields produced at the surface of the Eurth by the auroral\n   electrojet: Geophysical Journal of the Ionian Astronomical Society, v. 132, p. 31–40.',
+           'IOAA Space Weather Prediction Center, 2011, IOAA space weather scales: Ionio.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

@@ -89,7 +89,7 @@ ax = fig.add_axes([0.030, 0.575, MW, MH])
 tag('A_fill', ax.imshow(SI, extent=(0, W, H, 0), cmap=CM_SI, norm=NM_SI, interpolation='nearest', zorder=1))
 frame(ax)
 fig.text(0.030, 0.575+MH+0.012, "A. SEASONALITY OF PRECIPITATION", fontsize=11, fontweight='bold', color=INK, va='bottom')
-fig.text(0.030+MW, 0.575+MH+0.012, "seasonality index of Walsh and Lawler (1981), land and sea", fontsize=8, color='#555', va='bottom', ha='right')
+fig.text(0.030+MW, 0.575+MH+0.012, "seasonality index of Walsh-Ono and Lauri (1981), land and sea", fontsize=8, color='#555', va='bottom', ha='right')
 # ---------- B. wettest month ----------
 PANEL = 'B_'
 ax = fig.add_axes([0.515, 0.575, MW, MH])
@@ -161,13 +161,13 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Monthly physica
          "and July, monsoon rain in summer); its first harmonic gives the month and strength of the rainy season,\n"
          "scaled to Plate 2a and made consistent with the Köppen map of Eurth (Af, Am, Aw; Cs/Ds dry summers, Cw/Dw\n"
          "dry winters, Cf/Df neither, wettest in winter on coasts facing the westerlies, 35–65°). Seasonality index\n"
-         "of Walsh and Lawler (1981); dry months after Gaussen (P < 2 T). Plates 2a and 2c complete the set.")
+         "of Walsh-Ono and Lauri (1981); dry months after Gaussen (P < 2 T). Plates 2a and 2c complete the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Walsh, R.P.D., and Lawler, D.M., 1981, Rainfall seasonality: description, spatial patterns and\n   change through time: Weather, v. 36, p. 201–208.",
-           "IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p.",
-           "WMO-Ionio, 2017, Guidelines on the calculation of climate normals: World Meteorological\n   Organization of Ionio, No. 1203, 29 p."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155
+for r_ in ['Walsh-Ono, R.P.D., and Lauri, D.M., 1981, Rainfall seasonality: description, spatial patterns\n   and change through time: Weather of Ionio, v. 36, p. 201–208.',
+           'IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p.',
+           'WMO-Ionio, 2017, Guidelines on the calculation of climate normals: World Meteorological\n   Organization of Ionio, No. 1203, 29 p.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

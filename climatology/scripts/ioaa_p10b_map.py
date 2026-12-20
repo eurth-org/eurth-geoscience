@@ -157,7 +157,7 @@ for sp_ in ('top', 'right'): axd.spines[sp_].set_visible(False)
 axd.set_ylim(0, max(vals)*1.18); axd.grid(axis='y', color='#ddd', lw=0.4, zorder=0)
 tag('D_frame', axd)
 fig.text(0.283, SY+SH+0.020, "D. ACCUMULATED CYCLONE ENERGY", fontsize=10, fontweight='bold', color=INK, va='bottom')
-fig.text(0.283, SY+SH+0.006, "mean ACE a year by basin (Bell and others, 2000)", fontsize=7.2, color='#555', va='bottom')
+fig.text(0.283, SY+SH+0.006, "mean ACE a year by basin (Belli and others, 2000)", fontsize=7.2, color='#555', va='bottom')
 fig.text(0.283, SY-0.030, f"Eurth {DS['ace_total']:,.0f} a year (Earth about 770). Red: northern basins; blue: southern.\n"
          f"{DS['landfalls_year']:.0f} landfalls a year on the coasts of nations, {DS['hur_landfalls_year']:.0f} of them as hurricanes.", fontsize=6.4, color='#444', va='top', linespacing=1.4)
 CATB = [18, 33, 43, 50, 58, 70]
@@ -215,18 +215,18 @@ fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
 NOTES = (f"Equirectangular projection; sphere of radius 6 371 km. A {DS['years']:,}-year synthetic record with the\n"
          f"model of Plate 10a ({DS['storms_year']:.0f} storms, {DS['hurricanes_year']:.0f} hurricanes and {DS['major_year']:.0f} major hurricanes a year). Return periods\n"
-         "as in the NOAA hurricane return periods: storms passing within 50 nautical miles of the coast.\n"
+         "as in the IOAA hurricane return periods: storms passing within 50 nautical miles of the coast.\n"
          "Storm surge after the factors of the SLOSH model: 0.0011 V² (0.4 + 0.9 s) m, V the 100-year wind\n"
          "in m/s, s the share of continental shelf within 100 km offshore. ACE: 10⁻⁴ x the squared\n"
          "6-hourly winds in knots, 35 knots or more. Landfalls: one per storm and nation.\n"
          "Plate 10a (basins and tracks) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Bell, G.D., and others, 2000, Climate assessment for 1999: Bulletin of the American\n   Meteorological Society, v. 81, p. S1–S50.",
-           "Jelesnianski, C.P., Chen, J., and Shaffer, W.A., 1992, SLOSH, Sea, Lake, and Overland Surges\n   from Hurricanes: NOAA Technical Report NWS 48, 71 p.",
-           "Keim, B.D., Muller, R.A., and Stone, G.W., 2007, Spatiotemporal patterns and return periods of\n   tropical storm and hurricane strikes from Texas to Maine: Journal of Climate, v. 20, p. 3498–3509.",
-           "World Meteorological Organization, 2023, Typhoon Committee Operational Manual: WMO/TD 196."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155 if '\n' in r_ else 0.0095
+for r_ in ['Belli, G.D., and others, 2000, Climate assessment for 1999: Bulletin of the Ionian\n   Meteorological Society, v. 81, p. S1–S50.',
+           'Jelesnianski-Kudo, C.P., Chen, J., and Shaffer, W.A., 1992, SLOSH, Sea, Lake, and Overland\n   Surges from Hurricanes: IOAA Technical Report IWS 48, 71 p.',
+           'Keim-Ota, B.D., Muller, R.A., and Stone, G.W., 2007, Spatiotemporal patterns and return\n   periods of tropical storm and hurricane strikes on the coasts of Ionio: Journal of Climate\n   of Ionio, v. 20, p. 3498–3509.',
+           'WMO-Ionio, 2023, Typhoon Committee Operational Manual: WMO-Ionio/TD 196.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

@@ -97,7 +97,7 @@ mg[mm & L8] = (*BCOL[14], 255)
 tag('A_mangrove', ax.imshow(mg, extent=(0, W, H, 0), interpolation='antialiased', zorder=2))
 frame(ax)
 fig.text(0.030, 0.575+MH+0.012, "A. TERRESTRIAL BIOMES", fontsize=11, fontweight='bold', color=INK, va='bottom')
-fig.text(0.030+MW, 0.575+MH+0.012, "the 14 biomes of WWF (Olson and others, 2001); legend in C", fontsize=8, color='#555', va='bottom', ha='right')
+fig.text(0.030+MW, 0.575+MH+0.012, "the 14 biomes of WWF (Olson-Ueda and others, 2001); legend in C", fontsize=8, color='#555', va='bottom', ha='right')
 # ---------- B. ecoregions and marine biomes ----------
 PANEL = 'B_'
 ax = fig.add_axes([0.515, 0.575, MW, MH])
@@ -174,7 +174,7 @@ fig.text(X0+0.011, y, "Anna Kurosawa-Ferrante, Davide Ono Lindqvist,\nand Sofia 
 fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fontsize=7.6, fontstyle='italic', color='#333', va='top'); y -= 0.011
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
-NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Biomes after WWF (Olson and others, 2001), from\n"
+NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Biomes after WWF (Olson-Ueda and others, 2001), from\n"
          "the Köppen map of Plate 5a (the ground colour of the political map), the relief and the IOAA normals:\n"
          "precipitation and dry months of Plate 2 refine forests, savannas and steppe; mountains above the tree line\n"
          "are montane grasslands. Flooded grasslands: seasonal lowlands along rivers. Mangroves: low, wet tropical\n"
@@ -183,11 +183,11 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Biomes after WW
          "Protected areas and Dobbarrier Reef from the lore.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Olson, D.M., and others, 2001, Terrestrial ecoregions of the world: a new map of life on Earth:\n   BioScience, v. 51, p. 933–938.",
-           "Dinerstein, E., and others, 2017, An ecoregion-based approach to protecting half the terrestrial\n   realm: BioScience, v. 67, p. 534–545.",
-           "Spalding, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal\n   and shelf areas: BioScience, v. 57, p. 573–583.",
-           "IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155
+for r_ in ['Olson-Ueda, D.M., and others, 2001, Terrestrial ecoregions of the world: a new map of life on\n   Eurth: BioScience of Ionio, v. 51, p. 933–938.',
+           'Dinerstein-Abe, E., and others, 2017, An ecoregion-based approach to protecting half the\n   terrestrial realm: BioScience of Ionio, v. 67, p. 534–545.',
+           'Spaldini, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal\n   and shelf areas: BioScience of Ionio, v. 57, p. 573–583.',
+           'IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

@@ -217,11 +217,11 @@ NOTES = ("Equirectangular projection (maps A–D); sphere of radius 6 371 km. Oz
          "times the cloud factor 0.55 + 0.45 x relative sunshine (Plate 13).")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["World Health Organization, 2002, Global solar UV index, a practical guide: Geneva, 28 p.",
-           "Madronich, S., 2007, Analytic formula for the clear-sky UV index: Photochemistry and\n   Photobiology, v. 83, p. 1537–1538.",
-           "Farman, J.C., Gardiner, B.G., and Shanklin, J.D., 1985, Large losses of total ozone in\n   Antarctica reveal seasonal ClOx/NOx interaction: Nature, v. 315, p. 207–210.",
-           "Fioletov, V.E., and others, 2002, Global and zonal total ozone variations estimated from\n   ground-based and satellite measurements: Journal of Geophysical Research, v. 107, 4647."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155 if '\n' in r_ else 0.0095
+for r_ in ['WHO-Ionio, 2002, Global solar UV index, a practical guide: Ionio, 28 p.',
+           'Madronici, S., 2007, Analytic formula for the clear-sky UV index: Photochemistry and\n   Photobiology of Ionio, v. 83, p. 1537–1538.',
+           'Farmani, J.C., Gardiner, B.G., and Shanklin, J.D., 1985, Large losses of total ozone\n   in Antargis reveal seasonal ClOx/NOx interaction: Nature Ionica, v. 315, p.\n   207–210.',
+           'Fioletti, V.E., and others, 2002, Global and zonal total ozone variations estimated from\n   ground-based and satellite measurements: Ionian Journal of Geophysical Research, v.\n   107, 4647.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

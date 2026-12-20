@@ -172,7 +172,7 @@ VP = CY['vpot']*0.75                                          # typical attainab
 idx = np.clip(np.digitize(VP, [18, 33, 43, 50, 58, 70]), 0, 6)
 rgbC = np.array([[int(h[i:i+2], 16) for i in (1, 3, 5)] for h in ['#dfe8f1'] + CATC[1:]], np.uint8)
 imgC = rgbC[idx]; imgC[LANDF] = BARE
-small(0.035, 'C_', imgC, "C. POTENTIAL INTENSITY", "strongest storm the sea allows in the warmest month (DeMaria and Kaplan, 1994)")
+small(0.035, 'C_', imgC, "C. POTENTIAL INTENSITY", "strongest storm the sea allows in the warmest month (De Maria and Kaplan-Ito, 1994)")
 SHC = [(246, 250, 246), (210, 236, 214), (160, 210, 170), (240, 220, 160), (226, 160, 110), (190, 100, 80)]
 shr = np.where(LAT_ := (np.arange(H)[:, None] < H/2), CY['shr'][0].astype(np.float32), CY['shr'][1].astype(np.float32))
 imgD = np.asarray(SHC, np.uint8)[np.digitize(shr, [5, 10, 15, 20, 30])]; imgD[LANDF] = BARE
@@ -241,20 +241,20 @@ fig.text(X0+0.011, y, "Anna Kurosawa-Ferrante, Davide Ono Lindqvist,\nand Sofia 
 fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fontsize=7.6, fontstyle='italic', color='#333', va='top'); y -= 0.011
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
-NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Genesis potential index (Emanuel and Nolan,\n"
+NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Genesis potential index (Emanuele and Nolano,\n"
          "2004) from the low-level vorticity (Plate 3b), mid-level humidity (Plate 2), potential intensity of the\n"
          "sea (Plate 4a) and vertical shear (Plates 3b–3c), month by month; storms form over seas of 26.5 °C\n"
          "and more, 5° or more from the equator; 85 a year. A 100-year synthetic record, as in Emanuel and\n"
          "others (2006): storms move with the deep-layer flow and the beta drift, grow toward a share of the\n"
-         "potential intensity, weaken with shear, over land (Kaplan and DeMaria, 1995) and over cool water.\n"
+         "potential intensity, weaken with shear, over land (Kaplan-Ito and De Maria, 1995) and over cool water.\n"
          "Plate 10b (impacts and risk) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Emanuel, K.A., and Nolan, D.S., 2004, Tropical cyclone activity and the global climate system:\n   26th Conference on Hurricanes and Tropical Meteorology, AMS, p. 240–241.",
-           "Emanuel, K., Ravela, S., Vivant, E., and Risi, C., 2006, A statistical deterministic approach to\n   hurricane risk assessment: Bulletin of the AMS, v. 87, p. 299–314.",
-           "DeMaria, M., and Kaplan, J., 1994, Sea surface temperature and the maximum intensity of Atlantic\n   tropical cyclones: Journal of Climate, v. 7, p. 1324–1334.",
-           "Knapp, K.R., and others, 2010, The International Best Track Archive for Climate Stewardship\n   (IBTrACS): Bulletin of the AMS, v. 91, p. 363–376."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155
+for r_ in ['Emanuele, K.A., and Nolano, D.S., 2004, Tropical cyclone activity and the global climate\n   system: 26th Conference on Hurricanes and Tropical Meteorology, IMS, p. 240–241.',
+           'Emanuele, K., Ravela, S., Vivant, E., and Risi, C., 2006, A statistical deterministic approach\n   to hurricane risk assessment: Bulletin of the IMS, v. 87, p. 299–314.',
+           'De Maria, M., and Kaplan-Ito, J., 1994, Sea surface temperature and the maximum intensity of\n   Adlantic tropical cyclones: Journal of Climate of Ionio, v. 7, p. 1324–1334.',
+           'Canapa, K.R., and others, 2010, The International Best Track Archive for Climate\n   Stewardship (IBTrACS): Bulletin of the IMS, v. 91, p. 363–376.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

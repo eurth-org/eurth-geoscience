@@ -208,20 +208,20 @@ fig.text(X0+0.011, y, "Anna Kurosawa-Ferrante, Davide Ono Lindqvist,\nand Sofia 
 fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fontsize=7.6, fontstyle='italic', color='#333', va='top'); y -= 0.011
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
-NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Ingredients method of the NOAA Storm\n"
+NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Ingredients method of the IOAA Storm\n"
          "Prediction Center, month by month: moisture (rain, or moist air from seas of 20 °C or more, Plate 4a),\n"
          "instability (CAPE from the surface air against 500 hPa, Plate 1; up to +60 % downwind of high, dry\n"
          "plateaus), 0–6 km wind shear (Plates 3b and 3c, fading equatorward of 25°), low cloud base, poleward\n"
          "low-level flow and thunderstorm days (Plate 2). Calibrated to about 1,600 tornadoes a year on the\n"
-         "planet. Tornado days: a tornado within 80 km, two tornadoes to a tornado day (Brooks and others, 2003).\n"
+         "planet. Tornado days: a tornado within 80 km, two tornadoes to a tornado day (Brooks-Kato and others, 2003).\n"
          "Plate 9b (hail, wind and lightning) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Brooks, H.E., Doswell, C.A., and Kay, M.P., 2003, Climatological estimates of local daily tornado\n   probability for the United States: Weather and Forecasting, v. 18, p. 626–640.",
-           "Brooks, H.E., Lee, J.W., and Craven, J.P., 2003, The spatial distribution of severe thunderstorm\n   and tornado environments from global reanalysis data: Atmospheric Research, v. 67, p. 73–94.",
-           "Tippett, M.K., Sobel, A.H., and Camargo, S.J., 2012, Association of U.S. tornado occurrence with\n   monthly environmental parameters: Geophysical Research Letters, v. 39, L02801.",
-           "Wind Science and Engineering Center, 2006, A recommendation for an Enhanced Fujita scale:\n   Texas Tech University, 95 p."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155
+for r_ in ['Brooks-Kato, H.E., Doswell, C.A., and Kay, M.P., 2003, Climatological estimates of local daily\n   tornado probability for Ionio: Weather and Forecasting of Ionio, v. 18, p. 626–640.',
+           'Brooks-Kato, H.E., Lee, J.W., and Cravero, J.P., 2003, The spatial distribution of severe\n   thunderstorm and tornado environments from global reanalysis data: Atmospheric Research of\n   Ionio, v. 67, p. 73–94.',
+           'Tippetti, M.K., Sobel, A.H., and Camargo, S.J., 2012, Association of Ionian tornado occurrence\n   with monthly environmental parameters: Ionian Geophysical Research Letters, v. 39, L02801.',
+           'Ionian Wind Science and Engineering Center, 2006, A recommendation for an Enhanced Fujita\n   scale: Ionian Technical University, 95 p.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

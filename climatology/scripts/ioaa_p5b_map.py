@@ -169,7 +169,7 @@ fig.text(X1, y,
     "winters warm more than summers at middle and high latitudes. Precipitation: +3 % per °C poleward of 50°, +2 % per °C in the deep tropics,\n"
     "−2.5 % per °C in the subtropics (22–38°), where the dry belts widen. A warmer climate also raises the Köppen dryness threshold (20 × mean temperature).\n"
     "Each group boundary is a threshold (warmest month 10 °C for E/D, coldest month 0 °C for D/C and 18 °C for C/A, the dryness threshold for B); it moves\n"
-    "by the change of its variable divided by the variable's large-scale gradient (climate velocity, Loarie and others 2009). The belts are the land it passes over.\n"
+    "by the change of its variable divided by the variable's large-scale gradient (climate velocity, Loria and others, 2009). The belts are the land it passes over.\n"
     "Ice caps (EF) are kept: an ice sheet does not melt away in a few decades. The belts are where the groups are most sensitive, not a forecast for a date.",
     fontsize=7.2, color='#444', va='top', linespacing=1.4)
 mark('profile', fig)
@@ -188,11 +188,11 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Map A groups th
          "climate) develops the scenarios. Plate 5a (classification) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Beck, H.E., and others, 2018, Present and future Köppen-Geiger climate classification maps at\n   1-km resolution: Scientific Data, v. 5, 180214.",
-           "IPCC, 2021, Climate Change 2021: The Physical Science Basis, Working Group I contribution to\n   the Sixth Assessment Report: Cambridge University Press, chapters 4 and 8, and Atlas.",
-           "Loarie, S.R., and others, 2009, The velocity of climate change: Nature, v. 462, p. 1052–1055.",
-           "IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= (0.0155 if '\n' in r_ else 0.0095)
+for r_ in ['Becchi, H.E., and others, 2018, Present and future Köppen-Geiger climate classification maps\n   at 1-km resolution: Scientific Data of Ionio, v. 5, 180214.',
+           'IPCC-Ionio, 2021, Climate Change 2021: The Physical Science Basis, Working Group I\n   contribution to the Sixth Assessment Report: Ionio, Cambridge University Press, chapters\n   4 and 8, and Atlas.',
+           'Loria, S.R., and others, 2009, The velocity of climate change: Nature Ionica, v. 462, p.\n   1052–1055.',
+           'IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

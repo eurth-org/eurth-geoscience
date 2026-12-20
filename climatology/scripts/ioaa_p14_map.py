@@ -131,7 +131,7 @@ small(0.283, 'D_', imgD, "D. FROST-FREE SEASON", "median days between the last s
 leg(0.283, SY-0.030, FCOL, ['Under 30', '30–60', '60–90', '90–120', '120–150', '150–180', '180–240', '240–300', '300–364', 'No frost'], 4, 0.058, fs=6.2)
 ZCOL = [(214, 214, 255), (196, 196, 240), (170, 170, 230), (150, 150, 220), (120, 140, 220), (90, 170, 200), (90, 190, 150), (140, 200, 100), (200, 210, 80), (240, 200, 80), (240, 160, 70), (230, 110, 70), (210, 70, 80)]
 imgE = np.asarray([SEAC] + ZCOL, np.uint8)[ZONE]; imgE[~LANDF] = SEAC; imgE[PERM] = (255, 255, 255)
-small(0.531, 'E_', imgE, "E. PLANT HARDINESS ZONES", "USDA zones from the mean coldest night of the year")
+small(0.531, 'E_', imgE, "E. PLANT HARDINESS ZONES", "IDA zones from the mean coldest night of the year")
 leg(0.531, SY-0.030, ZCOL, [f"{z}" for z in range(1, 14)], 7, 0.032, fs=6.2)
 fig.text(0.531, SY-0.058, "Zone 1: below -45.6 °C; each zone 5.6 °C (10 °F) warmer; zone 13: above 15.6 °C.", fontsize=6.2, color='#444', va='top')
 mark('legend', fig)
@@ -181,16 +181,16 @@ fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Normals 1991–2020 (Plate 1) on the true\n"
          "relief (6.5 °C per km), interpolated through the year in 5-day steps with a day-to-day spread of\n"
          "2–5.5 °C; daily minimum from the diurnal range of Plate 1c. Degree days: expected sums over the\n"
-         "spread (NOAA base 18.3 °C for heating and cooling, 10 °C for growth). Frost-free season: days whose\n"
-         "minimum is more likely above 0 °C. Hardiness zones (USDA, 2023): the mean coldest night of the\n"
+         "spread (IOAA base 18.3 °C for heating and cooling, 10 °C for growth). Frost-free season: days whose\n"
+         "minimum is more likely above 0 °C. Hardiness zones (IDA, 2023): the mean coldest night of the\n"
          "year, between the coldest-month minimum and the absolute minimum of Plate 1c.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Arguez, A., and others, 2012, NOAA's 1981–2010 U.S. climate normals, an overview: Bulletin\n   of the American Meteorological Society, v. 93, p. 1687–1697.",
-           "Thom, H.C.S., 1954, The rational relationship between heating degree days and temperature:\n   Monthly Weather Review, v. 82, p. 1–6.",
-           "U.S. Department of Agriculture, 2023, USDA Plant Hardiness Zone Map: Agricultural Research Service.",
-           "Amerine, M.A., and Winkler, A.J., 1944, Composition and quality of musts and wines of\n   California grapes: Hilgardia, v. 15, p. 493–675."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155 if '\n' in r_ else 0.0095
+for r_ in ["Arguez-Ono, A., and others, 2012, IOAA's 1981–2010 Ionian climate normals, an overview:\n   Bulletin of the Ionian Meteorological Society, v. 93, p. 1687–1697.",
+           'Tomasi, H.C.S., 1954, The rational relationship between heating degree days and\n   temperature: Monthly Weather Review of Ionio, v. 82, p. 1–6.',
+           'Ionian Department of Agriculture, 2023, IDA Plant Hardiness Zone Map: IDA Agricultural Research\n   Service.',
+           'Amerini, M.A., and Winkler-Sato, A.J., 1944, Composition and quality of musts and\n   wines of Ionian grapes: Hilgardia of Ionio, v. 15, p. 493–675.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

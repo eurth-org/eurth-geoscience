@@ -204,19 +204,19 @@ fig.text(X0+0.011, y, "Anna Kurosawa-Ferrante, Davide Ono Lindqvist,\nand Sofia 
 fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fontsize=7.6, fontstyle='italic', color='#333', va='top'); y -= 0.011
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
-NOTES = ("Equirectangular projection; sphere of radius 6 371 km. In the manner of the NOAA/AMS State of the\n"
-         "Climate reports. A model year: the global series is a two-box energy-balance model (Held and others,\n"
+NOTES = ("Equirectangular projection; sphere of radius 6 371 km. In the manner of the IOAA/IMS State of the\n"
+         "Climate reports. A model year: the global series is a two-box energy-balance model (Held-Ono and others,\n"
          "2010) with an industrial history like the Earth's (greenhouse gases, aerosols, eruptions, the solar\n"
          "cycle); the maps add to the warming pattern the Oriental Oscillation and random weather (seed 2026).\n"
          "Tropical cyclones: one year of the model of Plates 10a–10b, named from the lists of Plate 10b (Greek\n"
          "letters when a list runs out). Normals 1991–2020 (Plates 1–2).")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Blunden, J., and Boyer, T., eds., 2024, State of the Climate in 2023: Bulletin of the American\n   Meteorological Society, v. 105, no. 8, p. S1–S484.",
-           "Held, I.M., and others, 2010, Probing the fast and slow components of global warming by\n   returning abruptly to preindustrial forcing: Journal of Climate, v. 23, p. 2418–2427.",
-           "Bjerknes, J., 1969, Atmospheric teleconnections from the equatorial Pacific: Monthly Weather\n   Review, v. 97, p. 163–172.",
-           "World Meteorological Organization, 2025, State of the Global Climate 2024: WMO-No. 1368."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155 if '\n' in r_ else 0.0095
+for r_ in ['Blundo, J., and Boieri, T., eds., 2024, State of the Climate in 2023: Bulletin of the Ionian\n   Meteorological Society, v. 105, no. 8, p. S1–S484.',
+           'Held-Ono, I.M., and others, 2010, Probing the fast and slow components of global\n   warming by returning abruptly to preindustrial forcing: Journal of Climate of Ionio,\n   v. 23, p. 2418–2427.',
+           'Bjerknes-Ito, J., 1969, Atmospheric teleconnections from the equatorial Oriental Ocean:\n   Monthly Weather Review of Ionio, v. 97, p. 163–172.',
+           'WMO-Ionio, 2025, State of the Eurth Climate 2024: WMO-Ionio No. 1368.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

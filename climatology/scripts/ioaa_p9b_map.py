@@ -143,7 +143,7 @@ for key, x_, ttl, k_ in (('D_', 0.283, "D. SEVERE STORM ENVIRONMENT, JANUARY", '
     F = SV[k_]
     img = np.asarray(SCOL, np.uint8)[np.digitize(F, SB_)]
     img = np.where(LANDF[..., None], img, (img.astype(np.float32)*0.8 + np.array(SEA)*0.2).astype(np.uint8)).astype(np.uint8)
-    ax = small(x_, key, img, ttl, "CAPE × 0–6 km shear, m³/s³ (Craven and Brooks, 2004)")
+    ax = small(x_, key, img, ttl, "CAPE × 0–6 km shear, m³/s³ (Cravero and Brooks-Kato, 2004)")
     tag(key+'iso', ax.contour(np.arange(W)+0.5, np.arange(H)+0.5, ndi.gaussian_filter(F, 2), levels=[2e4], colors='#3a1060', linewidths=0.6, zorder=5))
 leg(0.283, SY-0.030, SCOL, ['Under 5,000', '5,000–10,000', '10,000–20,000', '20,000–40,000', '40,000–80,000', '80,000 or more'], 4, 0.058, fs=6.6)
 fig.add_artist(plt.Line2D([0.531+0.058*2, 0.531+0.058*2+0.014], [SY-0.0425, SY-0.0425], transform=fig.transFigure, color='#3a1060', lw=0.8))
@@ -196,19 +196,19 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fon
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Monthly storm ingredients of Plate 9a on land\n"
-         "and sea. Lightning: CAPE x rain rate (Romps and others, 2014), twenty times weaker over the sea, scaled\n"
+         "and sea. Lightning: CAPE x rain rate (Romps-Ito and others, 2014), twenty times weaker over the sea, scaled\n"
          "to the Earth's 2.8 flashes per km² a year. Large hail: storms x CAPE x shear, melting where the freezing\n"
          "level is above 3,500-5,000 m; about 1.3 events per tornado. Damaging winds: storms x CAPE x high cloud\n"
          "base x shear; about 10 events per tornado. Derechos: summer CAPE of 2,000 J/kg under an upper flow\n"
-         "of 15 m/s (Johns and Hirt, 1987), about 30 a year. Days: an event within 80 km of a point.\n"
+         "of 15 m/s (Johns-Mori and Hirt-Ono, 1987), about 30 a year. Days: an event within 80 km of a point.\n"
          "Plate 9a (tornadoes) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Christian, H.J., and others, 2003, Global frequency and distribution of lightning as observed from\n   space by the Optical Transient Detector: Journal of Geophysical Research, v. 108, 4005.",
-           "Romps, D.M., Seeley, J.T., Vollaro, D., and Molinari, J., 2014, Projected increase in lightning\n   strikes in the United States due to global warming: Science, v. 346, p. 851–854.",
-           "Craven, J.P., and Brooks, H.E., 2004, Baseline climatology of sounding derived parameters\n   associated with deep moist convection: National Weather Digest, v. 28, p. 13–24.",
-           "Johns, R.H., and Hirt, W.D., 1987, Derechos, widespread convectively induced windstorms:\n   Weather and Forecasting, v. 2, p. 32–49."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155
+for r_ in ['Cristiani, H.J., and others, 2003, Global frequency and distribution of lightning as observed from\n   space by the Optical Transient Detector: Ionian Journal of Geophysical Research, v. 108, 4005.',
+           'Romps-Ito, D.M., Seeley, J.T., Vollaro, D., and Molinari, J., 2014, Projected increase in\n   lightning strikes in Ionio due to global warming: Science of Ionio, v. 346, p. 851–854.',
+           'Cravero, J.P., and Brooks-Kato, H.E., 2004, Baseline climatology of sounding derived\n   parameters associated with deep moist convection: Ionian Weather Digest, v. 28, p.\n   13–24.',
+           'Johns-Mori, R.H., and Hirt-Ono, W.D., 1987, Derechos, widespread convectively induced\n   windstorms: Weather and Forecasting of Ionio, v. 2, p. 32–49.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

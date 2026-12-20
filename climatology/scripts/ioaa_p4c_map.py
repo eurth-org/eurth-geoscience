@@ -161,7 +161,7 @@ y = 0.432 - ch - 0.042
 fig.add_artist(plt.Line2D([0.045, 0.33], [y+0.008, y+0.008], transform=fig.transFigure, color=INK, lw=0.8))
 for t, v in (("Mean depth of the ocean / shelves (< 200 m)", f"{DST['mean_depth']:,.0f} m / {DST['shelf_mkm2']:.0f} million km²"),
              ("Sea surface salinity: mean / lowest open sea / highest", f"{DST['sss_mean']:.1f} / {DST['sss_open_min']:.1f} / {DST['sss_max']:.1f}"),
-             ("Marine catch (scaled to the Earth, FAO 2022)", f"{DST['catch_mt']:.1f} Mt/yr"),
+             ("Marine catch (scaled to the Earth, FAO-Ionio 2022)", f"{DST['catch_mt']:.1f} Mt/yr"),
              ("of which outside national zones", f"{DST['high_seas_mt']:.1f} Mt ({100 - DST['catch_in_zones_pct']:.0f} %)")):
     fig.text(0.045, y, t, fontsize=7.3, color=INK); fig.text(0.33, y, v, fontsize=7.3, color=INK, fontweight='bold', ha='right'); y -= 0.0122
 fig.add_artist(plt.Line2D([0.045, 0.33], [y+0.008, y+0.008], transform=fig.transFigure, color=INK, lw=0.8))
@@ -209,17 +209,17 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fon
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Depth from the age of the ocean floor\n"
-         "(SIM 2026–5; Stein and Stein 1992) and shelves on continental crust. Salinity: evaporation under the\n"
+         "(SIM 2026–5; Stellini and Seki, 1992) and shelves on continental crust. Salinity: evaporation under the\n"
          "subtropical highs, rain of the ITCZ and storm tracks, river water, ice melt, warm currents and enclosed\n"
          "seas (Plates 3–4); mean 34.7 as on the Earth. Deep water where the winter surface density exceeds\n"
          "1027.75 kg/m³ over deep water, and on freezing shelves (brine); pathways along the western sides of\n"
          "the basins below 3000 m. Production index and catch scaled to the Earth (140 g C/m²/yr; 79.7 Mt, FAO).")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["FAO, 2024, The State of World Fisheries and Aquaculture 2024: Rome, Food and Agriculture\n   Organization of the United Nations, 264 p.",
-           "IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p.",
-           "WMO-Ionio, 2017, Guidelines on the calculation of climate normals: World Meteorological\n   Organization of Ionio, No. 1203, 29 p."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155
+for r_ in ['FAO-Ionio, 2024, The State of World Fisheries and Aquaculture 2024: Ionio, Food and\n   Agriculture Organization of Ionio, 264 p.',
+           'IOAA-NCEI, 2021, Eurth climate normals 1991–2020: Ionian Oceanic and Atmospheric\n   Administration, National Centers for Environmental Information, 64 p.',
+           'WMO-Ionio, 2017, Guidelines on the calculation of climate normals: World Meteorological\n   Organization of Ionio, No. 1203, 29 p.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

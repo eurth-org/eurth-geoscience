@@ -430,6 +430,7 @@ was edited.
 | Area statistics | Weighted by cos(latitude) |
 | Text on the sheets | English |
 | Survey | The *Ionian Geological Survey* and its authors and references are fictional, written in the style of a national geological survey |
+| Atlas citations | Since Dec 2026 the IOAA plates cite their sources in the IGS manner: Earth authors become Ionian (Italian, Japanese or hyphenated forms), journals and agencies get their Ionian counterparts (IOAA for NOAA, IGS for USGS, IDA for USDA, WMO-Ionio, Nature Ionica...), years, volumes and pages are kept |
 
 ---
 
@@ -625,7 +626,7 @@ rainfall are unchanged.
 **Plate 7a, UNEP aridity index** (`ioaa_arid_model.py`, `ioaa_p7a_map.py`): AI = P / PET with PET by Thornthwaite (1948),
 the method of the UNEP World Atlas of Desertification (1992), from Plates 1 and 2a. Hyper-arid 5.4 %, arid 6.8 %,
 semi-arid 15.8 %, dry sub-humid 11.0 % of the land: drylands 39.1 % (Earth 41.3 %, Millennium Ecosystem
-Assessment 2005); cold lands and ice not classified. Desertification risk, in the manner of the USDA-NRCS
+Assessment 2005); cold lands and ice not classified. Desertification risk, in the manner of the IDA-NRCS (Ionian Department of Agriculture, the USDA analogue)
 vulnerability map (Eswaran and Reich 1998): a score on the drylands from aridity, rain concentrated in 8 or more dry
 months, aeolian sands (SIM 2026–8) and the belts turning arid with +2 °C (Plate 5b); 17.7 % of the land at high or very
 high risk. Tables of nations. Outputs `ioaa_arid.npz`, `ioaa_arid.json`.
@@ -634,7 +635,7 @@ high risk. Tables of nations. Outputs `ioaa_arid.npz`, `ioaa_arid.json`.
 amount, as on the Earth (CV = 5.06 P^-0.463: 60 % at 100 mm, 28 % at 500 mm, 15 % at 2,000 mm; higher where the rains
 fall in one season), with annual totals following a gamma distribution as for the SPI and SPEI. Map A: severe drought
 years (less than 60 % of the normal precipitation) per century, land mean 13; map B: annual water balance P − PET
-(surplus on 37 % of the land). Drought scale for roleplay bulletins in the style of the U.S. Drought Monitor (D0–D4 by
+(surplus on 37 % of the land). Drought scale for roleplay bulletins in the style of the Ionian Drought Monitor (the U.S. Drought Monitor analogue) (D0–D4 by
 percentile and SPEI) with the share of the normal 12-month precipitation at which each level begins, by climate; tables
 of nations. Outputs `ioaa_drought.npz`, `ioaa_drought.json`.
 
@@ -728,7 +729,7 @@ year from the model of Plates 10a-10b, named from the lists of Plate 10b. Output
 
 **Plate 14, degree days and growing season** (`ioaa_degree_model.py`, `ioaa_p14_map.py`): daily temperatures from the
 normals on the true relief with a day-to-day spread; heating and cooling degree days (NOAA base 18.3 C; land means
-3,972 and 1,208 C-days), growing degree days (base 10 C), frost-free season, USDA plant hardiness zones, the
+3,972 and 1,208 C-days), growing degree days (base 10 C), frost-free season, IDA plant hardiness zones (Ionian Department of Agriculture, the USDA analogue), the
 share of the land that suits maize, rice, cotton, wine grapes, citrus and coffee, and tables of nations and capitals.
 Outputs `ioaa_degree.npz`, `ioaa_degree.json`.
 
@@ -743,7 +744,7 @@ tides of the ports. Outputs `ioaa_tide.npz`, `ioaa_tide.json` (raw solution `ioa
 1993–2026 as the ocean's rise (3.4 mm a year, faster over the warm gyres) minus vertical land motion (rebound from the
 melted ice of Plate 11 up to 9.4 mm a year, the peripheral bulge, and 52 compacting deltas found from the IGS rivers on
 alluvium). Land under +1 m at mean higher high water (Plate 15) 521 thousand km², low elevation coastal zone
-5.39 million km²; USGS coastal vulnerability index from geology, slope, sea-level rise, waves, tides and surge
+5.39 million km²; IGS coastal vulnerability index (after the USGS method) from geology, slope, sea-level rise, waves, tides and surge
 (Plate 10b). Outputs `ioaa_sealevel.npz`, `ioaa_sealevel.json`.
 
 **Plate 19, dust and sandstorms** (`ioaa_dust_model.py`, `ioaa_p19_map.py`): erodible ground from the aridity of Plate 7a,
@@ -753,9 +754,9 @@ raised by soil moisture, with Weibull winds from Plate 3b and haboobs from the s
 washout gives the dust optical depth (planet mean 0.010), the seasonal plumes and the deposition (317 Tg a year to the sea).
 Sandstorm days (WMO, visibility under 1 km) up to 96 a year; the Paran Desert emits 688 Tg. Outputs `ioaa_dust.npz`, `ioaa_dust.json`.
 
-**Plate 20, wildfires** (`ioaa_fire_model.py` with the C core `ioaa_fwi_core.c`, `ioaa_p20_map.py`): the Canadian Fire
-Weather Index (Van Wagner, 1987) run day by day over five years of stochastic daily weather built from the normals of
-Plates 1, 2b and 3b; days of very high or extreme danger (FWI 21.3 or more, EFFIS), land mean 79 a year. Burned area from the
+**Plate 20, wildfires** (`ioaa_fire_model.py` with the C core `ioaa_fwi_core.c`, `ioaa_p20_map.py`): the Ionian Fire
+Weather Index (the Canadian FWI system of Van Wagner, 1987) run day by day over five years of stochastic daily weather built from the normals of
+Plates 1, 2b and 3b; days of very high or extreme danger (FWI 21.3 or more, IFFIS classes, the EFFIS analogue), land mean 79 a year. Burned area from the
 daily severity rating and the fuel of the biomes of Plate 6, scaled to the Earth's 4.5 million km² by biome area:
 3.6 million km² a year (3.1 % of the land); fire regime, season and return interval; fire regions are the
 ecoregions of Plate 6 (largest: Ralzawr savannas, 412 thousand km² a year). Outputs `ioaa_fire.npz`, `ioaa_fire.json`.

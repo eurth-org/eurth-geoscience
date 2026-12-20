@@ -203,11 +203,11 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Degree-day snow
          "Ice caps (EF, Plate 5a) count as permanent snow and ice. Plate 8b (ice) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Hock, R., 2003, Temperature index melt modelling in mountain areas: Journal of Hydrology,\n   v. 282, p. 104–115.",
-           "Robinson, D.A., Dewey, K.F., and Heim, R.R., 1993, Global snow cover monitoring, an update:\n   Bulletin of the American Meteorological Society, v. 74, p. 1689–1696.",
-           "Ohmura, A., Kasser, P., and Funk, M., 1992, Climate at the equilibrium line of glaciers:\n   Journal of Glaciology, v. 38, p. 397–411.",
-           "NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals\n   1991–2020: snowfall and snow depth normals."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155
+for r_ in ['Hock-Ito, R., 2003, Temperature index melt modelling in mountain areas: Ionian Journal of\n   Hydrology, v. 282, p. 104–115.',
+           'Robinson-Sato, D.A., Dewey, K.F., and Heim, R.R., 1993, Global snow cover monitoring, an\n   update: Bulletin of the Ionian Meteorological Society, v. 74, p. 1689–1696.',
+           'Ohmura-Bassi, A., Kasser, P., and Funk, M., 1992, Climate at the equilibrium line of\n   glaciers: Journal of Glaciology of Ionio, v. 38, p. 397–411.',
+           'IOAA National Centers for Environmental Information, 2021, Ionian Climate\n   Normals 1991–2020: snowfall and snow depth normals.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

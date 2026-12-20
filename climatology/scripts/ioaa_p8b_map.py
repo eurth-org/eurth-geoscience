@@ -198,7 +198,7 @@ PCOL = np.array([BARE, (120, 70, 140), (176, 128, 190), (222, 196, 228)], np.uin
 imgD = np.where(LF[..., None], PCOL[PF], SEA); imgD[GLC] = (60, 150, 210); imgD[PERM & LF] = PERMC
 SHEETEQ = LF & PERM & (np.arange(2000)[:, None] > 1600)
 imgD[SHEETEQ] = PERMC
-ax = small(0.293, 'D_', imgD, "D. PERMAFROST AND GLACIERS", "mean annual ground temperature below 0 °C (Brown and others, 1997)")
+ax = small(0.293, 'D_', imgD, "D. PERMAFROST AND GLACIERS", "mean annual ground temperature below 0 °C (Bruni and others, 1997)")
 permline(ax, 'D_')
 pf = DS['permafrost']
 leg(0.293, SY-0.030, PCOL[1:].tolist() + [(60, 150, 210), PERMC.tolist()],
@@ -252,18 +252,18 @@ fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=
 NOTES = ("Equirectangular projection (maps A, B, D, E); sphere of radius 6 371 km. Sea ice: the seas at the\n"
          "freezing point (-1.8 °C) of Plate 4a; concentration from 15 % at the edge to 100 % about 150 km\n"
          "inside it; 9 model years shifted by the year-to-year spread (about 100 km of edge). Ice sheet: ice\n"
-         "caps (EF, Plate 5a) south of 60° S; surface by the plastic profile of Nye (1952) with a basal stress of\n"
+         "caps (EF, Plate 5a) south of 60° S; surface by the plastic profile of Nye-Kato (1952) with a basal stress of\n"
          "70 kPa, not below the bed; flow lines down the surface slope. Permafrost: mean annual air temperature\n"
          "on the relief plus the insulation of the snow (Plate 8a). Icebergs: drift with 2.5 % of the wind\n"
          "(Plate 3b) and with the gyres (Plate 4b), melting faster in warmer water (Plate 4a). Plate 8a (snow)\n"
          "completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Nye, J.F., 1952, The mechanics of glacier flow: Journal of Glaciology, v. 2, p. 82–93.",
-           "Brown, J., Ferrians, O.J., Heginbottom, J.A., and Melnikov, E.S., 1997, Circum-Arctic map of\n   permafrost and ground-ice conditions: U.S. Geological Survey Circum-Pacific Map CP-45.",
-           "Fetterer, F., and others, 2017, Sea Ice Index, version 3: National Snow and Ice Data Center.",
-           "Fretwell, P., and others, 2013, Bedmap2, improved ice bed, surface and thickness datasets for\n   Antarctica: The Cryosphere, v. 7, p. 375–393."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155 if '\n' in r_ else 0.0095
+for r_ in ['Nye-Kato, J.F., 1952, The mechanics of glacier flow: Journal of Glaciology of Ionio,\n   v. 2, p. 82–93.',
+           'Bruni, J., Ferrians, O.J., Heginbottom, J.A., and Melnikov, E.S., 1997, Circum-Argic map of\n   permafrost and ground-ice conditions: Ionian Geological Survey Circum-Oriental Map CP-45.',
+           'Fettori, F., and others, 2017, Sea Ice Index, version 3: Ionian Snow and Ice Data Center.',
+           'Fretwell-Ito, P., and others, 2013, Bedmap2, improved ice bed, surface and thickness datasets\n   for Antargis: The Cryosphere of Ionio, v. 7, p. 375–393.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

@@ -154,7 +154,7 @@ def small(x_, key, img, ttl, sub):
 TCOL = {1: (214, 160, 60), 2: (176, 80, 50), 3: (196, 176, 140), 4: (222, 214, 168)}
 imgC = np.where(L1[..., None], LANDC, SEAC).astype(np.uint8)
 for k_, c_ in TCOL.items(): imgC[STYPE == k_] = c_
-small(0.035, 'C_', imgC, "C. DUST SOURCES", "surface of the bare ground: IGS geology and topographic lows (Ginoux, 2001)")
+small(0.035, 'C_', imgC, "C. DUST SOURCES", "surface of the bare ground: IGS geology and topographic lows (Ginori, 2001)")
 sk = DS['stype_km2']
 leg(0.035, SY-0.030, [TCOL[1], TCOL[2]], [f"Sand sea ({sk['sand sea']/1e3:,.0f} thousand km²)", f"Basin, playa, old lake bed ({sk['basin']/1e6:.1f} M km²)"], 2, 0.118, fs=6.2)
 leg(0.035, SY-0.043, [TCOL[3], TCOL[4]], [f"Stony and rocky desert ({sk['stony']/1e6:.1f} M km²)", f"Semi-arid soils, dry season ({sk['semi-arid']/1e6:.1f} M km²)"], 2, 0.118, fs=6.2)
@@ -168,7 +168,7 @@ ECOL = [(236, 242, 248), (214, 226, 236), (188, 208, 220), (226, 206, 160), (220
 eimg = np.asarray(ECOL, np.uint8)[np.digitize(DEP, EB)]
 small(0.531, 'E_', eimg, "E. DUST DEPOSITION", "g/m² a year falling on land and sea (iron for the plankton)")
 leg(0.531, SY-0.030, ECOL, ['Under 0.1', '0.1–0.3', '0.3–1', '1–3', '3–10', '10–30', '30–100', '100 or more'], 4, 0.058, fs=6.4)
-fig.text(0.531, SY-0.058, f"{DS['dep_ocean_Tg']:,.0f} Tg a year fall in the sea ({DS['dep_ocean_pct']:.0f} % of the dust; Earth about 450 Tg, Jickells and others, 2005).", fontsize=6.2, color='#444', va='top')
+fig.text(0.531, SY-0.058, f"{DS['dep_ocean_Tg']:,.0f} Tg a year fall in the sea ({DS['dep_ocean_pct']:.0f} % of the dust; Earth about 450 Tg, Giachelli and others, 2005).", fontsize=6.2, color='#444', va='top')
 mark('legend', fig)
 # ---------- F. deserts ----------
 X1 = 0.045; y = 0.232
@@ -184,7 +184,7 @@ for d in DS['deserts'][:12]:
     vals = [nm[:30], f"{d['area_km2']/1e3:,.0f}", f"{d['emis_Tg']:,.0f}", f"{d['days_max']:.0f}", '', d['peak']]
     for x_, v in zip(cx, vals): fig.text(x_, y, v, fontsize=6.4, color=INK, va='center', ha='left' if x_ in (X1, cx[5]) else 'right')
     y -= 0.0083
-fig.text(X1, y - 0.002, f"Planet: {DS['total_Tg']:,.0f} Tg of dust a year (Earth about {DS['earth_Tg']:,} Tg below 10 µm; Kok and others, 2021).", fontsize=6.0, color='#555', va='top')
+fig.text(X1, y - 0.002, f"Planet: {DS['total_Tg']:,.0f} Tg of dust a year (Earth about {DS['earth_Tg']:,} Tg below 10 µm; Kok-Sato and others, 2021).", fontsize=6.0, color='#555', va='top')
 mark('table', fig)
 # ---------- G. places ----------
 X2 = 0.375; y = 0.232
@@ -211,17 +211,17 @@ fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Bare ground from the aridity of Plate 7a;\n"
          "surface from the IGS geology (aeolian sand, alluvium) and topographic lows. Wind erosion above a\n"
-         "threshold of 6.5 m/s at 10 m on dry ground, more on wet ground (Gillette, 1980), with the winds of\n"
+         "threshold of 6.5 m/s at 10 m on dry ground, more on wet ground (Gillette-Mori, 1980), with the winds of\n"
          "Plate 3b and the haboobs of the storms of Plate 9b. Emission u²(u − ut) (Marticorena and\n"
          "Bergametti, 1995). Transport in two sizes by the winds of Plates 3b–3c, settling and washout by the\n"
          "rains of Plate 2b. Sandstorm day as defined by the WMO: visibility below 1 km.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Ginoux, P., and others, 2001, Sources and distributions of dust aerosols simulated with the\n   GOCART model: Journal of Geophysical Research, v. 106, p. 20255–20273.",
-           "Marticorena, B., and Bergametti, G., 1995, Modeling the atmospheric dust cycle, 1, design of a\n   soil-derived dust emission scheme: Journal of Geophysical Research, v. 100, p. 16415–16430.",
-           "Kok, J.F., and others, 2021, Contribution of the world's main dust source regions to the global\n   cycle of desert dust: Atmospheric Chemistry and Physics, v. 21, p. 8169–8193.",
-           "Jickells, T.D., and others, 2005, Global iron connections between desert dust, ocean\n   biogeochemistry, and climate: Science, v. 308, p. 67–71."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155 if r_.count('\n') == 1 else 0.022
+for r_ in ['Ginori, P., and others, 2001, Sources and distributions of dust aerosols simulated with the\n   GOCART model: Ionian Journal of Geophysical Research, v. 106, p. 20255–20273.',
+           'Marticorena-Ito, B., and Bergametti, G., 1995, Modeling the atmospheric dust cycle, 1, design\n   of a soil-derived dust emission scheme: Ionian Journal of Geophysical Research, v. 100, p.\n   16415–16430.',
+           "Kok-Sato, J.F., and others, 2021, Contribution of the world's main dust source regions to the\n   global cycle of desert dust: Atmospheric Chemistry and Physics of Ionio, v. 21, p.\n   8169–8193.",
+           'Giachelli, T.D., and others, 2005, Global iron connections between desert dust,\n   ocean biogeochemistry, and climate: Science of Ionio, v. 308, p. 67–71.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

@@ -120,7 +120,7 @@ fig.text(0.515+MW, 0.575+MH+0.012, "land flooded by +1 m of sea level at high ti
 leg(0.515, 0.548, [(200, 40, 40), (246, 206, 140)], [f"Under water with +1 m ({DS['risk_km2']/1e3:,.0f} thousand km²)", f"Below 10 m ({DS['lecz_km2']/1e6:.1f} million km², {DS['lecz_pct']:.1f} % of the land)"], 2, 0.20)
 fig.add_artist(plt.Line2D([0.515+0.40, 0.515+0.414], [0.548, 0.548], transform=fig.transFigure, color='#3a2a6a', lw=0.8))
 fig.text(0.515+0.418, 0.548, f"Delta ({DS['n_deltas']})", fontsize=7.4, color='#333', va='center')
-fig.text(0.515, 0.534, "Areas drawn wider than true scale to be seen. Earth: about 2 % of the land lies below 10 m near the coast (McGranahan and others, 2007).", fontsize=6.4, color='#444', va='center')
+fig.text(0.515, 0.534, "Areas drawn wider than true scale to be seen. Earth: about 2 % of the land lies below 10 m near the coast (McGranahan-Ito and others, 2007).", fontsize=6.4, color='#444', va='center')
 mark('legend', fig)
 # ---------- C, D, E ----------
 SW = 0.232; SH = SW*FW/FH/2; SY = 0.322
@@ -141,7 +141,7 @@ CCOL = [(120, 170, 110), (230, 220, 120), (240, 150, 60), (200, 40, 40)]
 imgC = np.where(L8[..., None], LANDC, SEAC).astype(np.uint8)
 band(imgC, CVC.astype(np.float32), [1.5, 2.5, 3.5], CCOL)
 imgC = cv2.resize(imgC, (2000, 1000), interpolation=cv2.INTER_AREA)
-small(0.035, 'C_', imgC, "C. COASTAL VULNERABILITY INDEX", "USGS index of six variables (Thieler and Hammar-Klose, 1999)")
+small(0.035, 'C_', imgC, "C. COASTAL VULNERABILITY INDEX", "IGS index of six variables (Tieri and Ammari-Klose, 1999)")
 leg(0.035, SY-0.030, CCOL, ['Low', 'Moderate', 'High', 'Very high'], 4, 0.058, fs=6.6)
 fig.text(0.035, SY-0.045, "Geology, slope, sea-level rise, waves, tidal range, storm surge; quartiles of the coast.", fontsize=6.2, color='#444', va='top')
 VB = [-6, -3, -1, -0.3, 0.3, 1, 3, 6]
@@ -205,16 +205,16 @@ fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Sea-level rise 1993–2026: global 3.4 mm a\n"
          "year (warming of Plate 12, melt of Plate 8b), faster over the warm gyres (Plate 4b), minus the motion\n"
          "of the land: rebound where the glacial ice of Plate 11 has melted, the sinking bulge around it\n"
-         "(Peltier, 2004) and compacting deltas (Syvitski and others, 2009). +1 m: land below 1 m above the\n"
+         "(Pelletti, 2004) and compacting deltas (Sivitti and others, 2009). +1 m: land below 1 m above the\n"
          "mean higher high water of Plate 15 that the sea reaches. Deltas: river mouths of the IGS map on\n"
-         "alluvial ground (SIM 2026-8). Coastal vulnerability index after the USGS (1999).")
+         "alluvial ground (SIM 2026-8). Coastal vulnerability index after the IGS (1999).")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Thieler, E.R., and Hammar-Klose, E.S., 1999, National assessment of coastal vulnerability to\n   sea-level rise: U.S. Geological Survey Open-File Report 99-593.",
-           "Peltier, W.R., 2004, Global glacial isostasy and the surface of the ice-age Earth, the ICE-5G\n   (VM2) model and GRACE: Annual Review of Earth and Planetary Sciences, v. 32, p. 111–149.",
-           "Syvitski, J.P.M., and others, 2009, Sinking deltas due to human activities: Nature Geoscience,\n   v. 2, p. 681–686.",
-           "McGranahan, G., Balk, D., and Anderson, B., 2007, The rising tide, assessing the risks of\n   climate change and human settlements in low elevation coastal zones: Environment and\n   Urbanization, v. 19, p. 17–37."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155 if r_.count('\n') == 1 else 0.022
+for r_ in ['Tieri, E.R., and Ammari-Klose, E.S., 1999, National assessment of coastal vulnerability to\n   sea-level rise: Ionian Geological Survey Open-File Report 99-593.',
+           'Pelletti, W.R., 2004, Global glacial isostasy and the surface of the ice-age Eurth, the\n   ICE-5G (VM2) model and GRACE: Annual Review of Eurth and Planetary Sciences, v. 32, p.\n   111–149.',
+           'Sivitti, J.P.M., and others, 2009, Sinking deltas due to human activities: Nature Geoscience,\n   v. 2, p. 681–686.',
+           'McGranahan-Ito, G., Balk, D., and Anderson, B., 2007, The rising tide, assessing the\n   risks of climate change and human settlements in low elevation coastal zones:\n   Environment and Urbanization of Ionio, v. 19, p. 17–37.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)

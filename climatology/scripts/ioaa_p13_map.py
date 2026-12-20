@@ -187,11 +187,11 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Sunlight at the
          "less 0.35 % per degree of cell heat above 25 °C. Normals 1991–2020.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
-for r_ in ["Allen, R.G., Pereira, L.S., Raes, D., and Smith, M., 1998, Crop evapotranspiration: FAO\n   Irrigation and Drainage Paper 56, 300 p.",
-           "Prescott, J.A., 1940, Evaporation from a water surface in relation to solar radiation:\n   Transactions of the Royal Society of South Australia, v. 64, p. 114–118.",
-           "Solargis and World Bank, 2019, Global Solar Atlas 2.0: technical report, 39 p.",
-           "Sengupta, M., and others, 2018, The National Solar Radiation Data Base (NSRDB): Renewable\n   and Sustainable Energy Reviews, v. 89, p. 51–60."]:
-    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0155 if '\n' in r_ else 0.0095
+for r_ in ['Allegri, R.G., Pereira-Ono, L.S., Raes, D., and Smith, M., 1998, Crop\n   evapotranspiration: FAO-Ionio Irrigation and Drainage Paper 56, 300 p.',
+           'Prescott-Ono, J.A., 1940, Evaporation from a water surface in relation to solar\n   radiation: Transactions of the Ionian Society of Natural Sciences, v. 64, p.\n   114–118.',
+           'Solargis-Ionio and Ionian Development Bank, 2019, Eurth Solar Atlas 2.0:\n   technical report, 39 p.',
+           'Sengupta-Mori, M., and others, 2018, The National Solar Radiation Data Base (NSRDB):\n   Renewable and Sustainable Energy Reviews of Ionio, v. 89, p. 51–60.']:
+    fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')
 mark('title', fig)
