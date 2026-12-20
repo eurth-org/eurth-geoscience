@@ -23,6 +23,9 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '16_rise': [('Relative sea-level rise (coast)', 'fill')],
+       '16_flood': [('Land under +1 m and below 10 m', 'fill')],
+       '16_cvi': [('Coastal vulnerability index', 'fill')],
        '15_m2': [('Amphidromic points', 'amph'), ('Co-tidal lines', 'iso'), ('M2 amplitude', 'fill')],
        '15_range': [('Coastal spring range', 'fill')],
        '14_hdd': [('Heating degree days (70%)', 'fill')],
@@ -292,6 +295,13 @@ def panels15():
                 ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
     return [mp('A', 'M2 TIDE', 'Amplitude', [('Amphidromic points', 'A_amph'), ('Co-tidal lines', 'A_iso')], True), mp('B', 'TIDAL RANGE AT THE COAST', 'Spring range', [('Range labels', 'B_labels')]),
             mp('C', 'TIDE TYPE', 'Form factor'), mp('D', 'TIDAL CURRENTS', 'Current'), mp('E', 'DIURNAL TIDE K1', 'Amplitude')]
+PLATES['16'] = ('Plate_16_Sea_Level', ('SEA-LEVEL RISE', 'LOW COASTS'), (('rise', 'Relative sea-level rise'), ('flood', 'Low coasts'), ('cvi', 'Coastal vulnerability')))
+def panels16():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'SEA-LEVEL RISE', 'Rate', (), True), mp('B', 'LOW COASTS AND DELTAS', 'Low land', [('Delta names', 'B_labels'), ('Deltas', 'B_deltas')]),
+            mp('C', 'COASTAL VULNERABILITY INDEX', 'CVI'), mp('D', 'VERTICAL LAND MOTION', 'Motion'), mp('E', 'WAVES', 'Wave height')]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -302,7 +312,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels15() if k == '15' else
+        *(panels16() if k == '16' else
+          panels15() if k == '15' else
           panels14() if k == '14' else
           panels12() if k == '12' else
           panels11() if k == '11' else

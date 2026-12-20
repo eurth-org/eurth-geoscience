@@ -80,6 +80,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 12 | Climate Atlas of Eurth: State of the Climate in 2026 | `climatology/` | `ioaa-plate12` |
 | IOAA Plate 14 | Climate Atlas of Eurth: degree days and growing season | `climatology/` | `ioaa-plate14` |
 | IOAA Plate 15 | Climate Atlas of Eurth: tides | `climatology/` | `ioaa-plate15` |
+| IOAA Plate 16 | Climate Atlas of Eurth: sea level and coastal vulnerability | `climatology/` | `ioaa-plate16` |
 
 ---
 
@@ -729,6 +730,13 @@ tide with Love numbers, self-attraction and loading, bottom friction, internal-t
 the IGS shelf. M2 co-tidal chart with 18 amphidromic points (open-ocean M2 0.21 m), spring range at the coast (largest
 9.8 m), tide type by the form factor, tidal currents, the K1 tide, the greatest tides and tidal-stream sites, and the
 tides of the ports. Outputs `ioaa_tide.npz`, `ioaa_tide.json` (raw solution `ioaa_tide_raw.npz`).
+
+**Plate 16, sea level and coastal vulnerability** (`ioaa_sealevel_model.py`, `ioaa_p16_map.py`): relative sea-level rise
+1993–2026 as the ocean's rise (3.4 mm a year, faster over the warm gyres) minus vertical land motion (rebound from the
+melted ice of Plate 11 up to 9.4 mm a year, the peripheral bulge, and 52 compacting deltas found from the IGS rivers on
+alluvium). Land under +1 m at mean higher high water (Plate 15) 521 thousand km², low elevation coastal zone
+5.39 million km²; USGS coastal vulnerability index from geology, slope, sea-level rise, waves, tides and surge
+(Plate 10b). Outputs `ioaa_sealevel.npz`, `ioaa_sealevel.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month
