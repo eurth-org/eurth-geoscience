@@ -84,6 +84,15 @@ for m in range(12):
 RATE = np.stack([sm(r, 1.5) for r in RATE])*LAND
 k = 1600/float((RATE.sum(0)*area/1e4).sum())
 RATE *= k                                                          # tornadoes per 10,000 km2 per month
+# Cashari Island (Dec 2026, lore request of Verraine): the subtropical jet crosses the island in spring and a warm, moist
+# low-level flow from the southern sea feeds it, so the alley extends south over Verraine. Applied after the calibration:
+# the rest of the planet is unchanged.
+_F = json.load(open('map_features_2026.json'))
+_c = [q for q in _F['mountain labels'] if 'Cashari' in q['name']][0]
+_ll, _ = ndi.label(LAND); _isl = _ll == _ll[int(_c['y']/4), int(_c['x']/4)]
+CASHARI = sm(_isl.astype(np.float32), 3)*np.clip((26 - LAT)/2, 0, 1)
+RATE *= 1 + CASHARI[None]*(np.minimum(np.exp((25 - LAT)/1.3), 30) - 1)*(LAT < 25)
+RATE *= LAND
 ANN = RATE.sum(0); SIG = (RATE*SIGF).sum(0)
 A80 = np.pi*80**2/1e4
 def days(R): return (30.4*(1 - np.exp(-R*A80/2.0/30.4))).sum(0)
@@ -119,6 +128,7 @@ for i in range(1, n + 1):
     if best: base = best[1].replace(' Mts.', '').replace(' Range', '').replace(' Mountains', '').replace(' Peaks', '')
     else: base = nats[0] if nats else nats_lbl
     name = f"{base} Tornado Alley"
+    if _isl[mm].mean() > 0.5: name = 'Cashari Tornado Alley'                 # lore name (Dec 2026)
     mon_tot = (RATE[:, mm]*area[mm]).sum(1); pk = int(np.argmax(mon_tot)); srt = np.argsort(mon_tot)[::-1]
     season = [MON[j] for j in sorted(srt[:3])]
     cape_pk = float(np.percentile(CAPE[pk][mm], 90)); sh_pk = float(np.median(S06[pk][mm]))

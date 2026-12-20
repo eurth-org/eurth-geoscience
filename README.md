@@ -661,7 +661,9 @@ the frequent, occasional and extreme classes. Table of coastal places with an ic
 Tippett and others, 2012), month by month: moisture from the rain or from warm seas, CAPE against 500 hPa with the
 elevated mixed layer of high dry plateaus upwind, 0-6 km shear from Plates 3b-3c, cloud base, poleward low-level flow and
 thunderstorm days; about 1,600 tornadoes a year (14 % EF2+). Maps: tornado days within 80 km, EF2+ days, peak month,
-ingredients in January and July. Tornado alleys: Variota Tornado Alley, Helsium Tornado Alley, Akiiryan Tornado Alley, Kíziáuke Tornado Alley, Occident Tornado Alley, Mesothalassa Tornado Alley. Outputs `ioaa_tornado.npz`, `ioaa_tornado.json`.
+ingredients in January and July. Tornado alleys: Variota Tornado Alley, Helsium Tornado Alley, Akiiryan Tornado Alley, Kíziáuke Tornado Alley, Occident Tornado Alley, Mesothalassa Tornado Alley. Outputs `ioaa_tornado.npz`, `ioaa_tornado.json`. Lore (Dec 2026, request of Verraine): on Cashari Island the subtropical jet and a moist flow from the southern sea
+extend the alley south over Verraine (Cashari Tornado Alley, about 670 thousand km², autumn peak); the rest of the planet
+is unchanged, the planet total rises to about 1,665 tornadoes a year.
 
 **Plate 9b, hail, wind and lightning** (`ioaa_severe_model.py` with the shared monthly ingredients of
 `ioaa_ingredients.py`, `ioaa_p9b_map.py`): lightning from CAPE x rain rate (Romps and others, 2014), twenty times weaker
