@@ -584,7 +584,10 @@ January and July; its first harmonic gives the month and strength of the rainy s
 the sun), as a regime curve exp(k cos(2π(m − peak)/12)) scaled to the annual totals of Plate 2a. k is moved to the
 nearest value that satisfies the Köppen class (Af, Am, Aw; Cs/Ds dry summer; Cw/Dw dry winter; Cf/Df neither).
 Seasonality index of Walsh and Lawler (1981); dry months after Gaussen. Monthly precipitation saved in
-`ioaa_prec_mon.npz` (used by Plate 2c).
+`ioaa_prec_mon.npz` (used by Plate 2c). Lore (Dec 2026, request of Kalei): in Kalei's largest river basin (outline in
+`climatology/data/kalei_basin.json`) the winter storms of the subtropical jet bring the gulf's moist air from the south-west
+against the north-eastern ranges: winter rain (December to March) about 45 % higher, about 150 mm a year more, reduced cell by
+cell so that every Köppen class of the map of record still holds.
 
 **Plate 2c, groundwater recharge** (`ioaa_recharge_model.py`, `ioaa_p2c_map.py`): monthly soil-water balance
 (Thornthwaite and Mather) with snow (degree-day melt) on the monthly precipitation of Plate 2b and temperatures of
@@ -664,7 +667,9 @@ elevated mixed layer of high dry plateaus upwind, 0-6 km shear from Plates 3b-3c
 thunderstorm days; about 1,600 tornadoes a year (14 % EF2+). Maps: tornado days within 80 km, EF2+ days, peak month,
 ingredients in January and July. Tornado alleys: Variota Tornado Alley, Helsium Tornado Alley, Akiiryan Tornado Alley, Kíziáuke Tornado Alley, Occident Tornado Alley, Mesothalassa Tornado Alley. Outputs `ioaa_tornado.npz`, `ioaa_tornado.json`. Lore (Dec 2026, request of Verraine): on Cashari Island the subtropical jet and a moist flow from the southern sea
 extend the alley south over Verraine (Cashari Tornado Alley, about 670 thousand km², autumn peak); the rest of the planet
-is unchanged, the planet total rises to about 1,665 tornadoes a year.
+is unchanged, the planet total rises to about 1,665 tornadoes a year. Lore (Dec 2026, request of Kalei): cool-season severe weather in Kalei's river basin, as in the Dixie Alley of the
+Earth (November to March): the Kalei Cool-Season Tornado Alley, about 1.2 tornado days a year, and more winter lightning, hail
+and damaging gusts on Plate 9b.
 
 **Plate 9b, hail, wind and lightning** (`ioaa_severe_model.py` with the shared monthly ingredients of
 `ioaa_ingredients.py`, `ioaa_p9b_map.py`): lightning from CAPE x rain rate (Romps and others, 2014), twenty times weaker

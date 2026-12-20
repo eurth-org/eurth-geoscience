@@ -154,6 +154,42 @@ for it in range(12):
 violations = int((LAND & (bestd >= 100)).sum())
 _fa = PA/np.maximum(PA0, 1e-6)
 print('dryness threshold: annual totals changed on %.1f %% of land' % (100*float(area[LAND & (np.abs(_fa - 1) > 0.01)].sum()/area[LAND].sum())))
+# ---------------------------------------------------------------- lore: Kalei's river basin (Dec 2026, request of Kalei)
+# From December to March the winter storms of the subtropical jet bring the moist air of the gulf from the south-west
+# against the ranges at the north-eastern edge of the basin: more winter rain over the basin, most on the slopes that
+# face the south-west. The addition is reduced cell by cell until every Koppen class of the map of record still holds.
+_KB = json.load(open('kalei_basin.json'))['polygon_8000']
+_m8 = np.zeros((H*4, W*4), np.uint8); cv2.fillPoly(_m8, [np.round(np.array(_KB)*8*W/2000).astype(np.int32)], 1, shift=3)
+KBASIN = cv2.resize(_m8.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA) > 0.5
+_E = cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
+_up = _E - np.roll(np.roll(_E, 5, axis=1), -5, axis=0)                 # rise toward the north-east over about 100 km
+_oro = np.clip(np.clip(_up/600, 0, 1) + 0.5*np.clip((_E - 300)/1500, 0, 1), 0, 1)
+_wgt = sm(KBASIN.astype(np.float32), 1.5)*(0.4 + 0.6*sm(_oro, 1.0))*LAND
+_add = np.zeros_like(PMON)
+for _mo in (11, 0, 1, 2): _add[_mo] = PMON[_mo]*0.8*_wgt
+def _kok(PM):
+    R_ = PM.sum(0)
+    s_min = np.where(smask, PM, np.inf).min(0); s_max = np.where(smask, PM, -np.inf).max(0)
+    w_min = np.where(~smask, PM, np.inf).min(0); w_max = np.where(~smask, PM, -np.inf).max(0)
+    cs_in = (s_min < 39) & (s_min < 0.97*w_max/3); cs_out = (s_min >= 41) | (s_min >= 1.03*w_max/3)
+    cw_in = s_max >= 10.3*w_min; cw_out = s_max < 9.7*w_min
+    ok = (~is_cs | cs_in) & (~is_cw | (cw_in & cs_out)) & (~is_cf | (cs_out & cw_out))
+    sh_ = np.where(smask, PM, 0).sum(0)/np.maximum(R_, 1e-6)
+    pth_ = lambda q: 10*np.where(1 - q >= 0.7, 2*_MAT, np.where(q >= 0.7, 2*_MAT + 28, 2*_MAT + 14))
+    PT = pth_(sh_); PH = np.maximum(pth_(sh_ - 0.01), pth_(sh_ + 0.01))
+    for lim in (0.7, 0.3): ok &= ~((_isBW | _isBS) & (np.abs(sh_ - lim) < 0.015))
+    ok &= ~_isBS | ((R_ >= 0.53*PT) & (R_ <= 0.96*PT))
+    ok &= ~_isBW | (R_ <= 0.47*PT)
+    ok &= _isBS | _isBW | _isE | (Kc < 0) | (R_ >= 1.05*PH) | (PH <= 0)
+    return ok
+_alpha = np.zeros((H, W))
+for _a in np.linspace(0, 1, 21):
+    _alpha = np.where(_kok(PMON + _a*_add), _a, _alpha)
+_alpha = np.where(_kok(PMON + _alpha[None]*_add), _alpha, 0)
+PMON = PMON + _alpha[None]*_add
+_bw = KBASIN & LAND
+print('Kalei basin: winter rain Dec-Mar +%.0f %% (mean), annual +%.0f mm; addition limited by the Koppen classes on %.0f %% of the basin'
+      % (100*float((_alpha*_wgt*0.8)[_bw].mean()), float((_alpha[None]*_add).sum(0)[_bw].mean()), 100*float((_alpha < 0.99)[_bw & (_wgt > 0.05)].mean())))
 # the annual totals of Plate 2a follow (and its aridity index and statistics)
 ns2 = dict(ns); ns2['P'] = PMON.sum(0).astype(np.float64)
 _tail = src[src.index('# ---------------------------------------------------------------- Koppen consistency'):src.index('# scale toward')] + \

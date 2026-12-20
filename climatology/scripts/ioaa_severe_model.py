@@ -49,6 +49,12 @@ FL *= (1 + 2.5*_VW)[None]; HL *= (1 + 8.0*_VW)[None]; WD *= (1 + 1.3*_VW)[None]
 # afternoon, as over Florida: about three times the lightning of the plain model.
 _AW = sm(((cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST) == _N9.index('Aurora') + 1) & LAND).astype(np.float32), 3)*LAND
 FL *= (1 + 2.0*_AW)[None]
+# Kalei's river basin (Dec 2026, lore request): cool-season storms from November to March (see Plate 9a)
+_KB = json.load(open('kalei_basin.json'))['polygon_8000']
+_m8 = np.zeros((4000, 8000), np.uint8); cv2.fillPoly(_m8, [np.round(np.array(_KB)*8).astype(np.int32)], 1, shift=3)
+KB_W = sm(cv2.resize(_m8.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA), 2.0)*LAND
+for _mo in (10, 11, 0, 1, 2):
+    FL[_mo] += 3.0*KB_W; HL[_mo] += 0.18*KB_W; WD[_mo] += 0.48*KB_W        # flashes per km2, events per 10,000 km2 a month
 DRa = DR.sum(0); A200 = np.pi*200**2
 DR *= 30/float((DRa*area).sum()/A200)                                        # derechos within 200 km per year (sum over planet / circle)
 A80 = np.pi*80**2/1e4

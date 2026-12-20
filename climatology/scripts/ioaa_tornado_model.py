@@ -93,6 +93,12 @@ _ll, _ = ndi.label(LAND); _isl = _ll == _ll[int(_c['y']/4), int(_c['x']/4)]
 CASHARI = sm(_isl.astype(np.float32), 3)*np.clip((26 - LAT)/2, 0, 1)
 RATE *= 1 + CASHARI[None]*(np.minimum(np.exp((25 - LAT)/1.3), 30) - 1)*(LAT < 25)
 RATE *= LAND
+# Kalei's river basin (Dec 2026, lore request): cool-season severe weather, as in the Dixie Alley of the Earth: from November
+# to March the fronts of the subtropical jet meet the moist air of the gulf against the north-eastern ranges.
+_KB = json.load(open('kalei_basin.json'))['polygon_8000']
+_m8 = np.zeros((4000, 8000), np.uint8); cv2.fillPoly(_m8, [np.round(np.array(_KB)*8).astype(np.int32)], 1, shift=3)
+KB_W = sm(cv2.resize(_m8.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA), 2.0)*LAND
+for _mo in (10, 11, 0, 1, 2): RATE[_mo] += 0.25*KB_W                 # about a quarter of a tornado day a month
 ANN = RATE.sum(0); SIG = (RATE*SIGF).sum(0)
 A80 = np.pi*80**2/1e4
 def days(R): return (30.4*(1 - np.exp(-R*A80/2.0/30.4))).sum(0)
@@ -107,7 +113,9 @@ mts = [(q['x']/4, q['y']/4, q['name'].replace('▲', '').strip()) for q in FEAT[
        if not q['name'].replace('▲', '').strip().startswith('Mt') and 'Mnt' not in q['name'] and 'Pico' not in q['name']
        and q['name'] not in ('Paran Desert', 'Nusantara Island Chain', 'Cashari Island', 'Yeetland') and 'distrision' not in q['name']]
 subs = [(q['x']/4, q['y']/4, q['name']) for q in FEAT['sub-continents']]
-lab, n = ndi.label(ndi.binary_opening(LAND & (TDAYS >= 0.8), iterations=2))
+_al = ndi.binary_opening(LAND & (TDAYS >= 0.8), iterations=2)
+_kb = KB_W > 0.5                                                     # Kalei's basin is labelled on its own (cool-season alley)
+lab, n = ndi.label(_al & ~_kb); _lb, _nb = ndi.label(_al & _kb); lab = np.where(_lb > 0, _lb + n, lab); n += _nb
 MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 ALLEY = np.zeros((H, W), np.int16); alleys = []
 for i in range(1, n + 1):
@@ -129,6 +137,7 @@ for i in range(1, n + 1):
     else: base = nats[0] if nats else nats_lbl
     name = f"{base} Tornado Alley"
     if _isl[mm].mean() > 0.5: name = 'Cashari Tornado Alley'                 # lore name (Dec 2026)
+    if _kb[mm].mean() > 0.5: name = 'Kalei Cool-Season Tornado Alley'     # lore (Dec 2026): November to March
     mon_tot = (RATE[:, mm]*area[mm]).sum(1); pk = int(np.argmax(mon_tot)); srt = np.argsort(mon_tot)[::-1]
     season = [MON[j] for j in sorted(srt[:3])]
     cape_pk = float(np.percentile(CAPE[pk][mm], 90)); sh_pk = float(np.median(S06[pk][mm]))
