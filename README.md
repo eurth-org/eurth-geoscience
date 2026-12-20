@@ -78,6 +78,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 18 | Climate Atlas of Eurth: ozone and UV index | `climatology/` | `ioaa-plate18` |
 | IOAA Plate 11 | Climate Atlas of Eurth: the Last Glacial Maximum | `climatology/` | `ioaa-plate11` |
 | IOAA Plate 12 | Climate Atlas of Eurth: State of the Climate in 2026 | `climatology/` | `ioaa-plate12` |
+| IOAA Plate 14 | Climate Atlas of Eurth: degree days and growing season | `climatology/` | `ioaa-plate14` |
 
 ---
 
@@ -714,6 +715,12 @@ Earth's: 2026 at +0.61 C on 1991-2020 and +1.30 C on 1850-1900, the 3rd warmest 
 (index -1.0 C). Maps of the temperature and precipitation anomalies of the year (warming pattern, the
 oscillation's teleconnections, random weather with the seed 2026), notable events, and the tropical cyclones of the
 year from the model of Plates 10a-10b, named from the lists of Plate 10b. Outputs `ioaa_soc.npz`, `ioaa_soc.json`.
+
+**Plate 14, degree days and growing season** (`ioaa_degree_model.py`, `ioaa_p14_map.py`): daily temperatures from the
+normals on the true relief with a day-to-day spread; heating and cooling degree days (NOAA base 18.3 C; land means
+3,972 and 1,208 C-days), growing degree days (base 10 C), frost-free season, USDA plant hardiness zones, the
+share of the land that suits maize, rice, cotton, wine grapes, citrus and coffee, and tables of nations and capitals.
+Outputs `ioaa_degree.npz`, `ioaa_degree.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month

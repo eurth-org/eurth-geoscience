@@ -23,6 +23,9 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '14_hdd': [('Heating degree days (70%)', 'fill')],
+       '14_cdd': [('Cooling degree days (70%)', 'fill')],
+       '14_zones': [('Plant hardiness zones (70%)', 'fill')],
        '12_temperature': [('Temperature anomaly 2026 (60%)', 'fill')],
        '12_precipitation': [('Precipitation 2026 (60%)', 'fill')],
        '11_paleogeography': [('Ice sheets, exposed shelves, pluvial lakes', 'fill')],
@@ -273,6 +276,13 @@ def panels12():
             ('CHART C - GLOBAL TEMPERATURE 1850-2026', [('Chart frame', 'C_frame'), ('Bars and mean', 'C_fill')], True, False),
             mp('D', 'ORIENTAL OSCILLATION LATE 2026', 'SST anomaly', [('Index box', 'D_box')]),
             ('CHART E - ORIENTAL OSCILLATION INDEX', [('Chart frame', 'E_frame'), ('Index', 'E_fill')], True, False)]
+PLATES['14'] = ('Plate_14_Degree_Days', ('HEATING DEGREE DAYS', 'COOLING DEGREE DAYS'), (('hdd', 'Heating degree days'), ('cdd', 'Cooling degree days'), ('zones', 'Hardiness zones')))
+def panels14():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'HEATING DEGREE DAYS', 'HDD', (), True), mp('B', 'COOLING DEGREE DAYS', 'CDD'), mp('C', 'GROWING DEGREE DAYS', 'GDD'),
+            mp('D', 'FROST-FREE SEASON', 'Days'), mp('E', 'PLANT HARDINESS ZONES', 'Zones')]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -283,7 +293,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels12() if k == '12' else
+        *(panels14() if k == '14' else
+          panels12() if k == '12' else
           panels11() if k == '11' else
           panels18() if k == '18' else
           panels17() if k == '17' else
