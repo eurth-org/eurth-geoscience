@@ -61,6 +61,7 @@ NATL[~(LAND|ICE)]=0
 _lab=NATL>0
 dist_,(iy_,ix_)=ndi.distance_transform_edt(~_lab,return_indices=True)
 NAT=np.where(_lab,NATL,np.where((dist_*KM<=370)&OC,NATL[iy_,ix_],0)).astype(np.int16)
+NATW=np.where(_lab,NATL,np.where(dist_*KM<=370,NATL[iy_,ix_],0)).astype(np.int16)   # also unclaimed land within 370 km (staff, Dec 2026)
 LBL['places']+= [dict(name=k,x=v[0],y=v[1]) for k,v in TER['ionio_cities'].items()]
 _known=list(LBL['places'])
 for _q in json.load(open('map_places_2026.json'))['places']:         # towns read from the political map of 14-12-2026
@@ -443,6 +444,24 @@ kg=(GAS1P_TCM-gas1p([f for f in FIELDS if f['nation'] in TGT]))/max(gas1p(rest),
 for f in rest:
     old=f['p2']; f['gas2']*=kg; f['p2']=f['oil2']+f['gas2']; r_=f['p2']/max(old,1e-9); f['p1']*=r_; f['p3']*=r_
 for f in FIELDS: f['cls']=3 if f['p2']>=10000 else (2 if f['p2']>=2000 else 1)
+# Nations without a report (staff, Dec 2026): calibrated to the wiki's 1P together with the unclaimed fields within
+# 370 km that will be assigned to them after the naming (the solution of Ymutz-Mizlan). The rest of the world keeps its
+# scale: Eurth's total may grow.
+WIKI=json.load(open('oil_wiki_1p_2026.json'))['wiki_1p']
+def _wn(f):
+    if f['basin_name']=='Bahia del Trébol Basin': return 'Ymutz-Mizlan'
+    k=NATW[f['y'],f['x']]; return NATN[k-1] if k else None
+_un=[f for f in FIELDS if f['nation'] is None]
+for n,t in WIKI.items():
+    if n in TGT or n not in NATN or t<=0: continue
+    a_=oil1p([f for f in _un if _wn(f)==n]); want_=t-a_
+    sel=[f for f in FIELDS if f['nation']==n]; own=oil1p(sel)
+    if want_<=0.05 or abs(own-want_)<=0.01*t: continue
+    if own<0.05:
+        tot2=want_*SHOWN*1000*1.47; add_fields(n,int(np.clip(round(tot2/2000),1,10)),tot2)
+        sel=[f for f in FIELDS if f['nation']==n]; own=oil1p(sel)
+    for f in sel: rescale(f,want_/max(own,1e-9))
+for f in FIELDS: f['cls']=3 if f['p2']>=10000 else (2 if f['p2']>=2000 else 1)
 for f in FIELDS: f['hidden']=f['p2']<500       # only giants are drawn; smaller ones still count in the totals
 # Ionio (Dec 2026, lore): a world-class mixed oil and gas field in the Midsomer Basin, like the giants of the Permian
 # Basin's best plays: 25 Gboe 2P, half oil, half gas, light sweet. Added after the calibration, so it raises Eurth's
@@ -502,6 +521,9 @@ for f in FIELDS:
 # Ymutz-Mizlan's reserves become its old report plus these fields.
 for f in FIELDS:
     if f['nation'] is None and f['basin_name']=='Bahia del Trébol Basin': f['nation']='Ymutz-Mizlan'
+# the same for every other unclaimed field: the nation within 370 km, on land or at sea (staff, Dec 2026)
+for f in FIELDS:
+    if f['nation'] is None: f['nation']=_wn(f)
 # ---------------------------------------------------------------- benchmarks
 def bm(sel,nm_fn,api,s,hub):
     return dict(name=nm_fn,api=api,s=s,hub=hub)
@@ -516,7 +538,10 @@ off=[f for f in FIELDS if f['off'] and not f['deep'] and f['fluid']!='gas' and f
 byb={}
 for f in off:
     if f['basin'] in BI: byb[f['basin']]=byb.get(f['basin'],0)+f['oil2']
-bb=max(byb,key=byb.get); BRENT_B=bb; b0=BI[bb]; _,sea=nearest(seas,b0['cx'],b0['cy'])
+bb=max(byb,key=byb.get)
+_bd=[k for k in byb if BI[k]['name']=="Baie d'Ailénor Basin"]           # the Brent-type benchmark stays in its basin (Dec 2026)
+if _bd: bb=_bd[0]
+BRENT_B=bb; b0=BI[bb]; _,sea=nearest(seas,b0['cx'],b0['cy'])
 fb=[f for f in FIELDS if f['basin']==bb]; xb=int(np.mean([f['x'] for f in fb])); yb=int(np.mean([f['y'] for f in fb]))
 BEN.append(dict(name=f"{sea.replace(' Sea','').replace('Gulf of ','').replace(' Bay','')} Blend",like='Brent',api=38.1,s=0.40,where=nation(xb,yb) or b0['name'],hub=b0['name'],x=xb,y=yb))
 # Dubai-type medium sour benchmark: Iverica (foreland basin with carbonate reservoirs, like the Zagros and the Gulf)

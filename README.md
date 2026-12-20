@@ -272,7 +272,10 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   and lore discoveries are added on top (Dec 2026: Badger's Drift, a world-class
   mixed field of 25 Gboe 2P in Ionio's Midsomer Basin; Eurth total now about
   1 743 billion barrels and 190 trillion m³; the Bahia del Trébol Basin, with
-  the largest field on the planet, assigned to Ymutz-Mizlan); each nation, with its waters to
+  the largest field on the planet, assigned to Ymutz-Mizlan; every other unclaimed
+  field within 370 km of a nation, on land or at sea, assigned to it, and the nations
+  without a report calibrated to the wiki's 1P, `data/oil_wiki_1p_2026.json`; Eurth
+  total about 1 987 billion barrels and 233 trillion m³); each nation, with its waters to
   200 nautical miles, is calibrated to its reported reserves.
 - `data/oil_reported_2026.json`: reported reserves and production of the nations
   (Eurth wiki) and the IGS targets. `data/nations.geojson`: the outlines of all
