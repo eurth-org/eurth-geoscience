@@ -255,10 +255,13 @@ fig.savefig('ioaa_plate17_space_weather.png', dpi=200, facecolor='white')
 plt.close(fig)
 # ---------- overlays ----------
 import gc
-for key in ('kp', 'nights', 'grid'):
+for key in ('kp', 'nights', 'grid', 'gps'):
     f2 = plt.figure(figsize=(40, 20), dpi=200); a2 = f2.add_axes([0, 0, 1, 1]); a2.axis('off')
     if key == 'kp': img = imgA; al = np.where(kpf < 9.01, 160, 0)
     elif key == 'nights': img = imgB; al = np.where(up(NIGHTS) >= 1, 170, 0)
+    elif key == 'gps':                                   # ionospheric scintillation, land and sea (classes Moderate to Very high)
+        S8 = cv2.resize(SCLS.astype(np.uint8), (W8, H8), interpolation=cv2.INTER_NEAREST)
+        img = np.asarray(SCOLs, np.uint8)[S8]; al = np.where(S8 >= 1, 178, 0)
     else:
         img = cv2.resize(imgC, (W8, H8), interpolation=cv2.INTER_NEAREST); al = np.where(L8 & (cv2.resize(GCLS, (W8, H8), interpolation=cv2.INTER_NEAREST) >= 1), 178, 0)
     rg = np.zeros((H8, W8, 4), np.uint8); rg[..., :3] = img; rg[..., 3] = al

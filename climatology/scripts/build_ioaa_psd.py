@@ -45,6 +45,7 @@ OVL = {'5a': [('Fill (70%)', 'fill')],
        '17_kp': [('Auroral oval edges (Kp 2, 5, 7, 9)', 'ovals'), ('Kp for aurora overhead', 'fill')],
        '17_nights': [('Aurora nights', 'fill')],
        '17_grid': [('Power grid risk (70%)', 'fill')],
+       '17_gps': [('GPS and radio scintillation (70%)', 'fill')],
        '13_irradiation': [('Irradiation (70%)', 'fill')],
        '13_sunshine': [('Sunshine hours (70%)', 'fill')],
        '13_pvout': [('Photovoltaic output (70%)', 'fill')],
@@ -252,7 +253,7 @@ def panels13():
     return [mp('A', 'GLOBAL HORIZONTAL IRRADIATION', 'Irradiation', (), True), mp('B', 'SUNSHINE HOURS', 'Sunshine hours'),
             mp('C', 'PHOTOVOLTAIC OUTPUT', 'PVOUT', [('Land suited to solar farms', 'C_suit')]),
             mp('D', 'DAILY IRRADIATION JUNE', 'Irradiation'), mp('E', 'DAILY IRRADIATION DECEMBER', 'Irradiation')]
-PLATES['17'] = ('Plate_17_Space_Weather', ('AURORA KP', 'AURORA NIGHTS'), (('kp', 'Kp for aurora overhead'), ('nights', 'Aurora nights'), ('grid', 'Power grid risk')))
+PLATES['17'] = ('Plate_17_Space_Weather', ('AURORA KP', 'AURORA NIGHTS'), (('kp', 'Kp for aurora overhead'), ('nights', 'Aurora nights'), ('grid', 'Power grid risk'), ('gps', 'GPS and radio')))
 def panels17():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Magnetic coordinates and poles', f'{p}_mag'), ('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
