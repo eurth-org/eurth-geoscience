@@ -81,6 +81,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 14 | Climate Atlas of Eurth: degree days and growing season | `climatology/` | `ioaa-plate14` |
 | IOAA Plate 15 | Climate Atlas of Eurth: tides | `climatology/` | `ioaa-plate15` |
 | IOAA Plate 16 | Climate Atlas of Eurth: sea level and coastal vulnerability | `climatology/` | `ioaa-plate16` |
+| IOAA Plate 19 | Climate Atlas of Eurth: dust and sandstorms | `climatology/` | `ioaa-plate19` |
 
 ---
 
@@ -737,6 +738,13 @@ melted ice of Plate 11 up to 9.4 mm a year, the peripheral bulge, and 52 compact
 alluvium). Land under +1 m at mean higher high water (Plate 15) 521 thousand km², low elevation coastal zone
 5.39 million km²; USGS coastal vulnerability index from geology, slope, sea-level rise, waves, tides and surge
 (Plate 10b). Outputs `ioaa_sealevel.npz`, `ioaa_sealevel.json`.
+
+**Plate 19, dust and sandstorms** (`ioaa_dust_model.py`, `ioaa_p19_map.py`): erodible ground from the aridity of Plate 7a,
+the IGS geology (aeolian sand, alluvium) and topographic lows (Ginoux and others, 2001); wind erosion above a threshold
+raised by soil moisture, with Weibull winds from Plate 3b and haboobs from the storms of Plate 9b; emission u²(u − ut),
+944 Tg a year (scaled to the Earth's 1,700 Tg by arid land). Two-size semi-Lagrangian transport with settling and
+washout gives the dust optical depth (planet mean 0.010), the seasonal plumes and the deposition (317 Tg a year to the sea).
+Sandstorm days (WMO, visibility under 1 km) up to 96 a year; the Paran Desert emits 688 Tg. Outputs `ioaa_dust.npz`, `ioaa_dust.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month

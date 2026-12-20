@@ -23,6 +23,8 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '19_storms': [('Sandstorm days', 'fill')],
+       '19_aod': [('Dust optical depth', 'fill')],
        '16_rise': [('Relative sea-level rise (coast)', 'fill')],
        '16_flood': [('Land under +1 m and below 10 m', 'fill')],
        '16_cvi': [('Coastal vulnerability index', 'fill')],
@@ -302,6 +304,14 @@ def panels16():
                 ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
     return [mp('A', 'SEA-LEVEL RISE', 'Rate', (), True), mp('B', 'LOW COASTS AND DELTAS', 'Low land', [('Delta names', 'B_labels'), ('Deltas', 'B_deltas')]),
             mp('C', 'COASTAL VULNERABILITY INDEX', 'CVI'), mp('D', 'VERTICAL LAND MOTION', 'Motion'), mp('E', 'WAVES', 'Wave height')]
+PLATES['19'] = ('Plate_19_Dust', ('SANDSTORM DAYS', 'DUST PATHWAYS'), (('storms', 'Sandstorm days'), ('aod', 'Dust optical depth')))
+def panels19():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'SANDSTORM DAYS', 'Days', [('Desert names', 'A_labels')], True),
+            mp('B', 'SEASONAL DUST PATHWAYS', 'Optical depth', [('June-August plume and transport', 'B_jul'), ('December-February plume and transport', 'B_jan')]),
+            mp('C', 'DUST SOURCES', 'Sources'), mp('D', 'SANDSTORM SEASON', 'Peak month'), mp('E', 'DUST DEPOSITION', 'Deposition')]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -312,7 +322,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels16() if k == '16' else
+        *(panels19() if k == '19' else
+          panels16() if k == '16' else
           panels15() if k == '15' else
           panels14() if k == '14' else
           panels12() if k == '12' else
