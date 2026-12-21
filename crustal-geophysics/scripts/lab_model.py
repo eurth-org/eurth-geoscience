@@ -98,7 +98,8 @@ while len(THIN) < 5:
     mm[(yy - y_)**2 + np.minimum(abs(xx - x_), W - abs(xx - x_))**2 < 150**2] = -1e9
 ST = dict(mean_cont=wmean(CONT), mean_ocean=wmean(OCEAN), max=float(LAB.max()), min=float(LAB.min()),
           craton_km2=float(wa[CONT & (LAB >= 200)].sum()), by=BY, roots=ROOTS, thin=THIN)
-np.savez_compressed('lab.npz', lab=LAB.astype(np.float32), mantle=MANT.astype(np.float32), te=TE.astype(np.float32), t100=T100.astype(np.float32), cont=CONT)
+np.savez_compressed('lab.npz', lab=np.round(LAB).astype(np.int16), mantle=np.round(MANT).astype(np.int16), te=np.round(TE).astype(np.int16),
+                    t100=(np.round(T100/5)*5).astype(np.int16), cont=CONT)   # whole km and 5 C steps
 json.dump(ST, open('lab.json', 'w'), ensure_ascii=False, indent=1)
 print({k: round(v, 1) for k, v in ST.items() if isinstance(v, float)})
 for b in BY: print(f"{b['name']:40s} {b['mean']:6.0f} {b['p10']:5.0f}-{b['p90']:4.0f}  mantle {b['mant']:5.0f}  Te {b['te']:4.0f}")

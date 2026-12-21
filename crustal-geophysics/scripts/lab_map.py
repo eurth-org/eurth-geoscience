@@ -6,7 +6,7 @@ from scipy import ndimage as ndi
 GR = np.load('lab.npz'); GJ = json.load(open('lab.json'))
 D = json.load(open('volc.json')); HOT = D['HOT']
 LANDICE = (landm | ice); LANDN = landm & ~ice
-LB = GR['lab']
+LB = GR['lab'].astype(np.float32)
 BOUNDS = [0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 300]
 COLS = ['#9e0142', '#d53e4f', '#f46d43', '#fdae61', '#fee08b', '#ffffbf', '#e6f598', '#abdda4', '#66c2a5', '#3e6fb8']
 CMAP = ListedColormap(COLS); NORM = BoundaryNorm(BOUNDS, CMAP.N)
