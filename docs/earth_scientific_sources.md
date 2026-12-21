@@ -215,6 +215,15 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Fischer, G., and others, 2021, Global Agro-Ecological Zones v4—Model documentation: FAO and IIASA, Rome, 303 p.
 - Hengl, T., and others, 2017, SoilGrids250m—Global gridded soil information based on machine learning: PLOS ONE, v. 12, no. 2, e0169748.
 
+### SIM 2026–24. Lithospheric Thickness of Eurth
+
+- Artemieva, I.M., and Mooney, W.D., 2001, Thermal thickness and evolution of Precambrian lithosphere—A global study: Journal of Geophysical Research, v. 106, no. B8, p. 16,387–16,414.
+- Parsons, B., and Sclater, J.G., 1977, An analysis of the variation of ocean floor bathymetry and heat flow with age: Journal of Geophysical Research, v. 82, no. 5, p. 803–827.
+- Stein, C.A., and Stein, S., 1992, A model for the global variation in oceanic depth and heat flow with lithospheric age: Nature, v. 359, p. 123–129.
+- Watts, A.B., 2001, Isostasy and flexure of the lithosphere: Cambridge, Cambridge University Press, 458 p.
+- Audet, P., and Bürgmann, R., 2011, Dominant role of tectonic inheritance in supercontinent cycles: Nature Geoscience, v. 4, p. 184–187.
+- Fischer, K.M., Ford, H.A., Abt, D.L., and Rychert, C.A., 2010, The lithosphere-asthenosphere boundary: Annual Review of Earth and Planetary Sciences, v. 38, p. 551–575.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -463,6 +472,8 @@ Earth data sets named in the comparisons with the Earth:
 - American Society of Civil Engineers, 2017, Minimum design loads and associated criteria for buildings and other structures (ASCE/SEI 7-16): Reston, Va., American Society of Civil Engineers. *(SIM 2026–17b)*
 - Amerine, M.A., and Winkler, A.J., 1944, Composition and quality of musts and wines of California grapes: Hilgardia, v. 15, p. 493–675. *(Plate 14)*
 - Arguez, A., and others, 2012, NOAA's 1981–2010 U.S. climate normals, an overview: Bulletin of the American Meteorological Society, v. 93, p. 1687–1697. *(Plate 14)*
+- Artemieva, I.M., and Mooney, W.D., 2001, Thermal thickness and evolution of Precambrian lithosphere—A global study: Journal of Geophysical Research, v. 106, no. B8, p. 16,387–16,414. *(SIM 2026–24)*
+- Audet, P., and Bürgmann, R., 2011, Dominant role of tectonic inheritance in supercontinent cycles: Nature Geoscience, v. 4, p. 184–187. *(SIM 2026–24)*
 - Bagnouls, F., and Gaussen, H., 1957, Les climats biologiques et leur classification: Annales de Géographie, v. 66, p. 193–220. *(Plate 2b)*
 - Beck, H.E., and others, 2018, Present and future Köppen-Geiger climate classification maps at 1-km resolution: Scientific Data, v. 5, 180214. *(Plate 5b)*
 - Beck, H.E., and others, 2023, High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections: Scientific Data, v. 10, 724. *(Plate 5a)*
@@ -510,6 +521,7 @@ Earth data sets named in the comparisons with the Earth:
 - Fetterer, F., and others, 2017, Sea Ice Index, version 3: National Snow and Ice Data Center. *(Plate 8b)*
 - Fioletov, V.E., and others, 2002, Global and zonal total ozone variations estimated from ground-based and satellite measurements: Journal of Geophysical Research, v. 107, 4647. *(Plate 18)*
 - Fischer, G., and others, 2021, Global Agro-Ecological Zones v4—Model documentation: FAO and IIASA, Rome, 303 p. *(SIM 2026–23)*
+- Fischer, K.M., Ford, H.A., Abt, D.L., and Rychert, C.A., 2010, The lithosphere-asthenosphere boundary: Annual Review of Earth and Planetary Sciences, v. 38, p. 551–575. *(SIM 2026–24)*
 - Forsyth, D., and Uyeda, S., 1975, On the relative importance of the driving forces of plate motion: Geophysical Journal of the Royal Astronomical Society, v. 43, p. 163–200. *(SIM 2026–1)*
 - Fretwell, P., and others, 2013, Bedmap2, improved ice bed, surface and thickness datasets for Antarctica: The Cryosphere, v. 7, p. 375–393. *(Plate 8b)*
 - Galloway, D.L., Jones, D.R., and Ingebritsen, S.E., eds., 1999, Land subsidence in the United States: U.S. Geological Survey Circular 1182, 177 p. *(SIM 2026–19)*
@@ -581,6 +593,7 @@ Earth data sets named in the comparisons with the Earth:
 - Okada, Y., 1985, Surface deformation due to shear and tensile faults in a half-space: Bulletin of the Seismological Society of America, v. 75, p. 1135–1154. *(SIM 2026–7)*
 - Olson, D.M., and others, 2001, Terrestrial ecoregions of the world, a new map of life on Earth: BioScience, v. 51, p. 933–938. *(Plate 20)*
 - Olson, D.M., and others, 2001, Terrestrial ecoregions of the world: a new map of life on Earth: BioScience, v. 51, p. 933–938. *(Plate 6)*
+- Parsons, B., and Sclater, J.G., 1977, An analysis of the variation of ocean floor bathymetry and heat flow with age: Journal of Geophysical Research, v. 82, no. 5, p. 803–827. *(SIM 2026–24)*
 - Pavlis, N.K., Holmes, S.A., Kenyon, S.C., and Factor, J.K., 2012, The development and evaluation of the Earth Gravitational Model 2008 (EGM2008): Journal of Geophysical Research, v. 117, B04406. *(SIM 2026–11)*
 - Pelletier, J.D., Broxton, P.D., Hazenberg, P., and others, 2016, A gridded global data set of soil, intact regolith, and sedimentary deposit thicknesses for regional and global land surface modeling: Journal of Advances in Modeling Earth Systems, v. 8, p. 41–65. *(SIM 2026–21)*
 - Peltier, W.R., 2004, Global glacial isostasy and the surface of the ice-age Earth, the ICE-5G (VM2) model and GRACE: Annual Review of Earth and Planetary Sciences, v. 32, p. 111–149. *(Plate 16)*
@@ -606,7 +619,7 @@ Earth data sets named in the comparisons with the Earth:
 - Stanley, T., and Kirschbaum, D.B., 2017, A heuristic approach to global landslide susceptibility mapping: Natural Hazards, v. 87, p. 145–164. *(SIM 2026–19)*
 - Starkov, G.V., 1994, Mathematical model of the auroral boundaries: Geomagnetism and Aeronomy, v. 34, p. 331–336. *(Plate 17)*
 - Stefansson, V., 2005, World geothermal assessment: Proceedings World Geothermal Congress 2005, Antalya, Turkey, 6 p. *(SIM 2026–15)*
-- Stein, C.A., and Stein, S., 1992, A model for the global variation in oceanic depth and heat flow with lithospheric age: Nature, v. 359, p. 123–129. *(SIM 2026–3)*
+- Stein, C.A., and Stein, S., 1992, A model for the global variation in oceanic depth and heat flow with lithospheric age: Nature, v. 359, p. 123–129. *(SIM 2026–3, SIM 2026–24)*
 - Straume, E.O., Gaina, C., Medvedev, S., and others, 2019, GlobSed: Updated total sediment thickness in the world's oceans: Geochemistry, Geophysics, Geosystems, v. 20, p. 1756–1772. *(SIM 2026–12)*
 - Sverdrup, H.U., 1947, Wind-driven currents in a baroclinic ocean: Proceedings of the National Academy of Sciences, v. 33, p. 318–326. *(Plate 4b)*
 - Svoboda, M., and others, 2002, The Drought Monitor: Bulletin of the American Meteorological Society, v. 83, p. 1181–1190. *(Plate 7b)*
@@ -628,7 +641,7 @@ Earth data sets named in the comparisons with the Earth:
 - Vine, F.J., and Matthews, D.H., 1963, Magnetic anomalies over oceanic ridges: Nature, v. 199, p. 947–949. *(SIM 2026–5, SIM 2026–6)*
 - Wald, D.J., and Allen, T.I., 2007, Topographic slope as a proxy for seismic site conditions and amplification: Bulletin of the Seismological Society of America, v. 97, p. 1379–1395. *(SIM 2026–17b)*
 - Walsh, R.P.D., and Lawler, D.M., 1981, Rainfall seasonality: description, spatial patterns and change through time: Weather, v. 36, p. 201–208. *(Plate 2b)*
-- Watts, A.B., 2001, Isostasy and flexure of the lithosphere: Cambridge, Cambridge University Press, 458 p. *(SIM 2026–11)*
+- Watts, A.B., 2001, Isostasy and flexure of the lithosphere: Cambridge, Cambridge University Press, 458 p. *(SIM 2026–11, SIM 2026–24)*
 - Weary, D.J., and Doctor, D.H., 2014, Karst in the United States—A digital map compilation and database: U.S. Geological Survey Open-File Report 2014–1156, 23 p. *(SIM 2026–21)*
 - Wells, D.L., and Coppersmith, K.J., 1994, New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement: Bulletin of the Seismological Society of America, v. 84, p. 974–1002. *(SIM 2026–4, SIM 2026–17a, SIM 2026–17b)*
 - † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10)*

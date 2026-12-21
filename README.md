@@ -57,6 +57,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–21 | Surficial Geology and Karst of Eurth (Quaternary deposits, weathered mantle, karst and caves, depth to bedrock) | `geology/` | `surficial` |
 | 2026–22 | Permafrost and Glacial Geology of Eurth (permafrost zones, ground ice, active layer, ice limits, moraines, drumlins, eskers, glacial lakes) | `geology/` | `glacial` |
 | 2026–23 | Soils of Eurth (soil orders of Soil Taxonomy with WRB equivalents, agricultural suitability, soil organic carbon, soil moisture regimes) | `geology/` | `soils` |
+| 2026–24 | Lithospheric Thickness of Eurth (depth of the lithosphere–asthenosphere boundary, lithospheric mantle, elastic thickness, temperature at 100 km) | `crustal-geophysics/` | `lithosphere` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -465,6 +466,19 @@ maps of the last ice sheets:
   upper metre (after SoilGrids); soil moisture regimes (aridic, ustic, xeric, udic, perudic, aquic).
   Needs `surficial.npz` (SIM 2026–21) and `glacial.npz` (SIM 2026–22). `data/soils.npz` holds the rasters,
   `data/soils.json` the shares and the table of farmland by nation.
+
+**SIM 2026–24, lithospheric thickness** (`lab_model.py`, `lab_map.py`, `make_lab_layers.py`,
+`lab_extra_overlays.py`, `build_lab_psd.py` in `crustal-geophysics/scripts`), the companion of the Moho
+map (SIM 2026–10):
+- Depth of the lithosphere–asthenosphere boundary. Oceans: the plate-cooling model on the age of the
+  ocean floor (11 km × √age, levelling off near 100 km). Continents: the thickness of each geologic
+  province of SIM 2026–9 (deep keels under the shields and platforms, thin lithosphere under the young
+  orogens and rifts) combined with the conductive thickness from the heat flow of SIM 2026–4; thinned over
+  the hotspots and the large igneous provinces; margins thinning to the ocean over 300 km.
+- Small maps: thickness of the lithospheric mantle (LAB − Moho), effective elastic thickness Te, mantle
+  temperature at 100 km. Tables: thickness by province type and the ten deepest cratonic roots.
+  Needs `provinces.npy`, `moho.npy`, `heatflow.npy` and `oceanage.npy`. `data/lab.npz` holds the rasters
+  (not to be confused with the plate labels `lab.npy` of `tectonics/`), `data/lab.json` the tables.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
