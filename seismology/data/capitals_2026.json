@@ -1,0 +1,731 @@
+{
+"note": "National capitals on the 4000x2000 grid, from the interactive map (cities.json of 11-12-2026 and the nations accepted for the next map update)",
+"capitals": [
+{
+"nation": "Abantium",
+"capital": "Inhlokodolobha",
+"x": 3019.0,
+"y": 991.5
+},
+{
+"nation": "Adaptus",
+"capital": "Novumcastrum",
+"x": 2862.0,
+"y": 524.5
+},
+{
+"nation": "Afropa",
+"capital": "Dieudonné",
+"x": 2919.5,
+"y": 987.0
+},
+{
+"nation": "Ahrana",
+"capital": "Moskovo",
+"x": 1576.5,
+"y": 314.5
+},
+{
+"nation": "Akwisia",
+"capital": "Brandhaefen",
+"x": 2938.5,
+"y": 359.5
+},
+{
+"nation": "Aldace",
+"capital": "Sotheris",
+"x": 859.5,
+"y": 1160.0
+},
+{
+"nation": "Andalla",
+"capital": "Arkhavn",
+"x": 553.5,
+"y": 936.0
+},
+{
+"nation": "Arneland",
+"capital": "Port Pinella",
+"x": 995.0,
+"y": 677.0
+},
+{
+"nation": "Aurora",
+"capital": "Tavares",
+"x": 951.5,
+"y": 678.0
+},
+{
+"nation": "Ayubi",
+"capital": "Alhafa",
+"x": 3118.5,
+"y": 1085.0
+},
+{
+"nation": "Bainbridge Islands",
+"capital": "Honolulu",
+"x": 3408.5,
+"y": 989.5
+},
+{
+"nation": "Baltica",
+"capital": "Kauni",
+"x": 1524.5,
+"y": 554.5
+},
+{
+"nation": "Bamraland",
+"capital": "Langpauya",
+"x": 1454.0,
+"y": 863.0
+},
+{
+"nation": "Bashan",
+"capital": "En Gannim",
+"x": 3022.5,
+"y": 715.5
+},
+{
+"nation": "Breugua",
+"capital": "Montelago",
+"x": 770.0,
+"y": 798.0
+},
+{
+"nation": "Caliveis",
+"capital": "Colina Marron",
+"x": 2985.0,
+"y": 1226.0
+},
+{
+"nation": "Centennia Cardina",
+"capital": "Verrone, the Stronghold City",
+"x": 2367.5,
+"y": 1396.5
+},
+{
+"nation": "Charkov",
+"capital": "Kovchi",
+"x": 1412.0,
+"y": 230.0
+},
+{
+"nation": "Cherkessk",
+"capital": "Zexkhe",
+"x": 3297.5,
+"y": 565.0
+},
+{
+"nation": "Coedana",
+"capital": "Baile na nOilean",
+"x": 2216.0,
+"y": 366.5
+},
+{
+"nation": "Cristina",
+"capital": "Cristina",
+"x": 3191.0,
+"y": 815.0
+},
+{
+"nation": "Cruciastâda",
+"capital": "Noua Alexandria",
+"x": 1187.5,
+"y": 1217.0
+},
+{
+"nation": "Damak Var",
+"capital": "Avantine",
+"x": 3169.5,
+"y": 981.0
+},
+{
+"nation": "Deltannia",
+"capital": "Delta",
+"x": 3101.5,
+"y": 252.5
+},
+{
+"nation": "Denawar",
+"capital": "Nanggan",
+"x": 1676.0,
+"y": 1011.0
+},
+{
+"nation": "Dolchland",
+"capital": "Schlammburg",
+"x": 1909.5,
+"y": 551.0
+},
+{
+"nation": "Doria",
+"capital": "Byalgrad",
+"x": 1373.0,
+"y": 322.0
+},
+{
+"nation": "Verde",
+"capital": "Porto Verde",
+"x": 1033.5,
+"y": 491.5
+},
+{
+"nation": "Ealis",
+"capital": "Lysina",
+"x": 3134.5,
+"y": 556.5
+},
+{
+"nation": "Eidolmanta",
+"capital": "Taraxippus",
+"x": 2918.5,
+"y": 417.0
+},
+{
+"nation": "Elbenau",
+"capital": "Grestin",
+"x": 1900.5,
+"y": 455.5
+},
+{
+"nation": "Erisoria",
+"capital": "Kaleendamen",
+"x": 1241.0,
+"y": 252.0
+},
+{
+"nation": "Esonice",
+"capital": "Maimedo",
+"x": 689.0,
+"y": 859.5
+},
+{
+"nation": "Flaca Vul",
+"capital": "Cavult Metropolis",
+"x": 1667.0,
+"y": 807.5
+},
+{
+"nation": "Florentia",
+"capital": "Montcharmin",
+"x": 906.0,
+"y": 756.0
+},
+{
+"nation": "Gaellicia",
+"capital": "Penzance",
+"x": 3051.0,
+"y": 401.5
+},
+{
+"nation": "Galahinda",
+"capital": "Cascadia",
+"x": 2024.5,
+"y": 745.0
+},
+{
+"nation": "Galicia",
+"capital": "Porto L'Galo",
+"x": 1166.0,
+"y": 351.5
+},
+{
+"nation": "Gallambria",
+"capital": "Bromwich",
+"x": 2229.0,
+"y": 1191.0
+},
+{
+"nation": "Garindina",
+"capital": "Otramsk",
+"x": 1455.0,
+"y": 322.5
+},
+{
+"nation": "Giokto",
+"capital": "Saipuo",
+"x": 660.0,
+"y": 960.0
+},
+{
+"nation": "Girkmand",
+"capital": "Girk",
+"x": 1529.0,
+"y": 391.5
+},
+{
+"nation": "Goankok",
+"capital": "Sisimto",
+"x": 662.0,
+"y": 1052.0
+},
+{
+"nation": "Great Anglia",
+"capital": "Godstone",
+"x": 2789.0,
+"y": 614.5
+},
+{
+"nation": "Havenburg",
+"capital": "Havenburg",
+"x": 1518.0,
+"y": 563.0
+},
+{
+"nation": "Helsium",
+"capital": "Xarsetti",
+"x": 1225.0,
+"y": 531.5
+},
+{
+"nation": "Ide Jima",
+"capital": "Darhan",
+"x": 3540.5,
+"y": 459.5
+},
+{
+"nation": "Ionio",
+"capital": "San Foca",
+"x": 818.5,
+"y": 1227.5
+},
+{
+"nation": "Iverica",
+"capital": "Intreimor",
+"x": 982.5,
+"y": 442.0
+},
+{
+"nation": "Iwenland",
+"capital": "Zestrathaven",
+"x": 1949.0,
+"y": 537.0
+},
+{
+"nation": "Kalei",
+"capital": "Savienība",
+"x": 1099.5,
+"y": 669.5
+},
+{
+"nation": "Kalnija",
+"capital": "Grobija",
+"x": 1515.0,
+"y": 519.5
+},
+{
+"nation": "Kirvina",
+"capital": "Achilleia",
+"x": 1142.5,
+"y": 1451.0
+},
+{
+"nation": "Kíziáuke",
+"capital": "Pachetan",
+"x": 1348.0,
+"y": 1427.5
+},
+{
+"nation": "Kolhar",
+"capital": "Vakor",
+"x": 730.0,
+"y": 1160.5
+},
+{
+"nation": "Kotowari",
+"capital": "Kotowari City",
+"x": 3486.5,
+"y": 627.0
+},
+{
+"nation": "Mejilia",
+"capital": "Font",
+"x": 3199.0,
+"y": 762.5
+},
+{
+"nation": "Luterna",
+"capital": "Valiennes",
+"x": 1992.0,
+"y": 354.0
+},
+{
+"nation": "Lysia",
+"capital": "Couer",
+"x": 2852.5,
+"y": 590.0
+},
+{
+"nation": "Manamana",
+"capital": "Manaca City",
+"x": 1144.0,
+"y": 1155.0
+},
+{
+"nation": "Marcendy",
+"capital": "Argentan",
+"x": 3035.5,
+"y": 636.5
+},
+{
+"nation": "Marchyydion",
+"capital": "Caer Marchion",
+"x": 1849.0,
+"y": 299.5
+},
+{
+"nation": "Mekabiri",
+"capital": "Piri",
+"x": 3456.5,
+"y": 797.0
+},
+{
+"nation": "Miiros",
+"capital": "Orthen",
+"x": 3325.0,
+"y": 861.5
+},
+{
+"nation": "Mikochi",
+"capital": "Umikyo",
+"x": 818.5,
+"y": 1029.0
+},
+{
+"nation": "Mito",
+"capital": "Kenkyō",
+"x": 807.0,
+"y": 1315.5
+},
+{
+"nation": "Narva",
+"capital": "Mannarsto",
+"x": 1111.5,
+"y": 328.5
+},
+{
+"nation": "Neusrya",
+"capital": "Zhaber",
+"x": 1693.0,
+"y": 444.5
+},
+{
+"nation": "Niederoestereich",
+"capital": "Ranke",
+"x": 3611.0,
+"y": 947.0
+},
+{
+"nation": "North Dniester",
+"capital": "Tiraspol",
+"x": 1516.0,
+"y": 291.0
+},
+{
+"nation": "Nova Occidentalis",
+"capital": "Treipoduri",
+"x": 1232.5,
+"y": 1339.5
+},
+{
+"nation": "Obereland",
+"capital": "Durven",
+"x": 1922.0,
+"y": 482.0
+},
+{
+"nation": "Orioni",
+"capital": "O'polis",
+"x": 3558.0,
+"y": 802.0
+},
+{
+"nation": "Oyussa",
+"capital": "Yulaa",
+"x": 1700.5,
+"y": 1212.0
+},
+{
+"nation": "Pentium",
+"capital": "Whedon's Row",
+"x": 2354.5,
+"y": 371.5
+},
+{
+"nation": "Piekinigaje",
+"capital": "Goresk",
+"x": 1649.0,
+"y": 244.0
+},
+{
+"nation": "Poja",
+"capital": "Rugi",
+"x": 1529.0,
+"y": 475.5
+},
+{
+"nation": "Prymont",
+"capital": "Rettenmyr",
+"x": 1593.0,
+"y": 250.5
+},
+{
+"nation": "Qubdi",
+"capital": "Taqdir",
+"x": 3020.0,
+"y": 755.5
+},
+{
+"nation": "Ralzawr",
+"capital": "Yiywa",
+"x": 1171.5,
+"y": 837.5
+},
+{
+"nation": "Red Iberos",
+"capital": "Porto Premia",
+"x": 3220.0,
+"y": 824.5
+},
+{
+"nation": "Rhodellia",
+"capital": "Friedrichstadt",
+"x": 1139.0,
+"y": 1328.0
+},
+{
+"nation": "Rupes Nigra",
+"capital": "Rupes-Nigra",
+"x": 3808.5,
+"y": 20.0
+},
+{
+"nation": "Sa Ma Khom",
+"capital": "Ha Ninh",
+"x": 1329.5,
+"y": 819.5
+},
+{
+"nation": "Sahra",
+"capital": "Ra",
+"x": 1297.0,
+"y": 753.0
+},
+{
+"nation": "Salvia",
+"capital": "Deopolis",
+"x": 2486.5,
+"y": 1295.5
+},
+{
+"nation": "San Giorgio",
+"capital": "Sabato",
+"x": 3038.0,
+"y": 1185.0
+},
+{
+"nation": "San Jorge",
+"capital": "Santa Isabel",
+"x": 3039.5,
+"y": 1170.0
+},
+{
+"nation": "Sentist State",
+"capital": "Ashein City",
+"x": 1889.0,
+"y": 663.0
+},
+{
+"nation": "Sokhanistan",
+"capital": "Valakilea",
+"x": 3390.0,
+"y": 574.5
+},
+{
+"nation": "Stedoria",
+"capital": "Kapojvar",
+"x": 1849.5,
+"y": 474.0
+},
+{
+"nation": "Suminto",
+"capital": "Sumen Batuk",
+"x": 1623.5,
+"y": 1058.5
+},
+{
+"nation": "Sunseong",
+"capital": "Wonchon",
+"x": 3563.5,
+"y": 528.0
+},
+{
+"nation": "Sunset Sea Islands",
+"capital": "Sunset City",
+"x": 399.5,
+"y": 1067.0
+},
+{
+"nation": "Suverina",
+"capital": "Chisinau",
+"x": 2903.0,
+"y": 671.0
+},
+{
+"nation": "Tabaristan",
+"capital": "Saari",
+"x": 3424.5,
+"y": 694.5
+},
+{
+"nation": "Tagmatium",
+"capital": "Tagmatika",
+"x": 3044.5,
+"y": 487.0
+},
+{
+"nation": "Tamurin",
+"capital": "Alaghon",
+"x": 3499.5,
+"y": 686.0
+},
+{
+"nation": "Tavok",
+"capital": "Tyyrik",
+"x": 957.5,
+"y": 1415.5
+},
+{
+"nation": "Tetlacatian",
+"capital": "Besalu",
+"x": 1142.0,
+"y": 1190.5
+},
+{
+"nation": "Ulfheimr",
+"capital": "Ulfar",
+"x": 1576.0,
+"y": 439.5
+},
+{
+"nation": "Variota",
+"capital": "Ferrefaaierhafen",
+"x": 1501.0,
+"y": 628.5
+},
+{
+"nation": "Vasqqa",
+"capital": "Vilvau",
+"x": 1050.5,
+"y": 400.5
+},
+{
+"nation": "Veldoria",
+"capital": "Vertia",
+"x": 1889.5,
+"y": 463.5
+},
+{
+"nation": "Verraine",
+"capital": "Terre Littoral",
+"x": 873.5,
+"y": 775.5
+},
+{
+"nation": "Volhynia",
+"capital": "Prykarpattia",
+"x": 1653.5,
+"y": 384.0
+},
+{
+"nation": "Volsci",
+"capital": "Antium",
+"x": 3167.0,
+"y": 419.0
+},
+{
+"nation": "Welkija",
+"capital": "Nowostolicna",
+"x": 1695.0,
+"y": 344.0
+},
+{
+"nation": "West Anglia",
+"capital": "Liechnenfax",
+"x": 1877.5,
+"y": 614.0
+},
+{
+"nation": "Westland",
+"capital": "Ballylomasna",
+"x": 1833.0,
+"y": 654.5
+},
+{
+"nation": "Yien",
+"capital": "Wëngabiook",
+"x": 3062.0,
+"y": 1000.0
+},
+{
+"nation": "Ymutz Mizlan",
+"capital": "Ferrescan",
+"x": 1013.0,
+"y": 851.0
+},
+{
+"nation": "Yuropa",
+"capital": "Centridge City",
+"x": 2878.0,
+"y": 771.0
+},
+{
+"nation": "Zekistan",
+"capital": "Manzarabad",
+"x": 3412.0,
+"y": 613.5
+},
+{
+"nation": "Zuydland",
+"capital": "Fort Leeuwendael",
+"x": 1047.5,
+"y": 1315.5
+},
+{
+"nation": "Sonnenland",
+"capital": "Sonnenburg",
+"x": 1993.5,
+"y": 558.5
+},
+{
+"nation": "Shinkaigan",
+"capital": "Shinkaigan",
+"x": 1041.0,
+"y": 1085.5
+},
+{
+"nation": "Tonkah",
+"capital": "Torong",
+"x": 1390.5,
+"y": 936.5
+},
+{
+"nation": "Rutenland",
+"capital": "Anatevka",
+"x": 1773.0,
+"y": 409.5
+},
+{
+"nation": "Īrīvet",
+"capital": "Ytava",
+"x": 1430.5,
+"y": 1152.5
+},
+{
+"nation": "Kaseka",
+"capital": "Oxkutzcab",
+"x": 1277.0,
+"y": 1066.5
+}
+]
+}

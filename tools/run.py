@@ -62,6 +62,8 @@ PIPELINES = {
                     H('layers_geot_overlay', 0.7), 'build_geot_psd.py'], 'Eurth_Geothermal_Overlay.psd', 'eurth_geothermal_overlay.png'),
     'hydrogeology': (['hydro_model.py', 'hydro_map.py', 'make_hydro_layers.py', 'hydro_sheet_layers.py', 'hydro_overlay_layers.py',
                       H('layers_hydro_overlay', 0.7), 'build_hydro_psd.py'], 'Eurth_Hydrogeology_Overlay.psd', 'eurth_hydrogeology_overlay.png'),
+    'shaking': (['shaking_model.py', 'shaking_map.py', 'make_shk_layers.py', 'shk_sheet_layers.py', 'shk_overlay_layers.py',
+                 H('layers_shk_overlay', 0.7), 'shk_extra_overlays.py', 'build_shk_psd.py'], 'Eurth_Expected_Shaking_Overlay.psd', 'eurth_expected_shaking_overlay.png'),
     'climate': ([('clim', 'build2.py'), ('clim', 'colo.py')], None, None),
     'ioaa-plate1a': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate1b': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
@@ -99,7 +101,7 @@ PIPELINES = {
     'ioaa-temperature': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1a_map.py'), ('clim', 'ioaa_p1b_map.py'), ('clim', 'ioaa_p1c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
 }
 ORDER = ['tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage',
-         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'oilgas', 'coal', 'geothermal', 'hydrogeology', 'climate', 'ioaa-plate1a', 'ioaa-plate1b', 'ioaa-plate1c', 'ioaa-plate3a', 'ioaa-plate3b', 'ioaa-plate3c', 'ioaa-plate4a', 'ioaa-plate4b', 'ioaa-plate4c', 'ioaa-plate2a', 'ioaa-plate2b', 'ioaa-plate2c', 'ioaa-plate5a', 'ioaa-plate5b', 'ioaa-plate6', 'ioaa-plate7a', 'ioaa-plate7b', 'ioaa-plate8a', 'ioaa-plate8b', 'ioaa-plate9a', 'ioaa-plate9b', 'ioaa-plate10a', 'ioaa-plate10b', 'ioaa-plate13', 'ioaa-plate17', 'ioaa-plate18', 'ioaa-plate11', 'ioaa-plate12', 'ioaa-plate14', 'ioaa-plate15', 'ioaa-plate16', 'ioaa-plate19', 'ioaa-plate20']
+         'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'oilgas', 'coal', 'geothermal', 'hydrogeology', 'shaking', 'climate', 'ioaa-plate1a', 'ioaa-plate1b', 'ioaa-plate1c', 'ioaa-plate3a', 'ioaa-plate3b', 'ioaa-plate3c', 'ioaa-plate4a', 'ioaa-plate4b', 'ioaa-plate4c', 'ioaa-plate2a', 'ioaa-plate2b', 'ioaa-plate2c', 'ioaa-plate5a', 'ioaa-plate5b', 'ioaa-plate6', 'ioaa-plate7a', 'ioaa-plate7b', 'ioaa-plate8a', 'ioaa-plate8b', 'ioaa-plate9a', 'ioaa-plate9b', 'ioaa-plate10a', 'ioaa-plate10b', 'ioaa-plate13', 'ioaa-plate17', 'ioaa-plate18', 'ioaa-plate11', 'ioaa-plate12', 'ioaa-plate14', 'ioaa-plate15', 'ioaa-plate16', 'ioaa-plate19', 'ioaa-plate20']
 
 
 def place(src, dst):

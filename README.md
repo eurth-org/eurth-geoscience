@@ -49,6 +49,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–14b | Coal, Uranium and Thorium of Eurth (coal basins and rank, nuclear deposits) | `economic-geology/` | `coal` |
 | 2026–15 | Geothermal Resources of Eurth (temperature at 3 km, fields, resource areas) | `economic-geology/` | `geothermal` |
 | 2026–16 | Hydrogeological Map of Eurth (aquifers, major aquifer systems, groundwater quality) | `economic-geology/` | `hydrogeology` |
+| 2026–17a | Expected Shaking on Eurth (probabilistic seismic hazard: PGA and spectral acceleration, 2% and 10% in 50 years) | `seismology/` | `shaking` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -338,6 +339,24 @@ after the international legend of IAH/UNESCO (1995):
 - Lore: Esonice's limestone karst and its springs.
 - Recharge is left to the IOAA Climate Atlas (Plate 2c). `data/hydro.json`: systems,
   springs, intrusion sites and statistics.
+
+**SIM 2026–17a, expected shaking** (`shaking_model.py`, `shaking_gmpe.py`, `shaking_core.c`,
+`shaking_map.py`, `make_shk_layers.py`, `shk_extra_overlays.py`, `build_shk_psd.py`), sheet 1 of 2
+of SIM 2026–17, a probabilistic seismic hazard model after the USGS National Seismic Hazard Model:
+- Sources: the boundary samples, source zones and maximum magnitudes of SIM 2026–4. Rates by
+  moment balance (rigidity × coupling × seismogenic area × slip rate), spent as a truncated
+  Gutenberg–Richter distribution (b = 1, M 5 to the zone maximum): megathrusts down-dip at
+  three depths, in-slab sources at 50, 120 and 230 km, collision belts, transforms, rifts and
+  ridges, volcanic swarms, and an areal intraplate background (2 × 10⁻⁷ M ≥ 5 a year per km² on
+  land). The whole Eurth has about 14 M ≥ 7 and one M ≥ 8 a year, as the Earth.
+- Ground motion: one functional form fitted to shallow-crust medians on firm rock
+  (Vs30 = 760 m/s), with subduction interface and in-slab terms; rupture length after Wells and
+  Coppersmith (1994); epsilon truncated at 3σ.
+- Hazard curves integrated in C on a 0.5° grid and at every national capital
+  (`data/capitals_2026.json`, from the interactive map): PGA with 10% and 2% probability of
+  exceedance in 50 years, spectral acceleration at 0.2 s and 1.0 s with 2% in 50 years.
+  `data/shaking.npz` holds the four grids (g); `data/shaking.json` the capitals and the nations
+  (share of land at 0.4 g and more). Needs `nations.npy` from the `oilgas` pipeline.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
