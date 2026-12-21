@@ -54,6 +54,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–18 | Volcanic Hazards of Eurth (threat ranking of the volcanoes, ashfall, pyroclastic flows, lahars, air routes at risk) | `volcanology/` | `volchazard` |
 | 2026–19 | Landslides, Subsidence and Liquefaction of Eurth (landslide susceptibility, earthquake-triggered landslides, land subsidence, liquefaction) | `geology/` | `groundfailure` |
 | 2026–20 | Physiographic Provinces of Eurth (divisions, provinces and sections of the relief) | `topography/` | `physiography` |
+| 2026–21 | Surficial Geology and Karst of Eurth (Quaternary deposits, weathered mantle, karst and caves, depth to bedrock) | `geology/` | `surficial` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -420,6 +421,20 @@ Program and the global models behind the USGS Ground Failure product:
 - Names from the cartographers' labels of ranges, deserts and seas (`data/geo_names_2026.json`),
   else from the continent or subcontinent and the compass. `data/physio.json` lists divisions,
   provinces and sections; `data/physio.npz` holds the rasters.
+
+**SIM 2026–21, surficial geology and karst** (`surficial_model.py`, `surficial_map.py`, `make_sf_layers.py`,
+`sf_extra_overlays.py`, `build_sf_psd.py`), after the USGS maps of surficial materials and of karst:
+- Twelve surficial materials: alluvium along the rivers of the political map and on the Quaternary
+  alluvium of SIM 2026–8, alluvial fans at dry mountain fronts, lake and playa deposits (with the
+  glacial lakes of IOAA Plate 11 and the playas of Plate 19), deltas and coastal deposits, dune sand,
+  loess (downwind of the glacial ice and of the deserts), glacial till and outwash (inside and at the
+  margin of the ice of the last glacial maximum), volcanic deposits, thick residuum where the climate
+  is warm and wet, thin residuum and bare rock, ice.
+- Karst: carbonate rocks of the karst aquifers of SIM 2026–16 (Esonice's limestone included) by
+  climate, evaporite karst in dry basins, volcanic pseudokarst in young basalts; main caves at the heart
+  of the largest karst areas, their length and depth from the area, the rainfall and the relief.
+- Depth to bedrock (after Pelletier and others, 2016) and thickness of the Quaternary deposits.
+  `data/surficial.npz` holds the rasters, `data/surficial.json` the shares and the caves.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
