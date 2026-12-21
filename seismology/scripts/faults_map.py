@@ -154,8 +154,8 @@ for x_, key, img, ttl, sub, bnd, cols, unit in SM:
     sa.set_yticklabels([f"{abs(l)}°{'N' if l > 0 else ('S' if l < 0 else '')}" for l in range(-90, 91, 45)], fontsize=6.0)
     sa.tick_params(length=2.5, width=0.5, color='#333', direction='out')
     for s_ in sa.spines.values(): s_.set_linewidth(0.7)
-    fig.text(x_, SMY + SMH + 0.021, ttl, fontsize=9.2, fontweight='bold', color=INK, va='bottom')
-    fig.text(x_, SMY + SMH + 0.008, sub, fontsize=7.0, color='#555', va='bottom')
+    fig.text(x_, SMY + SMH + 0.0155, ttl, fontsize=9.2, fontweight='bold', color=INK, va='bottom')
+    fig.text(x_, SMY + SMH + 0.0035, sub, fontsize=7.0, color='#555', va='bottom')
     kb = fig.add_axes([x_ + 0.02, SMY - 0.030, SMW - 0.04, 0.008]); kb.set_xlim(0, len(cols)); kb.set_ylim(0, 1); kb.axis('off')
     for i, c in enumerate(cols): kb.add_patch(Rectangle((i, 0), 1, 1, facecolor=c, edgecolor='#333', lw=0.3))
     for i in range(1, len(cols)):

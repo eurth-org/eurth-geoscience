@@ -51,6 +51,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–16 | Hydrogeological Map of Eurth (aquifers, major aquifer systems, groundwater quality) | `economic-geology/` | `hydrogeology` |
 | 2026–17a | Expected Shaking on Eurth (probabilistic seismic hazard: PGA and spectral acceleration, 2% and 10% in 50 years) | `seismology/` | `shaking` |
 | 2026–17b | Faults and Site Conditions of Eurth (Quaternary faults and folds, Vs30 site classes, site amplification) | `seismology/` | `faults` |
+| 2026–18 | Volcanic Hazards of Eurth (threat ranking of the volcanoes, ashfall, pyroclastic flows, lahars, air routes at risk) | `volcanology/` | `volchazard` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -372,6 +373,24 @@ and Fold Database and the global Vs30 map:
   deltas; NEHRP site classes A to E; the site coefficient F_PGA (ASCE 7-16) on the PGA of sheet 1;
   the PGA at the surface. `data/faults.json` holds the faults and the capitals, `data/site.npz` the
   Vs30, F_PGA and surface PGA grids (0 at sea and on ice). Needs `shaking.npz` (sheet 1).
+
+**SIM 2026–18, volcanic hazards** (`volchaz_model.py`, `volchaz_map.py`, `make_vh_layers.py`,
+`vh_extra_overlays.py`, `build_vh_psd.py`), after the USGS Volcano Hazards Program:
+- Threat ranking of every volcano of SIM 2026–2 by the NVEWS method (Ewert and others, 2005,
+  2018): hazard score (kind, largest eruption, recurrence, pyroclastic flows, lahars, lava,
+  tsunami, sector collapse, snow and ice, unrest) × exposure score (people within 10 and 30 km,
+  air traffic within 300 km, air routes, infrastructure, populated islands); five levels with the
+  NVEWS thresholds. People: each nation's population (`data/population_2026.json`, from the
+  interactive map) spread 40% over its land and 60% over its cities.
+- Ashfall: every eruption from VEI 3 to the volcano's largest, with the areas under 1 and 10 cm
+  and the ash-cloud extents of Earth's eruptions, carried by the 250 hPa winds of IOAA Plate 3c in
+  January and July; annual probability of 1 cm of ash; days a year with ash at cruise altitude.
+- Air routes: great circles between the capitals of nations of 8 million people or more, ranked
+  by a gravity model; each route's days a year with ash and the volcano that threatens it most.
+- Pyroclastic-flow zones (5 to 80 km by largest VEI) and lahar paths (steepest descent from the
+  summit) of the volcanoes on land; two insets with the hazard zones of the first two volcanoes.
+  `data/volchaz.json`: volcanoes, scores, levels, zones, routes; `data/volchaz.npz`: ashfall
+  probability, ash aloft and population grids.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:

@@ -167,6 +167,15 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
 - Wells, D.L., and Coppersmith, K.J., 1994, New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement: Bulletin of the Seismological Society of America, v. 84, p. 974–1002.
 
+### SIM 2026–18. Volcanic Hazards of Eurth
+
+- Ewert, J.W., Guffanti, M., and Murray, T.L., 2005, An assessment of volcanic threat and monitoring capabilities in the United States—Framework for a National Volcano Early Warning System: U.S. Geological Survey Open-File Report 2005–1164, 62 p.
+- Ewert, J.W., Diefenbach, A.K., and Ramsey, D.W., 2018, 2018 update to the U.S. Geological Survey national volcanic threat assessment: U.S. Geological Survey Scientific Investigations Report 2018–5140, 40 p.
+- Mastin, L.G., and others, 2009, A multidisciplinary effort to assign realistic source parameters to models of volcanic ash-cloud transport and dispersion during eruptions: Journal of Volcanology and Geothermal Research, v. 186, p. 10–21.
+- Newhall, C.G., and Self, S., 1982, The Volcanic Explosivity Index (VEI)—An estimate of explosive magnitude for historical volcanism: Journal of Geophysical Research, v. 87, p. 1231–1238.
+- † International Civil Aviation Organization, 2007, Manual on the International Airways Volcano Watch (IAVW), Doc 9766 (2nd ed.): Montreal, ICAO.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -450,6 +459,8 @@ Earth data sets named in the comparisons with the Earth:
 - Emanuel, K., Ravela, S., Vivant, E., and Risi, C., 2006, A statistical deterministic approach to hurricane risk assessment: Bulletin of the AMS, v. 87, p. 299–314. *(Plate 10a)*
 - Emanuel, K.A., and Nolan, D.S., 2004, Tropical cyclone activity and the global climate system: 26th Conference on Hurricanes and Tropical Meteorology, AMS, p. 240–241. *(Plate 10a)*
 - Eswaran, H., and Reich, P., 1998, Desertification: a global assessment and risks to sustainability: Proceedings of the 16th International Congress of Soil Science, Montpellier. *(Plate 7a)*
+- Ewert, J.W., Diefenbach, A.K., and Ramsey, D.W., 2018, 2018 update to the U.S. Geological Survey national volcanic threat assessment: U.S. Geological Survey Scientific Investigations Report 2018–5140, 40 p. *(SIM 2026–18)*
+- Ewert, J.W., Guffanti, M., and Murray, T.L., 2005, An assessment of volcanic threat and monitoring capabilities in the United States—Framework for a National Volcano Early Warning System: U.S. Geological Survey Open-File Report 2005–1164, 62 p. *(SIM 2026–18)*
 - FAO, 2024, The State of World Fisheries and Aquaculture 2024: Rome, Food and Agriculture Organization of the United Nations, 264 p. *(Plate 4c)*
 - Farman, J.C., Gardiner, B.G., and Shanklin, J.D., 1985, Large losses of total ozone in Antarctica reveal seasonal ClOx/NOx interaction: Nature, v. 315, p. 207–210. *(Plate 18)*
 - Fetterer, F., and others, 2017, Sea Ice Index, version 3: National Snow and Ice Data Center. *(Plate 8b)*
@@ -473,6 +484,7 @@ Earth data sets named in the comparisons with the Earth:
 - Hoskins, B.J., and Karoly, D.J., 1981, The steady linear response of a spherical atmosphere to thermal and orographic forcing: Journal of the Atmospheric Sciences, v. 38, p. 1179–1196. *(Plate 3a)*
 - † Huttrer, G.W., 2021, Geothermal power generation in the world 2015–2020 update report: Proceedings World Geothermal Congress 2020+1, Reykjavik, Iceland (with the country update reports of the International Geothermal Association). *(SIM 2026–15)*
 - International Atomic Energy Agency, 2019, World thorium occurrences, deposits and resources: IAEA-TECDOC-1877, 164 p. *(SIM 2026–14b)*
+- † International Civil Aviation Organization, 2007, Manual on the International Airways Volcano Watch (IAVW), Doc 9766 (2nd ed.): Montreal, ICAO. *(SIM 2026–18)*
 - International Organization for Standardization, 2005, ISO 11760:2005, Classification of coals: Geneva, ISO. *(SIM 2026–14b)*
 - IPCC, 2021, Climate Change 2021: The Physical Science Basis, Working Group I contribution to the Sixth Assessment Report: Cambridge University Press, chapters 4 and 8, and Atlas. *(Plate 5b)*
 - Jelesnianski, C.P., Chen, J., and Shaffer, W.A., 1992, SLOSH, Sea, Lake, and Overland Surges from Hurricanes: NOAA Technical Report NWS 48, 71 p. *(Plate 10b)*
@@ -492,6 +504,7 @@ Earth data sets named in the comparisons with the Earth:
 - Machette, M.N., Haller, K.M., Dart, R.L., and Rhea, S.B., 2003, Quaternary fault and fold database of the United States: U.S. Geological Survey Open-File Report 03–417. *(SIM 2026–17b)*
 - Madronich, S., 2007, Analytic formula for the clear-sky UV index: Photochemistry and Photobiology, v. 83, p. 1537–1538. *(Plate 18)*
 - Marticorena, B., and Bergametti, G., 1995, Modeling the atmospheric dust cycle, 1, design of a soil-derived dust emission scheme: Journal of Geophysical Research, v. 100, p. 16415–16430. *(Plate 19)*
+- Mastin, L.G., and others, 2009, A multidisciplinary effort to assign realistic source parameters to models of volcanic ash-cloud transport and dispersion during eruptions: Journal of Volcanology and Geothermal Research, v. 186, p. 10–21. *(SIM 2026–18)*
 - Maus, S., Barckhausen, U., and others, 2009, EMAG2: A 2-arc min resolution Earth Magnetic Anomaly Grid compiled from satellite, airborne, and marine magnetic measurements: Geochemistry, Geophysics, Geosystems, v. 10, Q08005. *(SIM 2026–6)*
 - McGranahan, G., Balk, D., and Anderson, B., 2007, The rising tide, assessing the risks of climate change and human settlements in low elevation coastal zones: Environment and Urbanization, v. 19, p. 17–37. *(Plate 16)*
 - McGuire, R.K., 2004, Seismic hazard and risk analysis: Earthquake Engineering Research Institute Monograph MNO-10, 221 p. *(SIM 2026–17a)*
@@ -503,6 +516,7 @@ Earth data sets named in the comparisons with the Earth:
 - Morgan, W.J., 1971, Convection plumes in the lower mantle: Nature, v. 230, p. 42–43. *(SIM 2026–2)*
 - Müller, R.D., Sdrolias, M., Gaina, C., and Roest, W.R., 2008, Age, spreading rates, and spreading asymmetry of the world's ocean crust: Geochemistry, Geophysics, Geosystems, v. 9, Q04006. *(SIM 2026–5)*
 - Newell, P.T., Sotirelis, T., and Wing, S., 2009, Diffuse, monoenergetic, and broadband aurora, the OVATION Prime model: Journal of Geophysical Research, v. 114, A09207. *(Plate 17)*
+- Newhall, C.G., and Self, S., 1982, The Volcanic Explosivity Index (VEI)—An estimate of explosive magnitude for historical volcanism: Journal of Geophysical Research, v. 87, p. 1231–1238. *(SIM 2026–18)*
 - Nicholson, S.E., 1980, The nature of rainfall fluctuations in subtropical West Africa: Monthly Weather Review, v. 108, p. 473–487. *(Plate 7b)*
 - NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: Asheville, North Carolina, NOAA NCEI. *(Plate 1a, Plate 1b, Plate 1c, Plate 2a, Plate 2b, Plate 2c, Plate 3a, Plate 3b, Plate 3c, Plate 4a, Plate 4b, Plate 4c, Plate 5a, Plate 5b, Plate 6)*
 - NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: snowfall and snow depth normals. *(Plate 8a)*
@@ -529,7 +543,7 @@ Earth data sets named in the comparisons with the Earth:
 - Sengupta, M., and others, 2018, The National Solar Radiation Data Base (NSRDB): Renewable and Sustainable Energy Reviews, v. 89, p. 51–60. *(Plate 13)*
 - Seton, M., Müller, R.D., Zahirovic, S., and others, 2020, A global data set of present-day oceanic crustal age and seafloor spreading parameters: Geochemistry, Geophysics, Geosystems, v. 21, e2020GC009214. *(SIM 2026–5)*
 - Singer, D.A., 1995, World class base and precious metal deposits—A quantitative analysis: Economic Geology, v. 90, p. 88–104. *(SIM 2026–13)*
-- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a, SIM 2026–17b)*
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a, SIM 2026–17b, SIM 2026–18)*
 - Society of Petroleum Engineers and others (WPC, AAPG, SPEE, SEG, SPWLA, EAGE), 2018, Petroleum Resources Management System, revised June 2018: SPE, 57 p. *(SIM 2026–14a)*
 - Solargis and World Bank, 2019, Global Solar Atlas 2.0: technical report, 39 p. *(Plate 13)*
 - Spalding, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal and shelf areas: BioScience, v. 57, p. 573–583. *(Plate 6)*
