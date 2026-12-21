@@ -52,6 +52,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–17a | Expected Shaking on Eurth (probabilistic seismic hazard: PGA and spectral acceleration, 2% and 10% in 50 years) | `seismology/` | `shaking` |
 | 2026–17b | Faults and Site Conditions of Eurth (Quaternary faults and folds, Vs30 site classes, site amplification) | `seismology/` | `faults` |
 | 2026–18 | Volcanic Hazards of Eurth (threat ranking of the volcanoes, ashfall, pyroclastic flows, lahars, air routes at risk) | `volcanology/` | `volchazard` |
+| 2026–19 | Landslides, Subsidence and Liquefaction of Eurth (landslide susceptibility, earthquake-triggered landslides, land subsidence, liquefaction) | `geology/` | `groundfailure` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -391,6 +392,20 @@ and Fold Database and the global Vs30 map:
   summit) of the volcanoes on land; two insets with the hazard zones of the first two volcanoes.
   `data/volchaz.json`: volcanoes, scores, levels, zones, routes; `data/volchaz.npz`: ashfall
   probability, ash aloft and population grids.
+
+**SIM 2026–19, landslides, subsidence and liquefaction** (`ground_model.py`, `ground_map.py`,
+`make_gf_layers.py`, `gf_extra_overlays.py`, `build_gf_psd.py`), after the USGS Landslide Hazards
+Program and the global models behind the USGS Ground Failure product:
+- Landslide susceptibility (after Stanley and Kirschbaum, 2017): hillslope from the local relief of
+  the IOAA elevation model, rock strength from SIM 2026–8, annual rainfall (IOAA Plate 2a) and the
+  distance to the active faults of SIM 2026–17b; five classes.
+- Earthquake-triggered landslides (Nowicki Jessee and others, 2018) and liquefaction (Zhu and
+  others, 2017) under the PGA of SIM 2026–17a (2% in 50 years, at the surface) with the Vs30 of
+  SIM 2026–17b, as the share of the ground affected.
+- Subsidence in mm a year: groundwater pumping under towns on the porous aquifers of SIM 2026–16
+  (faster in dry climates and on young clays), the oil and gas fields of SIM 2026–14a, compaction
+  of deltas; people as on SIM 2026–18. Tables: the cities with the fastest subsidence and the
+  nations most exposed. `data/ground.npz` holds every grid, `data/ground.json` the tables.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:

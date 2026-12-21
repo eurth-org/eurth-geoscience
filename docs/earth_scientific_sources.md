@@ -176,6 +176,14 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - † International Civil Aviation Organization, 2007, Manual on the International Airways Volcano Watch (IAVW), Doc 9766 (2nd ed.): Montreal, ICAO.
 - Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
 
+### SIM 2026–19. Landslides, Subsidence and Liquefaction of Eurth
+
+- Galloway, D.L., Jones, D.R., and Ingebritsen, S.E., eds., 1999, Land subsidence in the United States: U.S. Geological Survey Circular 1182, 177 p.
+- Nowicki Jessee, M.A., Hamburger, M.W., Allstadt, K., Wald, D.J., Robeson, S.M., Tanyas, H., Hearne, M., and Thompson, E.M., 2018, A global empirical model for near-real-time assessment of seismically induced landslides: Journal of Geophysical Research, Earth Surface, v. 123, p. 1835–1859.
+- Stanley, T., and Kirschbaum, D.B., 2017, A heuristic approach to global landslide susceptibility mapping: Natural Hazards, v. 87, p. 145–164.
+- Zhu, J., Baise, L.G., and Thompson, E.M., 2017, An updated geospatial liquefaction model for global application: Bulletin of the Seismological Society of America, v. 107, p. 1365–1385.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -467,6 +475,7 @@ Earth data sets named in the comparisons with the Earth:
 - Fioletov, V.E., and others, 2002, Global and zonal total ozone variations estimated from ground-based and satellite measurements: Journal of Geophysical Research, v. 107, 4647. *(Plate 18)*
 - Forsyth, D., and Uyeda, S., 1975, On the relative importance of the driving forces of plate motion: Geophysical Journal of the Royal Astronomical Society, v. 43, p. 163–200. *(SIM 2026–1)*
 - Fretwell, P., and others, 2013, Bedmap2, improved ice bed, surface and thickness datasets for Antarctica: The Cryosphere, v. 7, p. 375–393. *(Plate 8b)*
+- Galloway, D.L., Jones, D.R., and Ingebritsen, S.E., eds., 1999, Land subsidence in the United States: U.S. Geological Survey Circular 1182, 177 p. *(SIM 2026–19)*
 - Giardini, D., 1999, The Global Seismic Hazard Assessment Program (GSHAP)—1992/1999: Annali di Geofisica, v. 42, p. 957–974. *(SIM 2026–4)*
 - Giglio, L., Randerson, J.T., and van der Werf, G.R., 2013, Analysis of daily, monthly, and annual burned area using the fourth-generation global fire emissions database (GFED4): JGR Biogeosciences, v. 118, p. 317–328. *(Plate 20)*
 - Gillette, D.A., Adams, J., Endo, A., Smith, D., and Kihl, R., 1980, Threshold velocities for input of soil particles into the air by desert soils: Journal of Geophysical Research, v. 85, p. 5621–5630. *(Plate 19)*
@@ -523,6 +532,7 @@ Earth data sets named in the comparisons with the Earth:
 - NOAA National Ocean Service, 2023, Tides and Currents, tidal datums: Silver Spring, Maryland. *(Plate 15)*
 - NOAA Space Weather Prediction Center, 2011, NOAA space weather scales: Boulder, Colorado. *(Plate 17)*
 - North, G.R., Cahalan, R.F., and Coakley, J.A., 1981, Energy balance climate models: Reviews of Geophysics and Space Physics, v. 19, p. 91–121. *(Plate 1a, Plate 1b, Plate 1c)*
+- Nowicki Jessee, M.A., Hamburger, M.W., Allstadt, K., Wald, D.J., Robeson, S.M., Tanyas, H., Hearne, M., and Thompson, E.M., 2018, A global empirical model for near-real-time assessment of seismically induced landslides: Journal of Geophysical Research, Earth Surface, v. 123, p. 1835–1859. *(SIM 2026–19)*
 - Nye, J.F., 1952, The mechanics of glacier flow: Journal of Glaciology, v. 2, p. 82–93. *(Plate 8b)*
 - OECD Nuclear Energy Agency and International Atomic Energy Agency, 2023, Uranium 2022: Resources, Production and Demand (the 'Red Book'): Paris, OECD Publishing, NEA No. 7634. *(SIM 2026–14b)*
 - Ohmura, A., Kasser, P., and Funk, M., 1992, Climate at the equilibrium line of glaciers: Journal of Glaciology, v. 38, p. 397–411. *(Plate 8a)*
@@ -543,10 +553,11 @@ Earth data sets named in the comparisons with the Earth:
 - Sengupta, M., and others, 2018, The National Solar Radiation Data Base (NSRDB): Renewable and Sustainable Energy Reviews, v. 89, p. 51–60. *(Plate 13)*
 - Seton, M., Müller, R.D., Zahirovic, S., and others, 2020, A global data set of present-day oceanic crustal age and seafloor spreading parameters: Geochemistry, Geophysics, Geosystems, v. 21, e2020GC009214. *(SIM 2026–5)*
 - Singer, D.A., 1995, World class base and precious metal deposits—A quantitative analysis: Economic Geology, v. 90, p. 88–104. *(SIM 2026–13)*
-- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a, SIM 2026–17b, SIM 2026–18)*
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a, SIM 2026–17b, SIM 2026–18, SIM 2026–19)*
 - Society of Petroleum Engineers and others (WPC, AAPG, SPEE, SEG, SPWLA, EAGE), 2018, Petroleum Resources Management System, revised June 2018: SPE, 57 p. *(SIM 2026–14a)*
 - Solargis and World Bank, 2019, Global Solar Atlas 2.0: technical report, 39 p. *(Plate 13)*
 - Spalding, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal and shelf areas: BioScience, v. 57, p. 573–583. *(Plate 6)*
+- Stanley, T., and Kirschbaum, D.B., 2017, A heuristic approach to global landslide susceptibility mapping: Natural Hazards, v. 87, p. 145–164. *(SIM 2026–19)*
 - Starkov, G.V., 1994, Mathematical model of the auroral boundaries: Geomagnetism and Aeronomy, v. 34, p. 331–336. *(Plate 17)*
 - Stefansson, V., 2005, World geothermal assessment: Proceedings World Geothermal Congress 2005, Antalya, Turkey, 6 p. *(SIM 2026–15)*
 - Stein, C.A., and Stein, S., 1992, A model for the global variation in oceanic depth and heat flow with lithospheric age: Nature, v. 359, p. 123–129. *(SIM 2026–3)*
@@ -580,6 +591,7 @@ Earth data sets named in the comparisons with the Earth:
 - World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p. *(Plate 1a, Plate 1b, Plate 1c, Plate 2a, Plate 2b, Plate 2c, Plate 3a, Plate 3b, Plate 3c, Plate 4a, Plate 4b, Plate 4c, Plate 5a)*
 - World Meteorological Organization, 2023, Typhoon Committee Operational Manual: WMO/TD 196. *(Plate 10b)*
 - World Meteorological Organization, 2025, State of the Global Climate 2024: WMO-No. 1368. *(Plate 12)*
+- Zhu, J., Baise, L.G., and Thompson, E.M., 2017, An updated geospatial liquefaction model for global application: Bulletin of the Seismological Society of America, v. 107, p. 1365–1385. *(SIM 2026–19)*
 
 ---
 
