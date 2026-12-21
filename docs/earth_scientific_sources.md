@@ -157,6 +157,16 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
 - Wells, D.L., and Coppersmith, K.J., 1994, New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement: Bulletin of the Seismological Society of America, v. 84, p. 974–1002.
 
+### SIM 2026–17b. Faults and Site Conditions of Eurth
+
+- Borcherdt, R.D., 1994, Estimates of site-dependent response spectra for design (methodology and justification): Earthquake Spectra, v. 10, p. 617–653.
+- American Society of Civil Engineers, 2017, Minimum design loads and associated criteria for buildings and other structures (ASCE/SEI 7-16): Reston, Va., American Society of Civil Engineers.
+- Machette, M.N., Haller, K.M., Dart, R.L., and Rhea, S.B., 2003, Quaternary fault and fold database of the United States: U.S. Geological Survey Open-File Report 03–417.
+- Thompson, E.M., Wald, D.J., and Worden, C.B., 2014, A Vs30 map for California with geologic and topographic constraints: Bulletin of the Seismological Society of America, v. 104, p. 2313–2321.
+- Wald, D.J., and Allen, T.I., 2007, Topographic slope as a proxy for seismic site conditions and amplification: Bulletin of the Seismological Society of America, v. 97, p. 1379–1395.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+- Wells, D.L., and Coppersmith, K.J., 1994, New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement: Bulletin of the Seismological Society of America, v. 84, p. 974–1002.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -402,6 +412,7 @@ Earth data sets named in the comparisons with the Earth:
 - Abrahamson, N., Gregor, N., and Addo, K., 2016, BC Hydro ground motion prediction equations for subduction earthquakes: Earthquake Spectra, v. 32, p. 23–44. *(SIM 2026–17a)*
 - Allen, R.G., Pereira, L.S., Raes, D., and Smith, M., 1998, Crop evapotranspiration: FAO Irrigation and Drainage Paper 56, 300 p. *(Plate 13)*
 - American Petroleum Institute, Manual of Petroleum Measurement Standards, Chapter 9—Density determination (API gravity): Washington, D.C., API. *(SIM 2026–14a)*
+- American Society of Civil Engineers, 2017, Minimum design loads and associated criteria for buildings and other structures (ASCE/SEI 7-16): Reston, Va., American Society of Civil Engineers. *(SIM 2026–17b)*
 - Amerine, M.A., and Winkler, A.J., 1944, Composition and quality of musts and wines of California grapes: Hilgardia, v. 15, p. 493–675. *(Plate 14)*
 - Arguez, A., and others, 2012, NOAA's 1981–2010 U.S. climate normals, an overview: Bulletin of the American Meteorological Society, v. 93, p. 1687–1697. *(Plate 14)*
 - Bagnouls, F., and Gaussen, H., 1957, Les climats biologiques et leur classification: Annales de Géographie, v. 66, p. 193–220. *(Plate 2b)*
@@ -413,6 +424,7 @@ Earth data sets named in the comparisons with the Earth:
 - Bird, P., and Kagan, Y.Y., 2004, Plate-tectonic analysis of shallow seismicity—Apparent boundary width, beta, corner magnitude, coupled lithosphere thickness, and coupling in seven tectonic settings: Bulletin of the Seismological Society of America, v. 94, p. 2380–2399. *(SIM 2026–17a)*
 - Bjerknes, J., 1969, Atmospheric teleconnections from the equatorial Pacific: Monthly Weather Review, v. 97, p. 163–172. *(Plate 12)*
 - Blunden, J., and Boyer, T., eds., 2024, State of the Climate in 2023: Bulletin of the American Meteorological Society, v. 105, no. 8, p. S1–S484. *(Plate 12)*
+- Borcherdt, R.D., 1994, Estimates of site-dependent response spectra for design (methodology and justification): Earthquake Spectra, v. 10, p. 617–653. *(SIM 2026–17b)*
 - Boteler, D.H., and Pirjola, R.J., 1998, The complex-image method for calculating the magnetic and electric fields produced at the surface of the Earth by the auroral electrojet: Geophysical Journal International, v. 132, p. 31–40. *(Plate 17)*
 - † Bouysse, P., coord., 2009–2014, Geological map of the world at 1:35 000 000, 3rd edition: Paris, Commission for the Geological Map of the World (CGMW) and UNESCO. *(SIM 2026–8, SIM 2026–9)*
 - Bozorgnia, Y., and others, 2014, NGA-West2 research project: Earthquake Spectra, v. 30, p. 973–987. *(SIM 2026–17a)*
@@ -477,6 +489,7 @@ Earth data sets named in the comparisons with the Earth:
 - Loarie, S.R., and others, 2009, The velocity of climate change: Nature, v. 462, p. 1052–1055. *(Plate 5b)*
 - Lucazeau, F., 2019, Analysis and mapping of an updated terrestrial heat flow data set: Geochemistry, Geophysics, Geosystems, v. 20, p. 4001–4024. *(SIM 2026–3)*
 - Lund, J.W., and Toth, A.N., 2021, Direct utilization of geothermal energy 2020 worldwide review: Geothermics, v. 90, 101915. *(SIM 2026–15)*
+- Machette, M.N., Haller, K.M., Dart, R.L., and Rhea, S.B., 2003, Quaternary fault and fold database of the United States: U.S. Geological Survey Open-File Report 03–417. *(SIM 2026–17b)*
 - Madronich, S., 2007, Analytic formula for the clear-sky UV index: Photochemistry and Photobiology, v. 83, p. 1537–1538. *(Plate 18)*
 - Marticorena, B., and Bergametti, G., 1995, Modeling the atmospheric dust cycle, 1, design of a soil-derived dust emission scheme: Journal of Geophysical Research, v. 100, p. 16415–16430. *(Plate 19)*
 - Maus, S., Barckhausen, U., and others, 2009, EMAG2: A 2-arc min resolution Earth Magnetic Anomaly Grid compiled from satellite, airborne, and marine magnetic measurements: Geochemistry, Geophysics, Geosystems, v. 10, Q08005. *(SIM 2026–6)*
@@ -516,7 +529,7 @@ Earth data sets named in the comparisons with the Earth:
 - Sengupta, M., and others, 2018, The National Solar Radiation Data Base (NSRDB): Renewable and Sustainable Energy Reviews, v. 89, p. 51–60. *(Plate 13)*
 - Seton, M., Müller, R.D., Zahirovic, S., and others, 2020, A global data set of present-day oceanic crustal age and seafloor spreading parameters: Geochemistry, Geophysics, Geosystems, v. 21, e2020GC009214. *(SIM 2026–5)*
 - Singer, D.A., 1995, World class base and precious metal deposits—A quantitative analysis: Economic Geology, v. 90, p. 88–104. *(SIM 2026–13)*
-- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a)*
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a, SIM 2026–17b)*
 - Society of Petroleum Engineers and others (WPC, AAPG, SPEE, SEG, SPWLA, EAGE), 2018, Petroleum Resources Management System, revised June 2018: SPE, 57 p. *(SIM 2026–14a)*
 - Solargis and World Bank, 2019, Global Solar Atlas 2.0: technical report, 39 p. *(Plate 13)*
 - Spalding, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal and shelf areas: BioScience, v. 57, p. 573–583. *(Plate 6)*
@@ -532,6 +545,7 @@ Earth data sets named in the comparisons with the Earth:
 - † Szwillus, W., Afonso, J.C., Ebbing, J., and Mooney, W.D., 2019, Global crustal thickness and velocity structure from geostatistical analysis of seismic data: Journal of Geophysical Research, Solid Earth, v. 124, p. 1626–1652. *(SIM 2026–10)*
 - Thieler, E.R., and Hammar-Klose, E.S., 1999, National assessment of coastal vulnerability to sea-level rise: U.S. Geological Survey Open-File Report 99-593. *(Plate 16)*
 - Thom, H.C.S., 1954, The rational relationship between heating degree days and temperature: Monthly Weather Review, v. 82, p. 1–6. *(Plate 14)*
+- Thompson, E.M., Wald, D.J., and Worden, C.B., 2014, A Vs30 map for California with geologic and topographic constraints: Bulletin of the Seismological Society of America, v. 104, p. 2313–2321. *(SIM 2026–17b)*
 - Thornthwaite, C.W., 1948, An approach toward a rational classification of climate: Geographical Review, v. 38, p. 55–94. *(Plate 2a, Plate 7a)*
 - Tierney, J.E., and others, 2020, Glacial cooling and climate sensitivity revisited: Nature, v. 584, p. 569–573. *(Plate 11)*
 - Tippett, M.K., Sobel, A.H., and Camargo, S.J., 2012, Association of U.S. tornado occurrence with monthly environmental parameters: Geophysical Research Letters, v. 39, L02801. *(Plate 9a)*
@@ -541,9 +555,10 @@ Earth data sets named in the comparisons with the Earth:
 - Van Wagner, C.E., 1987, Development and structure of the Canadian Forest Fire Weather Index System: Canadian Forestry Service, Forestry Technical Report 35, 37 p. *(Plate 20)*
 - Vicente-Serrano, S.M., Beguería, S., and López-Moreno, J.I., 2010, A multiscalar drought index sensitive to global warming, the SPEI: Journal of Climate, v. 23, p. 1696–1718. *(Plate 7b)*
 - Vine, F.J., and Matthews, D.H., 1963, Magnetic anomalies over oceanic ridges: Nature, v. 199, p. 947–949. *(SIM 2026–5, SIM 2026–6)*
+- Wald, D.J., and Allen, T.I., 2007, Topographic slope as a proxy for seismic site conditions and amplification: Bulletin of the Seismological Society of America, v. 97, p. 1379–1395. *(SIM 2026–17b)*
 - Walsh, R.P.D., and Lawler, D.M., 1981, Rainfall seasonality: description, spatial patterns and change through time: Weather, v. 36, p. 201–208. *(Plate 2b)*
 - Watts, A.B., 2001, Isostasy and flexure of the lithosphere: Cambridge, Cambridge University Press, 458 p. *(SIM 2026–11)*
-- Wells, D.L., and Coppersmith, K.J., 1994, New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement: Bulletin of the Seismological Society of America, v. 84, p. 974–1002. *(SIM 2026–4, SIM 2026–17a)*
+- Wells, D.L., and Coppersmith, K.J., 1994, New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement: Bulletin of the Seismological Society of America, v. 84, p. 974–1002. *(SIM 2026–4, SIM 2026–17a, SIM 2026–17b)*
 - † Wessel, P., and Smith, W.H.F., 1996, A global, self-consistent, hierarchical, high-resolution shoreline database: Journal of Geophysical Research, v. 101, p. 8741–8743. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10)*
 - Wilson, J.T., 1963, A possible origin of the Hawaiian Islands: Canadian Journal of Physics, v. 41, p. 863–870. *(SIM 2026–2)*
 - Wind Science and Engineering Center, 2006, A recommendation for an Enhanced Fujita scale: Texas Tech University, 95 p. *(Plate 9a)*

@@ -1,0 +1,3827 @@
+{
+"note": "Cities of the interactive map on the 4000x2000 grid (cities.json of 11-12-2026 and the nations accepted for the next map update)",
+"cities": [
+{
+"name": "Inhlokodolobha",
+"nation": "Abantium",
+"x": 3019.0,
+"y": 991.5,
+"capital": true
+},
+{
+"name": "Novumcastrum",
+"nation": "Adaptus",
+"x": 2862.0,
+"y": 524.5,
+"capital": true
+},
+{
+"name": "Tellakois",
+"nation": "Adaptus",
+"x": 2839.0,
+"y": 546.5,
+"capital": false
+},
+{
+"name": "Blythenae",
+"nation": "Adaptus",
+"x": 2788.0,
+"y": 481.0,
+"capital": false
+},
+{
+"name": "Port Regio",
+"nation": "Adaptus",
+"x": 2722.5,
+"y": 537.5,
+"capital": false
+},
+{
+"name": "Dysidius",
+"nation": "Adaptus",
+"x": 2818.5,
+"y": 462.0,
+"capital": false
+},
+{
+"name": "Causicrus",
+"nation": "Adaptus",
+"x": 2860.5,
+"y": 438.0,
+"capital": false
+},
+{
+"name": "Tyne Valley",
+"nation": "Adaptus",
+"x": 2877.0,
+"y": 503.0,
+"capital": false
+},
+{
+"name": "Syracenio",
+"nation": "Adaptus",
+"x": 2931.5,
+"y": 526.5,
+"capital": false
+},
+{
+"name": "Dieudonné",
+"nation": "Afropa",
+"x": 2919.5,
+"y": 987.0,
+"capital": true
+},
+{
+"name": "Hawamas",
+"nation": "Afropa",
+"x": 2951.0,
+"y": 939.5,
+"capital": false
+},
+{
+"name": "Moskovo",
+"nation": "Ahrana",
+"x": 1576.5,
+"y": 314.5,
+"capital": true
+},
+{
+"name": "Vulgus Supra",
+"nation": "Ahrana",
+"x": 1552.5,
+"y": 369.0,
+"capital": false
+},
+{
+"name": "Havsborg",
+"nation": "Ahrana",
+"x": 1648.0,
+"y": 416.5,
+"capital": false
+},
+{
+"name": "Minsk",
+"nation": "Ahrana",
+"x": 1526.0,
+"y": 347.5,
+"capital": false
+},
+{
+"name": "Victoria",
+"nation": "Ahrana",
+"x": 1546.0,
+"y": 382.5,
+"capital": false
+},
+{
+"name": "Canamo Sea",
+"nation": "Ahrana",
+"x": 1555.0,
+"y": 285.0,
+"capital": false
+},
+{
+"name": "Brandhaefen",
+"nation": "Akwisia",
+"x": 2938.5,
+"y": 359.5,
+"capital": true
+},
+{
+"name": "Astral",
+"nation": "Aldace",
+"x": 854.0,
+"y": 1111.0,
+"capital": false
+},
+{
+"name": "Vedesta",
+"nation": "Aldace",
+"x": 863.5,
+"y": 1182.5,
+"capital": false
+},
+{
+"name": "Sotheris",
+"nation": "Aldace",
+"x": 859.5,
+"y": 1160.0,
+"capital": true
+},
+{
+"name": "Givelle",
+"nation": "Aldace",
+"x": 877.5,
+"y": 1144.5,
+"capital": false
+},
+{
+"name": "Arkhavn",
+"nation": "Andalla",
+"x": 553.5,
+"y": 936.0,
+"capital": true
+},
+{
+"name": "Port Pinella",
+"nation": "Arneland",
+"x": 995.0,
+"y": 677.0,
+"capital": true
+},
+{
+"name": "San Tristan",
+"nation": "Arneland",
+"x": 990.0,
+"y": 632.5,
+"capital": false
+},
+{
+"name": "Prospecta",
+"nation": "Arneland",
+"x": 1007.5,
+"y": 616.0,
+"capital": false
+},
+{
+"name": "Dunsley",
+"nation": "Arneland",
+"x": 990.0,
+"y": 650.0,
+"capital": false
+},
+{
+"name": "Tavares",
+"nation": "Aurora",
+"x": 951.5,
+"y": 678.0,
+"capital": true
+},
+{
+"name": "Ashbourne",
+"nation": "Aurora",
+"x": 937.5,
+"y": 686.5,
+"capital": false
+},
+{
+"name": "Sequoyah",
+"nation": "Aurora",
+"x": 921.5,
+"y": 672.5,
+"capital": false
+},
+{
+"name": "St. John's",
+"nation": "Aurora",
+"x": 953.0,
+"y": 707.0,
+"capital": false
+},
+{
+"name": "Catalina",
+"nation": "Aurora",
+"x": 976.5,
+"y": 690.0,
+"capital": false
+},
+{
+"name": "Alhafa",
+"nation": "Ayubi",
+"x": 3118.5,
+"y": 1085.0,
+"capital": true
+},
+{
+"name": "Honolulu",
+"nation": "Bainbridge-Islands",
+"x": 3408.5,
+"y": 989.5,
+"capital": true
+},
+{
+"name": "Halo",
+"nation": "Bainbridge-Islands",
+"x": 3387.5,
+"y": 988.5,
+"capital": false
+},
+{
+"name": "Waimea",
+"nation": "Bainbridge-Islands",
+"x": 3385.0,
+"y": 980.5,
+"capital": false
+},
+{
+"name": "Aiea",
+"nation": "Bainbridge-Islands",
+"x": 3373.5,
+"y": 994.0,
+"capital": false
+},
+{
+"name": "Iao",
+"nation": "Bainbridge-Islands",
+"x": 3318.5,
+"y": 991.5,
+"capital": false
+},
+{
+"name": "Luaualei",
+"nation": "Bainbridge-Islands",
+"x": 3354.5,
+"y": 991.0,
+"capital": false
+},
+{
+"name": "Goja",
+"nation": "Baltica",
+"x": 1537.0,
+"y": 546.0,
+"capital": false
+},
+{
+"name": "Alharun Baltica",
+"nation": "Baltica",
+"x": 1465.5,
+"y": 579.5,
+"capital": false
+},
+{
+"name": "Rigav",
+"nation": "Baltica",
+"x": 1507.5,
+"y": 524.5,
+"capital": false
+},
+{
+"name": "Sveaja",
+"nation": "Baltica",
+"x": 1514.0,
+"y": 535.5,
+"capital": false
+},
+{
+"name": "Kretia",
+"nation": "Baltica",
+"x": 1568.0,
+"y": 532.5,
+"capital": false
+},
+{
+"name": "Visagris",
+"nation": "Baltica",
+"x": 1551.5,
+"y": 573.5,
+"capital": false
+},
+{
+"name": "Kauni",
+"nation": "Baltica",
+"x": 1524.5,
+"y": 554.5,
+"capital": true
+},
+{
+"name": "Langpauya",
+"nation": "Bamraland",
+"x": 1454.0,
+"y": 863.0,
+"capital": true
+},
+{
+"name": "Paitaung",
+"nation": "Bamraland",
+"x": 1420.0,
+"y": 837.5,
+"capital": false
+},
+{
+"name": "Baiyigon",
+"nation": "Bamraland",
+"x": 1446.0,
+"y": 902.5,
+"capital": false
+},
+{
+"name": "Myeimyo",
+"nation": "Bamraland",
+"x": 1476.5,
+"y": 873.0,
+"capital": false
+},
+{
+"name": "En Gannim",
+"nation": "Bashan",
+"x": 3022.5,
+"y": 715.5,
+"capital": true
+},
+{
+"name": "Edrei",
+"nation": "Bashan",
+"x": 2995.0,
+"y": 722.5,
+"capital": false
+},
+{
+"name": "Rabba",
+"nation": "Bashan",
+"x": 3029.0,
+"y": 709.5,
+"capital": false
+},
+{
+"name": "Beth Haron",
+"nation": "Bashan",
+"x": 3049.0,
+"y": 708.5,
+"capital": false
+},
+{
+"name": "Gath Rimmon",
+"nation": "Bashan",
+"x": 3043.5,
+"y": 722.5,
+"capital": false
+},
+{
+"name": "Mahanaim",
+"nation": "Bashan",
+"x": 2978.0,
+"y": 734.5,
+"capital": false
+},
+{
+"name": "Aroer",
+"nation": "Bashan",
+"x": 2979.0,
+"y": 747.5,
+"capital": false
+},
+{
+"name": "Beth Shemesh",
+"nation": "Bashan",
+"x": 2991.5,
+"y": 741.5,
+"capital": false
+},
+{
+"name": "Ain",
+"nation": "Bashan",
+"x": 3016.5,
+"y": 723.0,
+"capital": false
+},
+{
+"name": "Montelago",
+"nation": "Breugua",
+"x": 770.0,
+"y": 798.0,
+"capital": true
+},
+{
+"name": "Valecosta",
+"nation": "Breugua",
+"x": 721.5,
+"y": 789.0,
+"capital": false
+},
+{
+"name": "Porto Alvor",
+"nation": "Breugua",
+"x": 742.5,
+"y": 822.0,
+"capital": false
+},
+{
+"name": "Serravista",
+"nation": "Breugua",
+"x": 724.5,
+"y": 807.0,
+"capital": false
+},
+{
+"name": "Colina Marron",
+"nation": "Caliveis",
+"x": 2985.0,
+"y": 1226.0,
+"capital": true
+},
+{
+"name": "Verrone, the Stronghold City",
+"nation": "Centennia-Cardina",
+"x": 2367.5,
+"y": 1396.5,
+"capital": true
+},
+{
+"name": "Port Iron",
+"nation": "Centennia-Cardina",
+"x": 2201.5,
+"y": 1357.0,
+"capital": false
+},
+{
+"name": "Port St. Orchid",
+"nation": "Centennia-Cardina",
+"x": 2388.5,
+"y": 1470.0,
+"capital": false
+},
+{
+"name": "Kovchi",
+"nation": "Charkov",
+"x": 1412.0,
+"y": 230.0,
+"capital": true
+},
+{
+"name": "Port Ravelski",
+"nation": "Charkov",
+"x": 1374.5,
+"y": 187.0,
+"capital": false
+},
+{
+"name": "Arldgrod",
+"nation": "Charkov",
+"x": 1414.0,
+"y": 267.0,
+"capital": false
+},
+{
+"name": "Noralzsk",
+"nation": "Charkov",
+"x": 1471.0,
+"y": 220.5,
+"capital": false
+},
+{
+"name": "Rimerov",
+"nation": "Charkov",
+"x": 1500.0,
+"y": 213.5,
+"capital": false
+},
+{
+"name": "Zexkhe",
+"nation": "Cherkessk",
+"x": 3297.5,
+"y": 565.0,
+"capital": true
+},
+{
+"name": "Zhyaesje",
+"nation": "Cherkessk",
+"x": 3281.0,
+"y": 575.0,
+"capital": false
+},
+{
+"name": "Insaxu",
+"nation": "Cherkessk",
+"x": 3274.0,
+"y": 551.0,
+"capital": false
+},
+{
+"name": "Xishxue",
+"nation": "Cherkessk",
+"x": 3233.5,
+"y": 586.0,
+"capital": false
+},
+{
+"name": "Zefesk",
+"nation": "Cherkessk",
+"x": 3315.5,
+"y": 583.5,
+"capital": false
+},
+{
+"name": "Baile na nOilean",
+"nation": "Coedana",
+"x": 2216.0,
+"y": 366.5,
+"capital": true
+},
+{
+"name": "Gatanbharach",
+"nation": "Coedana",
+"x": 2234.5,
+"y": 365.0,
+"capital": false
+},
+{
+"name": "Dun Seachlainn",
+"nation": "Coedana",
+"x": 2212.5,
+"y": 340.5,
+"capital": false
+},
+{
+"name": "Baile Phàdraig",
+"nation": "Coedana",
+"x": 2184.5,
+"y": 342.5,
+"capital": false
+},
+{
+"name": "Cristina",
+"nation": "Cristina",
+"x": 3191.0,
+"y": 815.0,
+"capital": true
+},
+{
+"name": "Noua Alexandria",
+"nation": "Cruciastada",
+"x": 1187.5,
+"y": 1217.0,
+"capital": true
+},
+{
+"name": "Sinaia",
+"nation": "Cruciastada",
+"x": 1171.5,
+"y": 1199.0,
+"capital": false
+},
+{
+"name": "Tiraspol",
+"nation": "Cruciastada",
+"x": 1236.5,
+"y": 1247.0,
+"capital": false
+},
+{
+"name": "Hovd",
+"nation": "Cruciastada",
+"x": 1168.5,
+"y": 1229.5,
+"capital": false
+},
+{
+"name": "Kahratar",
+"nation": "Cruciastada",
+"x": 1195.5,
+"y": 1270.0,
+"capital": false
+},
+{
+"name": "Dagisyn",
+"nation": "Cruciastada",
+"x": 1156.0,
+"y": 1244.0,
+"capital": false
+},
+{
+"name": "Avantine",
+"nation": "Damak-Var",
+"x": 3169.5,
+"y": 981.0,
+"capital": true
+},
+{
+"name": "Delta",
+"nation": "Deltannia",
+"x": 3101.5,
+"y": 252.5,
+"capital": true
+},
+{
+"name": "Nanggan",
+"nation": "Denawar",
+"x": 1676.0,
+"y": 1011.0,
+"capital": true
+},
+{
+"name": "Morthal",
+"nation": "Dolchland",
+"x": 1849.5,
+"y": 529.0,
+"capital": false
+},
+{
+"name": "Schlammburg",
+"nation": "Dolchland",
+"x": 1909.5,
+"y": 551.0,
+"capital": true
+},
+{
+"name": "Koinsburg",
+"nation": "Dolchland",
+"x": 1939.0,
+"y": 522.5,
+"capital": false
+},
+{
+"name": "Byalgrad",
+"nation": "Doria",
+"x": 1373.0,
+"y": 322.0,
+"capital": true
+},
+{
+"name": "Porto Verde",
+"nation": "Duchy-of-Verde",
+"x": 1033.5,
+"y": 491.5,
+"capital": true
+},
+{
+"name": "Nou Madri",
+"nation": "Duchy-of-Verde",
+"x": 1046.0,
+"y": 505.5,
+"capital": false
+},
+{
+"name": "Vacolos",
+"nation": "Duchy-of-Verde",
+"x": 1055.5,
+"y": 513.5,
+"capital": false
+},
+{
+"name": "Custo D'Oeste",
+"nation": "Duchy-of-Verde",
+"x": 905.0,
+"y": 522.5,
+"capital": false
+},
+{
+"name": "Lysina",
+"nation": "Ealis",
+"x": 3134.5,
+"y": 556.5,
+"capital": true
+},
+{
+"name": "Kymitzos",
+"nation": "Ealis",
+"x": 3153.0,
+"y": 603.0,
+"capital": false
+},
+{
+"name": "Amphithea",
+"nation": "Ealis",
+"x": 3180.0,
+"y": 578.0,
+"capital": false
+},
+{
+"name": "Samis",
+"nation": "Ealis",
+"x": 3150.0,
+"y": 515.5,
+"capital": false
+},
+{
+"name": "Taraxippus",
+"nation": "Eidolmanta",
+"x": 2918.5,
+"y": 417.0,
+"capital": true
+},
+{
+"name": "Sea of Storms",
+"nation": "Eidolmanta",
+"x": 2912.0,
+"y": 379.0,
+"capital": false
+},
+{
+"name": "Grestin",
+"nation": "Elbenau",
+"x": 1900.5,
+"y": 455.5,
+"capital": true
+},
+{
+"name": "Yunvad",
+"nation": "Erisoria",
+"x": 1226.0,
+"y": 235.0,
+"capital": false
+},
+{
+"name": "Southern port",
+"nation": "Erisoria",
+"x": 1248.5,
+"y": 337.0,
+"capital": false
+},
+{
+"name": "Viemestra",
+"nation": "Erisoria",
+"x": 1287.5,
+"y": 251.5,
+"capital": false
+},
+{
+"name": "Kaleendamen",
+"nation": "Erisoria",
+"x": 1241.0,
+"y": 252.0,
+"capital": true
+},
+{
+"name": "Belmiret",
+"nation": "Erisoria",
+"x": 1241.0,
+"y": 269.0,
+"capital": false
+},
+{
+"name": "Traveket",
+"nation": "Erisoria",
+"x": 1309.0,
+"y": 244.5,
+"capital": false
+},
+{
+"name": "Maimedo",
+"nation": "Esonice",
+"x": 689.0,
+"y": 859.5,
+"capital": true
+},
+{
+"name": "Shuju",
+"nation": "Esonice",
+"x": 709.5,
+"y": 912.5,
+"capital": false
+},
+{
+"name": "Maruguchi",
+"nation": "Esonice",
+"x": 720.5,
+"y": 881.0,
+"capital": false
+},
+{
+"name": "Fukutsu",
+"nation": "Esonice",
+"x": 666.5,
+"y": 886.0,
+"capital": false
+},
+{
+"name": "Okado",
+"nation": "Esonice",
+"x": 719.5,
+"y": 864.0,
+"capital": false
+},
+{
+"name": "Mozaki",
+"nation": "Esonice",
+"x": 769.0,
+"y": 858.0,
+"capital": false
+},
+{
+"name": "Kamehama",
+"nation": "Esonice",
+"x": 803.0,
+"y": 866.0,
+"capital": false
+},
+{
+"name": "Ohara",
+"nation": "Esonice",
+"x": 770.5,
+"y": 902.0,
+"capital": false
+},
+{
+"name": "Kuihara",
+"nation": "Esonice",
+"x": 658.0,
+"y": 859.0,
+"capital": false
+},
+{
+"name": "Hasakyo",
+"nation": "Esonice",
+"x": 687.5,
+"y": 865.5,
+"capital": false
+},
+{
+"name": "Cavult Metropolis",
+"nation": "Flaca-Vul",
+"x": 1667.0,
+"y": 807.5,
+"capital": true
+},
+{
+"name": "San Isidro",
+"nation": "Flaca-Vul",
+"x": 1737.0,
+"y": 841.5,
+"capital": false
+},
+{
+"name": "Puerto Kalayaan",
+"nation": "Flaca-Vul",
+"x": 1678.0,
+"y": 870.0,
+"capital": false
+},
+{
+"name": "San Aurelio",
+"nation": "Flaca-Vul",
+"x": 1686.5,
+"y": 771.0,
+"capital": false
+},
+{
+"name": "Montcharmin",
+"nation": "Florentia",
+"x": 906.0,
+"y": 756.0,
+"capital": true
+},
+{
+"name": "Cathures",
+"nation": "Gaellicia",
+"x": 3043.0,
+"y": 394.5,
+"capital": false
+},
+{
+"name": "Culloden",
+"nation": "Gaellicia",
+"x": 3081.0,
+"y": 425.0,
+"capital": false
+},
+{
+"name": "Beaumaris",
+"nation": "Gaellicia",
+"x": 3073.5,
+"y": 375.0,
+"capital": false
+},
+{
+"name": "Penzance",
+"nation": "Gaellicia",
+"x": 3051.0,
+"y": 401.5,
+"capital": true
+},
+{
+"name": "Cascadia",
+"nation": "Galahinda",
+"x": 2024.5,
+"y": 745.0,
+"capital": true
+},
+{
+"name": "Port Au-Auxerre",
+"nation": "Galahinda",
+"x": 1935.5,
+"y": 736.0,
+"capital": false
+},
+{
+"name": "Bourdaleix-En-Place",
+"nation": "Galahinda",
+"x": 1930.5,
+"y": 726.5,
+"capital": false
+},
+{
+"name": "Porto L'Galo",
+"nation": "Galicia",
+"x": 1166.0,
+"y": 351.5,
+"capital": true
+},
+{
+"name": "Custo D'Orient",
+"nation": "Galicia",
+"x": 1196.5,
+"y": 368.5,
+"capital": false
+},
+{
+"name": "Ostiomesa",
+"nation": "Galicia",
+"x": 1152.5,
+"y": 334.5,
+"capital": false
+},
+{
+"name": "Bromwich",
+"nation": "Gallambria",
+"x": 2229.0,
+"y": 1191.0,
+"capital": true
+},
+{
+"name": "Aberdeen",
+"nation": "Gallambria",
+"x": 2246.0,
+"y": 1173.0,
+"capital": false
+},
+{
+"name": "Garden Island",
+"nation": "Gallambria",
+"x": 2232.5,
+"y": 1156.0,
+"capital": false
+},
+{
+"name": "Tamworth",
+"nation": "Gallambria",
+"x": 2180.5,
+"y": 1162.5,
+"capital": false
+},
+{
+"name": "Port Hedland",
+"nation": "Gallambria",
+"x": 2180.0,
+"y": 1170.0,
+"capital": false
+},
+{
+"name": "Port Hughes",
+"nation": "Gallambria",
+"x": 2204.0,
+"y": 1248.5,
+"capital": false
+},
+{
+"name": "Newport",
+"nation": "Gallambria",
+"x": 2194.0,
+"y": 1247.5,
+"capital": false
+},
+{
+"name": "Waikuta",
+"nation": "Gallambria",
+"x": 2087.5,
+"y": 1109.5,
+"capital": false
+},
+{
+"name": "Paeoterangi",
+"nation": "Gallambria",
+"x": 2079.5,
+"y": 1100.0,
+"capital": false
+},
+{
+"name": "Manaroa",
+"nation": "Gallambria",
+"x": 2062.5,
+"y": 1078.5,
+"capital": false
+},
+{
+"name": "Whareroa",
+"nation": "Gallambria",
+"x": 2131.5,
+"y": 943.0,
+"capital": false
+},
+{
+"name": "Te Kuiti",
+"nation": "Gallambria",
+"x": 2112.0,
+"y": 985.5,
+"capital": false
+},
+{
+"name": "Whakaroa",
+"nation": "Gallambria",
+"x": 1972.5,
+"y": 1065.0,
+"capital": false
+},
+{
+"name": "Hurimoana",
+"nation": "Gallambria",
+"x": 1939.5,
+"y": 1061.0,
+"capital": false
+},
+{
+"name": "Tawanui",
+"nation": "Gallambria",
+"x": 1932.5,
+"y": 1045.5,
+"capital": false
+},
+{
+"name": "Jasanasburg",
+"nation": "Garindina",
+"x": 1481.5,
+"y": 295.0,
+"capital": false
+},
+{
+"name": "Yuhmora",
+"nation": "Garindina",
+"x": 1384.5,
+"y": 383.5,
+"capital": false
+},
+{
+"name": "Otramsk",
+"nation": "Garindina",
+"x": 1455.0,
+"y": 322.5,
+"capital": true
+},
+{
+"name": "Sveti Pavlograd",
+"nation": "Garindina",
+"x": 1415.5,
+"y": 295.5,
+"capital": false
+},
+{
+"name": "Yuzhnobreg",
+"nation": "Garindina",
+"x": 1376.5,
+"y": 328.5,
+"capital": false
+},
+{
+"name": "Fermivka",
+"nation": "Garindina",
+"x": 1390.5,
+"y": 362.0,
+"capital": false
+},
+{
+"name": "Yedo",
+"nation": "Garindina",
+"x": 724.5,
+"y": 875.5,
+"capital": false
+},
+{
+"name": "Novokamensk",
+"nation": "Garindina",
+"x": 1401.0,
+"y": 300.5,
+"capital": false
+},
+{
+"name": "Kral-Ozer",
+"nation": "Garindina",
+"x": 1391.0,
+"y": 320.5,
+"capital": false
+},
+{
+"name": "Velimirgrad",
+"nation": "Garindina",
+"x": 1440.0,
+"y": 331.0,
+"capital": false
+},
+{
+"name": "Dovgazalsk",
+"nation": "Garindina",
+"x": 1476.5,
+"y": 314.0,
+"capital": false
+},
+{
+"name": "Port Kanimo",
+"nation": "Garindina",
+"x": 1470.5,
+"y": 322.5,
+"capital": false
+},
+{
+"name": "Saipuo",
+"nation": "Giokto",
+"x": 660.0,
+"y": 960.0,
+"capital": true
+},
+{
+"name": "Girk",
+"nation": "Girkmand",
+"x": 1529.0,
+"y": 391.5,
+"capital": true
+},
+{
+"name": "Sisimto",
+"nation": "Goankok",
+"x": 662.0,
+"y": 1052.0,
+"capital": true
+},
+{
+"name": "Godstone",
+"nation": "Great-Anglia",
+"x": 2789.0,
+"y": 614.5,
+"capital": true
+},
+{
+"name": "Marbleswick",
+"nation": "Great-Anglia",
+"x": 2820.5,
+"y": 597.0,
+"capital": false
+},
+{
+"name": "Jamford",
+"nation": "Great-Anglia",
+"x": 2744.5,
+"y": 613.0,
+"capital": false
+},
+{
+"name": "Shelby",
+"nation": "Great-Anglia",
+"x": 2730.5,
+"y": 627.5,
+"capital": false
+},
+{
+"name": "Pemberleigh",
+"nation": "Great-Anglia",
+"x": 2752.5,
+"y": 667.5,
+"capital": false
+},
+{
+"name": "Pudding",
+"nation": "Great-Anglia",
+"x": 2810.0,
+"y": 631.0,
+"capital": false
+},
+{
+"name": "Havenburg",
+"nation": "Havenburg",
+"x": 1518.0,
+"y": 563.0,
+"capital": true
+},
+{
+"name": "Xarsetti",
+"nation": "Helsium",
+"x": 1225.0,
+"y": 531.5,
+"capital": true
+},
+{
+"name": "Darhan",
+"nation": "Ide-Jima",
+"x": 3540.5,
+"y": 459.5,
+"capital": true
+},
+{
+"name": "Xian",
+"nation": "Ide-Jima",
+"x": 3627.5,
+"y": 431.5,
+"capital": false
+},
+{
+"name": "Ulan-Golf",
+"nation": "Ide-Jima",
+"x": 3526.5,
+"y": 374.5,
+"capital": false
+},
+{
+"name": "Altanserieg",
+"nation": "Ide-Jima",
+"x": 3591.5,
+"y": 467.5,
+"capital": false
+},
+{
+"name": "Kherbayan",
+"nation": "Ide-Jima",
+"x": 3612.0,
+"y": 456.5,
+"capital": false
+},
+{
+"name": "Khamseen",
+"nation": "Ide-Jima",
+"x": 3549.5,
+"y": 494.5,
+"capital": false
+},
+{
+"name": "Narasoto",
+"nation": "Ide-Jima",
+"x": 3598.0,
+"y": 391.5,
+"capital": false
+},
+{
+"name": "Danwae",
+"nation": "Ide-Jima",
+"x": 3586.0,
+"y": 360.0,
+"capital": false
+},
+{
+"name": "Shinuur",
+"nation": "Ide-Jima",
+"x": 3551.5,
+"y": 391.0,
+"capital": false
+},
+{
+"name": "Zhenying",
+"nation": "Ide-Jima",
+"x": 3498.0,
+"y": 414.0,
+"capital": false
+},
+{
+"name": "San Foca",
+"nation": "Ionio",
+"x": 818.5,
+"y": 1227.5,
+"capital": true
+},
+{
+"name": "Taranto",
+"nation": "Ionio",
+"x": 832.5,
+"y": 1240.0,
+"capital": false
+},
+{
+"name": "Rossano",
+"nation": "Ionio",
+"x": 860.5,
+"y": 1261.0,
+"capital": false
+},
+{
+"name": "Kosho",
+"nation": "Ionio",
+"x": 836.0,
+"y": 1216.5,
+"capital": false
+},
+{
+"name": "Tropea",
+"nation": "Ionio",
+"x": 820.5,
+"y": 1193.0,
+"capital": false
+},
+{
+"name": "Nuovo Fortuna",
+"nation": "Ionio",
+"x": 865.5,
+"y": 1243.5,
+"capital": false
+},
+{
+"name": "Kawahama",
+"nation": "Ionio",
+"x": 851.5,
+"y": 1207.5,
+"capital": false
+},
+{
+"name": "Intreimor",
+"nation": "Iverica",
+"x": 982.5,
+"y": 442.0,
+"capital": true
+},
+{
+"name": "Leon",
+"nation": "Iverica",
+"x": 985.0,
+"y": 410.0,
+"capital": false
+},
+{
+"name": "Subic",
+"nation": "Iverica",
+"x": 960.0,
+"y": 398.0,
+"capital": false
+},
+{
+"name": "N. Barsselon",
+"nation": "Iverica",
+"x": 952.5,
+"y": 419.0,
+"capital": false
+},
+{
+"name": "Getso",
+"nation": "Iverica",
+"x": 1023.0,
+"y": 404.0,
+"capital": false
+},
+{
+"name": "Manille",
+"nation": "Iverica",
+"x": 1016.5,
+"y": 428.0,
+"capital": false
+},
+{
+"name": "Toledo",
+"nation": "Iverica",
+"x": 1001.5,
+"y": 426.5,
+"capital": false
+},
+{
+"name": "Tula",
+"nation": "Iverica",
+"x": 970.0,
+"y": 434.0,
+"capital": false
+},
+{
+"name": "Porto L'Norte",
+"nation": "Iverica",
+"x": 990.0,
+"y": 384.0,
+"capital": false
+},
+{
+"name": "Porto Altaria",
+"nation": "Iverica",
+"x": 1007.0,
+"y": 474.0,
+"capital": false
+},
+{
+"name": "Islas Ultramares",
+"nation": "Iverica",
+"x": 441.5,
+"y": 199.0,
+"capital": false
+},
+{
+"name": "Zestrathaven",
+"nation": "Iwenland",
+"x": 1949.0,
+"y": 537.0,
+"capital": true
+},
+{
+"name": "Anbrekport",
+"nation": "Iwenland",
+"x": 1953.5,
+"y": 531.0,
+"capital": false
+},
+{
+"name": "Savienība",
+"nation": "Kalei",
+"x": 1099.5,
+"y": 669.5,
+"capital": true
+},
+{
+"name": "Kisveta",
+"nation": "Kalei",
+"x": 1042.5,
+"y": 695.0,
+"capital": true
+},
+{
+"name": "Silberg",
+"nation": "Kalei",
+"x": 1085.0,
+"y": 717.5,
+"capital": true
+},
+{
+"name": "Savienība Port",
+"nation": "Kalei",
+"x": 1088.5,
+"y": 678.5,
+"capital": false
+},
+{
+"name": "Běimén",
+"nation": "Kalei",
+"x": 1098.0,
+"y": 647.0,
+"capital": false
+},
+{
+"name": "Grobija",
+"nation": "Kalnija",
+"x": 1515.0,
+"y": 519.5,
+"capital": true
+},
+{
+"name": "Achilleia",
+"nation": "Kirvina",
+"x": 1142.5,
+"y": 1451.0,
+"capital": true
+},
+{
+"name": "Pontaleia",
+"nation": "Kirvina",
+"x": 1208.0,
+"y": 1473.0,
+"capital": false
+},
+{
+"name": "Sinora",
+"nation": "Kirvina",
+"x": 1120.0,
+"y": 1468.5,
+"capital": false
+},
+{
+"name": "Pachetan",
+"nation": "Kiziauke",
+"x": 1348.0,
+"y": 1427.5,
+"capital": true
+},
+{
+"name": "Wampanoag Sea",
+"nation": "Kiziauke",
+"x": 1353.0,
+"y": 1454.5,
+"capital": false
+},
+{
+"name": "Adisi Ocean",
+"nation": "Kiziauke",
+"x": 1571.5,
+"y": 1493.0,
+"capital": false
+},
+{
+"name": "Vakor",
+"nation": "Kolhar",
+"x": 730.0,
+"y": 1160.5,
+"capital": true
+},
+{
+"name": "Lotus Sea",
+"nation": "Kolhar",
+"x": 717.5,
+"y": 1143.0,
+"capital": false
+},
+{
+"name": "Gulf of Auriel",
+"nation": "Kolhar",
+"x": 743.5,
+"y": 1173.0,
+"capital": false
+},
+{
+"name": "Feni",
+"nation": "Kotowari",
+"x": 3517.0,
+"y": 617.0,
+"capital": false
+},
+{
+"name": "Jashore",
+"nation": "Kotowari",
+"x": 3511.5,
+"y": 641.0,
+"capital": false
+},
+{
+"name": "Bankra",
+"nation": "Kotowari",
+"x": 3534.0,
+"y": 596.5,
+"capital": false
+},
+{
+"name": "Muladi",
+"nation": "Kotowari",
+"x": 3476.0,
+"y": 647.5,
+"capital": false
+},
+{
+"name": "Kenil",
+"nation": "Kotowari",
+"x": 3488.5,
+"y": 660.5,
+"capital": false
+},
+{
+"name": "Kotowari City",
+"nation": "Kotowari",
+"x": 3486.5,
+"y": 627.0,
+"capital": true
+},
+{
+"name": "Font",
+"nation": "Lenelia",
+"x": 3199.0,
+"y": 762.5,
+"capital": true
+},
+{
+"name": "Trusshaven",
+"nation": "Luterna",
+"x": 1998.0,
+"y": 340.0,
+"capital": false
+},
+{
+"name": "Valiennes",
+"nation": "Luterna",
+"x": 1992.0,
+"y": 354.0,
+"capital": true
+},
+{
+"name": "Vlorenz",
+"nation": "Luterna",
+"x": 1983.0,
+"y": 321.0,
+"capital": false
+},
+{
+"name": "Sankt Wendel",
+"nation": "Luterna",
+"x": 1950.5,
+"y": 312.5,
+"capital": false
+},
+{
+"name": "Couer",
+"nation": "Lysia",
+"x": 2852.5,
+"y": 590.0,
+"capital": true
+},
+{
+"name": "Taren",
+"nation": "Lysia",
+"x": 2853.5,
+"y": 613.0,
+"capital": false
+},
+{
+"name": "San Cristobal",
+"nation": "Manamana",
+"x": 1116.0,
+"y": 1129.5,
+"capital": false
+},
+{
+"name": "Manaca City",
+"nation": "Manamana",
+"x": 1144.0,
+"y": 1155.0,
+"capital": true
+},
+{
+"name": "Cemanaca",
+"nation": "Manamana",
+"x": 1114.5,
+"y": 1139.5,
+"capital": false
+},
+{
+"name": "Santa Eulàlia",
+"nation": "Marcendy",
+"x": 3028.0,
+"y": 655.5,
+"capital": false
+},
+{
+"name": "Nécy",
+"nation": "Marcendy",
+"x": 3065.5,
+"y": 649.5,
+"capital": false
+},
+{
+"name": "Argentan",
+"nation": "Marcendy",
+"x": 3035.5,
+"y": 636.5,
+"capital": true
+},
+{
+"name": "Constantinos",
+"nation": "Marcendy",
+"x": 3045.5,
+"y": 667.5,
+"capital": false
+},
+{
+"name": "Caer Marchion",
+"nation": "Marchyydion",
+"x": 1849.0,
+"y": 299.5,
+"capital": true
+},
+{
+"name": "Aberkarth",
+"nation": "Marchyydion",
+"x": 1816.0,
+"y": 343.0,
+"capital": false
+},
+{
+"name": "Pentrepenrhyn",
+"nation": "Marchyydion",
+"x": 1825.5,
+"y": 298.5,
+"capital": false
+},
+{
+"name": "Llechdyffyn",
+"nation": "Marchyydion",
+"x": 1866.0,
+"y": 277.5,
+"capital": false
+},
+{
+"name": "Piri",
+"nation": "Mekabiri",
+"x": 3456.5,
+"y": 797.0,
+"capital": true
+},
+{
+"name": "Mi'irabi",
+"nation": "Mekabiri",
+"x": 3425.5,
+"y": 826.5,
+"capital": false
+},
+{
+"name": "Mek'idesi",
+"nation": "Mekabiri",
+"x": 3361.5,
+"y": 794.0,
+"capital": false
+},
+{
+"name": "Mazqabr",
+"nation": "Mekabiri",
+"x": 3393.0,
+"y": 774.0,
+"capital": false
+},
+{
+"name": "Orthen",
+"nation": "Miiros",
+"x": 3325.0,
+"y": 861.5,
+"capital": true
+},
+{
+"name": "Balas",
+"nation": "Miiros",
+"x": 3318.0,
+"y": 902.5,
+"capital": false
+},
+{
+"name": "Maestari",
+"nation": "Miiros",
+"x": 3302.5,
+"y": 833.0,
+"capital": false
+},
+{
+"name": "Thysi",
+"nation": "Miiros",
+"x": 3318.5,
+"y": 873.5,
+"capital": false
+},
+{
+"name": "Sys",
+"nation": "Miiros",
+"x": 3392.0,
+"y": 839.0,
+"capital": false
+},
+{
+"name": "Vyri Aeleira",
+"nation": "Miiros",
+"x": 3369.0,
+"y": 840.5,
+"capital": false
+},
+{
+"name": "Todae",
+"nation": "Miiros",
+"x": 3360.0,
+"y": 816.5,
+"capital": false
+},
+{
+"name": "Shaeria",
+"nation": "Miiros",
+"x": 3333.0,
+"y": 823.0,
+"capital": false
+},
+{
+"name": "Adune",
+"nation": "Miiros",
+"x": 3291.5,
+"y": 822.0,
+"capital": false
+},
+{
+"name": "Miir",
+"nation": "Miiros",
+"x": 3280.5,
+"y": 840.5,
+"capital": false
+},
+{
+"name": "Shelas",
+"nation": "Miiros",
+"x": 3258.5,
+"y": 848.5,
+"capital": false
+},
+{
+"name": "Lyssa",
+"nation": "Miiros",
+"x": 3277.0,
+"y": 875.0,
+"capital": false
+},
+{
+"name": "Umikyo",
+"nation": "Mikochi",
+"x": 818.5,
+"y": 1029.0,
+"capital": true
+},
+{
+"name": "Kagekyo",
+"nation": "Mikochi",
+"x": 693.5,
+"y": 1101.5,
+"capital": false
+},
+{
+"name": "Teruma",
+"nation": "Mikochi",
+"x": 431.0,
+"y": 1488.5,
+"capital": false
+},
+{
+"name": "Subeta",
+"nation": "Mikochi",
+"x": 693.5,
+"y": 1084.0,
+"capital": false
+},
+{
+"name": "Mizuki",
+"nation": "Mikochi",
+"x": 714.5,
+"y": 1092.5,
+"capital": false
+},
+{
+"name": "Sakurazaki",
+"nation": "Mikochi",
+"x": 700.0,
+"y": 1062.0,
+"capital": false
+},
+{
+"name": "Hinata",
+"nation": "Mikochi",
+"x": 545.0,
+"y": 1286.0,
+"capital": false
+},
+{
+"name": "Okirana",
+"nation": "Mikochi",
+"x": 196.5,
+"y": 1349.5,
+"capital": false
+},
+{
+"name": "Kinko",
+"nation": "Mikochi",
+"x": 928.5,
+"y": 901.0,
+"capital": false
+},
+{
+"name": "Kagerou",
+"nation": "Mikochi",
+"x": 662.5,
+"y": 1101.5,
+"capital": false
+},
+{
+"name": "Hokori",
+"nation": "Mikochi",
+"x": 688.0,
+"y": 1111.0,
+"capital": false
+},
+{
+"name": "Yokaze",
+"nation": "Mikochi",
+"x": 718.0,
+"y": 1111.0,
+"capital": false
+},
+{
+"name": "Kagayaki",
+"nation": "Mikochi",
+"x": 724.0,
+"y": 1062.0,
+"capital": false
+},
+{
+"name": "Akahama",
+"nation": "Mikochi",
+"x": 815.0,
+"y": 1020.0,
+"capital": false
+},
+{
+"name": "Kagura",
+"nation": "Mikochi",
+"x": 297.5,
+"y": 1491.0,
+"capital": false
+},
+{
+"name": "Sankt Maren",
+"nation": "Mikochi",
+"x": 467.0,
+"y": 1527.5,
+"capital": false
+},
+{
+"name": "Sint Maree",
+"nation": "Mikochi",
+"x": 478.0,
+"y": 1529.0,
+"capital": false
+},
+{
+"name": "Nanteru",
+"nation": "Mikochi",
+"x": 117.0,
+"y": 1661.0,
+"capital": false
+},
+{
+"name": "Arakai",
+"nation": "Mikochi",
+"x": 49.5,
+"y": 1223.0,
+"capital": false
+},
+{
+"name": "Kenkyō",
+"nation": "Mito",
+"x": 807.0,
+"y": 1315.5,
+"capital": true
+},
+{
+"name": "Kameura",
+"nation": "Mito",
+"x": 759.5,
+"y": 1309.5,
+"capital": false
+},
+{
+"name": "Mannarsto",
+"nation": "Narva",
+"x": 1111.5,
+"y": 328.5,
+"capital": true
+},
+{
+"name": "Laccos",
+"nation": "Narva",
+"x": 1110.0,
+"y": 345.5,
+"capital": false
+},
+{
+"name": "Saxasto",
+"nation": "Narva",
+"x": 1131.5,
+"y": 320.0,
+"capital": false
+},
+{
+"name": "Zhaber",
+"nation": "Neusrya",
+"x": 1693.0,
+"y": 444.5,
+"capital": true
+},
+{
+"name": "Oslezik",
+"nation": "Neusrya",
+"x": 1679.0,
+"y": 434.0,
+"capital": false
+},
+{
+"name": "Herstadt",
+"nation": "Neusrya",
+"x": 1740.0,
+"y": 442.0,
+"capital": false
+},
+{
+"name": "Esviria",
+"nation": "Neusrya",
+"x": 1716.5,
+"y": 466.5,
+"capital": false
+},
+{
+"name": "Ranke",
+"nation": "Niederoestereich",
+"x": 3611.0,
+"y": 947.0,
+"capital": true
+},
+{
+"name": "Cadmirrah",
+"nation": "Niederoestereich",
+"x": 3617.5,
+"y": 1008.5,
+"capital": false
+},
+{
+"name": "Swan Hawan",
+"nation": "Niederoestereich",
+"x": 3626.0,
+"y": 1013.0,
+"capital": false
+},
+{
+"name": "Morpeth",
+"nation": "Niederoestereich",
+"x": 3630.0,
+"y": 1008.5,
+"capital": false
+},
+{
+"name": "Amberley",
+"nation": "Niederoestereich",
+"x": 3651.0,
+"y": 942.5,
+"capital": false
+},
+{
+"name": "Fairbairn",
+"nation": "Niederoestereich",
+"x": 3610.5,
+"y": 936.0,
+"capital": false
+},
+{
+"name": "Stockingbingal",
+"nation": "Niederoestereich",
+"x": 3572.0,
+"y": 927.5,
+"capital": false
+},
+{
+"name": "Wirraway",
+"nation": "Niederoestereich",
+"x": 3607.5,
+"y": 914.0,
+"capital": false
+},
+{
+"name": "Cootamundra",
+"nation": "Niederoestereich",
+"x": 3642.5,
+"y": 904.0,
+"capital": false
+},
+{
+"name": "Tiraspol",
+"nation": "North-Dniester",
+"x": 1516.0,
+"y": 291.0,
+"capital": true
+},
+{
+"name": "Treipoduri",
+"nation": "Nova-Occidentalis",
+"x": 1232.5,
+"y": 1339.5,
+"capital": true
+},
+{
+"name": "Néos Petrion",
+"nation": "Nova-Occidentalis",
+"x": 1155.0,
+"y": 1390.5,
+"capital": false
+},
+{
+"name": "Astros",
+"nation": "Nova-Occidentalis",
+"x": 1161.5,
+"y": 1372.5,
+"capital": false
+},
+{
+"name": "Seylos",
+"nation": "Nova-Occidentalis",
+"x": 1144.5,
+"y": 1359.5,
+"capital": false
+},
+{
+"name": "Waskaganish",
+"nation": "Nova-Occidentalis",
+"x": 1176.0,
+"y": 1317.5,
+"capital": false
+},
+{
+"name": "Teller's Bay",
+"nation": "Nova-Occidentalis",
+"x": 1223.5,
+"y": 1332.0,
+"capital": false
+},
+{
+"name": "Salernum",
+"nation": "Nova-Occidentalis",
+"x": 1227.5,
+"y": 1366.0,
+"capital": false
+},
+{
+"name": "Durven",
+"nation": "Obereland",
+"x": 1922.0,
+"y": 482.0,
+"capital": true
+},
+{
+"name": "Eestan",
+"nation": "Obereland",
+"x": 1950.0,
+"y": 498.0,
+"capital": false
+},
+{
+"name": "Heisberg coast",
+"nation": "Obereland",
+"x": 1885.0,
+"y": 485.5,
+"capital": false
+},
+{
+"name": "O'polis",
+"nation": "Orioni",
+"x": 3558.0,
+"y": 802.0,
+"capital": true
+},
+{
+"name": "Zuidhaven",
+"nation": "Orioni",
+"x": 3564.0,
+"y": 824.5,
+"capital": false
+},
+{
+"name": "Meda",
+"nation": "Orioni",
+"x": 3664.0,
+"y": 761.0,
+"capital": false
+},
+{
+"name": "Pontus",
+"nation": "Orioni",
+"x": 3562.5,
+"y": 743.5,
+"capital": false
+},
+{
+"name": "Corona Borealis",
+"nation": "Orioni",
+"x": 3603.5,
+"y": 688.0,
+"capital": false
+},
+{
+"name": "Nordhaven",
+"nation": "Orioni",
+"x": 3536.0,
+"y": 761.5,
+"capital": false
+},
+{
+"name": "Perseus",
+"nation": "Orioni",
+"x": 3510.5,
+"y": 782.5,
+"capital": false
+},
+{
+"name": "Sirius",
+"nation": "Orioni",
+"x": 3506.0,
+"y": 795.0,
+"capital": false
+},
+{
+"name": "Vega",
+"nation": "Orioni",
+"x": 3551.0,
+"y": 820.0,
+"capital": false
+},
+{
+"name": "Andro",
+"nation": "Orioni",
+"x": 3604.0,
+"y": 808.0,
+"capital": false
+},
+{
+"name": "Gruis",
+"nation": "Orioni",
+"x": 3578.0,
+"y": 785.5,
+"capital": false
+},
+{
+"name": "Oris",
+"nation": "Orioni",
+"x": 3631.0,
+"y": 794.5,
+"capital": false
+},
+{
+"name": "Dion",
+"nation": "Orioni",
+"x": 3576.0,
+"y": 722.5,
+"capital": false
+},
+{
+"name": "Cygnus",
+"nation": "Orioni",
+"x": 3596.0,
+"y": 736.5,
+"capital": false
+},
+{
+"name": "Vali",
+"nation": "Orioni",
+"x": 3903.5,
+"y": 583.5,
+"capital": false
+},
+{
+"name": "Cronulla",
+"nation": "Orioni",
+"x": 104.5,
+"y": 854.0,
+"capital": false
+},
+{
+"name": "Yulaa",
+"nation": "Oyussa",
+"x": 1700.5,
+"y": 1212.0,
+"capital": true
+},
+{
+"name": "Whedon's Row",
+"nation": "Pentium",
+"x": 2354.5,
+"y": 371.5,
+"capital": true
+},
+{
+"name": "Saltbrook Channel",
+"nation": "Pentium",
+"x": 2375.5,
+"y": 374.0,
+"capital": false
+},
+{
+"name": "Port Bryngard",
+"nation": "Pentium",
+"x": 2390.5,
+"y": 294.5,
+"capital": false
+},
+{
+"name": "Cairnhold",
+"nation": "Pentium",
+"x": 2375.0,
+"y": 342.5,
+"capital": false
+},
+{
+"name": "Corinium",
+"nation": "Pentium",
+"x": 2542.5,
+"y": 326.5,
+"capital": false
+},
+{
+"name": "Homfell",
+"nation": "Pentium",
+"x": 2341.5,
+"y": 321.0,
+"capital": false
+},
+{
+"name": "Buckler Sound",
+"nation": "Pentium",
+"x": 2259.0,
+"y": 340.0,
+"capital": false
+},
+{
+"name": "Lochmara",
+"nation": "Pentium",
+"x": 2314.0,
+"y": 355.0,
+"capital": false
+},
+{
+"name": "Dwyerstown",
+"nation": "Pentium",
+"x": 2273.5,
+"y": 325.5,
+"capital": false
+},
+{
+"name": "Jade Cove",
+"nation": "Pentium",
+"x": 2331.0,
+"y": 379.5,
+"capital": false
+},
+{
+"name": "Blemish",
+"nation": "Pentium",
+"x": 2370.0,
+"y": 392.5,
+"capital": false
+},
+{
+"name": "St. Christopher",
+"nation": "Pentium",
+"x": 2344.5,
+"y": 515.0,
+"capital": false
+},
+{
+"name": "Bastaria",
+"nation": "Pentium",
+"x": 1936.5,
+"y": 507.0,
+"capital": false
+},
+{
+"name": "Goresk",
+"nation": "Piekinigaje",
+"x": 1649.0,
+"y": 244.0,
+"capital": true
+},
+{
+"name": "Komasel Bay",
+"nation": "Piekinigaje",
+"x": 1631.0,
+"y": 173.5,
+"capital": false
+},
+{
+"name": "Deltrage",
+"nation": "Piekinigaje",
+"x": 1646.0,
+"y": 262.0,
+"capital": false
+},
+{
+"name": "Kelasheka",
+"nation": "Piekinigaje",
+"x": 1678.0,
+"y": 236.5,
+"capital": false
+},
+{
+"name": "Julvena",
+"nation": "Piekinigaje",
+"x": 1668.0,
+"y": 219.5,
+"capital": false
+},
+{
+"name": "Rugi",
+"nation": "Poja",
+"x": 1529.0,
+"y": 475.5,
+"capital": true
+},
+{
+"name": "Novigrad",
+"nation": "Poja",
+"x": 1473.0,
+"y": 447.0,
+"capital": false
+},
+{
+"name": "Krizetina",
+"nation": "Poja",
+"x": 1571.0,
+"y": 525.5,
+"capital": false
+},
+{
+"name": "Gorlenje",
+"nation": "Poja",
+"x": 1538.0,
+"y": 453.0,
+"capital": false
+},
+{
+"name": "Prokupcevo",
+"nation": "Poja",
+"x": 1553.5,
+"y": 477.0,
+"capital": false
+},
+{
+"name": "Zelemkhovo",
+"nation": "Poja",
+"x": 1496.5,
+"y": 439.5,
+"capital": false
+},
+{
+"name": "Hiraj",
+"nation": "Poja",
+"x": 1512.5,
+"y": 465.0,
+"capital": false
+},
+{
+"name": "Zapolatsk",
+"nation": "Poja",
+"x": 1498.5,
+"y": 494.5,
+"capital": false
+},
+{
+"name": "Svetoravija",
+"nation": "Poja",
+"x": 1533.5,
+"y": 422.0,
+"capital": false
+},
+{
+"name": "Jagozevac",
+"nation": "Poja",
+"x": 1522.0,
+"y": 436.0,
+"capital": false
+},
+{
+"name": "Cherezran",
+"nation": "Poja",
+"x": 1487.0,
+"y": 430.5,
+"capital": false
+},
+{
+"name": "Rettenmyr",
+"nation": "Prymont",
+"x": 1593.0,
+"y": 250.5,
+"capital": true
+},
+{
+"name": "Canastota",
+"nation": "Prymont",
+"x": 1539.0,
+"y": 238.5,
+"capital": false
+},
+{
+"name": "Port Sarov",
+"nation": "Prymont",
+"x": 1507.5,
+"y": 261.0,
+"capital": false
+},
+{
+"name": "Salonica",
+"nation": "Prymont",
+"x": 1483.5,
+"y": 269.5,
+"capital": false
+},
+{
+"name": "Virso",
+"nation": "Prymont",
+"x": 1621.0,
+"y": 241.5,
+"capital": false
+},
+{
+"name": "Bremanger",
+"nation": "Prymont",
+"x": 1598.0,
+"y": 270.5,
+"capital": false
+},
+{
+"name": "Stjordalsstad",
+"nation": "Prymont",
+"x": 1401.0,
+"y": 121.5,
+"capital": false
+},
+{
+"name": "Sonderkilde",
+"nation": "Prymont",
+"x": 1340.0,
+"y": 139.5,
+"capital": false
+},
+{
+"name": "Taqdir",
+"nation": "Qubdi",
+"x": 3020.0,
+"y": 755.5,
+"capital": true
+},
+{
+"name": "Naucratis",
+"nation": "Qubdi",
+"x": 3001.5,
+"y": 770.0,
+"capital": false
+},
+{
+"name": "Yiywa",
+"nation": "Ralzawr",
+"x": 1171.5,
+"y": 837.5,
+"capital": true
+},
+{
+"name": "Delaqet",
+"nation": "Ralzawr",
+"x": 1135.5,
+"y": 874.5,
+"capital": false
+},
+{
+"name": "Takhabris",
+"nation": "Ralzawr",
+"x": 1129.5,
+"y": 804.0,
+"capital": false
+},
+{
+"name": "Zancasyi",
+"nation": "Ralzawr",
+"x": 1209.0,
+"y": 887.5,
+"capital": false
+},
+{
+"name": "Porto Premia",
+"nation": "Red-Iberos",
+"x": 3220.0,
+"y": 824.5,
+"capital": true
+},
+{
+"name": "Constantinopla",
+"nation": "Red-Iberos",
+"x": 3189.0,
+"y": 883.5,
+"capital": false
+},
+{
+"name": "Gottesburg",
+"nation": "Rhodellia",
+"x": 1130.5,
+"y": 1316.5,
+"capital": false
+},
+{
+"name": "Friedrichstadt",
+"nation": "Rhodellia",
+"x": 1139.0,
+"y": 1328.0,
+"capital": true
+},
+{
+"name": "Springfield",
+"nation": "Rhodellia",
+"x": 1102.0,
+"y": 1333.5,
+"capital": false
+},
+{
+"name": "Rupes-Nigra",
+"nation": "Rupes-Nigra",
+"x": 3808.5,
+"y": 20.0,
+"capital": false
+},
+{
+"name": "Ha Ninh",
+"nation": "Sa-Ma-Khom",
+"x": 1329.5,
+"y": 819.5,
+"capital": true
+},
+{
+"name": "Sa Cai",
+"nation": "Sa-Ma-Khom",
+"x": 1357.5,
+"y": 826.5,
+"capital": false
+},
+{
+"name": "Ra",
+"nation": "Sahra",
+"x": 1297.0,
+"y": 753.0,
+"capital": true
+},
+{
+"name": "South coast",
+"nation": "Sahra",
+"x": 1350.5,
+"y": 826.0,
+"capital": false
+},
+{
+"name": "Deopolis",
+"nation": "Salvia",
+"x": 2486.5,
+"y": 1295.5,
+"capital": true
+},
+{
+"name": "St Paul's",
+"nation": "Salvia",
+"x": 2457.0,
+"y": 1337.5,
+"capital": false
+},
+{
+"name": "St. Mark's",
+"nation": "Salvia",
+"x": 2473.5,
+"y": 1308.5,
+"capital": false
+},
+{
+"name": "Sabato",
+"nation": "San-Giorgio",
+"x": 3038.0,
+"y": 1185.0,
+"capital": true
+},
+{
+"name": "Santa Isabel",
+"nation": "San-Jorge",
+"x": 3039.5,
+"y": 1170.0,
+"capital": true
+},
+{
+"name": "Ashein City",
+"nation": "Sentist-State",
+"x": 1889.0,
+"y": 663.0,
+"capital": true
+},
+{
+"name": "Valakilea",
+"nation": "Sokhanistan",
+"x": 3390.0,
+"y": 574.5,
+"capital": true
+},
+{
+"name": "Savaya",
+"nation": "Sokhanistan",
+"x": 3434.5,
+"y": 559.0,
+"capital": false
+},
+{
+"name": "Surakhava",
+"nation": "Sokhanistan",
+"x": 3411.0,
+"y": 566.0,
+"capital": false
+},
+{
+"name": "Goroguru",
+"nation": "Sokhanistan",
+"x": 3413.5,
+"y": 549.0,
+"capital": false
+},
+{
+"name": "Kapojvar",
+"nation": "Stedoria",
+"x": 1849.5,
+"y": 474.0,
+"capital": true
+},
+{
+"name": "Mardenjtadt",
+"nation": "Stedoria",
+"x": 1824.0,
+"y": 429.5,
+"capital": false
+},
+{
+"name": "Lidjje",
+"nation": "Stedoria",
+"x": 1867.0,
+"y": 435.0,
+"capital": false
+},
+{
+"name": "Salnol",
+"nation": "Stedoria",
+"x": 1887.5,
+"y": 439.5,
+"capital": false
+},
+{
+"name": "Sumen Batuk",
+"nation": "Suminto",
+"x": 1623.5,
+"y": 1058.5,
+"capital": true
+},
+{
+"name": "Madur",
+"nation": "Suminto",
+"x": 1650.5,
+"y": 1071.0,
+"capital": false
+},
+{
+"name": "Marakkanuru",
+"nation": "Suminto",
+"x": 1551.5,
+"y": 1172.0,
+"capital": false
+},
+{
+"name": "Origa",
+"nation": "Suminto",
+"x": 1682.5,
+"y": 1045.5,
+"capital": false
+},
+{
+"name": "Keppala City",
+"nation": "Suminto",
+"x": 1601.5,
+"y": 1098.5,
+"capital": false
+},
+{
+"name": "Ambaram",
+"nation": "Suminto",
+"x": 1518.5,
+"y": 1187.5,
+"capital": false
+},
+{
+"name": "Bahruda",
+"nation": "Suminto",
+"x": 1544.0,
+"y": 1264.0,
+"capital": false
+},
+{
+"name": "Chatara",
+"nation": "Suminto",
+"x": 1655.5,
+"y": 1055.5,
+"capital": false
+},
+{
+"name": "Gimyong",
+"nation": "Sunseong",
+"x": 3610.5,
+"y": 556.5,
+"capital": false
+},
+{
+"name": "Dongnan",
+"nation": "Sunseong",
+"x": 3589.0,
+"y": 569.5,
+"capital": false
+},
+{
+"name": "Gwaseong",
+"nation": "Sunseong",
+"x": 3551.5,
+"y": 540.0,
+"capital": false
+},
+{
+"name": "Wonchon",
+"nation": "Sunseong",
+"x": 3563.5,
+"y": 528.0,
+"capital": true
+},
+{
+"name": "Sokwang",
+"nation": "Sunseong",
+"x": 3557.0,
+"y": 552.0,
+"capital": false
+},
+{
+"name": "Mishigi",
+"nation": "Sunseong",
+"x": 3620.0,
+"y": 613.5,
+"capital": false
+},
+{
+"name": "Sawi",
+"nation": "Sunseong",
+"x": 3967.5,
+"y": 533.5,
+"capital": false
+},
+{
+"name": "Sunset City",
+"nation": "Sunset-Sea-Islands",
+"x": 399.5,
+"y": 1067.0,
+"capital": true
+},
+{
+"name": "Porto Libertad",
+"nation": "Sunset-Sea-Islands",
+"x": 278.0,
+"y": 1112.5,
+"capital": false
+},
+{
+"name": "Esperanza",
+"nation": "Sunset-Sea-Islands",
+"x": 287.0,
+"y": 1083.5,
+"capital": false
+},
+{
+"name": "Utopia Resort City",
+"nation": "Sunset-Sea-Islands",
+"x": 271.5,
+"y": 1080.0,
+"capital": false
+},
+{
+"name": "Porto Rosso",
+"nation": "Sunset-Sea-Islands",
+"x": 397.5,
+"y": 1046.0,
+"capital": false
+},
+{
+"name": "Bastion Reservation City",
+"nation": "Sunset-Sea-Islands",
+"x": 312.0,
+"y": 999.0,
+"capital": false
+},
+{
+"name": "Asimov",
+"nation": "Sunset-Sea-Islands",
+"x": 424.5,
+"y": 1073.0,
+"capital": false
+},
+{
+"name": "Salvinoria",
+"nation": "Suverina",
+"x": 2917.5,
+"y": 689.0,
+"capital": false
+},
+{
+"name": "Tulcea",
+"nation": "Suverina",
+"x": 3047.0,
+"y": 578.0,
+"capital": false
+},
+{
+"name": "Simferopolu",
+"nation": "Suverina",
+"x": 2931.5,
+"y": 662.0,
+"capital": false
+},
+{
+"name": "Dubasari",
+"nation": "Suverina",
+"x": 2910.0,
+"y": 628.0,
+"capital": false
+},
+{
+"name": "Alexandria",
+"nation": "Suverina",
+"x": 2989.5,
+"y": 711.5,
+"capital": false
+},
+{
+"name": "Hincesti",
+"nation": "Suverina",
+"x": 2901.0,
+"y": 649.5,
+"capital": false
+},
+{
+"name": "Second Salvinoria",
+"nation": "Suverina",
+"x": 2948.0,
+"y": 685.5,
+"capital": false
+},
+{
+"name": "Frunzivka",
+"nation": "Suverina",
+"x": 2889.5,
+"y": 672.0,
+"capital": false
+},
+{
+"name": "Chisinau",
+"nation": "Suverina",
+"x": 2903.0,
+"y": 671.0,
+"capital": true
+},
+{
+"name": "Oravita",
+"nation": "Suverina",
+"x": 2983.5,
+"y": 589.5,
+"capital": false
+},
+{
+"name": "Saari",
+"nation": "Tabaristan",
+"x": 3424.5,
+"y": 694.5,
+"capital": true
+},
+{
+"name": "Babol",
+"nation": "Tabaristan",
+"x": 3411.0,
+"y": 684.5,
+"capital": false
+},
+{
+"name": "Europatorion",
+"nation": "Tagmatium",
+"x": 2992.5,
+"y": 477.5,
+"capital": false
+},
+{
+"name": "Dymafos",
+"nation": "Tagmatium",
+"x": 3066.0,
+"y": 548.0,
+"capital": false
+},
+{
+"name": "Sumphofen",
+"nation": "Tagmatium",
+"x": 1915.5,
+"y": 621.5,
+"capital": false
+},
+{
+"name": "Myzithras",
+"nation": "Tagmatium",
+"x": 2938.5,
+"y": 446.5,
+"capital": false
+},
+{
+"name": "Klimatos",
+"nation": "Tagmatium",
+"x": 3055.0,
+"y": 522.0,
+"capital": false
+},
+{
+"name": "Efedon",
+"nation": "Tagmatium",
+"x": 3062.0,
+"y": 618.5,
+"capital": false
+},
+{
+"name": "Klaustron",
+"nation": "Tagmatium",
+"x": 3112.5,
+"y": 588.5,
+"capital": false
+},
+{
+"name": "Trapezon",
+"nation": "Tagmatium",
+"x": 2959.5,
+"y": 389.0,
+"capital": false
+},
+{
+"name": "Gournaion",
+"nation": "Tagmatium",
+"x": 3003.0,
+"y": 336.0,
+"capital": false
+},
+{
+"name": "Aenikon",
+"nation": "Tagmatium",
+"x": 3034.0,
+"y": 290.5,
+"capital": false
+},
+{
+"name": "Tagmatika",
+"nation": "Tagmatium",
+"x": 3044.5,
+"y": 487.0,
+"capital": true
+},
+{
+"name": "Petrion",
+"nation": "Tagmatium",
+"x": 3059.5,
+"y": 478.0,
+"capital": false
+},
+{
+"name": "Matapon",
+"nation": "Tagmatium",
+"x": 3029.0,
+"y": 498.5,
+"capital": false
+},
+{
+"name": "Aroma",
+"nation": "Tagmatium",
+"x": 2989.5,
+"y": 507.5,
+"capital": false
+},
+{
+"name": "Gangris",
+"nation": "Tagmatium",
+"x": 3075.0,
+"y": 570.5,
+"capital": false
+},
+{
+"name": "Kharpesikion",
+"nation": "Tagmatium",
+"x": 3127.5,
+"y": 614.5,
+"capital": false
+},
+{
+"name": "Kalamanon",
+"nation": "Tagmatium",
+"x": 2932.0,
+"y": 401.0,
+"capital": false
+},
+{
+"name": "Heiropolis",
+"nation": "Tagmatium",
+"x": 2977.5,
+"y": 454.5,
+"capital": false
+},
+{
+"name": "Adramittion",
+"nation": "Tagmatium",
+"x": 2951.5,
+"y": 466.5,
+"capital": false
+},
+{
+"name": "Easteia",
+"nation": "Tagmatium",
+"x": 2899.0,
+"y": 464.0,
+"capital": false
+},
+{
+"name": "Basilikolimanion",
+"nation": "Tagmatium",
+"x": 2805.0,
+"y": 186.0,
+"capital": false
+},
+{
+"name": "INB Ptelenos",
+"nation": "Tagmatium",
+"x": 1103.5,
+"y": 1431.5,
+"capital": false
+},
+{
+"name": "Maimi",
+"nation": "Tagmatium",
+"x": 719.0,
+"y": 901.5,
+"capital": false
+},
+{
+"name": "Alaghon",
+"nation": "Tamurin",
+"x": 3499.5,
+"y": 686.0,
+"capital": true
+},
+{
+"name": "New Sparta",
+"nation": "Tamurin",
+"x": 3460.0,
+"y": 694.0,
+"capital": false
+},
+{
+"name": "Hlondeth",
+"nation": "Tamurin",
+"x": 3501.0,
+"y": 709.0,
+"capital": false
+},
+{
+"name": "Kilor",
+"nation": "Tamurin",
+"x": 3467.5,
+"y": 731.0,
+"capital": false
+},
+{
+"name": "Marngro",
+"nation": "Tamurin",
+"x": 3447.0,
+"y": 743.5,
+"capital": false
+},
+{
+"name": "Fehmarn",
+"nation": "Tamurin",
+"x": 3472.5,
+"y": 764.5,
+"capital": false
+},
+{
+"name": "Arrabar",
+"nation": "Tamurin",
+"x": 3503.5,
+"y": 739.0,
+"capital": false
+},
+{
+"name": "Helgoland",
+"nation": "Tamurin",
+"x": 3562.0,
+"y": 689.5,
+"capital": false
+},
+{
+"name": "Ormpetarr",
+"nation": "Tamurin",
+"x": 3527.0,
+"y": 674.0,
+"capital": false
+},
+{
+"name": "Ormath",
+"nation": "Tamurin",
+"x": 3559.5,
+"y": 650.5,
+"capital": false
+},
+{
+"name": "Tyyrik",
+"nation": "Tavok",
+"x": 957.5,
+"y": 1415.5,
+"capital": true
+},
+{
+"name": "Alyyn",
+"nation": "Tavok",
+"x": 889.5,
+"y": 1382.5,
+"capital": false
+},
+{
+"name": "Kolvaar",
+"nation": "Tavok",
+"x": 996.5,
+"y": 1429.5,
+"capital": false
+},
+{
+"name": "Torhaavan",
+"nation": "Tavok",
+"x": 1037.5,
+"y": 1439.5,
+"capital": false
+},
+{
+"name": "Kalmis",
+"nation": "Tavok",
+"x": 952.0,
+"y": 1432.5,
+"capital": false
+},
+{
+"name": "Kymor",
+"nation": "Tavok",
+"x": 918.5,
+"y": 1416.5,
+"capital": false
+},
+{
+"name": "Valenne",
+"nation": "Tavok",
+"x": 1100.0,
+"y": 1440.0,
+"capital": false
+},
+{
+"name": "Veltaar",
+"nation": "Tavok",
+"x": 1040.5,
+"y": 1474.0,
+"capital": false
+},
+{
+"name": "Alkaar",
+"nation": "Tavok",
+"x": 967.5,
+"y": 1415.5,
+"capital": false
+},
+{
+"name": "Taalsis",
+"nation": "Tavok",
+"x": 1005.5,
+"y": 1416.0,
+"capital": false
+},
+{
+"name": "Rostala",
+"nation": "Tavok",
+"x": 1059.5,
+"y": 1444.0,
+"capital": false
+},
+{
+"name": "Sytka",
+"nation": "Tavok",
+"x": 968.5,
+"y": 1428.0,
+"capital": false
+},
+{
+"name": "Lyta",
+"nation": "Tavok",
+"x": 1006.5,
+"y": 1429.5,
+"capital": false
+},
+{
+"name": "Sarkotan",
+"nation": "Tavok",
+"x": 895.5,
+"y": 1389.5,
+"capital": false
+},
+{
+"name": "Nykerk",
+"nation": "Tavok",
+"x": 1077.0,
+"y": 1434.5,
+"capital": false
+},
+{
+"name": "Besalu",
+"nation": "Tetlacatian",
+"x": 1142.0,
+"y": 1190.5,
+"capital": true
+},
+{
+"name": "Ulfar",
+"nation": "Ulfheimr",
+"x": 1576.0,
+"y": 439.5,
+"capital": true
+},
+{
+"name": "Kezanoi Sea",
+"nation": "Ulfheimr",
+"x": 1588.5,
+"y": 459.0,
+"capital": false
+},
+{
+"name": "Ferrefaaierhafen",
+"nation": "Variota",
+"x": 1501.0,
+"y": 628.5,
+"capital": true
+},
+{
+"name": "Vilvau",
+"nation": "Vasqqa",
+"x": 1050.5,
+"y": 400.5,
+"capital": true
+},
+{
+"name": "Raqqa",
+"nation": "Vasqqa",
+"x": 1059.5,
+"y": 359.0,
+"capital": false
+},
+{
+"name": "Vermeo",
+"nation": "Vasqqa",
+"x": 1040.0,
+"y": 374.0,
+"capital": false
+},
+{
+"name": "Vertia",
+"nation": "Veldoria",
+"x": 1889.5,
+"y": 463.5,
+"capital": true
+},
+{
+"name": "Morthal Bay",
+"nation": "Veldoria",
+"x": 1878.0,
+"y": 480.5,
+"capital": false
+},
+{
+"name": "Mazureau",
+"nation": "Verraine",
+"x": 810.0,
+"y": 799.0,
+"capital": false
+},
+{
+"name": "Duweiveigh",
+"nation": "Verraine",
+"x": 805.5,
+"y": 770.0,
+"capital": false
+},
+{
+"name": "Terre Littoral",
+"nation": "Verraine",
+"x": 873.5,
+"y": 775.5,
+"capital": true
+},
+{
+"name": "Perilet",
+"nation": "Verraine",
+"x": 856.0,
+"y": 738.5,
+"capital": false
+},
+{
+"name": "Fleur de Mais",
+"nation": "Verraine",
+"x": 848.0,
+"y": 764.0,
+"capital": false
+},
+{
+"name": "Prykarpattia",
+"nation": "Volhynia",
+"x": 1653.5,
+"y": 384.0,
+"capital": true
+},
+{
+"name": "Intria",
+"nation": "Volhynia",
+"x": 1650.0,
+"y": 405.5,
+"capital": false
+},
+{
+"name": "Antium",
+"nation": "Volsci",
+"x": 3167.0,
+"y": 419.0,
+"capital": true
+},
+{
+"name": "Pascanmarjat",
+"nation": "Volsci",
+"x": 3493.0,
+"y": 307.0,
+"capital": false
+},
+{
+"name": "Casinum",
+"nation": "Volsci",
+"x": 3411.5,
+"y": 338.5,
+"capital": false
+},
+{
+"name": "Satricum",
+"nation": "Volsci",
+"x": 3186.0,
+"y": 432.5,
+"capital": false
+},
+{
+"name": "Lordinium",
+"nation": "Volsci",
+"x": 3353.0,
+"y": 384.5,
+"capital": false
+},
+{
+"name": "Circeii",
+"nation": "Volsci",
+"x": 3175.5,
+"y": 447.5,
+"capital": false
+},
+{
+"name": "Fabrateria Vetus",
+"nation": "Volsci",
+"x": 3314.0,
+"y": 400.5,
+"capital": false
+},
+{
+"name": "Capeatea",
+"nation": "Volsci",
+"x": 3348.5,
+"y": 194.0,
+"capital": false
+},
+{
+"name": "Atina",
+"nation": "Volsci",
+"x": 3347.5,
+"y": 282.0,
+"capital": false
+},
+{
+"name": "Sora",
+"nation": "Volsci",
+"x": 3311.5,
+"y": 342.5,
+"capital": false
+},
+{
+"name": "Velltrae",
+"nation": "Volsci",
+"x": 3215.5,
+"y": 331.0,
+"capital": false
+},
+{
+"name": "Anxur",
+"nation": "Volsci",
+"x": 3326.0,
+"y": 430.5,
+"capital": false
+},
+{
+"name": "Perceleum",
+"nation": "Volsci",
+"x": 3170.5,
+"y": 396.5,
+"capital": false
+},
+{
+"name": "Arpinum",
+"nation": "Volsci",
+"x": 3265.0,
+"y": 380.0,
+"capital": false
+},
+{
+"name": "Calsaricannium",
+"nation": "Volsci",
+"x": 3234.5,
+"y": 389.5,
+"capital": false
+},
+{
+"name": "Priverium",
+"nation": "Volsci",
+"x": 3300.0,
+"y": 401.0,
+"capital": false
+},
+{
+"name": "Inteamna",
+"nation": "Volsci",
+"x": 3487.0,
+"y": 406.0,
+"capital": false
+},
+{
+"name": "Nowostolicna",
+"nation": "Welkija",
+"x": 1695.0,
+"y": 344.0,
+"capital": true
+},
+{
+"name": "Bruggedorp",
+"nation": "Welkija",
+"x": 1661.5,
+"y": 413.0,
+"capital": false
+},
+{
+"name": "Volkovsk",
+"nation": "Welkija",
+"x": 1699.5,
+"y": 415.0,
+"capital": false
+},
+{
+"name": "Nowymirsk",
+"nation": "Welkija",
+"x": 1712.0,
+"y": 361.5,
+"capital": false
+},
+{
+"name": "Magnitostroy",
+"nation": "Welkija",
+"x": 1659.0,
+"y": 337.0,
+"capital": false
+},
+{
+"name": "Canamo-Amber River",
+"nation": "Welkija",
+"x": 1705.0,
+"y": 291.0,
+"capital": false
+},
+{
+"name": "Tuatava",
+"nation": "Welkija",
+"x": 1713.0,
+"y": 388.0,
+"capital": false
+},
+{
+"name": "Liechnenfax",
+"nation": "West-Anglia",
+"x": 1877.5,
+"y": 614.0,
+"capital": false
+},
+{
+"name": "Ballylomasna",
+"nation": "Westland",
+"x": 1833.0,
+"y": 654.5,
+"capital": true
+},
+{
+"name": "Wëngabiook",
+"nation": "Yien",
+"x": 3062.0,
+"y": 1000.0,
+"capital": true
+},
+{
+"name": "Ferrescan",
+"nation": "Ymutz-Mizlan",
+"x": 1013.0,
+"y": 851.0,
+"capital": true
+},
+{
+"name": "Tharseis",
+"nation": "Yuropa",
+"x": 2861.0,
+"y": 810.5,
+"capital": false
+},
+{
+"name": "Centridge City",
+"nation": "Yuropa",
+"x": 2878.0,
+"y": 771.0,
+"capital": true
+},
+{
+"name": "Neanthopolis",
+"nation": "Yuropa",
+"x": 2932.0,
+"y": 760.0,
+"capital": false
+},
+{
+"name": "Manzarabad",
+"nation": "Zekistan",
+"x": 3412.0,
+"y": 613.5,
+"capital": true
+},
+{
+"name": "Jasmine Sea",
+"nation": "Zekistan",
+"x": 3445.0,
+"y": 594.5,
+"capital": false
+},
+{
+"name": "Fort Leeuwendael",
+"nation": "Zuydland",
+"x": 1047.5,
+"y": 1315.5,
+"capital": true
+},
+{
+"name": "Thirenz",
+"nation": "Zuydland",
+"x": 1077.0,
+"y": 1329.5,
+"capital": false
+},
+{
+"name": "Hooghewaerdt",
+"nation": "Zuydland",
+"x": 1064.5,
+"y": 1301.0,
+"capital": false
+},
+{
+"name": "Meersburg",
+"nation": "Zuydland",
+"x": 1035.0,
+"y": 1293.5,
+"capital": false
+},
+{
+"name": "Sonnenburg",
+"nation": "Sonnenland",
+"x": 1993.5,
+"y": 558.5,
+"capital": true
+},
+{
+"name": "Kronenburg",
+"nation": "Sonnenland",
+"x": 1940.5,
+"y": 564.0,
+"capital": false
+},
+{
+"name": "Shinkaigan",
+"nation": "Shinkaigan",
+"x": 1041.0,
+"y": 1085.5,
+"capital": true
+},
+{
+"name": "Torong",
+"nation": "Tonkah",
+"x": 1390.5,
+"y": 936.5,
+"capital": true
+},
+{
+"name": "Saodān",
+"nation": "Tonkah",
+"x": 1444.5,
+"y": 927.5,
+"capital": false
+},
+{
+"name": "Mākrōng",
+"nation": "Tonkah",
+"x": 1401.0,
+"y": 948.5,
+"capital": false
+},
+{
+"name": "Pūnprông",
+"nation": "Tonkah",
+"x": 1390.5,
+"y": 919.5,
+"capital": false
+},
+{
+"name": "Lêkrem",
+"nation": "Tonkah",
+"x": 1324.5,
+"y": 885.5,
+"capital": false
+},
+{
+"name": "Moritzhafen",
+"nation": "Rutenland",
+"x": 1753.0,
+"y": 447.0,
+"capital": false
+},
+{
+"name": "Anatevka",
+"nation": "Rutenland",
+"x": 1773.0,
+"y": 409.5,
+"capital": true
+},
+{
+"name": "Kamnitz",
+"nation": "Rutenland",
+"x": 1792.0,
+"y": 416.0,
+"capital": false
+},
+{
+"name": "Broditz",
+"nation": "Rutenland",
+"x": 1781.0,
+"y": 349.5,
+"capital": false
+},
+{
+"name": "Virbau",
+"nation": "Rutenland",
+"x": 1758.0,
+"y": 415.5,
+"capital": false
+},
+{
+"name": "Ytava",
+"nation": "Irivet",
+"x": 1430.5,
+"y": 1152.5,
+"capital": true
+},
+{
+"name": "Sáranba",
+"nation": "Irivet",
+"x": 1419.5,
+"y": 1144.5,
+"capital": false
+},
+{
+"name": "Cádū",
+"nation": "Irivet",
+"x": 1414.5,
+"y": 1121.0,
+"capital": false
+},
+{
+"name": "Másyaní",
+"nation": "Irivet",
+"x": 1418.5,
+"y": 1099.0,
+"capital": false
+},
+{
+"name": "Oxkutzcab",
+"nation": "Kaseka",
+"x": 1277.0,
+"y": 1066.5,
+"capital": true
+},
+{
+"name": "Aberfal",
+"nation": "Kaseka",
+"x": 1277.5,
+"y": 1108.0,
+"capital": false
+}
+]
+}

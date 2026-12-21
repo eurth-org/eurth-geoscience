@@ -50,6 +50,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–15 | Geothermal Resources of Eurth (temperature at 3 km, fields, resource areas) | `economic-geology/` | `geothermal` |
 | 2026–16 | Hydrogeological Map of Eurth (aquifers, major aquifer systems, groundwater quality) | `economic-geology/` | `hydrogeology` |
 | 2026–17a | Expected Shaking on Eurth (probabilistic seismic hazard: PGA and spectral acceleration, 2% and 10% in 50 years) | `seismology/` | `shaking` |
+| 2026–17b | Faults and Site Conditions of Eurth (Quaternary faults and folds, Vs30 site classes, site amplification) | `seismology/` | `faults` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -357,6 +358,20 @@ of SIM 2026–17, a probabilistic seismic hazard model after the USGS National S
   exceedance in 50 years, spectral acceleration at 0.2 s and 1.0 s with 2% in 50 years.
   `data/shaking.npz` holds the four grids (g); `data/shaking.json` the capitals and the nations
   (share of land at 0.4 g and more). Needs `nations.npy` from the `oilgas` pipeline.
+
+**SIM 2026–17b, faults and site conditions** (`faults_model.py`, `faults_map.py`, `make_flt_layers.py`,
+`flt_extra_overlays.py`, `build_flt_psd.py`), sheet 2 of SIM 2026–17, after the USGS Quaternary Fault
+and Fold Database and the global Vs30 map:
+- Faults on land that take up the plate motion of SIM 2026–1 near each boundary: main traces and
+  splays of transforms, imbricate thrusts of collision belts, the border faults of rifts (at most
+  8 mm a year), forearc and arc-parallel faults above subduction zones, normal faults of the
+  intraplate rifts, and slow intraplate faults on old orogenic belts. Each has a kind, slip rate,
+  length, maximum magnitude (Wells and Coppersmith, 1994), most recent movement (by slip rate and
+  the earthquakes of SIM 2026–4) and a name from the nearest city of the map (`data/cities_2026.json`).
+- Vs30 from the geologic units of SIM 2026–8, adjusted for relief, lowlands, valley alluvium and
+  deltas; NEHRP site classes A to E; the site coefficient F_PGA (ASCE 7-16) on the PGA of sheet 1;
+  the PGA at the surface. `data/faults.json` holds the faults and the capitals, `data/site.npz` the
+  Vs30, F_PGA and surface PGA grids (0 at sea and on ice). Needs `shaking.npz` (sheet 1).
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
