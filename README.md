@@ -56,6 +56,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–20 | Physiographic Provinces of Eurth (divisions, provinces and sections of the relief) | `topography/` | `physiography` |
 | 2026–21 | Surficial Geology and Karst of Eurth (Quaternary deposits, weathered mantle, karst and caves, depth to bedrock) | `geology/` | `surficial` |
 | 2026–22 | Permafrost and Glacial Geology of Eurth (permafrost zones, ground ice, active layer, ice limits, moraines, drumlins, eskers, glacial lakes) | `geology/` | `glacial` |
+| 2026–23 | Soils of Eurth (soil orders of Soil Taxonomy with WRB equivalents, agricultural suitability, soil organic carbon, soil moisture regimes) | `geology/` | `soils` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -449,6 +450,21 @@ maps of the last ice sheets:
   lakes; present glaciers. Tables: the ice sheets of the glacial maximum and permafrost by nation.
   Needs `surficial.npz` (SIM 2026–21). `data/glacial.npz` holds the rasters, `data/glacial.json`
   the landforms and the tables.
+
+**SIM 2026–23, soils** (`soils_model.py`, `soils_map.py`, `make_so_layers.py`, `so_extra_overlays.py`,
+`build_so_psd.py`), after the Global Soil Regions map of the USDA-NRCS and the World Reference Base:
+- The twelve orders of Soil Taxonomy keyed in turn: Gelisols on the permafrost of SIM 2026–22, Histosols
+  on peat and in flooded lowlands, Spodosols under boreal and conifer forest on sandy drift, Andisols on
+  volcanic deposits, Oxisols on the thick residuum of humid tropical shields, Vertisols on clayey lowlands
+  with a dry season, Aridisols where the climate is arid, Ultisols in warm humid climates, Mollisols under
+  grassland and on loess, Alfisols under deciduous forest, Inceptisols on young slopes and in the tundra,
+  Entisols on dunes, young alluvium and thin regolith; rock outcrop, shifting sand and ice. Each with its
+  WRB reference groups and its share against Earth's.
+- Agricultural suitability for rain-fed crops (after FAO GAEZ v4) from the soil, the frost-free season
+  (IOAA Plate 14), the aridity (Plate 2a), the slope and the depth to bedrock; soil organic carbon in the
+  upper metre (after SoilGrids); soil moisture regimes (aridic, ustic, xeric, udic, perudic, aquic).
+  Needs `surficial.npz` (SIM 2026–21) and `glacial.npz` (SIM 2026–22). `data/soils.npz` holds the rasters,
+  `data/soils.json` the shares and the table of farmland by nation.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:

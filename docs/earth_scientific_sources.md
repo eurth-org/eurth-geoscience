@@ -207,6 +207,14 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Obu, J., and others, 2019, Northern Hemisphere permafrost map based on TTOP modelling for 2000–2016 at 1 km² scale: Earth-Science Reviews, v. 193, p. 299–316.
 - Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
 
+### SIM 2026–23. Soils of Eurth
+
+- Soil Survey Staff, 1999, Soil Taxonomy—A basic system of soil classification for making and interpreting soil surveys (2nd ed.): U.S. Department of Agriculture, Natural Resources Conservation Service, Agriculture Handbook 436, 869 p.
+- Soil Survey Staff, 2022, Keys to Soil Taxonomy (13th ed.): U.S. Department of Agriculture, Natural Resources Conservation Service, 410 p.
+- IUSS Working Group WRB, 2022, World Reference Base for Soil Resources (4th ed.): International Union of Soil Sciences, Vienna, 234 p.
+- Fischer, G., and others, 2021, Global Agro-Ecological Zones v4—Model documentation: FAO and IIASA, Rome, 303 p.
+- Hengl, T., and others, 2017, SoilGrids250m—Global gridded soil information based on machine learning: PLOS ONE, v. 12, no. 2, e0169748.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -501,6 +509,7 @@ Earth data sets named in the comparisons with the Earth:
 - Fenneman, N.M., and Johnson, D.W., 1946, Physical divisions of the United States: U.S. Geological Survey, scale 1:7,000,000. *(SIM 2026–20)*
 - Fetterer, F., and others, 2017, Sea Ice Index, version 3: National Snow and Ice Data Center. *(Plate 8b)*
 - Fioletov, V.E., and others, 2002, Global and zonal total ozone variations estimated from ground-based and satellite measurements: Journal of Geophysical Research, v. 107, 4647. *(Plate 18)*
+- Fischer, G., and others, 2021, Global Agro-Ecological Zones v4—Model documentation: FAO and IIASA, Rome, 303 p. *(SIM 2026–23)*
 - Forsyth, D., and Uyeda, S., 1975, On the relative importance of the driving forces of plate motion: Geophysical Journal of the Royal Astronomical Society, v. 43, p. 163–200. *(SIM 2026–1)*
 - Fretwell, P., and others, 2013, Bedmap2, improved ice bed, surface and thickness datasets for Antarctica: The Cryosphere, v. 7, p. 375–393. *(Plate 8b)*
 - Galloway, D.L., Jones, D.R., and Ingebritsen, S.E., eds., 1999, Land subsidence in the United States: U.S. Geological Survey Circular 1182, 177 p. *(SIM 2026–19)*
@@ -518,6 +527,7 @@ Earth data sets named in the comparisons with the Earth:
 - Heirtzler, J.R., Dickson, G.O., Herron, E.M., Pitman, W.C., and Le Pichon, X., 1968, Marine magnetic anomalies, geomagnetic field reversals, and motions of the ocean floor and continents: Journal of Geophysical Research, v. 73, p. 2119–2136. *(SIM 2026–6)*
 - Held, I.M., and others, 2010, Probing the fast and slow components of global warming by returning abruptly to preindustrial forcing: Journal of Climate, v. 23, p. 2418–2427. *(Plate 12)*
 - Hendershott, M.C., 1972, The effects of solid earth deformation on global ocean tides: Geophysical Journal of the Royal Astronomical Society, v. 29, p. 389–402. *(Plate 15)*
+- Hengl, T., and others, 2017, SoilGrids250m—Global gridded soil information based on machine learning: PLOS ONE, v. 12, no. 2, e0169748. *(SIM 2026–23)*
 - Hock, R., 2003, Temperature index melt modelling in mountain areas: Journal of Hydrology, v. 282, p. 104–115. *(Plate 8a)*
 - Hoskins, B.J., and Karoly, D.J., 1981, The steady linear response of a spherical atmosphere to thermal and orographic forcing: Journal of the Atmospheric Sciences, v. 38, p. 1179–1196. *(Plate 3a)*
 - † Huttrer, G.W., 2021, Geothermal power generation in the world 2015–2020 update report: Proceedings World Geothermal Congress 2020+1, Reykjavik, Iceland (with the country update reports of the International Geothermal Association). *(SIM 2026–15)*
@@ -525,6 +535,7 @@ Earth data sets named in the comparisons with the Earth:
 - † International Civil Aviation Organization, 2007, Manual on the International Airways Volcano Watch (IAVW), Doc 9766 (2nd ed.): Montreal, ICAO. *(SIM 2026–18)*
 - International Organization for Standardization, 2005, ISO 11760:2005, Classification of coals: Geneva, ISO. *(SIM 2026–14b)*
 - IPCC, 2021, Climate Change 2021: The Physical Science Basis, Working Group I contribution to the Sixth Assessment Report: Cambridge University Press, chapters 4 and 8, and Atlas. *(Plate 5b)*
+- IUSS Working Group WRB, 2022, World Reference Base for Soil Resources (4th ed.): International Union of Soil Sciences, Vienna, 234 p. *(SIM 2026–23)*
 - Jelesnianski, C.P., Chen, J., and Shaffer, W.A., 1992, SLOSH, Sea, Lake, and Overland Surges from Hurricanes: NOAA Technical Report NWS 48, 71 p. *(Plate 10b)*
 - Jickells, T.D., and others, 2005, Global iron connections between desert dust, ocean biogeochemistry, and climate: Science, v. 308, p. 67–71. *(Plate 19)*
 - Johns, R.H., and Hirt, W.D., 1987, Derechos, widespread convectively induced windstorms: Weather and Forecasting, v. 2, p. 32–49. *(Plate 9b)*
@@ -587,6 +598,8 @@ Earth data sets named in the comparisons with the Earth:
 - Singer, D.A., 1995, World class base and precious metal deposits—A quantitative analysis: Economic Geology, v. 90, p. 88–104. *(SIM 2026–13)*
 - Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a, SIM 2026–17b, SIM 2026–18, SIM 2026–19, SIM 2026–20, SIM 2026–21, SIM 2026–22)*
 - Society of Petroleum Engineers and others (WPC, AAPG, SPEE, SEG, SPWLA, EAGE), 2018, Petroleum Resources Management System, revised June 2018: SPE, 57 p. *(SIM 2026–14a)*
+- Soil Survey Staff, 1999, Soil Taxonomy—A basic system of soil classification for making and interpreting soil surveys (2nd ed.): U.S. Department of Agriculture, Natural Resources Conservation Service, Agriculture Handbook 436, 869 p. *(SIM 2026–23)*
+- Soil Survey Staff, 2022, Keys to Soil Taxonomy (13th ed.): U.S. Department of Agriculture, Natural Resources Conservation Service, 410 p. *(SIM 2026–23)*
 - Solargis and World Bank, 2019, Global Solar Atlas 2.0: technical report, 39 p. *(Plate 13)*
 - Soller, D.R., Reheis, M.C., Garrity, C.P., and Van Sistine, D.R., 2009, Map database for surficial materials in the conterminous United States: U.S. Geological Survey Data Series 425. *(SIM 2026–21)*
 - Spalding, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal and shelf areas: BioScience, v. 57, p. 573–583. *(Plate 6)*
