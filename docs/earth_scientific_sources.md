@@ -200,6 +200,13 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Weary, D.J., and Doctor, D.H., 2014, Karst in the United States—A digital map compilation and database: U.S. Geological Survey Open-File Report 2014–1156, 23 p.
 - Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
 
+### SIM 2026–22. Permafrost and Glacial Geology of Eurth
+
+- Brown, J., Ferrians, O.J., Jr., Heginbottom, J.A., and Melnikov, E.S., 1997, Circum-Arctic map of permafrost and ground-ice conditions: U.S. Geological Survey Circum-Pacific Map CP-45, scale 1:10,000,000.
+- Clark, C.D., Hughes, A.L.C., Greenwood, S.L., Jordan, C., and Sejrup, H.P., 2012, Pattern and timing of retreat of the last British-Irish Ice Sheet: Quaternary Science Reviews, v. 44, p. 112–146.
+- Obu, J., and others, 2019, Northern Hemisphere permafrost map based on TTOP modelling for 2000–2016 at 1 km² scale: Earth-Science Reviews, v. 193, p. 299–316.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -464,10 +471,12 @@ Earth data sets named in the comparisons with the Earth:
 - Brooks, H.E., Doswell, C.A., and Kay, M.P., 2003, Climatological estimates of local daily tornado probability for the United States: Weather and Forecasting, v. 18, p. 626–640. *(Plate 9a)*
 - Brooks, H.E., Lee, J.W., and Craven, J.P., 2003, The spatial distribution of severe thunderstorm and tornado environments from global reanalysis data: Atmospheric Research, v. 67, p. 73–94. *(Plate 9a)*
 - Brown, J., Ferrians, O.J., Heginbottom, J.A., and Melnikov, E.S., 1997, Circum-Arctic map of permafrost and ground-ice conditions: U.S. Geological Survey Circum-Pacific Map CP-45. *(Plate 8b)*
+- Brown, J., Ferrians, O.J., Jr., Heginbottom, J.A., and Melnikov, E.S., 1997, Circum-Arctic map of permafrost and ground-ice conditions: U.S. Geological Survey Circum-Pacific Map CP-45, scale 1:10,000,000. *(SIM 2026–22)*
 - Cande, S.C., and Kent, D.V., 1995, Revised calibration of the geomagnetic polarity timescale for the Late Cretaceous and Cenozoic: Journal of Geophysical Research, v. 100, p. 6093–6095. *(SIM 2026–6)*
 - Chen, Z., Auler, A.S., Bakalowicz, M., and others, 2017, The World Karst Aquifer Mapping project—Concept, mapping procedure and map of Europe: Hydrogeology Journal, v. 25, p. 771–785. *(SIM 2026–21)*
 - Chorlton, L.B., 2007, Generalized geology of the world: bedrock domains and major faults in GIS format: Geological Survey of Canada, Open File 5529. *(SIM 2026–8, SIM 2026–9)*
 - Christian, H.J., and others, 2003, Global frequency and distribution of lightning as observed from space by the Optical Transient Detector: Journal of Geophysical Research, v. 108, 4005. *(Plate 9b)*
+- Clark, C.D., Hughes, A.L.C., Greenwood, S.L., Jordan, C., and Sejrup, H.P., 2012, Pattern and timing of retreat of the last British-Irish Ice Sheet: Quaternary Science Reviews, v. 44, p. 112–146. *(SIM 2026–22)*
 - Clark, P.U., and others, 2009, The Last Glacial Maximum: Science, v. 325, p. 710–714. *(Plate 11)*
 - Coffin, M.F., and Eldholm, O., 1994, Large igneous provinces: crustal structure, dimensions, and external consequences: Reviews of Geophysics, v. 32, p. 1–36. *(SIM 2026–2)*
 - Cornell, C.A., 1968, Engineering seismic risk analysis: Bulletin of the Seismological Society of America, v. 58, p. 1583–1606. *(SIM 2026–17a)*
@@ -555,6 +564,7 @@ Earth data sets named in the comparisons with the Earth:
 - North, G.R., Cahalan, R.F., and Coakley, J.A., 1981, Energy balance climate models: Reviews of Geophysics and Space Physics, v. 19, p. 91–121. *(Plate 1a, Plate 1b, Plate 1c)*
 - Nowicki Jessee, M.A., Hamburger, M.W., Allstadt, K., Wald, D.J., Robeson, S.M., Tanyas, H., Hearne, M., and Thompson, E.M., 2018, A global empirical model for near-real-time assessment of seismically induced landslides: Journal of Geophysical Research, Earth Surface, v. 123, p. 1835–1859. *(SIM 2026–19)*
 - Nye, J.F., 1952, The mechanics of glacier flow: Journal of Glaciology, v. 2, p. 82–93. *(Plate 8b)*
+- Obu, J., and others, 2019, Northern Hemisphere permafrost map based on TTOP modelling for 2000–2016 at 1 km² scale: Earth-Science Reviews, v. 193, p. 299–316. *(SIM 2026–22)*
 - OECD Nuclear Energy Agency and International Atomic Energy Agency, 2023, Uranium 2022: Resources, Production and Demand (the 'Red Book'): Paris, OECD Publishing, NEA No. 7634. *(SIM 2026–14b)*
 - Ohmura, A., Kasser, P., and Funk, M., 1992, Climate at the equilibrium line of glaciers: Journal of Glaciology, v. 38, p. 397–411. *(Plate 8a)*
 - Okada, Y., 1985, Surface deformation due to shear and tensile faults in a half-space: Bulletin of the Seismological Society of America, v. 75, p. 1135–1154. *(SIM 2026–7)*
@@ -575,7 +585,7 @@ Earth data sets named in the comparisons with the Earth:
 - Sengupta, M., and others, 2018, The National Solar Radiation Data Base (NSRDB): Renewable and Sustainable Energy Reviews, v. 89, p. 51–60. *(Plate 13)*
 - Seton, M., Müller, R.D., Zahirovic, S., and others, 2020, A global data set of present-day oceanic crustal age and seafloor spreading parameters: Geochemistry, Geophysics, Geosystems, v. 21, e2020GC009214. *(SIM 2026–5)*
 - Singer, D.A., 1995, World class base and precious metal deposits—A quantitative analysis: Economic Geology, v. 90, p. 88–104. *(SIM 2026–13)*
-- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a, SIM 2026–17b, SIM 2026–18, SIM 2026–19, SIM 2026–20, SIM 2026–21)*
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a, SIM 2026–17b, SIM 2026–18, SIM 2026–19, SIM 2026–20, SIM 2026–21, SIM 2026–22)*
 - Society of Petroleum Engineers and others (WPC, AAPG, SPEE, SEG, SPWLA, EAGE), 2018, Petroleum Resources Management System, revised June 2018: SPE, 57 p. *(SIM 2026–14a)*
 - Solargis and World Bank, 2019, Global Solar Atlas 2.0: technical report, 39 p. *(Plate 13)*
 - Soller, D.R., Reheis, M.C., Garrity, C.P., and Van Sistine, D.R., 2009, Map database for surficial materials in the conterminous United States: U.S. Geological Survey Data Series 425. *(SIM 2026–21)*

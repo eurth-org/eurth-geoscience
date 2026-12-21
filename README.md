@@ -55,6 +55,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–19 | Landslides, Subsidence and Liquefaction of Eurth (landslide susceptibility, earthquake-triggered landslides, land subsidence, liquefaction) | `geology/` | `groundfailure` |
 | 2026–20 | Physiographic Provinces of Eurth (divisions, provinces and sections of the relief) | `topography/` | `physiography` |
 | 2026–21 | Surficial Geology and Karst of Eurth (Quaternary deposits, weathered mantle, karst and caves, depth to bedrock) | `geology/` | `surficial` |
+| 2026–22 | Permafrost and Glacial Geology of Eurth (permafrost zones, ground ice, active layer, ice limits, moraines, drumlins, eskers, glacial lakes) | `geology/` | `glacial` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -435,6 +436,19 @@ Program and the global models behind the USGS Ground Failure product:
   of the largest karst areas, their length and depth from the area, the rainfall and the relief.
 - Depth to bedrock (after Pelletier and others, 2016) and thickness of the Quaternary deposits.
   `data/surficial.npz` holds the rasters, `data/surficial.json` the shares and the caves.
+
+**SIM 2026–22, permafrost and glacial geology** (`glacial_model.py`, `glacial_map.py`, `make_gl_layers.py`,
+`gl_extra_overlays.py`, `build_gl_psd.py`), after the IPA Circum-Arctic map of permafrost and the
+maps of the last ice sheets:
+- Permafrost: continuous, discontinuous and sporadic as on IOAA Plate 8b (mean annual ground
+  temperature: air temperature plus the insulation of the snow), isolated patches up to 0.5 °C;
+  relict subsea permafrost on the shelves that were frozen land at the glacial maximum (Plate 11);
+  ground-ice content from the surficial materials of SIM 2026–21; active layer by Stefan's equation.
+- Last glaciation (Plate 11): ice limit with its end moraines, recessional moraines 150 and 400 km
+  inside it, drumlin fields aligned with the flow of the ice over till, eskers, glacial and pluvial
+  lakes; present glaciers. Tables: the ice sheets of the glacial maximum and permafrost by nation.
+  Needs `surficial.npz` (SIM 2026–21). `data/glacial.npz` holds the rasters, `data/glacial.json`
+  the landforms and the tables.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
