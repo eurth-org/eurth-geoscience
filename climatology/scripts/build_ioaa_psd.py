@@ -45,6 +45,33 @@ OVL = {'5a': [('Fill (70%)', 'fill')],
        '17_kp': [('Auroral oval edges (Kp 2, 5, 7, 9)', 'ovals'), ('Kp for aurora overhead', 'fill')],
        '17_nights': [('Aurora nights', 'fill')],
        '17_grid': [('Power grid risk (70%)', 'fill')],
+       '9a_peak_month': [('Peak month (70%)', 'fill')],
+       '9a_ingredients_january': [('Ingredients January (70%)', 'fill')],
+       '9a_ingredients_july': [('Ingredients July (70%)', 'fill')],
+       '9b_environment_january': [('Severe storm environment January (70%)', 'fill')],
+       '9b_environment_july': [('Severe storm environment July (70%)', 'fill')],
+       '10a_potential_intensity': [('Potential intensity (70%)', 'fill')],
+       '10a_shear': [('Vertical wind shear (70%)', 'fill')],
+       '10a_strongest': [('Strongest storm in a century (70%)', 'fill')],
+       '10b_wind100': [('100-year wind (70%)', 'fill')],
+       '11_glacial_biomes': [('Glacial biomes (70%)', 'fill')],
+       '11_glacial_permafrost': [('Glacial permafrost (70%)', 'fill')],
+       '11_holocene': [('Holocene optimum (70%)', 'fill')],
+       '12_oscillation': [('Oriental Oscillation (70%)', 'fill')],
+       '14_gdd': [('Growing degree days (70%)', 'fill')],
+       '14_frost_free': [('Frost-free season (70%)', 'fill')],
+       '15_tide_type': [('Tide type (70%)', 'fill')],
+       '15_currents': [('Tidal currents (70%)', 'fill')],
+       '15_k1': [('Diurnal tide K1 (70%)', 'fill')],
+       '16_land_motion': [('Vertical land motion (70%)', 'fill')],
+       '16_waves': [('Waves (70%)', 'fill')],
+       '18_extreme_uv': [('Extreme UV days (70%)', 'fill')],
+       '19_sources': [('Dust sources (70%)', 'fill')],
+       '19_season': [('Sandstorm season (70%)', 'fill')],
+       '19_deposition': [('Dust deposition (70%)', 'fill')],
+       '20_regime': [('Fire regime (70%)', 'fill')],
+       '20_season': [('Fire season (70%)', 'fill')],
+       '20_return_interval': [('Fire return interval (70%)', 'fill')],
        '17_gps': [('GPS and radio scintillation (70%)', 'fill')],
        '13_irradiation': [('Irradiation (70%)', 'fill')],
        '13_sunshine': [('Sunshine hours (70%)', 'fill')],
@@ -210,7 +237,7 @@ def panels8b():
     return [mp('A', 'SEA ICE IN MARCH', 'Sea ice concentration', ice('A'), True), mp('B', 'SEA ICE IN SEPTEMBER', 'Sea ice concentration', ice('B')), C,
             mp('D', 'PERMAFROST AND GLACIERS', 'Permafrost and glaciers'), mp('E', 'ICEBERGS', 'Icebergs', [('Greatest sea ice edge', 'E_edge')])]
 PLATES['9a'] = ('Plate_9a_Tornadoes', ('TORNADO DAYS', 'SIGNIFICANT TORNADOES'), (('days', 'Tornado days'), ('significant', 'Significant tornadoes'),
-                 ('alleys', 'Tornado alleys')))
+                 ('alleys', 'Tornado alleys'), ('peak_month', 'Peak month'), ('ingredients_january', 'Ingredients January'), ('ingredients_july', 'Ingredients July')))
 def panels9a():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
@@ -219,7 +246,7 @@ def panels9a():
             mp('B', 'SIGNIFICANT TORNADOES', 'EF2+ tornado days', [('Tornado alleys', 'B_alleys')]),
             mp('C', 'PEAK MONTH', 'Peak month', [('Tornado alleys', 'C_alleys')]),
             mp('D', 'INGREDIENTS IN JANUARY', 'CAPE', [('0-6 km shear', 'D_iso')]), mp('E', 'INGREDIENTS IN JULY', 'CAPE', [('0-6 km shear', 'E_iso')])]
-PLATES['9b'] = ('Plate_9b_Hail_Wind_Lightning', ('LIGHTNING', 'LARGE HAIL'), (('lightning', 'Lightning'), ('hail', 'Large hail'), ('wind', 'Damaging winds')))
+PLATES['9b'] = ('Plate_9b_Hail_Wind_Lightning', ('LIGHTNING', 'LARGE HAIL'), (('lightning', 'Lightning'), ('hail', 'Large hail'), ('wind', 'Damaging winds'), ('environment_january', 'Severe storm environment January'), ('environment_july', 'Severe storm environment July')))
 def panels9b():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
@@ -228,7 +255,7 @@ def panels9b():
             mp('C', 'DAMAGING WINDS AND DERECHOS', 'Damaging wind days', [('Derecho tracks', 'C_arrows'), ('Derecho corridors', 'C_corr')]),
             mp('D', 'SEVERE STORM ENVIRONMENT JANUARY', 'CAPE x shear', [('20,000 line', 'D_iso')]),
             mp('E', 'SEVERE STORM ENVIRONMENT JULY', 'CAPE x shear', [('20,000 line', 'E_iso')])]
-PLATES['10a'] = ('Plate_10a_Cyclone_Basins_Tracks', ('BASINS AND GENESIS', 'TRACKS'), (('genesis', 'Genesis and basins'), ('tracks', 'Tracks')))
+PLATES['10a'] = ('Plate_10a_Cyclone_Basins_Tracks', ('BASINS AND GENESIS', 'TRACKS'), (('genesis', 'Genesis and basins'), ('tracks', 'Tracks'), ('potential_intensity', 'Potential intensity'), ('shear', 'Vertical wind shear'), ('strongest', 'Strongest storm in a century')))
 def panels10a():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
@@ -237,7 +264,7 @@ def panels10a():
             mp('B', 'TRACKS AND TRACK DENSITY', 'Track density', [('Tracks (10 years)', 'B_tracks')]),
             mp('C', 'POTENTIAL INTENSITY', 'Potential intensity'), mp('D', 'VERTICAL WIND SHEAR', 'Shear'), mp('E', 'STRONGEST STORM IN A CENTURY', 'Category')]
 PLATES['10b'] = ('Plate_10b_Cyclone_Impacts_Risk', ('HURRICANES', 'MAJOR HURRICANES'), (('hurricanes', 'Hurricane return period'), ('major', 'Major hurricane return period'),
-                  ('surge', 'Storm surge')))
+                  ('surge', 'Storm surge'), ('wind100', '100-year wind')))
 def panels10b():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
@@ -261,7 +288,7 @@ def panels17():
     E = ('MAP E - NORTHERN AURORAL OVAL', [('Coastlines', 'E_coast'), ('Graticule', 'E_grid'), ('Map frame and coordinates', 'E_frame'), ('Oval', 'E_fill')], True, False)
     return [mp('A', 'KP FOR AURORA OVERHEAD', 'Kp', [('Oval edges', 'A_ovals')], True), mp('B', 'AURORA NIGHTS', 'Nights'),
             mp('C', 'POWER GRIDS', 'Risk'), mp('D', 'GPS AND RADIO', 'Scintillation'), E]
-PLATES['18'] = ('Plate_18_Ozone_UV', ('OZONE', 'UV JANUARY'), (('ozone', 'Total ozone'), ('uv_january', 'UV index January'), ('uv_july', 'UV index July')))
+PLATES['18'] = ('Plate_18_Ozone_UV', ('OZONE', 'UV JANUARY'), (('ozone', 'Total ozone'), ('uv_january', 'UV index January'), ('uv_july', 'UV index July'), ('extreme_uv', 'Extreme UV days')))
 def panels18():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
@@ -269,7 +296,7 @@ def panels18():
     E = ('MAP E - ANTARGIS OZONE HOLE', [('220 DU line', 'E_iso'), ('Coastlines', 'E_coast'), ('Graticule', 'E_grid'), ('Map frame and coordinates', 'E_frame'), ('Ozone in October', 'E_fill')], True, False)
     return [mp('A', 'TOTAL OZONE', 'Ozone', [('Isoline labels', 'A_labels'), ('Isolines', 'A_iso')], True), mp('B', 'UV INDEX JANUARY', 'UV index'),
             mp('C', 'UV INDEX JULY', 'UV index'), mp('D', 'EXTREME UV DAYS', 'Days'), E]
-PLATES['11'] = ('Plate_11_Glacial_Maximum', ('PALEOGEOGRAPHY', 'COOLING'), (('paleogeography', 'Paleogeography'), ('cooling', 'Glacial cooling')))
+PLATES['11'] = ('Plate_11_Glacial_Maximum', ('PALEOGEOGRAPHY', 'COOLING'), (('paleogeography', 'Paleogeography'), ('cooling', 'Glacial cooling'), ('glacial_biomes', 'Glacial biomes'), ('glacial_permafrost', 'Glacial permafrost'), ('holocene', 'Holocene optimum')))
 def panels11():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
@@ -277,7 +304,7 @@ def panels11():
     return [mp('A', 'EURTH 21,000 YEARS AGO', 'Paleogeography', [('Names, land bridges, lakes', 'A_labels'), ('Coast of today', 'A_today')], True),
             mp('B', 'GLACIAL COOLING', 'Cooling', [('Ice-sheet margin', 'B_ice')]), mp('C', 'GLACIAL BIOMES', 'Biomes'), mp('D', 'GLACIAL PERMAFROST', 'Permafrost'),
             mp('E', 'HOLOCENE OPTIMUM', 'Summer anomaly', [('Green deserts', 'E_green')])]
-PLATES['12'] = ('Plate_12_State_of_Climate_2026', ('TEMPERATURE 2026', 'PRECIPITATION 2026'), (('temperature', 'Temperature anomaly 2026'), ('precipitation', 'Precipitation 2026')))
+PLATES['12'] = ('Plate_12_State_of_Climate_2026', ('TEMPERATURE 2026', 'PRECIPITATION 2026'), (('temperature', 'Temperature anomaly 2026'), ('precipitation', 'Precipitation 2026'), ('oscillation', 'Oriental Oscillation')))
 def panels12():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
@@ -286,28 +313,28 @@ def panels12():
             ('CHART C - GLOBAL TEMPERATURE 1850-2026', [('Chart frame', 'C_frame'), ('Bars and mean', 'C_fill')], True, False),
             mp('D', 'ORIENTAL OSCILLATION LATE 2026', 'SST anomaly', [('Index box', 'D_box')]),
             ('CHART E - ORIENTAL OSCILLATION INDEX', [('Chart frame', 'E_frame'), ('Index', 'E_fill')], True, False)]
-PLATES['14'] = ('Plate_14_Degree_Days', ('HEATING DEGREE DAYS', 'COOLING DEGREE DAYS'), (('hdd', 'Heating degree days'), ('cdd', 'Cooling degree days'), ('zones', 'Hardiness zones')))
+PLATES['14'] = ('Plate_14_Degree_Days', ('HEATING DEGREE DAYS', 'COOLING DEGREE DAYS'), (('hdd', 'Heating degree days'), ('cdd', 'Cooling degree days'), ('zones', 'Hardiness zones'), ('gdd', 'Growing degree days'), ('frost_free', 'Frost-free season')))
 def panels14():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
                 ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
     return [mp('A', 'HEATING DEGREE DAYS', 'HDD', (), True), mp('B', 'COOLING DEGREE DAYS', 'CDD'), mp('C', 'GROWING DEGREE DAYS', 'GDD'),
             mp('D', 'FROST-FREE SEASON', 'Days'), mp('E', 'PLANT HARDINESS ZONES', 'Zones')]
-PLATES['15'] = ('Plate_15_Tides', ('M2 TIDE', 'TIDAL RANGE'), (('m2', 'M2 co-tidal chart'), ('range', 'Coastal tidal range')))
+PLATES['15'] = ('Plate_15_Tides', ('M2 TIDE', 'TIDAL RANGE'), (('m2', 'M2 co-tidal chart'), ('range', 'Coastal tidal range'), ('tide_type', 'Tide type'), ('currents', 'Tidal currents'), ('k1', 'Diurnal tide K1')))
 def panels15():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
                 ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
     return [mp('A', 'M2 TIDE', 'Amplitude', [('Amphidromic points', 'A_amph'), ('Co-tidal lines', 'A_iso')], True), mp('B', 'TIDAL RANGE AT THE COAST', 'Spring range', [('Range labels', 'B_labels')]),
             mp('C', 'TIDE TYPE', 'Form factor'), mp('D', 'TIDAL CURRENTS', 'Current'), mp('E', 'DIURNAL TIDE K1', 'Amplitude')]
-PLATES['16'] = ('Plate_16_Sea_Level', ('SEA-LEVEL RISE', 'LOW COASTS'), (('rise', 'Relative sea-level rise'), ('flood', 'Low coasts'), ('cvi', 'Coastal vulnerability')))
+PLATES['16'] = ('Plate_16_Sea_Level', ('SEA-LEVEL RISE', 'LOW COASTS'), (('rise', 'Relative sea-level rise'), ('flood', 'Low coasts'), ('cvi', 'Coastal vulnerability'), ('land_motion', 'Vertical land motion'), ('waves', 'Waves')))
 def panels16():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
                 ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
     return [mp('A', 'SEA-LEVEL RISE', 'Rate', (), True), mp('B', 'LOW COASTS AND DELTAS', 'Low land', [('Delta names', 'B_labels'), ('Deltas', 'B_deltas')]),
             mp('C', 'COASTAL VULNERABILITY INDEX', 'CVI'), mp('D', 'VERTICAL LAND MOTION', 'Motion'), mp('E', 'WAVES', 'Wave height')]
-PLATES['19'] = ('Plate_19_Dust', ('SANDSTORM DAYS', 'DUST PATHWAYS'), (('storms', 'Sandstorm days'), ('aod', 'Dust optical depth')))
+PLATES['19'] = ('Plate_19_Dust', ('SANDSTORM DAYS', 'DUST PATHWAYS'), (('storms', 'Sandstorm days'), ('aod', 'Dust optical depth'), ('sources', 'Dust sources'), ('season', 'Sandstorm season'), ('deposition', 'Dust deposition')))
 def panels19():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
@@ -315,7 +342,7 @@ def panels19():
     return [mp('A', 'SANDSTORM DAYS', 'Days', [('Desert names', 'A_labels')], True),
             mp('B', 'SEASONAL DUST PATHWAYS', 'Optical depth', [('June-August plume and transport', 'B_jul'), ('December-February plume and transport', 'B_jan')]),
             mp('C', 'DUST SOURCES', 'Sources'), mp('D', 'SANDSTORM SEASON', 'Peak month'), mp('E', 'DUST DEPOSITION', 'Deposition')]
-PLATES['20'] = ('Plate_20_Wildfires', ('FIRE WEATHER', 'BURNED AREA'), (('danger', 'Fire weather'), ('burned', 'Burned area')))
+PLATES['20'] = ('Plate_20_Wildfires', ('FIRE WEATHER', 'BURNED AREA'), (('danger', 'Fire weather'), ('burned', 'Burned area'), ('regime', 'Fire regime'), ('season', 'Fire season'), ('return_interval', 'Fire return interval')))
 def panels20():
     def mp(p, t, fill, extra=(), first=False):
         return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),

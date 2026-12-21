@@ -8,6 +8,7 @@ import matplotlib.patheffects as pe
 from scipy import ndimage as ndi
 from ioaa_layers import tag, mark, export
 PANEL = ''
+SMALLS = {}                                            # images of the small maps, for their overlays
 plt.rcParams['font.family'] = 'Fira Sans'
 INK = '#1a1a1a'; NAVY = '#0a3566'
 halo = [pe.withStroke(linewidth=1.6, foreground='white')]
@@ -152,6 +153,7 @@ SW = 0.232; SH = SW*FW/FH/2; SY = 0.322
 def small(x_, key, img, ttl, sub):
     global PANEL
     PANEL = key
+    SMALLS[key] = img
     ax = fig.add_axes([x_, SY, SW, SH])
     tag(key+'fill', ax.imshow(img, extent=(0, W, H, 0), interpolation='antialiased', zorder=1))
     frame(ax)
@@ -282,6 +284,20 @@ for key in ('genesis', 'tracks'):
             gm = np.where(BAS == b['id'], GEN, 0); lx = float(np.unravel_index(np.argmax(ndi.uniform_filter(gm, 60)), gm.shape)[1])
             tag('labels', a2.text(lx, yy_, f"{b['name'].upper()} ({b['term']}s)", fontsize=16, color='#24364a', ha='center',
                                   va='bottom' if b['hemisphere'] == 'north' else 'top', fontweight='bold', path_effects=[pe.withStroke(linewidth=4, foreground='white')]))
+    a2.set_xlim(0, W); a2.set_ylim(H, 0); mark('misc', f2)
+    export(f2, f'layers_ioaa10a_{key}_overlay'); f2.savefig(f'ioaa_plate10a_{key}_overlay.png', dpi=200, transparent=True); plt.close(f2); gc.collect()
+# ---------- overlays of the small maps (fill only, background left clear) ----------
+_BG = [np.asarray(v, np.float32).round().astype(np.uint8) for v in [globals().get(n) for n in ('SEA', 'SEAC', 'BARE', 'LANDC')]
+       if isinstance(v, np.ndarray) and v.shape == (3,)] + [np.array(c, np.uint8) for c in ((226, 234, 243), (232, 228, 218))]
+for pk, key in [('C_', 'potential_intensity'), ('D_', 'shear'), ('E_', 'strongest')]:
+    S = np.asarray(SMALLS[pk], np.uint8)
+    if S.shape[:2] != (H8, W8): S = cv2.resize(S, (W8, H8), interpolation=cv2.INTER_NEAREST)
+    bg = np.zeros((H8, W8), bool)
+    for c in _BG: bg |= (S == c).all(2)
+    for c in {'potential_intensity': [(223, 232, 241)]}.get(key, ()): bg |= (np.abs(S.astype(np.int16) - np.array(c)) <= 2).all(2)   # lowest class, nothing to show
+    f2 = plt.figure(figsize=(40, 20), dpi=200); a2 = f2.add_axes([0, 0, 1, 1]); a2.axis('off')
+    rg = np.zeros((H8, W8, 4), np.uint8); rg[..., :3] = S; rg[..., 3] = np.where(bg, 0, 178); del S, bg
+    tag('fill', a2.imshow(rg, extent=(0, W, H, 0), interpolation='nearest')); del rg
     a2.set_xlim(0, W); a2.set_ylim(H, 0); mark('misc', f2)
     export(f2, f'layers_ioaa10a_{key}_overlay'); f2.savefig(f'ioaa_plate10a_{key}_overlay.png', dpi=200, transparent=True); plt.close(f2); gc.collect()
 print('done')
