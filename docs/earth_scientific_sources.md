@@ -184,6 +184,14 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Zhu, J., Baise, L.G., and Thompson, E.M., 2017, An updated geospatial liquefaction model for global application: Bulletin of the Seismological Society of America, v. 107, p. 1365–1385.
 - Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
 
+### SIM 2026–20. Physiographic Provinces of Eurth
+
+- Fenneman, N.M., 1928, Physiographic division of the United States: Annals of the Association of American Geographers, v. 18, p. 261–353.
+- Fenneman, N.M., and Johnson, D.W., 1946, Physical divisions of the United States: U.S. Geological Survey, scale 1:7,000,000.
+- Hammond, E.H., 1964, Analysis of properties in land form geography—An application to broad-scale land form mapping: Annals of the Association of American Geographers, v. 54, p. 11–19.
+- Meybeck, M., Green, P., and Vörösmarty, C., 2001, A new typology for mountains and other relief classes: Mountain Research and Development, v. 21, p. 34–45.
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -471,6 +479,8 @@ Earth data sets named in the comparisons with the Earth:
 - Ewert, J.W., Guffanti, M., and Murray, T.L., 2005, An assessment of volcanic threat and monitoring capabilities in the United States—Framework for a National Volcano Early Warning System: U.S. Geological Survey Open-File Report 2005–1164, 62 p. *(SIM 2026–18)*
 - FAO, 2024, The State of World Fisheries and Aquaculture 2024: Rome, Food and Agriculture Organization of the United Nations, 264 p. *(Plate 4c)*
 - Farman, J.C., Gardiner, B.G., and Shanklin, J.D., 1985, Large losses of total ozone in Antarctica reveal seasonal ClOx/NOx interaction: Nature, v. 315, p. 207–210. *(Plate 18)*
+- Fenneman, N.M., 1928, Physiographic division of the United States: Annals of the Association of American Geographers, v. 18, p. 261–353. *(SIM 2026–20)*
+- Fenneman, N.M., and Johnson, D.W., 1946, Physical divisions of the United States: U.S. Geological Survey, scale 1:7,000,000. *(SIM 2026–20)*
 - Fetterer, F., and others, 2017, Sea Ice Index, version 3: National Snow and Ice Data Center. *(Plate 8b)*
 - Fioletov, V.E., and others, 2002, Global and zonal total ozone variations estimated from ground-based and satellite measurements: Journal of Geophysical Research, v. 107, 4647. *(Plate 18)*
 - Forsyth, D., and Uyeda, S., 1975, On the relative importance of the driving forces of plate motion: Geophysical Journal of the Royal Astronomical Society, v. 43, p. 163–200. *(SIM 2026–1)*
@@ -485,6 +495,7 @@ Earth data sets named in the comparisons with the Earth:
 - Gray, W.M., 1968, Global view of the origin of tropical disturbances and storms: Monthly Weather Review, v. 96, p. 669–700. *(Plate 4a)*
 - Gutenberg, B., and Richter, C.F., 1944, Frequency of earthquakes in California: Bulletin of the Seismological Society of America, v. 34, p. 185–188. *(SIM 2026–4)*
 - Halbouty, M.T., ed., 2003, Giant oil and gas fields of the decade 1990–1999: American Association of Petroleum Geologists Memoir 78, 340 p. *(SIM 2026–14a)*
+- Hammond, E.H., 1964, Analysis of properties in land form geography—An application to broad-scale land form mapping: Annals of the Association of American Geographers, v. 54, p. 11–19. *(SIM 2026–20)*
 - Hein, J.R., Mizell, K., Koschinsky, A., and Conrad, T.A., 2013, Deep-ocean mineral deposits as a source of critical metals for high- and green-technology applications: Ore Geology Reviews, v. 51, p. 1–14. *(SIM 2026–13)*
 - Heirtzler, J.R., Dickson, G.O., Herron, E.M., Pitman, W.C., and Le Pichon, X., 1968, Marine magnetic anomalies, geomagnetic field reversals, and motions of the ocean floor and continents: Journal of Geophysical Research, v. 73, p. 2119–2136. *(SIM 2026–6)*
 - Held, I.M., and others, 2010, Probing the fast and slow components of global warming by returning abruptly to preindustrial forcing: Journal of Climate, v. 23, p. 2418–2427. *(Plate 12)*
@@ -519,6 +530,7 @@ Earth data sets named in the comparisons with the Earth:
 - McGuire, R.K., 2004, Seismic hazard and risk analysis: Earthquake Engineering Research Institute Monograph MNO-10, 221 p. *(SIM 2026–17a)*
 - McKee, T.B., Doesken, N.J., and Kleist, J., 1993, The relationship of drought frequency and duration to time scales: 8th Conference on Applied Climatology, AMS, p. 179–184. *(Plate 7b)*
 - McKenzie, D.P., and Morgan, W.J., 1969, Evolution of triple junctions: Nature, v. 224, p. 125–133. *(SIM 2026–1)*
+- Meybeck, M., Green, P., and Vörösmarty, C., 2001, A new typology for mountains and other relief classes: Mountain Research and Development, v. 21, p. 34–45. *(SIM 2026–20)*
 - Millennium Ecosystem Assessment, 2005, Ecosystems and Human Well-being: Desertification Synthesis: Washington, D.C., World Resources Institute, 26 p. *(Plate 7a)*
 - Mohorovičić, A., 1910, Potres od 8. X. 1909: Godišnje izvješće Zagrebačkog meteorološkog opservatorija za godinu 1909, v. 9, p. 1–56. *(SIM 2026–10)*
 - Morgan, W.J., 1968, Rises, trenches, great faults, and crustal blocks: Journal of Geophysical Research, v. 73, p. 1959–1982. *(SIM 2026–1)*
@@ -553,7 +565,7 @@ Earth data sets named in the comparisons with the Earth:
 - Sengupta, M., and others, 2018, The National Solar Radiation Data Base (NSRDB): Renewable and Sustainable Energy Reviews, v. 89, p. 51–60. *(Plate 13)*
 - Seton, M., Müller, R.D., Zahirovic, S., and others, 2020, A global data set of present-day oceanic crustal age and seafloor spreading parameters: Geochemistry, Geophysics, Geosystems, v. 21, e2020GC009214. *(SIM 2026–5)*
 - Singer, D.A., 1995, World class base and precious metal deposits—A quantitative analysis: Economic Geology, v. 90, p. 88–104. *(SIM 2026–13)*
-- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a, SIM 2026–17b, SIM 2026–18, SIM 2026–19)*
+- Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a, SIM 2026–17b, SIM 2026–18, SIM 2026–19, SIM 2026–20)*
 - Society of Petroleum Engineers and others (WPC, AAPG, SPEE, SEG, SPWLA, EAGE), 2018, Petroleum Resources Management System, revised June 2018: SPE, 57 p. *(SIM 2026–14a)*
 - Solargis and World Bank, 2019, Global Solar Atlas 2.0: technical report, 39 p. *(Plate 13)*
 - Spalding, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal and shelf areas: BioScience, v. 57, p. 573–583. *(Plate 6)*

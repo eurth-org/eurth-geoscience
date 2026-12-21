@@ -53,6 +53,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–17b | Faults and Site Conditions of Eurth (Quaternary faults and folds, Vs30 site classes, site amplification) | `seismology/` | `faults` |
 | 2026–18 | Volcanic Hazards of Eurth (threat ranking of the volcanoes, ashfall, pyroclastic flows, lahars, air routes at risk) | `volcanology/` | `volchazard` |
 | 2026–19 | Landslides, Subsidence and Liquefaction of Eurth (landslide susceptibility, earthquake-triggered landslides, land subsidence, liquefaction) | `geology/` | `groundfailure` |
+| 2026–20 | Physiographic Provinces of Eurth (divisions, provinces and sections of the relief) | `topography/` | `physiography` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -406,6 +407,19 @@ Program and the global models behind the USGS Ground Failure product:
   (faster in dry climates and on young clays), the oil and gas fields of SIM 2026–14a, compaction
   of deltas; people as on SIM 2026–18. Tables: the cities with the fastest subsidence and the
   nations most exposed. `data/ground.npz` holds every grid, `data/ground.json` the tables.
+
+**SIM 2026–20, physiographic provinces** (`physio_model.py`, `physio_map.py`, `make_ph_layers.py`,
+`build_ph_psd.py`), after Fenneman's map of the physical divisions of the United States:
+- Landform of every 10 km cell from the elevation and local relief (35 km window) of the IOAA
+  elevation model, the rocks of SIM 2026–8 and the sediments of SIM 2026–12: ranges, uplands,
+  plateaus, volcanic plateaus, interior plains, basins, coastal plains, shields, ice; smoothed over
+  about 250 km.
+- Provinces: connected regions of one landform on one continent of the political map
+  (`data/continents_2026.json`), the small ones merged into a neighbour; sections: large provinces
+  cut into two to four parts; divisions: the provinces of one kind on one continent.
+- Names from the cartographers' labels of ranges, deserts and seas (`data/geo_names_2026.json`),
+  else from the continent or subcontinent and the compass. `data/physio.json` lists divisions,
+  provinces and sections; `data/physio.npz` holds the rasters.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:

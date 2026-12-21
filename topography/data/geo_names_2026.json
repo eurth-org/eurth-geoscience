@@ -1,0 +1,737 @@
+{
+"note": "Geographic names of the political map (labels of the cartographers), 4000x2000 grid",
+"labels": [
+{
+"kind": "sea",
+"name": "Ygros Sea",
+"x": 1286.25,
+"y": 466.75
+},
+{
+"kind": "sea",
+"name": "Whanganui Sea",
+"x": 2018.0,
+"y": 981.75
+},
+{
+"kind": "sea",
+"name": "Wampanoag Sea",
+"x": 1353.5,
+"y": 1580.75
+},
+{
+"kind": "sea",
+"name": "Verde Sea",
+"x": 1087.25,
+"y": 426.25
+},
+{
+"kind": "sea",
+"name": "Baie d'Ailénor",
+"x": 1199.75,
+"y": 1176.5
+},
+{
+"kind": "sea",
+"name": "Turtle Sea",
+"x": 1628.5,
+"y": 855.75
+},
+{
+"kind": "sea",
+"name": "UBPSSIF Underwater Marine Sanctuary",
+"x": 240.5,
+"y": 646.25
+},
+{
+"kind": "sea",
+"name": "Typhon Sea",
+"x": 1418.25,
+"y": 1275.25
+},
+{
+"kind": "sea",
+"name": "Tiauhai Sea",
+"x": 631.5,
+"y": 916.75
+},
+{
+"kind": "sea",
+"name": "Thalassa ton Kataigidon (Sea of Storms)",
+"x": 2879.5,
+"y": 272.5
+},
+{
+"kind": "sea",
+"name": "Tenarua Sea",
+"x": 2292.25,
+"y": 1317.75
+},
+{
+"kind": "sea",
+"name": "Outlaw Bay",
+"x": 2374.5,
+"y": 1510.75
+},
+{
+"kind": "sea",
+"name": "Synthe Sea",
+"x": 1471.5,
+"y": 1000.75
+},
+{
+"kind": "sea",
+"name": "Sunset Sea",
+"x": 336.75,
+"y": 1075.25
+},
+{
+"kind": "sea",
+"name": "Southern Meteorolas",
+"x": 3375.0,
+"y": 1084.0
+},
+{
+"kind": "sea",
+"name": "Salvae Bay",
+"x": 2431.0,
+"y": 1312.5
+},
+{
+"kind": "sea",
+"name": "Sakspati Sea",
+"x": 1322.75,
+"y": 400.75
+},
+{
+"kind": "sea",
+"name": "Safijeran Sea",
+"x": 3446.0,
+"y": 1227.5
+},
+{
+"kind": "sea",
+"name": "Saeida Strait",
+"x": 3119.5,
+"y": 1054.75
+},
+{
+"kind": "sea",
+"name": "Rosario Sea",
+"x": 3656.5,
+"y": 597.5
+},
+{
+"kind": "sea",
+"name": "Rivdon Bay",
+"x": 3008.25,
+"y": 1012.75
+},
+{
+"kind": "sea",
+"name": "Raga Sea",
+"x": 2991.5,
+"y": 639.25
+},
+{
+"kind": "sea",
+"name": "Ram Sea",
+"x": 2772.5,
+"y": 539.75
+},
+{
+"kind": "sea",
+"name": "Cetan Sea",
+"x": 2608.75,
+"y": 371.75
+},
+{
+"kind": "sea",
+"name": "Ranke Sea",
+"x": 2999.0,
+"y": 385.0
+},
+{
+"kind": "sea",
+"name": "Qingming Sea",
+"x": 1666.75,
+"y": 639.0
+},
+{
+"kind": "sea",
+"name": "Paraia Bay",
+"x": 3542.0,
+"y": 512.75
+},
+{
+"kind": "sea",
+"name": "Pahu Bay",
+"x": 3416.25,
+"y": 1009.75
+},
+{
+"kind": "sea",
+"name": "Northern Meteorolas",
+"x": 3525.5,
+"y": 940.0
+},
+{
+"kind": "sea",
+"name": "Nordhavet",
+"x": 1331.75,
+"y": 187.25
+},
+{
+"kind": "sea",
+"name": "Narvic Sea",
+"x": 1058.25,
+"y": 332.0
+},
+{
+"kind": "sea",
+"name": "Napu Passage",
+"x": 3413.0,
+"y": 964.75
+},
+{
+"kind": "sea",
+"name": "Morthal Bay",
+"x": 1854.25,
+"y": 505.75
+},
+{
+"kind": "sea",
+"name": "Monran Bight",
+"x": 703.5,
+"y": 738.25
+},
+{
+"kind": "sea",
+"name": "Moana O Te Rangamarie (Sea of Peace)",
+"x": 1938.25,
+"y": 1143.0
+},
+{
+"kind": "sea",
+"name": "Menelassar",
+"x": 3449.25,
+"y": 693.5
+},
+{
+"kind": "sea",
+"name": "Mediargic Sea",
+"x": 1471.5,
+"y": 374.25
+},
+{
+"kind": "sea",
+"name": "Marenai Bight",
+"x": 2534.5,
+"y": 1457.5
+},
+{
+"kind": "sea",
+"name": "Manamana Bay",
+"x": 1078.0,
+"y": 1082.75
+},
+{
+"kind": "sea",
+"name": "Lake Kitezh",
+"x": 3329.75,
+"y": 272.0
+},
+{
+"kind": "sea",
+"name": "Kosscow Sea",
+"x": 3104.25,
+"y": 317.25
+},
+{
+"kind": "sea",
+"name": "Konstantinopoli Sea",
+"x": 3191.0,
+"y": 952.5
+},
+{
+"kind": "sea",
+"name": "Keelpijp",
+"x": 1447.5,
+"y": 536.0
+},
+{
+"kind": "sea",
+"name": "Chenshas Lake",
+"x": 1329.0,
+"y": 740.5
+},
+{
+"kind": "sea",
+"name": "Kezanoi Sea",
+"x": 1607.75,
+"y": 498.0
+},
+{
+"kind": "sea",
+"name": "Intria",
+"x": 1651.5,
+"y": 431.0
+},
+{
+"kind": "sea",
+"name": "Jasmine Sea",
+"x": 3440.5,
+"y": 528.75
+},
+{
+"kind": "sea",
+"name": "Hei Sea",
+"x": 1007.75,
+"y": 713.25
+},
+{
+"kind": "sea",
+"name": "Haken",
+"x": 3035.0,
+"y": 875.75
+},
+{
+"kind": "sea",
+"name": "Gulf of Lanjon",
+"x": 3270.5,
+"y": 161.5
+},
+{
+"kind": "sea",
+"name": "Gulf of Auriel",
+"x": 1113.5,
+"y": 1394.75
+},
+{
+"kind": "sea",
+"name": "Auraid Bay",
+"x": 2029.0,
+"y": 328.75
+},
+{
+"kind": "sea",
+"name": "Geltic Sea",
+"x": 2170.5,
+"y": 433.25
+},
+{
+"kind": "sea",
+"name": "Eebay",
+"x": 3192.25,
+"y": 592.0
+},
+{
+"kind": "sea",
+"name": "DragonRyders Deep",
+"x": 2718.25,
+"y": 952.75
+},
+{
+"kind": "sea",
+"name": "Dolch See",
+"x": 1900.0,
+"y": 592.75
+},
+{
+"kind": "sea",
+"name": "Dobbarrier Reef",
+"x": 233.5,
+"y": 554.75
+},
+{
+"kind": "sea",
+"name": "Canamo Sea",
+"x": 1529.75,
+"y": 259.25
+},
+{
+"kind": "sea",
+"name": "Lotus Sea",
+"x": 827.0,
+"y": 948.75
+},
+{
+"kind": "sea",
+"name": "Byzantine Sea",
+"x": 3281.5,
+"y": 790.5
+},
+{
+"kind": "sea",
+"name": "Bahia del Trébol",
+"x": 1042.75,
+"y": 960.5
+},
+{
+"kind": "sea",
+"name": "Azure Sea",
+"x": 3507.5,
+"y": 864.5
+},
+{
+"kind": "sea",
+"name": "Green Sea",
+"x": 1749.0,
+"y": 491.0
+},
+{
+"kind": "sea",
+"name": "Andallan Sea",
+"x": 476.5,
+"y": 968.0
+},
+{
+"kind": "sea",
+"name": "Amnalos Sea",
+"x": 2833.75,
+"y": 701.75
+},
+{
+"kind": "sea",
+"name": "Amber Lake",
+"x": 1759.25,
+"y": 337.25
+},
+{
+"kind": "ocean",
+"name": "South Oriental Ocean",
+"x": 3816.0,
+"y": 1381.25
+},
+{
+"kind": "ocean",
+"name": "North Oriental Ocean",
+"x": 605.5,
+"y": 369.75
+},
+{
+"kind": "ocean",
+"name": "Argic Ocean",
+"x": 3264.75,
+"y": 91.5
+},
+{
+"kind": "ocean",
+"name": "Argic Ocean",
+"x": 1625.75,
+"y": 81.0
+},
+{
+"kind": "ocean",
+"name": "Antargic Ocean",
+"x": 3382.5,
+"y": 1774.5
+},
+{
+"kind": "ocean",
+"name": "Adlantic Ocean",
+"x": 2472.5,
+"y": 722.0
+},
+{
+"kind": "ocean",
+"name": "Adisi Ocean",
+"x": 1818.0,
+"y": 1445.25
+},
+{
+"kind": "subcontinent",
+"name": "Occident",
+"x": 2921.0,
+"y": 515.5
+},
+{
+"kind": "subcontinent",
+"name": "Burania",
+"x": 3303.5,
+"y": 383.5
+},
+{
+"kind": "subcontinent",
+"name": "Amutia",
+"x": 3118.25,
+"y": 739.5
+},
+{
+"kind": "subcontinent",
+"name": "Azania",
+"x": 2979.75,
+"y": 912.5
+},
+{
+"kind": "subcontinent",
+"name": "Mesothalassa",
+"x": 1204.75,
+"y": 1052.0
+},
+{
+"kind": "subcontinent",
+"name": "Marenesia Minor",
+"x": 3309.75,
+"y": 1373.0
+},
+{
+"kind": "subcontinent",
+"name": "Marenesia Major",
+"x": 2473.0,
+"y": 1389.25
+},
+{
+"kind": "subcontinent",
+"name": "Orient",
+"x": 3341.0,
+"y": 664.0
+},
+{
+"kind": "continent",
+"name": "Thalassa",
+"x": 408.25,
+"y": 1007.5
+},
+{
+"kind": "continent",
+"name": "Europa",
+"x": 3237.0,
+"y": 546.25
+},
+{
+"kind": "continent",
+"name": "Marenesia",
+"x": 2675.0,
+"y": 1272.75
+},
+{
+"kind": "continent",
+"name": "Aurelia",
+"x": 1102.25,
+"y": 1318.0
+},
+{
+"kind": "continent",
+"name": "Argis",
+"x": 1763.25,
+"y": 300.25
+},
+{
+"kind": "continent",
+"name": "Antargis",
+"x": 2856.5,
+"y": 1916.5
+},
+{
+"kind": "continent",
+"name": "Alharu",
+"x": 1229.0,
+"y": 791.25
+},
+{
+"kind": "land",
+"name": "Yeetland",
+"x": 2229.25,
+"y": 244.75
+},
+{
+"kind": "land",
+"name": "Nusantara Island Chain",
+"x": 2939.75,
+"y": 1216.75
+},
+{
+"kind": "land",
+"name": "Agrillian Mts.",
+"x": 2387.5,
+"y": 1232.5
+},
+{
+"kind": "land",
+"name": "Kishkami Range",
+"x": 2390.5,
+"y": 1421.25
+},
+{
+"kind": "land",
+"name": "Wananga Mts.",
+"x": 908.0,
+"y": 1100.25
+},
+{
+"kind": "land",
+"name": "Gelmir Mts.",
+"x": 1862.25,
+"y": 252.0
+},
+{
+"kind": "land",
+"name": "Matryaus Range",
+"x": 3316.0,
+"y": 230.25
+},
+{
+"kind": "land",
+"name": "Moros Mts.",
+"x": 1104.75,
+"y": 904.0
+},
+{
+"kind": "land",
+"name": "Paran Desert",
+"x": 1177.25,
+"y": 774.0
+},
+{
+"kind": "land",
+"name": "Cashari Island",
+"x": 833.75,
+"y": 724.5
+},
+{
+"kind": "land",
+"name": "Ouranodistrision Mts.",
+"x": 2963.0,
+"y": 418.25
+},
+{
+"kind": "land",
+"name": "Dacvoro Mts.",
+"x": 2909.75,
+"y": 544.25
+},
+{
+"kind": "land",
+"name": "Byphean Mts.",
+"x": 2928.5,
+"y": 612.0
+},
+{
+"kind": "land",
+"name": "Tapatepetli Mts.",
+"x": 1391.25,
+"y": 1113.75
+},
+{
+"kind": "land",
+"name": "La Cordillera del Sol",
+"x": 1199.5,
+"y": 1066.0
+},
+{
+"kind": "land",
+"name": "Kur Mts.",
+"x": 2973.5,
+"y": 840.0
+},
+{
+"kind": "land",
+"name": "Akiiryan Range",
+"x": 3257.25,
+"y": 530.25
+},
+{
+"kind": "land",
+"name": "Yetis Mts.",
+"x": 2108.25,
+"y": 255.75
+},
+{
+"kind": "land",
+"name": "Argic Range",
+"x": 1323.75,
+"y": 278.5
+},
+{
+"kind": "land",
+"name": "Black Mountains",
+"x": 1376.5,
+"y": 274.25
+},
+{
+"kind": "land",
+"name": "Kongshaug Peaks",
+"x": 1640.75,
+"y": 218.25
+},
+{
+"kind": "land",
+"name": "▲ Makapu Mt",
+"x": 759.25,
+"y": 1148.5
+},
+{
+"kind": "land",
+"name": "Storvitinden Mnt. ▲",
+"x": 491.25,
+"y": 903.75
+},
+{
+"kind": "land",
+"name": "▲ Hare Mnt.",
+"x": 428.75,
+"y": 1084.25
+},
+{
+"kind": "land",
+"name": "Dhiikala Mts.",
+"x": 895.25,
+"y": 1191.25
+},
+{
+"kind": "land",
+"name": "Shfakien Mts.",
+"x": 1123.5,
+"y": 1258.0
+},
+{
+"kind": "land",
+"name": "▲ Mt Silesto",
+"x": 3669.25,
+"y": 693.0
+},
+{
+"kind": "land",
+"name": "▲ Mt Dhiive",
+"x": 919.75,
+"y": 1223.5
+},
+{
+"kind": "land",
+"name": "Pico del Alba ▲",
+"x": 1152.25,
+"y": 1057.5
+},
+{
+"kind": "land",
+"name": "▲ Mt. Lazarus",
+"x": 2433.25,
+"y": 1419.75
+},
+{
+"kind": "land",
+"name": "▲ Mrakgora Mt.",
+"x": 1402.0,
+"y": 290.25
+},
+{
+"kind": "land",
+"name": "Mt Cernier ▲",
+"x": 1242.0,
+"y": 1412.5
+},
+{
+"kind": "land",
+"name": "▲ Mt Skathfjall",
+"x": 2145.0,
+"y": 246.75
+},
+{
+"kind": "land",
+"name": "▲ Mt Monjara",
+"x": 3438.25,
+"y": 670.25
+}
+]
+}
