@@ -682,6 +682,7 @@ The Köppen–Geiger climate map of Eurth, with 30 classes.
 | `emod.py`, `topo_diff2.py`, `lapse.py` | Update after topographic edits (altitude effects) |
 | `build.py`, `build2.py` | Write the layered climate PSD from the template `src.psd` |
 | `colo.py` | Updates the colophon (date and link) |
+| `koppen_edition.py` | A new edition of the Köppen–Geiger Climate Map (Map-Archive `Eurth/`) from `cls3.npy`: class layers rewritten, colophon date set (`python koppen_edition.py 19122026 23122026 23rd`) |
 | `cls0.npy`, `cls1.npy`, `cls2.npy` | Base, rule-based and previous class grids (8000 × 4000); `cls3.npy` (in `data/`) is the map of record |
 | `lv_new.npy` | Current topographic band of each pixel |
 | `land.npy`, `legmask.npy` | Land mask and legend area |
@@ -1170,7 +1171,7 @@ straight edges, distances counted in pixels, breaks at the date line and some co
   climates in the subtropics, A climates too far poleward, Cs near the equator, BSh/BWh at the equator, forest climates on
   coasts facing year-round ice, hot deserts on high plateaus, warm D climates on high ground. **Tavok and the nations of
   the players (and the new nations) are protected and unchanged**; specks under 64 pixels revert. The official climate map
-  (`build2.py`) and every model now read `cls3`.
+  (Map-Archive `Eurth/EurthKoppenMap_23122026`, made by `koppen_edition.py`) and every model now read `cls3`.
 - **Temperature (Plate 1)**: continentality and the current term no longer walk map rows (sea distances on the sphere,
   `geodist.py`; fetch smoothed across rows, wrapping); the seasonal swing grows with latitude; B climates and EF are
   handled as the classes say; Tavok's fields are locked to their published values (`tavok_lock.py`, `data/tavok_lock.npz`).
