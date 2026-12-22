@@ -102,8 +102,8 @@ TOT = dict(gross_twh=float(TWH(PG.sum())), tech_twh=float(TWH(PT.sum())), gross_
            ps_km2=[float(area[PS == k].sum()) for k in (1, 2, 3)], sites_gw=float(sum(s['cap_gw'] for s in SITES)), sites_twh=float(sum(s['twh'] for s in SITES)),
            wind_twh=float(json.load(open('clim/ioaa_windpower.json'))['stats']['twh']), solar_twh=float(json.load(open('clim/ioaa_windpower.json'))['stats']['solar_twh']),
            runoff_km3=float(BJ['total']['km3']), regimes=REGN, cf_reg=CF_REG.tolist())
-np.savez_compressed('hydro.npz', pg=np.round(PG).astype(np.int32), dens=np.round(DENS*10).astype(np.int32), ps=PS, btech=BTW.astype(np.float32))
-json.dump(dict(sites=SITES, basins=BT, nations=NT, total=TOT), open('hydro.json', 'w'), ensure_ascii=False)
+np.savez_compressed('hydropower.npz', pg=np.round(PG).astype(np.int32), dens=np.round(DENS*10).astype(np.int32), ps=PS, btech=BTW.astype(np.float32))
+json.dump(dict(sites=SITES, basins=BT, nations=NT, total=TOT), open('hydropower.json', 'w'), ensure_ascii=False)
 print({k: (round(v, 1) if isinstance(v, float) else v) for k, v in TOT.items() if not isinstance(v, list)})
 print('density classes Mkm2', [round(v/1e6, 1) for v in TOT['dens_km2']])
 for n in NT[:14]: print(n['name'], round(n['gross']), round(n['tech']), n['kwh_cap'] and round(n['kwh_cap']), n['river'])

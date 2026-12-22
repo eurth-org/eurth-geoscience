@@ -2,7 +2,7 @@ _t=open('make_volc_layers.py').read().split("src=open('volcano_map.py')")[0]
 exec(_t)
 def rep(s,a,b):
     assert a in s,a; return s.replace(a,b,1)
-src=open('hydro_map.py').read()
+src=open('hp_map.py').read()
 def tag_map(s):
     s=rep(s,"ax.imshow(img, extent=(0, W, H, 0), interpolation='nearest', zorder=0)","tag('heat'); ax.imshow(img, extent=(0, W, H, 0), interpolation='nearest', zorder=0)")
     s=rep(s,"landtint = np.zeros((H, W, 4))","tag('landtint'); landtint = np.zeros((H, W, 4))")

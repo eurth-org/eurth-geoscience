@@ -1,7 +1,7 @@
 # overlays of maps B and C of SIM 2026-32 at full size (70 %)
 import numpy as np, os
 from PIL import Image
-G = np.load('hydro.npz'); BZ = np.load('basins.npz')
+G = np.load('hydropower.npz'); BZ = np.load('basins.npz')
 BCC = ['#eef3f8', '#c6dbef', '#9ecae1', '#6baed6', '#3182bd', '#08519c']; BB_ = [0, 10, 25, 50, 100, 200, 1e6]
 PCC = ['#fdd49e', '#fc8d59', '#b30000']
 def rgb(cols): return np.array([[int(c[i:i+2], 16) for i in (1, 3, 5)] for c in cols], np.uint8)

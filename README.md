@@ -612,7 +612,7 @@ Dilley and others (2005) and the INFORM Risk Index:
   the plan's series; it reads the other hazard maps, so rebuild it after them. `data/multihazard.npz` holds
   the index, the counts, the main hazard and the six scores, `data/multihazard.json` the tables.
 
-**SIM 2026–32, hydropower potential** (`hydro_model.py`, `hydro_map.py`, `make_hp_layers.py`, `hp_extra_overlays.py`,
+**SIM 2026–32, hydropower potential** (`hp_model.py`, `hp_map.py`, `make_hp_layers.py`, `hp_extra_overlays.py`,
 `build_hp_psd.py` in `topography/scripts`), after the World Atlas of Hydropower & Dams, the stream-reach assessment of
 Kao and others (2014) and the global potential of Hoes and others (2017):
 - Gross theoretical potential, ρ g Q Δh cell by cell along the drainage and discharge of SIM 2026–27, rivers of
@@ -623,7 +623,7 @@ Kao and others (2014) and the global potential of Hoes and others (2017):
   at least 250 km apart, installed capacity from the capacity factor of the river regime (184 GW).
   Small maps: technical potential of the 40 great basins, pumped-storage terrain (relief within about 30 km),
   river regime with typical capacity factors. Tables: the 15 largest reaches, potential by nation with the
-  main basin. Rebuild it after `riverbasins`. `data/hydro.npz` and `data/hydro.json`.
+  main basin. Rebuild it after `riverbasins`. `data/hydropower.npz` and `data/hydropower.json`.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:

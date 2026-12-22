@@ -2,7 +2,7 @@ import numpy as np, json, matplotlib.patheffects
 exec(open('render_igs_flat.py').read().split("# ---------- figure & frame")[0])
 from matplotlib.patches import Polygon, Rectangle
 from scipy import ndimage as ndi
-HZ_ = np.load('hydro.npz'); HJ = json.load(open('hydro.json')); T_ = HJ['total']
+HZ_ = np.load('hydropower.npz'); HJ = json.load(open('hydropower.json')); T_ = HJ['total']
 QAx = np.load('basins.npz')['qa'].astype(np.float32); REGx = np.load('basins.npz')['regime']; BASx = np.load('basins.npz')['basin']
 LANDICE = (landm | ice); LANDN = landm & ~ice; SEA = ~LANDICE
 def hexrgb(c): return np.array([int(c[i:i+2], 16) for i in (1, 3, 5)], float)/255

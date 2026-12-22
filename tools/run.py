@@ -105,7 +105,7 @@ PIPELINES = {
     'multihazard': (['multihazard_model.py', 'multihazard_map.py', 'make_mh_layers.py', 'mh_sheet_layers.py', 'mh_overlay_layers.py',
                      H('layers_mh_overlay', 0.7), 'mh_extra_overlays.py', 'build_mh_psd.py'],
                     'Eurth_Multihazard_Overlay.psd', 'eurth_multihazard_overlay.png'),
-    'hydropower': (['hydro_model.py', 'hydro_map.py', 'make_hp_layers.py', 'hp_sheet_layers.py', 'hp_overlay_layers.py',
+    'hydropower': (['hp_model.py', 'hp_map.py', 'make_hp_layers.py', 'hp_sheet_layers.py', 'hp_overlay_layers.py',
                     H('layers_hp_overlay', 0.7), 'hp_extra_overlays.py', 'build_hp_psd.py'],
                    'Eurth_Hydropower_Overlay.psd', 'eurth_hydropower_overlay.png'),
     'climate': ([('clim', 'build2.py'), ('clim', 'colo.py')], None, None),
