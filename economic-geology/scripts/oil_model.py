@@ -475,6 +475,22 @@ FIELDS.append(dict(x=_wx,y=_wy,fluid='mixed',api=42.0,s=0.21,basin=int(lab[_wy,_
     p2=_p2,p1=_p2/_a,p3=_p2*_b,cls=3,nation='Ionio',lat=float(lat[_wy,_wx]),lon=float((_wx+0.5)/W*360-180),grade='Light sweet',
     basin_name=BI[int(lab[_wy,_wx])]['name'],lore='Ionio-WC',lname="Badger's Drift",hidden=False))
 print("Badger's Drift field at", _wx, _wy, FIELDS[-1]['basin_name'], 'sediments km', round(float(SED[_wy,_wx]),1))
+# Cherkessk (Dec 2026, staff): the lore makes oil and natural gas the base of its exports, CARBA's Xishxue complex refining
+# about 328,000 barrels a day of domestic crude and processing domestic gas. Its west lies on the eastern margin of the
+# Eebay Basin (5-7 km of sediments, onshore and in its waters), beside Ealis's Kymitzos fields; the rest of the country is
+# basement (< 1 km); the basin reaches its land only in a narrow coastal strip. Three fields there, added after the calibration like Ionio's: about 4.9 Gbbl of oil and 1 trillion m3
+# of gas (1P), so Cherkessk produces about 0.6 million barrels a day and exports what the refinery does not take.
+iC=NATN.index('Cherkessk')+1
+for (fl,p2,osh,nm,onl) in [('oil',3400.0,0.85,'Xishxue',True),('mixed',2600.0,0.5,'Xishxue West',None),('gas',4500.0,0.1,'Xishxue Offshore',False)]:
+    _m=(NAT==iC)&(lab>0)&(SED>2.5)&(LANDF if onl else (OC if onl is False else (LANDF|OC)))
+    _ys,_xs=np.nonzero(_m)
+    _ok=[(float(SED[y,x]),int(x),int(y)) for y,x in zip(_ys,_xs) if all(((x-f['x'])**2+(y-f['y'])**2)>=6**2 for f in FIELDS)]
+    if not _ok: print('Cherkessk: no cell for',nm); continue
+    _,_cx,_cy=max(_ok); _a=1.45; _b=1.33; api=52.0 if fl=='gas' else (38.0 if fl=='oil' else 41.0)
+    FIELDS.append(dict(x=_cx,y=_cy,fluid=fl,api=api,s=0.25 if fl!='gas' else 0.1,basin=int(lab[_cy,_cx]),off=bool(OC[_cy,_cx]),deep=False,
+        oil2=p2*osh,gas2=p2*(1-osh),p2=p2,p1=p2/_a,p3=p2*_b,cls=2,nation='Cherkessk',lat=float(lat[_cy,_cx]),lon=float((_cx+0.5)/W*360-180),
+        grade='Light sweet',basin_name=BI[int(lab[_cy,_cx])]['name'],lore='Cherkessk',lname=nm,hidden=False))
+    print('Cherkessk field', nm, _cx, _cy, FIELDS[-1]['basin_name'], 'sediments km', round(float(SED[_cy,_cx]),1))
 # field names: nearest place (or sea offshore, or the nation when no town is near), unique. The field nearest the
 # place keeps its bare name; the others get the direction in which they lie from that field (North, Northeast...), so the
 # endings match the map. "Deep" is used only for deep-water fields, then "Outer"/"Inner" by distance, then numbers.
@@ -514,7 +530,7 @@ for f,_nm in zip(sorted([f for f in FIELDS if f.get('lore')=='Chidama'],key=lamb
     f['name']=_nm; f['hidden']=False                  # named north to south
 for f in FIELDS:
     if f.get('lore')=='Ayubi': f['name']='Alhafa North'; f['hidden']=False
-    if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland','Aurora','Baltica','Tazuaq','Garindina','Ionio-WC'): f['name']=f['lname']; f['hidden']=False
+    if f.get('lore') in ('Tagmatium','Marchyydion','Sonnenland','Aurora','Baltica','Tazuaq','Garindina','Ionio-WC','Cherkessk'): f['name']=f['lname']; f['hidden']=False
     if f.get('lore')=='Kezanoi' and not f['off']: f['name']='Prokupcevo Plain'; f['hidden']=False
 # Ymutz-Mizlan (Dec 2026, staff): the unclaimed land and waters of the Bahia del Trébol Basin belong to Ymutz-Mizlan,
 # with its giant fields. Assigned after the calibration and the naming, so the fields keep their size and name, and
