@@ -233,6 +233,15 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Stein, C.A., and Stein, S., 1992, A model for the global variation in oceanic depth and heat flow with lithospheric age: Nature, v. 359, p. 123–129.
 - Smith, W.H.F., and Sandwell, D.T., 1997, Global sea floor topography from satellite altimetry and ship depth soundings: Science, v. 277, p. 1956–1962.
 
+### SIM 2026–26. Palaeogeography of Eurth
+
+- Bullard, E., Everett, J.E., and Smith, A.G., 1965, The fit of the continents around the Atlantic: Philosophical Transactions of the Royal Society of London, Series A, v. 258, p. 41–51.
+- Blakey, R.C., 2008, Gondwana paleogeography from assembly to breakup—A 500 m.y. odyssey: Geological Society of America Special Paper 441, p. 1–28.
+- Haq, B.U., Hardenbol, J., and Vail, P.R., 1987, Chronology of fluctuating sea levels since the Triassic: Science, v. 235, p. 1156–1167.
+- Scotese, C.R., 2021, An atlas of Phanerozoic paleogeographic maps—The seas come in and the seas go out: Annual Review of Earth and Planetary Sciences, v. 49, p. 679–728.
+- Seton, M., and others, 2012, Global continental and ocean basin reconstructions since 200 Ma: Earth-Science Reviews, v. 113, p. 212–270.
+- Torsvik, T.H., and Cocks, L.R.M., 2017, Earth history and palaeogeography: Cambridge, Cambridge University Press, 317 p.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -491,6 +500,7 @@ Earth data sets named in the comparisons with the Earth:
 - BGR and UNESCO, 2008, Groundwater resources of the world, 1:25 000 000 (WHYMAP): Hannover, Federal Institute for Geosciences and Natural Resources; Paris, UNESCO. *(SIM 2026–16)*
 - Bird, P., and Kagan, Y.Y., 2004, Plate-tectonic analysis of shallow seismicity—Apparent boundary width, beta, corner magnitude, coupled lithosphere thickness, and coupling in seven tectonic settings: Bulletin of the Seismological Society of America, v. 94, p. 2380–2399. *(SIM 2026–17a)*
 - Bjerknes, J., 1969, Atmospheric teleconnections from the equatorial Pacific: Monthly Weather Review, v. 97, p. 163–172. *(Plate 12)*
+- Blakey, R.C., 2008, Gondwana paleogeography from assembly to breakup—A 500 m.y. odyssey: Geological Society of America Special Paper 441, p. 1–28. *(SIM 2026–26)*
 - Blunden, J., and Boyer, T., eds., 2024, State of the Climate in 2023: Bulletin of the American Meteorological Society, v. 105, no. 8, p. S1–S484. *(Plate 12)*
 - Borcherdt, R.D., 1994, Estimates of site-dependent response spectra for design (methodology and justification): Earthquake Spectra, v. 10, p. 617–653. *(SIM 2026–17b)*
 - Boteler, D.H., and Pirjola, R.J., 1998, The complex-image method for calculating the magnetic and electric fields produced at the surface of the Earth by the auroral electrojet: Geophysical Journal International, v. 132, p. 31–40. *(Plate 17)*
@@ -500,6 +510,7 @@ Earth data sets named in the comparisons with the Earth:
 - Brooks, H.E., Lee, J.W., and Craven, J.P., 2003, The spatial distribution of severe thunderstorm and tornado environments from global reanalysis data: Atmospheric Research, v. 67, p. 73–94. *(Plate 9a)*
 - Brown, J., Ferrians, O.J., Heginbottom, J.A., and Melnikov, E.S., 1997, Circum-Arctic map of permafrost and ground-ice conditions: U.S. Geological Survey Circum-Pacific Map CP-45. *(Plate 8b)*
 - Brown, J., Ferrians, O.J., Jr., Heginbottom, J.A., and Melnikov, E.S., 1997, Circum-Arctic map of permafrost and ground-ice conditions: U.S. Geological Survey Circum-Pacific Map CP-45, scale 1:10,000,000. *(SIM 2026–22)*
+- Bullard, E., Everett, J.E., and Smith, A.G., 1965, The fit of the continents around the Atlantic: Philosophical Transactions of the Royal Society of London, Series A, v. 258, p. 41–51. *(SIM 2026–26)*
 - Cande, S.C., and Kent, D.V., 1995, Revised calibration of the geomagnetic polarity timescale for the Late Cretaceous and Cenozoic: Journal of Geophysical Research, v. 100, p. 6093–6095. *(SIM 2026–6)*
 - Chen, Z., Auler, A.S., Bakalowicz, M., and others, 2017, The World Karst Aquifer Mapping project—Concept, mapping procedure and map of Europe: Hydrogeology Journal, v. 25, p. 771–785. *(SIM 2026–21)*
 - Chorlton, L.B., 2007, Generalized geology of the world: bedrock domains and major faults in GIS format: Geological Survey of Canada, Open File 5529. *(SIM 2026–8, SIM 2026–9)*
@@ -545,6 +556,7 @@ Earth data sets named in the comparisons with the Earth:
 - Gutenberg, B., and Richter, C.F., 1944, Frequency of earthquakes in California: Bulletin of the Seismological Society of America, v. 34, p. 185–188. *(SIM 2026–4)*
 - Halbouty, M.T., ed., 2003, Giant oil and gas fields of the decade 1990–1999: American Association of Petroleum Geologists Memoir 78, 340 p. *(SIM 2026–14a)*
 - Hammond, E.H., 1964, Analysis of properties in land form geography—An application to broad-scale land form mapping: Annals of the Association of American Geographers, v. 54, p. 11–19. *(SIM 2026–20)*
+- Haq, B.U., Hardenbol, J., and Vail, P.R., 1987, Chronology of fluctuating sea levels since the Triassic: Science, v. 235, p. 1156–1167. *(SIM 2026–26)*
 - Harris, P.T., Macmillan-Brown, M., Rupp, J., and Baker, E.K., 2014, Geomorphology of the oceans: Marine Geology, v. 352, p. 4–24. *(SIM 2026–25)*
 - Hein, J.R., Mizell, K., Koschinsky, A., and Conrad, T.A., 2013, Deep-ocean mineral deposits as a source of critical metals for high- and green-technology applications: Ore Geology Reviews, v. 51, p. 1–14. *(SIM 2026–13)*
 - Heirtzler, J.R., Dickson, G.O., Herron, E.M., Pitman, W.C., and Le Pichon, X., 1968, Marine magnetic anomalies, geomagnetic field reversals, and motions of the ocean floor and continents: Journal of Geophysical Research, v. 73, p. 2119–2136. *(SIM 2026–6)*
@@ -619,7 +631,9 @@ Earth data sets named in the comparisons with the Earth:
 - San-Miguel-Ayanz, J., and others, 2012, Comprehensive monitoring of wildfires in Europe, the European Forest Fire Information System (EFFIS): InTech, p. 87–108. *(Plate 20)*
 - Sandwell, D.T., Müller, R.D., Smith, W.H.F., Garcia, E., and Francis, R., 2014, New global marine gravity model from CryoSat-2 and Jason-1 reveals buried tectonic structure: Science, v. 346, p. 65–67. *(SIM 2026–11)*
 - Satake, K., 2015, Tsunamis, in Schubert, G., ed., Treatise on Geophysics, 2nd ed., v. 4: Oxford, Elsevier, p. 477–504. *(SIM 2026–7)*
+- Scotese, C.R., 2021, An atlas of Phanerozoic paleogeographic maps—The seas come in and the seas go out: Annual Review of Earth and Planetary Sciences, v. 49, p. 679–728. *(SIM 2026–26)*
 - Sengupta, M., and others, 2018, The National Solar Radiation Data Base (NSRDB): Renewable and Sustainable Energy Reviews, v. 89, p. 51–60. *(Plate 13)*
+- Seton, M., and others, 2012, Global continental and ocean basin reconstructions since 200 Ma: Earth-Science Reviews, v. 113, p. 212–270. *(SIM 2026–26)*
 - Seton, M., Müller, R.D., Zahirovic, S., and others, 2020, A global data set of present-day oceanic crustal age and seafloor spreading parameters: Geochemistry, Geophysics, Geosystems, v. 21, e2020GC009214. *(SIM 2026–5)*
 - Singer, D.A., 1995, World class base and precious metal deposits—A quantitative analysis: Economic Geology, v. 90, p. 88–104. *(SIM 2026–13)*
 - Smith, W.H.F., and Sandwell, D.T., 1997, Global sea floor topography from satellite altimetry and ship depth soundings: Science, v. 277, p. 1956–1962. *(SIM 2026–25)*
@@ -647,6 +661,7 @@ Earth data sets named in the comparisons with the Earth:
 - Thornthwaite, C.W., 1948, An approach toward a rational classification of climate: Geographical Review, v. 38, p. 55–94. *(Plate 2a, Plate 7a)*
 - Tierney, J.E., and others, 2020, Glacial cooling and climate sensitivity revisited: Nature, v. 584, p. 569–573. *(Plate 11)*
 - Tippett, M.K., Sobel, A.H., and Camargo, S.J., 2012, Association of U.S. tornado occurrence with monthly environmental parameters: Geophysical Research Letters, v. 39, L02801. *(Plate 9a)*
+- Torsvik, T.H., and Cocks, L.R.M., 2017, Earth history and palaeogeography: Cambridge, Cambridge University Press, 317 p. *(SIM 2026–26)*
 - U.S. Department of Agriculture, 2023, USDA Plant Hardiness Zone Map: Agricultural Research Service. *(Plate 14)*
 - UNEP, 1992, World Atlas of Desertification: London, Edward Arnold, 69 p. *(Plate 7a)*
 - † UNESCO, 1983, International legend for hydrogeological maps (revised edition): Paris, UNESCO, Technical Documents in Hydrology; with Struckmeier, W.F., and Margat, J., 1995, Hydrogeological maps—A guide and a standard legend: International Association of Hydrogeologists, International Contributions to Hydrogeology, v. 17. *(SIM 2026–16)*

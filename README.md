@@ -59,6 +59,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–23 | Soils of Eurth (soil orders of Soil Taxonomy with WRB equivalents, agricultural suitability, soil organic carbon, soil moisture regimes) | `geology/` | `soils` |
 | 2026–24 | Lithospheric Thickness of Eurth (depth of the lithosphere–asthenosphere boundary, lithospheric mantle, elastic thickness, temperature at 100 km) | `crustal-geophysics/` | `lithosphere` |
 | 2026–25 | Bathymetry and Undersea Features of Eurth (depths, named ridges, trenches, abyssal plains, plateaus, seamount chains, fracture zones; seafloor provinces, gradient, residual depth) | `marine-geology/` | `bathymetry` |
+| 2026–26 | Palaeogeography of Eurth (the continents 300, 200, 100 and 50 million years ago; break-up chronology; palaeolatitudes) | `tectonics/` | `palaeogeography` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -497,6 +498,25 @@ map (SIM 2026–10):
   Tables: the deepest trenches and the oceans (each with its marginal seas). `data/bathy.npz` holds the
   rasters (depth in m, zone, provinces, gradient in hundredths of a degree, residual depth), `data/bathy.json`
   the features and the tables.
+
+**SIM 2026–26, palaeogeography** (`paleo_model.py`, `paleo_map.py`, `make_paleo_layers.py`,
+`paleo_extra_overlays.py`, `build_paleo_psd.py` in `tectonics/scripts`), after the palaeogeographic atlases
+of Scotese and Blakey, on the plate model (`euler.pkl`, `F.npy`), the geologic provinces and the ages of the
+ocean floor:
+- The blocks are the continents with their shelves and margins (connected continental crust; small
+  fragments travel with the nearest continent): Aurelia with Argis and Alharu, Europa, Antargis, Marenesia,
+  Thalassa.
+- No ocean floor is older than about 180 Ma, so at 200 Ma the continents formed one supercontinent. It is
+  rebuilt by fitting the passive margins of each block to those already placed (a search over poles and
+  angles, then refined; overlap penalised), Europa first, and set in a palaeomagnetic frame (astride the
+  equator at 200 Ma, farther south at 300 Ma). Each block then moves to the present along the shortest
+  path of rotation, from the time the oldest ocean floor along its margins formed.
+- Relief from the base map, without the ranges not yet formed (Cenozoic ones before 50 Ma, Mesozoic ones
+  before 100 Ma); the Palaeozoic orogens as young ranges at 300 Ma; epicontinental seas at 100 and 50 Ma;
+  ice over the polar land at 300 Ma and on Antargis at 50 Ma.
+- Main map 200 Ma; small maps 300, 100 and 50 Ma; tables of the break-up chronology and of palaeolatitudes.
+  A model, not canon. `PALEO_CACHE=FILE` reuses the fitted rotations while working on the drawing.
+  `data/paleo.npz` holds the four maps and their blocks, `data/paleo.json` the labels and the tables.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
