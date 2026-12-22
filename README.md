@@ -61,6 +61,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–25 | Bathymetry and Undersea Features of Eurth (depths, named ridges, trenches, abyssal plains, plateaus, seamount chains, fracture zones; seafloor provinces, gradient, residual depth) | `marine-geology/` | `bathymetry` |
 | 2026–26 | Palaeogeography of Eurth (the continents 300, 200, 100 and 50 million years ago; break-up chronology; palaeolatitudes) | `tectonics/` | `palaeogeography` |
 | IGS–IOAA 2026–1 | Groundwater Resources of Eurth (WHYMAP style: hydrogeological settings × recharge, saline groundwater, renewable groundwater per person, transboundary aquifers) | `economic-geology/` | `groundwater` |
+| 2026–27 | River Basins of Eurth (major drainage basins, mean discharge, river regimes, ocean drainage) | `topography/` | `riverbasins` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -531,6 +532,22 @@ the groundwater resources of the world (BGR and UNESCO, 2008), the synthesis of 
   and the nations with the most renewable groundwater. Needs `hydro_cls.npy`, `hydro_sys.npy`,
   `hydro_brack.npy`, `hydro.json` (SIM 2026–16) and `clim/ioaa_recharge.npz`. `data/gw.npz` holds the rasters,
   `data/gw.json` the basins and the nations.
+
+**SIM 2026–27, river basins and discharge** (`basins_model.py`, `basins_map.py`, `make_bas_layers.py`,
+`bas_extra_overlays.py`, `build_bas_psd.py`, with `basin_hydro.py`, the numba flow-routing helpers of the
+relief trial, in `topography/scripts`):
+- Drainage: the land elevation of the IGS base map with the rivers of the political map cut 120 m into it,
+  routed to the sea by priority-flood with breaching and D8 flow directions. Sinks: the ocean, and the
+  inland waters of arid lands or larger than 300 000 km² (endorheic basins); lakes in humid lands overflow.
+  Ice sheets feed no rivers and are left out of the basins.
+- Discharge: the runoff of IOAA Plate 2c accumulated down the network (m³/s). Regimes after Pardé from a
+  monthly snowpack (degree-day) on the monthly precipitation and temperature of the IOAA atlas: glacial,
+  nival, nivo-pluvial, pluvial oceanic, tropical and Mediterranean, intermittent.
+- Names: the two rivers the political map names (Golden R., R. Fiaru; `data/river_names_2026.json`); the
+  others provisionally after the city at the mouth, or the nation or land feature there (marked *).
+- Main map: the forty largest basins, divides, endorheic areas, rivers by discharge; small maps: runoff,
+  regimes, ocean drainage; tables: the largest rivers by discharge, river water to each ocean.
+  `data/basins.npz` holds the rasters, `data/basins.json` the rivers, the lakes and the tables.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:

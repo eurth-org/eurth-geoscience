@@ -250,6 +250,15 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - IGRAC and UNESCO-IHP, 2021, Transboundary Aquifers of the World map, 1:50 000 000: International Groundwater Resources Assessment Centre, Delft.
 - Gleeson, T., Wada, Y., Bierkens, M.F.P., and van Beek, L.P.H., 2012, Water balance of global aquifers revealed by groundwater footprint: Nature, v. 488, p. 197–200.
 
+### SIM 2026–27. River Basins of Eurth
+
+- Barnes, R., Lehman, C., and Mulla, D., 2014, Priority-flood—An optimal depression-filling and watershed-labeling algorithm for digital elevation models: Computers & Geosciences, v. 62, p. 117–127.
+- Lehner, B., and Grill, G., 2013, Global river hydrography and network routing—Baseline data and new approaches to study the world's large river systems: Hydrological Processes, v. 27, p. 2171–2186.
+- Pardé, M., 1933, Fleuves et rivières: Paris, Armand Colin, 224 p.
+- Haines, A.T., Finlayson, B.L., and McMahon, T.A., 1988, A global classification of river regimes: Applied Geography, v. 8, p. 255–272.
+- Dai, A., and Trenberth, K.E., 2002, Estimates of freshwater discharge from continents—Latitudinal and seasonal variations: Journal of Hydrometeorology, v. 3, p. 660–687.
+- Global Runoff Data Centre, 2020, Major River Basins of the World: Koblenz, Federal Institute of Hydrology (BfG), digital data.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -501,6 +510,7 @@ Earth data sets named in the comparisons with the Earth:
 - Artemieva, I.M., and Mooney, W.D., 2001, Thermal thickness and evolution of Precambrian lithosphere—A global study: Journal of Geophysical Research, v. 106, no. B8, p. 16,387–16,414. *(SIM 2026–24)*
 - Audet, P., and Bürgmann, R., 2011, Dominant role of tectonic inheritance in supercontinent cycles: Nature Geoscience, v. 4, p. 184–187. *(SIM 2026–24)*
 - Bagnouls, F., and Gaussen, H., 1957, Les climats biologiques et leur classification: Annales de Géographie, v. 66, p. 193–220. *(Plate 2b)*
+- Barnes, R., Lehman, C., and Mulla, D., 2014, Priority-flood—An optimal depression-filling and watershed-labeling algorithm for digital elevation models: Computers & Geosciences, v. 62, p. 117–127. *(SIM 2026–27)*
 - Beck, H.E., and others, 2018, Present and future Köppen-Geiger climate classification maps at 1-km resolution: Scientific Data, v. 5, 180214. *(Plate 5b)*
 - Beck, H.E., and others, 2023, High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections: Scientific Data, v. 10, 724. *(Plate 5a)*
 - Bell, G.D., and others, 2000, Climate assessment for 1999: Bulletin of the American Meteorological Society, v. 81, p. S1–S50. *(Plate 10b)*
@@ -530,6 +540,7 @@ Earth data sets named in the comparisons with the Earth:
 - Courtier, A., 1938, Marées: Service Hydrographique de la Marine, Paris, 249 p. *(Plate 15)*
 - Cox, D.P., and Singer, D.A., eds., 1986, Mineral deposit models: U.S. Geological Survey Bulletin 1693, 379 p. *(SIM 2026–13)*
 - Craven, J.P., and Brooks, H.E., 2004, Baseline climatology of sounding derived parameters associated with deep moist convection: National Weather Digest, v. 28, p. 13–24. *(Plate 9b)*
+- Dai, A., and Trenberth, K.E., 2002, Estimates of freshwater discharge from continents—Latitudinal and seasonal variations: Journal of Hydrometeorology, v. 3, p. 660–687. *(SIM 2026–27)*
 - Davies, J.H., 2013, Global map of solid Earth surface heat flow: Geochemistry, Geophysics, Geosystems, v. 14, p. 4608–4622. *(SIM 2026–3)*
 - DeMaria, M., and Kaplan, J., 1994, Sea surface temperature and the maximum intensity of Atlantic tropical cyclones: Journal of Climate, v. 7, p. 1324–1334. *(Plate 10a)*
 - DeMets, C., Gordon, R.G., and Argus, D.F., 2010, Geologically current plate motions: Geophysical Journal International, v. 181, p. 1–80. *(SIM 2026–1)*
@@ -560,9 +571,11 @@ Earth data sets named in the comparisons with the Earth:
 - Ginoux, P., and others, 2001, Sources and distributions of dust aerosols simulated with the GOCART model: Journal of Geophysical Research, v. 106, p. 20255–20273. *(Plate 19)*
 - Gleeson, T., Befus, K.M., Jasechko, S., Luijendijk, E., and Cardenas, M.B., 2016, The global volume and distribution of modern groundwater: Nature Geoscience, v. 9, p. 161–167. *(SIM 2026–16)*
 - Gleeson, T., Wada, Y., Bierkens, M.F.P., and van Beek, L.P.H., 2012, Water balance of global aquifers revealed by groundwater footprint: Nature, v. 488, p. 197–200. *(IGS–IOAA 2026–1)*
+- Global Runoff Data Centre, 2020, Major River Basins of the World: Koblenz, Federal Institute of Hydrology (BfG), digital data. *(SIM 2026–27)*
 - Global Volcanism Program, 2024, Volcanoes of the World, version 5.2: Washington, D.C., Smithsonian Institution. *(SIM 2026–2)*
 - Gray, W.M., 1968, Global view of the origin of tropical disturbances and storms: Monthly Weather Review, v. 96, p. 669–700. *(Plate 4a)*
 - Gutenberg, B., and Richter, C.F., 1944, Frequency of earthquakes in California: Bulletin of the Seismological Society of America, v. 34, p. 185–188. *(SIM 2026–4)*
+- Haines, A.T., Finlayson, B.L., and McMahon, T.A., 1988, A global classification of river regimes: Applied Geography, v. 8, p. 255–272. *(SIM 2026–27)*
 - Halbouty, M.T., ed., 2003, Giant oil and gas fields of the decade 1990–1999: American Association of Petroleum Geologists Memoir 78, 340 p. *(SIM 2026–14a)*
 - Hammond, E.H., 1964, Analysis of properties in land form geography—An application to broad-scale land form mapping: Annals of the Association of American Geographers, v. 54, p. 11–19. *(SIM 2026–20)*
 - Haq, B.U., Hardenbol, J., and Vail, P.R., 1987, Chronology of fluctuating sea levels since the Triassic: Science, v. 235, p. 1156–1167. *(SIM 2026–26)*
@@ -593,6 +606,7 @@ Earth data sets named in the comparisons with the Earth:
 - Kok, J.F., and others, 2021, Contribution of the world's main dust source regions to the global cycle of desert dust: Atmospheric Chemistry and Physics, v. 21, p. 8169–8193. *(Plate 19)*
 - Kostrov, V.V., 1974, Seismic moment and energy of earthquakes, and seismic flow of rock: Izvestiya, Physics of the Solid Earth, v. 1, p. 23–44. *(SIM 2026–17a)*
 - Laske, G., Masters, G., Ma, Z., and Pasyanos, M., 2013, Update on CRUST1.0—A 1-degree global model of Earth's crust: Geophysical Research Abstracts, v. 15, EGU2013-2658. *(SIM 2026–10, SIM 2026–12)*
+- Lehner, B., and Grill, G., 2013, Global river hydrography and network routing—Baseline data and new approaches to study the world's large river systems: Hydrological Processes, v. 27, p. 2171–2186. *(SIM 2026–27)*
 - Lindzen, R.S., and Farrell, B., 1980, A simple approximate result for the maximum growth rate of baroclinic instabilities: Journal of the Atmospheric Sciences, v. 37, p. 1648–1654. *(Plate 3c)*
 - Loarie, S.R., and others, 2009, The velocity of climate change: Nature, v. 462, p. 1052–1055. *(Plate 5b)*
 - Lucazeau, F., 2019, Analysis and mapping of an updated terrestrial heat flow data set: Geochemistry, Geophysics, Geosystems, v. 20, p. 4001–4024. *(SIM 2026–3)*
@@ -628,6 +642,7 @@ Earth data sets named in the comparisons with the Earth:
 - Okada, Y., 1985, Surface deformation due to shear and tensile faults in a half-space: Bulletin of the Seismological Society of America, v. 75, p. 1135–1154. *(SIM 2026–7)*
 - Olson, D.M., and others, 2001, Terrestrial ecoregions of the world, a new map of life on Earth: BioScience, v. 51, p. 933–938. *(Plate 20)*
 - Olson, D.M., and others, 2001, Terrestrial ecoregions of the world: a new map of life on Earth: BioScience, v. 51, p. 933–938. *(Plate 6)*
+- Pardé, M., 1933, Fleuves et rivières: Paris, Armand Colin, 224 p. *(SIM 2026–27)*
 - Parsons, B., and Sclater, J.G., 1977, An analysis of the variation of ocean floor bathymetry and heat flow with age: Journal of Geophysical Research, v. 82, no. 5, p. 803–827. *(SIM 2026–24)*
 - Pavlis, N.K., Holmes, S.A., Kenyon, S.C., and Factor, J.K., 2012, The development and evaluation of the Earth Gravitational Model 2008 (EGM2008): Journal of Geophysical Research, v. 117, B04406. *(SIM 2026–11)*
 - Pelletier, J.D., Broxton, P.D., Hazenberg, P., and others, 2016, A gridded global data set of soil, intact regolith, and sedimentary deposit thicknesses for regional and global land surface modeling: Journal of Advances in Modeling Earth Systems, v. 8, p. 41–65. *(SIM 2026–21)*
