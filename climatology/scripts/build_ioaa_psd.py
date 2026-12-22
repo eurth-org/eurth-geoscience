@@ -23,6 +23,11 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '22_habitats': [('Marine and coastal habitats (70%)', 'fill')],
+       '22_bleaching': [('Bleaching heat stress 2026 (70%)', 'fill')],
+       '22_species': [('Coral species (70%)', 'fill')],
+       '22_productivity': [('Ocean productivity (70%)', 'fill')],
+       '22_pressure': [('Human pressure (70%)', 'fill')],
        '21_speed': [('Wind speed at 100 m (70%)', 'fill')],
        '21_power': [('Wind power density (70%)', 'fill')],
        '21_capacity': [('Capacity factor (70%)', 'fill')],
@@ -360,6 +365,14 @@ def panels21():
                 ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
     return [mp('A', 'MEAN WIND SPEED AT 100 M', 'Wind speed', [('Land open to wind farms', 'A_potential')], True), mp('B', 'WIND POWER DENSITY', 'Power density'),
             mp('C', 'CAPACITY FACTOR', 'Capacity factor', [('IEC class I sites', 'C_iec')]), mp('D', 'OFFSHORE WIND', 'Foundations'), mp('E', 'WINDIEST SEASON', 'January over July')]
+PLATES['22'] = ('Plate_22_Marine_Habitats', ('MARINE HABITATS', 'BLEACHING 2026'), (('habitats', 'Marine and coastal habitats'), ('bleaching', 'Coral bleaching heat stress 2026'), ('species', 'Coral species'), ('productivity', 'Ocean productivity'), ('pressure', 'Human pressure')))
+def panels22():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'MARINE AND COASTAL HABITATS', 'Habitats', [('Reef system numbers', 'A_labels'), ('Hydrothermal vent fields', 'A_vents')], True),
+            mp('B', 'CORAL BLEACHING HEAT STRESS 2026', 'Alert levels', [('Coral reef zone', 'B_reef')]), mp('C', 'CORAL SPECIES', 'Species index'),
+            mp('D', 'OCEAN PRODUCTIVITY', 'Net primary production'), mp('E', 'HUMAN PRESSURE', 'Pressure index')]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -370,7 +383,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels21() if k == '21' else
+        *(panels22() if k == '22' else
+          panels21() if k == '21' else
           panels20() if k == '20' else
           panels19() if k == '19' else
           panels16() if k == '16' else

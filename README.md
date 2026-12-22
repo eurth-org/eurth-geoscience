@@ -102,6 +102,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 19 | Climate Atlas of Eurth: dust and sandstorms | `climatology/` | `ioaa-plate19` |
 | IOAA Plate 20 | Climate Atlas of Eurth: wildfires | `climatology/` | `ioaa-plate20` |
 | IOAA Plate 21 | Climate Atlas of Eurth: wind energy | `climatology/` | `ioaa-plate21` |
+| IOAA Plate 22 | Climate Atlas of Eurth: marine habitats and coral reefs | `climatology/` | `ioaa-plate22` |
 
 ---
 
@@ -1074,6 +1075,16 @@ Land 6.9 m/s and sea 8.6 m/s on average; capacity factor 32 % on land, 47 % at s
 wetlands, protected areas, reefs, high ground and winter sea ice: 18,687 GW onshore, 487 GW fixed-bottom and 8,331 GW floating offshore
 (depths from SIM 2026–25), 88,715 TWh a year; it supersedes the first estimate of Plate 3c. Also the windiest season and a table by nation
 with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
+
+**Plate 22, marine habitats and coral reefs** (`ioaa_marine_model.py`, `ioaa_p22_map.py`), modelled on NOAA Coral Reef Watch,
+the UNEP-WCMC Ocean Data Viewer, the marine ecoregions of Spalding and others (2007) and the cumulative impact of Halpern and others (2008):
+reef, kelp and mangrove zones of Plate 6 (1.74, 1.59 and 0.38 million km²; living reef 15 % of the zone, 260 thousand km²),
+seagrass on the inner shelf (568 thousand km²), salt marshes and tidal flats of estuaries and tidal coasts, cold-water coral on the slopes,
+seamounts and about 453 hydrothermal vent fields along 45,347 km of ridge (IGS SIM 2026–25), sea ice and the open ocean by productivity.
+Coral bleaching heat stress of 2026 (degree heating weeks from the anomaly of Plate 12; 42 % of the reef zone at Alert level 1 or more),
+an index of coral species (up to 600), ocean productivity and human pressure on the coastal ocean. Tables: habitats by nation
+(sea to 370 km from the coast) and the great reef systems (Dobbarrier Reef from the lore; the others named provisionally after their seas).
+Outputs `ioaa_marine.npz`, `ioaa_marine.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month

@@ -528,6 +528,13 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Musial, W., and others, 2016, Offshore wind energy resource assessment for the United States: National Renewable Energy Laboratory Technical Report NREL/TP-5000-66599, 88 p.
 - International Electrotechnical Commission, 2019, Wind energy generation systems, part 1, design requirements (IEC 61400-1), 4th edition.
 
+### Plate 22. Marine habitats and coral reefs
+
+- Spalding, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal and shelf areas: BioScience, v. 57, p. 573–583.
+- Liu, G., and others, 2014, Reef-scale thermal stress monitoring of coral ecosystems: new 5-km global products from NOAA Coral Reef Watch: Remote Sensing, v. 6, p. 11579–11606.
+- Halpern, B.S., and others, 2008, A global map of human impact on marine ecosystems: Science, v. 319, p. 948–952.
+- Beaulieu, S.E., Baker, E.T., German, C.R., and Maffei, A., 2013, An authoritative global database for active submarine hydrothermal vent fields: Geochemistry, Geophysics, Geosystems, v. 14, p. 4892–4905.
+
 ## 3. Also cited in the map text
 
 Works cited in the notes or legends of the plates but not in their reference lists:
@@ -545,6 +552,7 @@ Earth data sets named in the comparisons with the Earth:
 - NOAA U.S. climate normals (New York, Minneapolis degree days) *(Plate 14 (Earth comparison))*
 - NOAA South Pole ozone record *(Plate 18 (Earth comparison))*
 - GFED4s, Global Fire Emissions Database (burned area) *(Plate 20 (Earth comparison))*
+- Allen Coral Atlas and UNEP-WCMC global distributions of coral reefs, seagrasses, salt marshes and mangroves *(Plate 22 (Earth comparison))*
 - Global Wind Atlas 3 (DTU and World Bank), and GWEC Global Wind Report 2025 (installed capacity) *(Plate 21 (Earth comparison))*
 
 ## 4. Bibliography (alphabetical)
@@ -561,6 +569,7 @@ Earth data sets named in the comparisons with the Earth:
 - Audet, P., and Bürgmann, R., 2011, Dominant role of tectonic inheritance in supercontinent cycles: Nature Geoscience, v. 4, p. 184–187. *(SIM 2026–24)*
 - Bagnouls, F., and Gaussen, H., 1957, Les climats biologiques et leur classification: Annales de Géographie, v. 66, p. 193–220. *(Plate 2b)*
 - Barnes, R., Lehman, C., and Mulla, D., 2014, Priority-flood—An optimal depression-filling and watershed-labeling algorithm for digital elevation models: Computers & Geosciences, v. 62, p. 117–127. *(SIM 2026–27)*
+- Beaulieu, S.E., Baker, E.T., German, C.R., and Maffei, A., 2013, An authoritative global database for active submarine hydrothermal vent fields: Geochemistry, Geophysics, Geosystems, v. 14, p. 4892–4905. *(Plate 22)*
 - Beck, H.E., and others, 2018, Present and future Köppen-Geiger climate classification maps at 1-km resolution: Scientific Data, v. 5, 180214. *(Plate 5b)*
 - Beck, H.E., and others, 2023, High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections: Scientific Data, v. 10, 724. *(Plate 5a)*
 - Bell, G.D., and others, 2000, Climate assessment for 1999: Bulletin of the American Meteorological Society, v. 81, p. S1–S50. *(Plate 10b)*
@@ -636,6 +645,7 @@ Earth data sets named in the comparisons with the Earth:
 - Gutenberg, B., and Richter, C.F., 1944, Frequency of earthquakes in California: Bulletin of the Seismological Society of America, v. 34, p. 185–188. *(SIM 2026–4)*
 - Haines, A.T., Finlayson, B.L., and McMahon, T.A., 1988, A global classification of river regimes: Applied Geography, v. 8, p. 255–272. *(SIM 2026–27)*
 - Halbouty, M.T., ed., 2003, Giant oil and gas fields of the decade 1990–1999: American Association of Petroleum Geologists Memoir 78, 340 p. *(SIM 2026–14a)*
+- Halpern, B.S., and others, 2008, A global map of human impact on marine ecosystems: Science, v. 319, p. 948–952. *(Plate 22)*
 - Hammond, E.H., 1964, Analysis of properties in land form geography—An application to broad-scale land form mapping: Annals of the Association of American Geographers, v. 54, p. 11–19. *(SIM 2026–20)*
 - Haq, B.U., Hardenbol, J., and Vail, P.R., 1987, Chronology of fluctuating sea levels since the Triassic: Science, v. 235, p. 1156–1167. *(SIM 2026–26)*
 - Harris, P.T., Macmillan-Brown, M., Rupp, J., and Baker, E.K., 2014, Geomorphology of the oceans: Marine Geology, v. 352, p. 4–24. *(SIM 2026–25)*
@@ -678,6 +688,7 @@ Earth data sets named in the comparisons with the Earth:
 - Lehner, B., and Grill, G., 2013, Global river hydrography and network routing—Baseline data and new approaches to study the world's large river systems: Hydrological Processes, v. 27, p. 2171–2186. *(SIM 2026–27)*
 - Leopold, L.B., and Maddock, T., Jr., 1953, The hydraulic geometry of stream channels and some physiographic implications: U.S. Geological Survey Professional Paper 252, 57 p. *(SIM 2026–29)*
 - Lindzen, R.S., and Farrell, B., 1980, A simple approximate result for the maximum growth rate of baroclinic instabilities: Journal of the Atmospheric Sciences, v. 37, p. 1648–1654. *(Plate 3c)*
+- Liu, G., and others, 2014, Reef-scale thermal stress monitoring of coral ecosystems: new 5-km global products from NOAA Coral Reef Watch: Remote Sensing, v. 6, p. 11579–11606. *(Plate 22)*
 - Loarie, S.R., and others, 2009, The velocity of climate change: Nature, v. 462, p. 1052–1055. *(Plate 5b)*
 - Lucazeau, F., 2019, Analysis and mapping of an updated terrestrial heat flow data set: Geochemistry, Geophysics, Geosystems, v. 20, p. 4001–4024. *(SIM 2026–3)*
 - Lund, J.W., and Toth, A.N., 2021, Direct utilization of geothermal energy 2020 worldwide review: Geothermics, v. 90, 101915. *(SIM 2026–15)*
@@ -746,6 +757,7 @@ Earth data sets named in the comparisons with the Earth:
 - Soil Survey Staff, 2022, Keys to Soil Taxonomy (13th ed.): U.S. Department of Agriculture, Natural Resources Conservation Service, 410 p. *(SIM 2026–23)*
 - Solargis and World Bank, 2019, Global Solar Atlas 2.0: technical report, 39 p. *(Plate 13)*
 - Soller, D.R., Reheis, M.C., Garrity, C.P., and Van Sistine, D.R., 2009, Map database for surficial materials in the conterminous United States: U.S. Geological Survey Data Series 425. *(SIM 2026–21)*
+- Spalding, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal and shelf areas: BioScience, v. 57, p. 573–583. *(Plate 22)*
 - Spalding, M.D., and others, 2007, Marine ecoregions of the world: a bioregionalization of coastal and shelf areas: BioScience, v. 57, p. 573–583. *(Plate 6)*
 - Stanley, T., and Kirschbaum, D.B., 2017, A heuristic approach to global landslide susceptibility mapping: Natural Hazards, v. 87, p. 145–164. *(SIM 2026–19)*
 - Starkov, G.V., 1994, Mathematical model of the auroral boundaries: Geomagnetism and Aeronomy, v. 34, p. 331–336. *(Plate 17)*
