@@ -60,6 +60,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–24 | Lithospheric Thickness of Eurth (depth of the lithosphere–asthenosphere boundary, lithospheric mantle, elastic thickness, temperature at 100 km) | `crustal-geophysics/` | `lithosphere` |
 | 2026–25 | Bathymetry and Undersea Features of Eurth (depths, named ridges, trenches, abyssal plains, plateaus, seamount chains, fracture zones; seafloor provinces, gradient, residual depth) | `marine-geology/` | `bathymetry` |
 | 2026–26 | Palaeogeography of Eurth (the continents 300, 200, 100 and 50 million years ago; break-up chronology; palaeolatitudes) | `tectonics/` | `palaeogeography` |
+| IGS–IOAA 2026–1 | Groundwater Resources of Eurth (WHYMAP style: hydrogeological settings × recharge, saline groundwater, renewable groundwater per person, transboundary aquifers) | `economic-geology/` | `groundwater` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -517,6 +518,19 @@ ocean floor:
 - Main map 200 Ma; small maps 300, 100 and 50 Ma; tables of the break-up chronology and of palaeolatitudes.
   A model, not canon. `PALEO_CACHE=FILE` reuses the fitted rotations while working on the drawing.
   `data/paleo.npz` holds the four maps and their blocks, `data/paleo.json` the labels and the tables.
+
+**Joint IGS–IOAA Map 2026–1, groundwater resources** (`gw_model.py`, `gw_map.py`, `make_gw_layers.py`,
+`gw_extra_overlays.py`, `build_gw_psd.py` in `economic-geology/scripts`), in the style of the WHYMAP map of
+the groundwater resources of the world (BGR and UNESCO, 2008), the synthesis of SIM 2026–16 and IOAA Plate 2c:
+- Three hydrogeological settings: major groundwater basins (the porous aquifer systems of SIM 2026–16),
+  areas of complex hydrogeological structure (karst, fractured and smaller porous aquifers), areas of local
+  and shallow aquifers; each shaded by the recharge of Plate 2c in the five WHYMAP classes (< 2, 2–20,
+  20–100, 100–300, > 300 mm a year); saline groundwater; rivers; basins numbered.
+- Small maps: recharge, renewable groundwater per person by nation (populations of the interactive map),
+  transboundary aquifer systems (basins shared by two or more nations). Tables: the twelve largest basins
+  and the nations with the most renewable groundwater. Needs `hydro_cls.npy`, `hydro_sys.npy`,
+  `hydro_brack.npy`, `hydro.json` (SIM 2026–16) and `clim/ioaa_recharge.npz`. `data/gw.npz` holds the rasters,
+  `data/gw.json` the basins and the nations.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:

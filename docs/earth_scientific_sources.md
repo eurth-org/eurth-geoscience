@@ -242,6 +242,14 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Seton, M., and others, 2012, Global continental and ocean basin reconstructions since 200 Ma: Earth-Science Reviews, v. 113, p. 212–270.
 - Torsvik, T.H., and Cocks, L.R.M., 2017, Earth history and palaeogeography: Cambridge, Cambridge University Press, 317 p.
 
+### Joint IGS–IOAA Map 2026–1. Groundwater Resources of Eurth
+
+- BGR and UNESCO, 2008, Groundwater resources of the world, 1:25 000 000: World-wide Hydrogeological Mapping and Assessment Programme (WHYMAP), Hannover and Paris.
+- Richts, A., Struckmeier, W.F., and Zaepke, M., 2011, WHYMAP and the groundwater resources map of the world 1:25,000,000, in Jones, J.A.A., ed., Sustaining Groundwater Resources: Dordrecht, Springer, p. 159–173.
+- Döll, P., and Fiedler, K., 2008, Global-scale modeling of groundwater recharge: Hydrology and Earth System Sciences, v. 12, p. 863–885.
+- IGRAC and UNESCO-IHP, 2021, Transboundary Aquifers of the World map, 1:50 000 000: International Groundwater Resources Assessment Centre, Delft.
+- Gleeson, T., Wada, Y., Bierkens, M.F.P., and van Beek, L.P.H., 2012, Water balance of global aquifers revealed by groundwater footprint: Nature, v. 488, p. 197–200.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -497,7 +505,7 @@ Earth data sets named in the comparisons with the Earth:
 - Beck, H.E., and others, 2023, High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections: Scientific Data, v. 10, 724. *(Plate 5a)*
 - Bell, G.D., and others, 2000, Climate assessment for 1999: Bulletin of the American Meteorological Society, v. 81, p. S1–S50. *(Plate 10b)*
 - Berger, A., 1978, Long-term variations of daily insolation and Quaternary climatic changes: Journal of the Atmospheric Sciences, v. 35, p. 2362–2367. *(Plate 11)*
-- BGR and UNESCO, 2008, Groundwater resources of the world, 1:25 000 000 (WHYMAP): Hannover, Federal Institute for Geosciences and Natural Resources; Paris, UNESCO. *(SIM 2026–16)*
+- BGR and UNESCO, 2008, Groundwater resources of the world, 1:25 000 000 (WHYMAP): Hannover, Federal Institute for Geosciences and Natural Resources; Paris, UNESCO. *(SIM 2026–16, IGS–IOAA 2026–1)*
 - Bird, P., and Kagan, Y.Y., 2004, Plate-tectonic analysis of shallow seismicity—Apparent boundary width, beta, corner magnitude, coupled lithosphere thickness, and coupling in seven tectonic settings: Bulletin of the Seismological Society of America, v. 94, p. 2380–2399. *(SIM 2026–17a)*
 - Bjerknes, J., 1969, Atmospheric teleconnections from the equatorial Pacific: Monthly Weather Review, v. 97, p. 163–172. *(Plate 12)*
 - Blakey, R.C., 2008, Gondwana paleogeography from assembly to breakup—A 500 m.y. odyssey: Geological Society of America Special Paper 441, p. 1–28. *(SIM 2026–26)*
@@ -527,7 +535,7 @@ Earth data sets named in the comparisons with the Earth:
 - DeMets, C., Gordon, R.G., and Argus, D.F., 2010, Geologically current plate motions: Geophysical Journal International, v. 181, p. 1–80. *(SIM 2026–1)*
 - Dinerstein, E., and others, 2017, An ecoregion-based approach to protecting half the terrestrial realm: BioScience, v. 67, p. 534–545. *(Plate 6)*
 - Divins, D.L., 2003, Total sediment thickness of the world's oceans and marginal seas: Boulder, Colorado, NOAA National Geophysical Data Center. *(SIM 2026–12)*
-- Döll, P., and Fiedler, K., 2008, Global-scale modeling of groundwater recharge: Hydrology and Earth System Sciences, v. 12, p. 863–885. *(Plate 2c)*
+- Döll, P., and Fiedler, K., 2008, Global-scale modeling of groundwater recharge: Hydrology and Earth System Sciences, v. 12, p. 863–885. *(Plate 2c, IGS–IOAA 2026–1)*
 - Egbert, G.D., and Ray, R.D., 2000, Significant dissipation of tidal energy in the deep ocean inferred from satellite altimeter data: Nature, v. 405, p. 775–778. *(Plate 15)*
 - Emanuel, K., Ravela, S., Vivant, E., and Risi, C., 2006, A statistical deterministic approach to hurricane risk assessment: Bulletin of the AMS, v. 87, p. 299–314. *(Plate 10a)*
 - Emanuel, K.A., and Nolan, D.S., 2004, Tropical cyclone activity and the global climate system: 26th Conference on Hurricanes and Tropical Meteorology, AMS, p. 240–241. *(Plate 10a)*
@@ -551,6 +559,7 @@ Earth data sets named in the comparisons with the Earth:
 - Gillette, D.A., Adams, J., Endo, A., Smith, D., and Kihl, R., 1980, Threshold velocities for input of soil particles into the air by desert soils: Journal of Geophysical Research, v. 85, p. 5621–5630. *(Plate 19)*
 - Ginoux, P., and others, 2001, Sources and distributions of dust aerosols simulated with the GOCART model: Journal of Geophysical Research, v. 106, p. 20255–20273. *(Plate 19)*
 - Gleeson, T., Befus, K.M., Jasechko, S., Luijendijk, E., and Cardenas, M.B., 2016, The global volume and distribution of modern groundwater: Nature Geoscience, v. 9, p. 161–167. *(SIM 2026–16)*
+- Gleeson, T., Wada, Y., Bierkens, M.F.P., and van Beek, L.P.H., 2012, Water balance of global aquifers revealed by groundwater footprint: Nature, v. 488, p. 197–200. *(IGS–IOAA 2026–1)*
 - Global Volcanism Program, 2024, Volcanoes of the World, version 5.2: Washington, D.C., Smithsonian Institution. *(SIM 2026–2)*
 - Gray, W.M., 1968, Global view of the origin of tropical disturbances and storms: Monthly Weather Review, v. 96, p. 669–700. *(Plate 4a)*
 - Gutenberg, B., and Richter, C.F., 1944, Frequency of earthquakes in California: Bulletin of the Seismological Society of America, v. 34, p. 185–188. *(SIM 2026–4)*
@@ -566,6 +575,7 @@ Earth data sets named in the comparisons with the Earth:
 - Hock, R., 2003, Temperature index melt modelling in mountain areas: Journal of Hydrology, v. 282, p. 104–115. *(Plate 8a)*
 - Hoskins, B.J., and Karoly, D.J., 1981, The steady linear response of a spherical atmosphere to thermal and orographic forcing: Journal of the Atmospheric Sciences, v. 38, p. 1179–1196. *(Plate 3a)*
 - † Huttrer, G.W., 2021, Geothermal power generation in the world 2015–2020 update report: Proceedings World Geothermal Congress 2020+1, Reykjavik, Iceland (with the country update reports of the International Geothermal Association). *(SIM 2026–15)*
+- IGRAC and UNESCO-IHP, 2021, Transboundary Aquifers of the World map, 1:50 000 000: International Groundwater Resources Assessment Centre, Delft. *(IGS–IOAA 2026–1)*
 - IHO-IOC, 2019, Standardization of undersea feature names—Guidelines, proposal form, terminology (5th ed.): International Hydrographic Organization and Intergovernmental Oceanographic Commission, Bathymetric Publication B-6, 39 p. *(SIM 2026–25)*
 - IHO-IOC, 2023, GEBCO Gazetteer of Undersea Feature Names: International Hydrographic Organization and Intergovernmental Oceanographic Commission, online database. *(SIM 2026–25)*
 - International Atomic Energy Agency, 2019, World thorium occurrences, deposits and resources: IAEA-TECDOC-1877, 164 p. *(SIM 2026–14b)*
@@ -626,6 +636,7 @@ Earth data sets named in the comparisons with the Earth:
 - Pollack, H.N., Hurter, S.J., and Johnson, J.R., 1993, Heat flow from the Earth's interior: Analysis of the global data set: Reviews of Geophysics, v. 31, p. 267–280. *(SIM 2026–3)*
 - Prescott, J.A., 1940, Evaporation from a water surface in relation to solar radiation: Transactions of the Royal Society of South Australia, v. 64, p. 114–118. *(Plate 13)*
 - Ramage, C.S., 1971, Monsoon Meteorology: New York, Academic Press, International Geophysics Series, v. 15, 296 p. *(Plate 3b)*
+- Richts, A., Struckmeier, W.F., and Zaepke, M., 2011, WHYMAP and the groundwater resources map of the world 1:25,000,000, in Jones, J.A.A., ed., Sustaining Groundwater Resources: Dordrecht, Springer, p. 159–173. *(IGS–IOAA 2026–1)*
 - Robinson, D.A., Dewey, K.F., and Heim, R.R., 1993, Global snow cover monitoring, an update: Bulletin of the American Meteorological Society, v. 74, p. 1689–1696. *(Plate 8a)*
 - Romps, D.M., Seeley, J.T., Vollaro, D., and Molinari, J., 2014, Projected increase in lightning strikes in the United States due to global warming: Science, v. 346, p. 851–854. *(Plate 9b)*
 - San-Miguel-Ayanz, J., and others, 2012, Comprehensive monitoring of wildfires in Europe, the European Forest Fire Information System (EFFIS): InTech, p. 87–108. *(Plate 20)*
