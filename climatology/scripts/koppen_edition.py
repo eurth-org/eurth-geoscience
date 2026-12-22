@@ -1,6 +1,6 @@
 """A new edition of the Köppen-Geiger Climate Map of Eurth (Map-Archive, Eurth/) from the class grid of record.
 
-    python koppen_edition.py OLD_DATE NEW_DATE "23rd"        (in build/clim, with the old edition's files beside it)
+    python koppen_edition.py OLD_DATE NEW_DATE "23rd" [YEAR]   (in build/clim, with the old edition's files beside it)
 
 Reads EurthKoppenMap_OLD.psd/.png and EurthKoppen_overlay_OLD.psd/.png (the previous edition), and cls3.npy.
 Each class layer (one per class, in the groups A-E) gets the pixels of its class in cls3.npy, in the layer's own colour;
@@ -19,6 +19,7 @@ from psd_tools.psd.descriptor import String as DString
 from psd_tools.api import numpy_io
 
 OLD, NEW, DAY = sys.argv[1], sys.argv[2], sys.argv[3]
+YEAR = sys.argv[4] if len(sys.argv) > 4 else None             # the colophon's year, if it is to change
 C = ['Af', 'Am', 'Aw', 'BWh', 'BSh', 'BWk', 'BSk', 'Cfa', 'Cfb', 'Cfc', 'Csa', 'Csb', 'Csc', 'Cwa', 'Cwb', 'Cwc', 'Dfa', 'Dfb',
      'Dfc', 'Dfd', 'Dsa', 'Dsb', 'Dsc', 'Dsd', 'Dwa', 'Dwb', 'Dwc', 'Dwd', 'ET', 'EF']
 K = np.load('cls3.npy').astype(np.int16)
@@ -107,13 +108,14 @@ for kind, name_old, name_new in (('map', f'EurthKoppenMap_{OLD}', f'EurthKoppenM
         td = blk.text_data; e = td[b'EngineData'].value['EngineDict']
         txt = e['Editor']['Text'].value
         m_ = re.search(r'December (\d+(st|nd|rd|th)), (\d{4})\.', txt); assert m_, txt
-        new = txt.replace(m_.group(1), DAY, 1); assert len(new) == len(txt), 'the style runs keep their lengths'
+        yr = YEAR or m_.group(3)
+        new = txt.replace(m_.group(0), f'December {DAY}, {yr}.', 1); assert len(new) == len(txt), 'the style runs keep their lengths'
         e['Editor']['Text'] = EString(new); td[b'Txt '] = DString(new.rstrip('\r'))
         im = c.topil().convert('RGBA'); A = np.array(im); W_, H_ = im.size
         ft = ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf', 13.75)
         A[17:34, 139:] = 0
         lay = Image.fromarray(A); d = ImageDraw.Draw(lay); asc = ft.getmetrics()[0]
-        d.text((140, 30 - asc), f'{DAY}, {m_.group(3)}.', font=ft, fill=(0, 0, 0, 255))
+        d.text((140, 30 - asc), f'{DAY}, {yr}.', font=ft, fill=(0, 0, 0, 255))
         B = np.array(lay)
         rec = c._record; chans = c._channels
         for i, ci in enumerate(rec.channel_info):

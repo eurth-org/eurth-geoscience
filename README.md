@@ -682,7 +682,7 @@ The Köppen–Geiger climate map of Eurth, with 30 classes.
 | `emod.py`, `topo_diff2.py`, `lapse.py` | Update after topographic edits (altitude effects) |
 | `build.py`, `build2.py` | Write the layered climate PSD from the template `src.psd` |
 | `colo.py` | Updates the colophon (date and link) |
-| `koppen_edition.py` | A new edition of the Köppen–Geiger Climate Map (Map-Archive `Eurth/`) from `cls3.npy`: class layers rewritten, colophon date set (`python koppen_edition.py 19122026 23122026 23rd`) |
+| `koppen_edition.py` | A new edition of the Köppen–Geiger Climate Map (Map-Archive `Eurth/`) from `cls3.npy`: class layers rewritten, colophon date set (`python koppen_edition.py 19122026 23122026 23rd 2026`) |
 | `cls0.npy`, `cls1.npy`, `cls2.npy` | Base, rule-based and previous class grids (8000 × 4000); `cls3.npy` (in `data/`) is the map of record |
 | `lv_new.npy` | Current topographic band of each pixel |
 | `land.npy`, `legmask.npy` | Land mask and legend area |
