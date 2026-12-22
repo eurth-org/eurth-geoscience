@@ -294,6 +294,13 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Gill, J.C., and Malamud, B.D., 2014, Reviewing and visualizing the interactions of natural hazards: Reviews of Geophysics, v. 52, p. 680–722.
 - Kappes, M.S., Keiler, M., von Elverfeldt, K., and Glade, T., 2012, Challenges of analyzing multi-hazard risk—A review: Natural Hazards, v. 64, p. 1925–1958.
 
+### SIM 2026–32. Hydropower Potential of Eurth
+
+- Hoes, O.A.C., Meijer, L.J.J., van der Ent, R.J., and van de Giesen, N.C., 2017, Systematic high-resolution assessment of global hydropower potential: PLoS ONE, v. 12, e0171844.
+- Kao, S.-C., and others, 2014, New stream-reach development—A comprehensive assessment of hydropower energy potential in the United States: Oak Ridge National Laboratory, ORNL/TM-2013/514, 155 p.
+- International Hydropower Association, 2025, World Hydropower Outlook 2025: London, IHA, 64 p.
+- Hydropower & Dams, 2015, World Atlas & Industry Guide: Wallington, Aqua-Media International.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -638,16 +645,19 @@ Earth data sets named in the comparisons with the Earth:
 - Hendershott, M.C., 1972, The effects of solid earth deformation on global ocean tides: Geophysical Journal of the Royal Astronomical Society, v. 29, p. 389–402. *(Plate 15)*
 - Hengl, T., and others, 2017, SoilGrids250m—Global gridded soil information based on machine learning: PLOS ONE, v. 12, no. 2, e0169748. *(SIM 2026–23)*
 - Hock, R., 2003, Temperature index melt modelling in mountain areas: Journal of Hydrology, v. 282, p. 104–115. *(Plate 8a)*
+- Hoes, O.A.C., Meijer, L.J.J., van der Ent, R.J., and van de Giesen, N.C., 2017, Systematic high-resolution assessment of global hydropower potential: PLoS ONE, v. 12, e0171844. *(SIM 2026–32)*
 - Homer, C., Dewitz, J., Jin, S., Xian, G., Costello, C., Danielson, P., Gass, L., Funk, M., Wickham, J., Stehman, S., Auch, R., and Riitters, K., 2020, Conterminous United States land cover change patterns 2001–2016 from the 2016 National Land Cover Database: ISPRS Journal of Photogrammetry and Remote Sensing, v. 162, p. 184–199. *(SIM 2026–30)*
 - Hoskins, B.J., and Karoly, D.J., 1981, The steady linear response of a spherical atmosphere to thermal and orographic forcing: Journal of the Atmospheric Sciences, v. 38, p. 1179–1196. *(Plate 3a)*
 - Hutchinson, G.E., 1957, A treatise on limnology, volume 1—Geography, physics and chemistry: New York, Wiley, 1015 p. *(SIM 2026–28)*
 - † Huttrer, G.W., 2021, Geothermal power generation in the world 2015–2020 update report: Proceedings World Geothermal Congress 2020+1, Reykjavik, Iceland (with the country update reports of the International Geothermal Association). *(SIM 2026–15)*
+- Hydropower & Dams, 2015, World Atlas & Industry Guide: Wallington, Aqua-Media International. *(SIM 2026–32)*
 - IGRAC and UNESCO-IHP, 2021, Transboundary Aquifers of the World map, 1:50 000 000: International Groundwater Resources Assessment Centre, Delft. *(IGS–IOAA 2026–1)*
 - IHO-IOC, 2019, Standardization of undersea feature names—Guidelines, proposal form, terminology (5th ed.): International Hydrographic Organization and Intergovernmental Oceanographic Commission, Bathymetric Publication B-6, 39 p. *(SIM 2026–25)*
 - IHO-IOC, 2023, GEBCO Gazetteer of Undersea Feature Names: International Hydrographic Organization and Intergovernmental Oceanographic Commission, online database. *(SIM 2026–25)*
 - International Atomic Energy Agency, 2019, World thorium occurrences, deposits and resources: IAEA-TECDOC-1877, 164 p. *(SIM 2026–14b)*
 - † International Civil Aviation Organization, 2007, Manual on the International Airways Volcano Watch (IAVW), Doc 9766 (2nd ed.): Montreal, ICAO. *(SIM 2026–18)*
 - International Electrotechnical Commission, 2019, Wind energy generation systems, part 1, design requirements (IEC 61400-1), 4th edition. *(Plate 21)*
+- International Hydropower Association, 2025, World Hydropower Outlook 2025: London, IHA, 64 p. *(SIM 2026–32)*
 - International Organization for Standardization, 2005, ISO 11760:2005, Classification of coals: Geneva, ISO. *(SIM 2026–14b)*
 - IPCC, 2021, Climate Change 2021: The Physical Science Basis, Working Group I contribution to the Sixth Assessment Report: Cambridge University Press, chapters 4 and 8, and Atlas. *(Plate 5b)*
 - IUSS Working Group WRB, 2022, World Reference Base for Soil Resources (4th ed.): International Union of Soil Sciences, Vienna, 234 p. *(SIM 2026–23)*
@@ -656,6 +666,7 @@ Earth data sets named in the comparisons with the Earth:
 - Johns, R.H., and Hirt, W.D., 1987, Derechos, widespread convectively induced windstorms: Weather and Forecasting, v. 2, p. 32–49. *(Plate 9b)*
 - Justus, C.G., Hargraves, W.R., and Yalcin, A., 1976, Nationwide assessment of potential output from wind-powered generators: Journal of Applied Meteorology, v. 15, p. 673–678. *(Plate 21)*
 - Kageyama, M., and others, 2017, The PMIP4 contribution to CMIP6, Part 4: Geoscientific Model Development, v. 10, p. 4035–4055. *(Plate 11)*
+- Kao, S.-C., and others, 2014, New stream-reach development—A comprehensive assessment of hydropower energy potential in the United States: Oak Ridge National Laboratory, ORNL/TM-2013/514, 155 p. *(SIM 2026–32)*
 - Kaplan, J., and DeMaria, M., 1995, A simple empirical model for predicting the decay of tropical cyclone winds after landfall: Journal of Applied Meteorology, v. 34, p. 2499–2512. *(Plate 10a)*
 - Kappes, M.S., Keiler, M., von Elverfeldt, K., and Glade, T., 2012, Challenges of analyzing multi-hazard risk—A review: Natural Hazards, v. 64, p. 1925–1958. *(SIM 2026–31)*
 - Keim, B.D., Muller, R.A., and Stone, G.W., 2007, Spatiotemporal patterns and return periods of tropical storm and hurricane strikes from Texas to Maine: Journal of Climate, v. 20, p. 3498–3509. *(Plate 10b)*

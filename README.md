@@ -66,6 +66,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–29 | Flood Hazard of Eurth (100- and 500-year river and coastal floods, causes, growth factors, storm surge, cities exposed) | `topography/` | `flood` |
 | 2026–30 | Land Cover and Land Use of Eurth (NLCD classes: forests, grasslands, crops, pasture, cities, water, ice; population density, human footprint, forest cover) | `geology/` | `landcover` |
 | 2026–31 | Multi-hazard Map of Eurth (earthquakes, volcanoes, tsunamis, tropical cyclones, floods, landslides; hotspots, main hazard, people exposed) | `seismology/` | `multihazard` |
+| 2026–32 | Hydropower Potential of Eurth (gross and technical potential, the largest reaches, basins, pumped storage, regime) | `topography/` | `hydropower` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -610,6 +611,19 @@ Dilley and others (2005) and the INFORM Risk Index:
   Tables: the most exposed cities with the score of each hazard, people at risk by nation. The last sheet of
   the plan's series; it reads the other hazard maps, so rebuild it after them. `data/multihazard.npz` holds
   the index, the counts, the main hazard and the six scores, `data/multihazard.json` the tables.
+
+**SIM 2026–32, hydropower potential** (`hydro_model.py`, `hydro_map.py`, `make_hp_layers.py`, `hp_extra_overlays.py`,
+`build_hp_psd.py` in `topography/scripts`), after the World Atlas of Hydropower & Dams, the stream-reach assessment of
+Kao and others (2014) and the global potential of Hoes and others (2017):
+- Gross theoretical potential, ρ g Q Δh cell by cell along the drainage and discharge of SIM 2026–27, rivers of
+  1 m³/s or more, ice sheets left out: 19,286 TWh a year (2,200 GW), about half the Earth's
+  39 000 TWh from half its runoff. Technical potential, 40 % of the gross (the Earth's ratio) on rivers of 2 m³/s
+  or more outside ice and protected areas: 6,876 TWh a year.
+- The 60 largest hydropower reaches: rivers of 50 m³/s or more ranked by the power of their fall over about 80 km,
+  at least 250 km apart, installed capacity from the capacity factor of the river regime (184 GW).
+  Small maps: technical potential of the 40 great basins, pumped-storage terrain (relief within about 30 km),
+  river regime with typical capacity factors. Tables: the 15 largest reaches, potential by nation with the
+  main basin. Rebuild it after `riverbasins`. `data/hydro.npz` and `data/hydro.json`.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:

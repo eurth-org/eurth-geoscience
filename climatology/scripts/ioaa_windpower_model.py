@@ -136,6 +136,7 @@ st = dict(v100_land=float((V100*area)[LAND & ~ice].sum()/landA), v100_sea=float(
           nations=nat[:14], places_windy=sorted(pl, key=lambda d: -d['v100'])[:10], places_calm=sorted(pl, key=lambda d: d['v100'])[:10])
 np.savez_compressed('ioaa_windpower.npz', v100=V100.astype(np.float16), pd=PD.astype(np.float32), cf=CF.astype(np.float16), k=k.astype(np.float16),
                     seas=SEAS.astype(np.float16), on=ON, fix=FIX, flo=FLO, offok=OFFOK, cls=CLS)
+st['by_nation'] = {d['name']: dict(wind_twh=d['twh'], solar_twh=d['solar_twh']) for d in nat}
 json.dump(dict(stats=st), open('ioaa_windpower.json', 'w'), indent=1, ensure_ascii=False)
 print({kk_: (round(v, 3) if isinstance(v, float) else v) for kk_, v in st.items() if not isinstance(v, (list, dict))})
 for d in nat[:14]: print(d['name'], round(d['twh']), round(d['on_gw']), round(d['fix_gw']), round(d['flo_gw']), round(d['v100'], 1), d['cf_on'] and round(d['cf_on'], 2), d['iec'], d['mwh_cap'] and round(d['mwh_cap']))
