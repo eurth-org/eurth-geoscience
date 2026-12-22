@@ -10,6 +10,9 @@ arrays. It then runs the pipeline of each requested map inside that folder.
     python tools/run.py geology sediment
     python tools/run.py all
     python tools/run.py stage            # only prepare build/
+    python tools/run.py atlas            # the IOAA Climate Atlas (every ioaa-plate pipeline, in order)
+    python tools/run.py igs              # every IGS sheet
+    python tools/run.py --check          # stage, then check that every step of every pipeline exists
 
 Outputs (sheet PNG, overlay PNG, layered PSDs) are written to ``build/``.
 """
@@ -164,6 +167,13 @@ def place(src, dst):
 
 def stage(build):
     os.makedirs(build, exist_ok=True)
+    seen = {}                             # staged name -> source: the folder is flat, so a name may come from one place only
+    def claim(src, dst):
+        n = os.path.normpath(dst[:-3] if dst.endswith('.gz') else dst)
+        if n in seen and seen[n] != src:
+            raise SystemExit(f'name clash in {build}: {os.path.relpath(src, ROOT)} and {os.path.relpath(seen[n], ROOT)} '
+                             f'are both staged as {os.path.relpath(n, build)}; rename one of them')
+        seen[n] = src
     for sc in IGS_SCIENCES:
         for sub in ('scripts', 'data'):
             d = os.path.join(ROOT, sc, sub)
@@ -173,6 +183,8 @@ def stage(build):
                 rel = os.path.relpath(dp, d)
                 os.makedirs(os.path.join(build, rel), exist_ok=True)
                 for f in sorted(fs):
+                    if '__pycache__' in dp: continue
+                    claim(os.path.join(dp, f), os.path.normpath(os.path.join(build, rel, f)))
                     place(os.path.join(dp, f), os.path.normpath(os.path.join(build, rel, f)))
     cl = os.path.join(build, 'clim')
     os.makedirs(cl, exist_ok=True)
@@ -181,6 +193,7 @@ def stage(build):
         for f in sorted(os.listdir(d)):
             if f == '__pycache__':
                 continue
+            claim(os.path.join(d, f), os.path.join(cl, f))
             place(os.path.join(d, f), os.path.join(cl, f))
     print(f'staged {build}')
 
@@ -232,16 +245,45 @@ def run(build, name):
         flatten(build, opsd, opng); print(f'  [{name}] {opng}')
 
 
+GROUPS = {'atlas': [n for n in ORDER if n.startswith('ioaa-')],
+          'igs': [n for n in ORDER if not n.startswith('ioaa-') and n != 'climate']}
+
+
+def check(build):
+    """Every step of every pipeline must be a staged file (or a known built-in step)."""
+    bad = []
+    for name, (steps, _, _) in PIPELINES.items():
+        made = False                        # a make_*_layers.py step writes the *_sheet_layers.py and *_overlay_layers.py that follow it
+        for st in steps:
+            if isinstance(st, str) and st.startswith('make_'): made = True                  # (make_layered.py for the tectonic map)
+            if isinstance(st, str) and made and (st.endswith('sheet_layers.py') or st.endswith('overlay_layers.py')): continue
+            if isinstance(st, str): f = os.path.join(build, st)
+            elif st[0] == 'clim': f = os.path.join(build, 'clim', st[1])
+            else: continue
+            if not os.path.exists(f): bad.append(f'{name}: {os.path.relpath(f, build)}')
+    missing = [n for n in ORDER if n not in PIPELINES] + [n for n in PIPELINES if n not in ORDER and n not in ('minerals-sheet', 'ioaa-temperature')]
+    for b in bad: print('missing step', b)
+    for m in missing: print('not in ORDER or PIPELINES:', m)
+    print(f'{len(PIPELINES)} pipelines checked: ' + ('ok' if not bad and not missing else f'{len(bad) + len(missing)} problems'))
+    return not bad and not missing
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('maps', nargs='*', help="map names, 'all' or 'stage'")
+    ap.add_argument('maps', nargs='*', help="map names, 'all', 'atlas', 'igs' or 'stage'")
     ap.add_argument('--build', default=os.path.join(ROOT, 'build'))
     ap.add_argument('--list', action='store_true')
+    ap.add_argument('--check', action='store_true', help='stage and check the pipelines, run nothing')
     a = ap.parse_args()
+    if a.check:
+        stage(a.build); raise SystemExit(0 if check(a.build) else 1)
     if a.list or not a.maps:
-        print('available maps:', ' '.join(ORDER)); return
+        print('available maps:', ' '.join(ORDER)); print('groups:', ', '.join(f'{k} ({len(v)})' for k, v in GROUPS.items())); return
     stage(a.build)
-    names = ORDER if 'all' in a.maps else [m for m in a.maps if m != 'stage']
+    names = []
+    for m in a.maps:
+        if m == 'stage': continue
+        names += ORDER if m == 'all' else GROUPS.get(m, [m])
     for n in names:
         if n not in PIPELINES:
             raise SystemExit(f'unknown map: {n}')

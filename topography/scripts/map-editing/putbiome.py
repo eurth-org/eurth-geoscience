@@ -1,3 +1,4 @@
+import os; WORK = os.environ.get('EURTH_WORK', 'work')   # the cartographers' working files (PSD layers), not in the repository: see README
 import numpy as np, sys
 from PIL import Image
 from psd_tools import PSDImage
@@ -7,7 +8,7 @@ from psd_tools.constants import Tag
 sys.path.insert(0,'.')
 from cblend import color_blend
 W,H=8000,4000
-p=PSDImage.open('/home/claude/work/son/Eurth_Map_07122026_1_8.psd')
+p=PSDImage.open(WORK + '/son/Eurth_Map_07122026_1_8.psd')
 lp=[l for l in p.descendants() if l.name.startswith('Ground colour (biomes')][0]
 B=np.array(Image.open('biome_layer_1412.png'))
 _pm=PSDImage.__dict__['pil_mode']; PSDImage.pil_mode=property(lambda self:'RGBA')
@@ -22,7 +23,7 @@ nl.visible=True
 PSDImage.pil_mode=_pm
 # preview: colour-blend on unobstructed terrain pixels
 prev=np.array(p.topil().convert('RGB')).astype(np.float32)
-phys=np.array(Image.open('/home/claude/work/newmap_base.png')).astype(np.float32)
+phys=np.array(Image.open(WORK + '/newmap_base.png')).astype(np.float32)
 clean=np.abs(prev-phys).max(-1)<10
 al=(B[...,3:]/255.)*(lp.opacity/255.)
 cb=color_blend(prev/255.,B[...,:3]/255.)*255.
@@ -30,7 +31,7 @@ out=np.where(clean[...,None],cb*al+prev*(1-al),prev)
 out=np.clip(out+0.5,0,255).astype(np.uint8)
 p._update_preview=lambda: None
 p._record.image_data.set_data(numpy_io.encode_image_data(p,out.astype(np.float32)/255.,np.ones((H,W,1),np.float32)),p._record.header)
-p.save('/home/claude/work/son/Eurth_Map_14122026.psd')
-Image.fromarray(out).save('/home/claude/work/son/Eurth_Map_14122026.png')
-Image.fromarray(out[1300:1800,1700:2400]).save('/home/claude/work/son/biome_check.png')
+p.save(WORK + '/son/Eurth_Map_14122026.psd')
+Image.fromarray(out).save(WORK + '/son/Eurth_Map_14122026.png')
+Image.fromarray(out[1300:1800,1700:2400]).save(WORK + '/son/biome_check.png')
 print('clean frac on land', clean[B[...,3]>0].mean())

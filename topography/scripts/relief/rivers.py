@@ -1,3 +1,4 @@
+import os; WORK = os.environ.get('EURTH_WORK', 'work')   # the cartographers' working files (PSD layers), not in the repository: see README
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
@@ -5,7 +6,7 @@ from hydro import priority_flood, d8, accumulate
 H,W=2000,4000
 e=np.load('e_final.npy').astype(np.float64); land=np.load('land4k.npy'); ice=np.load('ice4k.npy')
 wet=np.load('wet4k.npy'); arid=np.load('arid4k.npy')
-riv8=np.array(Image.open('/home/claude/work/psd2/lay/new_rivers.png'))
+riv8=np.array(Image.open(WORK + '/psd2/lay/new_rivers.png'))
 old4=np.load('riv_old4k.npy')
 sea=~land
 f=priority_flood(e,sea|ice,1e-3); rec=d8(f,sea|ice)
@@ -47,7 +48,7 @@ for y,x in zip(ys,xs):
     d=dM if acc[y,x]>T*6 else dm
     d.line([(x0,y0),(mxp,myp),(x1,y1)],fill=255,width=1)
 major=np.array(img_major)>0; minor=(np.array(img_minor)>0)&~major
-land8=np.array(Image.open('/home/claude/work/psd2/lay/t_0-50m.png'))[...,3]>127
+land8=np.array(Image.open(WORK + '/psd2/lay/t_0-50m.png'))[...,3]>127
 lake8=riv8[...,3]>0
 major&=land8; minor&=land8
 # never draw over existing rivers/lakes

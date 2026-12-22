@@ -1,3 +1,4 @@
+import os; WORK = os.environ.get('EURTH_WORK', 'work')   # the cartographers' working files (PSD layers), not in the repository: see README
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
@@ -5,12 +6,12 @@ from hydro import priority_flood, priority_carve, d8, accumulate
 H,W=2000,4000
 e=np.load('e_final.npy').astype(np.float64); land=np.load('land4k.npy'); ice=np.load('ice4k.npy')
 wet=np.load('wet4k.npy')
-orig=np.array(Image.open('/home/claude/work/psd2/lay/line_Rivers_and_Lakes.png'))   # original rivers (unchanged)
-tav=np.array(Image.open('/home/claude/work/tavok/L_Tavok_rivers.png'))
-base8=np.array(Image.open('/home/claude/work/psd2/lay/new_rivers.png')) if False else None
+orig=np.array(Image.open(WORK + '/psd2/lay/line_Rivers_and_Lakes.png'))   # original rivers (unchanged)
+tav=np.array(Image.open(WORK + '/tavok/L_Tavok_rivers.png'))
+base8=np.array(Image.open(WORK + '/psd2/lay/new_rivers.png')) if False else None
 # start from the Tavok-merged original river layer built earlier
 import subprocess
-riv8=np.array(Image.open('/home/claude/work/psd2/lay/tavok_rivers_base.png'))
+riv8=np.array(Image.open(WORK + '/psd2/lay/tavok_rivers_base.png'))
 ex8=riv8[...,3]>0
 old4=ex8.reshape(H,2,W,2).max(axis=(1,3))
 sea=~land
@@ -36,7 +37,7 @@ np.add.at(indeg,r[ok],(Sn.ravel()[r[ok]]).astype(np.int32))
 sources=idx[indeg[idx]==0]
 order=np.argsort(-acc.ravel()[sources])
 visited=np.zeros(H*W,bool)
-land8=np.array(Image.open('/home/claude/work/psd2/lay/t_0-50m.png'))[...,3]>127
+land8=np.array(Image.open(WORK + '/psd2/lay/t_0-50m.png'))[...,3]>127
 _,(ny,nx)=ndi.distance_transform_edt(~ex8,return_indices=True)
 dist_ex=ndi.distance_transform_edt(~ex8)
 paths=[]
@@ -185,7 +186,7 @@ Image.fromarray(out).save('rivers_new8k.png')
 print('mouth extensions',n3)
 
 # Tavok: rivers exactly as in the Tavok PSD (no generated additions inside its territory)
-_t0=np.array(Image.open('/home/claude/work/tavok/L_Tavok_0-50m.png'))[...,3]>127
+_t0=np.array(Image.open(WORK + '/tavok/L_Tavok_0-50m.png'))[...,3]>127
 tavR=ndi.binary_dilation(ndi.binary_fill_holes(_t0),iterations=2)
 out[tavR]=riv8[tavR]
 Image.fromarray(out).save('rivers_new8k.png')

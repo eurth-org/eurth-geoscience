@@ -1,3 +1,4 @@
+import os; WORK = os.environ.get('EURTH_WORK', 'work')   # the cartographers' working files (PSD layers), not in the repository: see README
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -11,8 +12,8 @@ for j,c in enumerate(pal):
     d=((comp-c)**2).sum(-1); m=d<best; best[m]=d[m]; cls[m]=orig[j] if j<len(orig) else -1
 cls[best>40**2]=-1
 # land = current coastline (main map) without lakes
-land=np.array(Image.open('/home/claude/work/psd2/lay/t_0-50m.png'))[...,3]>127
-riv=np.array(Image.open('/home/claude/work/psd2/lay/tavok_rivers_base.png'))[...,3]>0
+land=np.array(Image.open(WORK + '/psd2/lay/t_0-50m.png'))[...,3]>127
+riv=np.array(Image.open(WORK + '/psd2/lay/tavok_rivers_base.png'))[...,3]>0
 lakes=ndi.binary_dilation(ndi.binary_opening(riv,iterations=2),iterations=2)&riv
 lakes=ndi.binary_fill_holes(lakes)|lakes
 land&=~lakes

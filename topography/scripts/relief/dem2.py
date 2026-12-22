@@ -1,3 +1,4 @@
+import os; WORK = os.environ.get('EURTH_WORK', 'work')   # the cartographers' working files (PSD layers), not in the repository: see README
 import numpy as np, pickle
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
@@ -106,7 +107,7 @@ lim=50+380*coast**1.15
 e3=np.minimum(e3,lim); e3=np.where(land,np.maximum(e3,1),0)
 e3[ice]=e[ice]
 # ---------------- existing rivers become valleys ----------------
-r8=np.array(Image.open('/home/claude/work/psd2/lay/new_rivers.png'))[...,3]>0
+r8=np.array(Image.open(WORK + '/psd2/lay/new_rivers.png'))[...,3]>0
 riv=r8.reshape(H,2,W,2).max(axis=(1,3))
 lake=ndi.binary_opening(riv,iterations=1)
 rv=ndi.binary_dilation(riv,iterations=1)&land
@@ -151,7 +152,7 @@ e3=np.where(land&~ice,np.clip(e3,lower,upper),e3)
 e3[~land]=0; e3[ice]=e[ice]
 
 # ---------------- new tectonic ranges: rugged, segmented crests with river gaps ----------------
-tavk=ndi.binary_dilation(np.load('/home/claude/work/psd2/tavok_region.npy').reshape(H,2,W,2).max(axis=(1,3)),iterations=2)
+tavk=ndi.binary_dilation(np.load(WORK + '/psd2/tavok_region.npy').reshape(H,2,W,2).max(axis=(1,3)),iterations=2)
 zone=(U>200)&land&~ice&~tavk
 crest=np.clip(U/3000.0,0,1.3)
 seg=np.clip(0.45+1.2*fbm(91,[12,5],[1,0.5])/1.2,0.0,1.6)          # along-strike segmentation into massifs

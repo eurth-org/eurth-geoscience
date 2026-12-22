@@ -102,8 +102,8 @@ def nearest(L, x, y): return min(L, key=lambda g: wd(g['x'], x)**2 + (g['y'] - y
 CANON = []
 try:
     import os
-    src = '/home/claude/eurth-map/eurth-map/src/data/geo-labels.json'
-    CANON = [dict(name=g['name'], x=g['x']/2, y=g['y']/2) for g in json.load(open(src)) if g.get('kind') == 'river'] if os.path.exists(src) else json.load(open('river_names_2026.json'))['rivers']
+    src = os.environ.get('EURTH_MAP_LABELS', '')                                     # optional: geo-labels.json of the interactive map
+    CANON = [dict(name=g['name'], x=g['x']/2, y=g['y']/2) for g in json.load(open(src)) if g.get('kind') == 'river'] if src and os.path.exists(src) else json.load(open('river_names_2026.json'))['rivers']
 except Exception: CANON = []
 json.dump(dict(note='River names of the political map (labels of the cartographers), 4000x2000 grid', rivers=CANON), open('river_names_2026.json', 'w'), ensure_ascii=False)
 CX = np.array([c['x'] for c in CITY]); CY = np.array([c['y'] for c in CITY])

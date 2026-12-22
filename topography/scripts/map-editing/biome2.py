@@ -1,3 +1,4 @@
+import os; WORK = os.environ.get('EURTH_WORK', 'work')   # the cartographers' working files (PSD layers), not in the repository: see README
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -15,7 +16,7 @@ z=L['0-50m'].astype(int)
 inner=(z[...,3]>250)&(np.abs(z[...,:3]-[165,185,139]).sum(-1)<40)
 inner=ndi.binary_erosion(inner,iterations=1)
 # ---- Koppen classes (new climate map, 30 classes) -> ground colour (biome) ----
-import sys; sys.path.insert(0,'/home/claude/work/clim')
+import sys; sys.path.insert(0,WORK + '/clim')
 from classes import C as KC
 BC={'Af':(38,112,52),'Am':(62,128,58),'Aw/As':(150,158,72),'BWh':(222,190,128),'BSh':(200,178,112),'BWk':(196,182,150),
  'BSk':(178,172,122),'Cfa':(86,144,64),'Cfb':(76,136,72),'Cfc':(70,118,82),'Csa':(160,158,86),'Csb':(140,150,84),'Csc':(118,138,86),
@@ -23,7 +24,7 @@ BC={'Af':(38,112,52),'Am':(62,128,58),'Aw/As':(150,158,72),'BWh':(222,190,128),'
  'Dsa':(170,160,100),'Dsb':(140,145,95),'Dsc':(100,115,85),'Dsd':(110,112,95),'Dwa':(90,130,68),'Dwb':(78,118,70),'Dwc':(62,96,74),
  'Dwd':(74,90,80),'ET':(150,148,124),'EF':(240,242,244)}
 cols=np.array([BC[k[0]] for k in KC],np.float32)
-cls=np.load('/home/claude/work/clim/cls1.npy').astype(np.int32)
+cls=np.load(WORK + '/clim/cls1.npy').astype(np.int32)
 known=cls>=0
 _,(iy,ix)=ndi.distance_transform_edt(~known,return_indices=True)
 cls=cls[iy,ix]

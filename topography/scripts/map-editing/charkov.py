@@ -1,10 +1,11 @@
+import os; WORK = os.environ.get('EURTH_WORK', 'work')   # the cartographers' working files (PSD layers), not in the repository: see README
 import numpy as np, cv2
 from PIL import Image
 from psd_tools import PSDImage
 from psd_tools.api.layers import PixelLayer
 from psd_tools.constants import Tag
 W,H=8000,4000
-p=PSDImage.open('Eurth_Map_07122026_1_3.psd'); o=PSDImage.open('/home/claude/work/psd2/src.psd')
+p=PSDImage.open('Eurth_Map_07122026_1_3.psd'); o=PSDImage.open(WORK + '/psd2/src.psd')
 def full(l):
     a=np.asarray(l.topil().convert('RGBA')); f=np.zeros((H,W,4),np.uint8)
     x0,y0=l.offset; h,w=a.shape[:2]; xs,ys=max(x0,0),max(y0,0); xe,ye=min(x0+w,W),min(y0+h,H)

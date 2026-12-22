@@ -1,11 +1,12 @@
+import os; WORK = os.environ.get('EURTH_WORK', 'work')   # the cartographers' working files (PSD layers), not in the repository: see README
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 H8,W8=4000,8000
-L='/home/claude/work/psd2/lay/'
+L=WORK + '/psd2/lay/'
 e=np.load('e_final.npy')
 e8=np.array(Image.fromarray(e).resize((W8,H8),Image.BICUBIC)).astype(np.float32)
-Ha=np.load('/home/claude/work/antar/antar_h8.npy')
+Ha=np.load(WORK + '/antar/antar_h8.npy')
 land_a=np.array(Image.open(L+'t_0-50m.png'))[...,3].astype(np.float32)/255.
 landm=land_a>0.5
 c8=np.load('cls8k.npy')
@@ -21,7 +22,7 @@ cols=[(184,199,163),(198,211,180),(215,225,205),(220,201,170),(255,255,255)]
 dsea=ndi.distance_transform_edt(landm)
 inner=dsea>=3.0          # keep the blue coastline and a thin 0-50 m rim always visible
 prev=landm
-tav=ndi.binary_dilation(np.load('/home/claude/work/psd2/tavok_region.npy'),iterations=2)
+tav=ndi.binary_dilation(np.load(WORK + '/psd2/tavok_region.npy'),iterations=2)
 mind={'50-500m':6,'500-2000m':9,'2000-4000m':12,'+4000m':14,'+6000m':16}
 for n,t,c in zip(names,thr,cols):
     m=(e8>t)&prev&(dsea>=mind[n])

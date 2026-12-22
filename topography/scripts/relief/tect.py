@@ -1,7 +1,8 @@
+import os; WORK = os.environ.get('EURTH_WORK', 'work')   # the cartographers' working files (PSD layers), not in the repository: see README
 import numpy as np, pickle, json
-src=open('/home/claude/work/render_igs_flat.py').read()
+src=open(WORK + '/render_igs_flat.py').read()
 i0=src.index('def runs'); i1=src.index('records=[]')
-out,J,NAMES,FAM,VEL=pickle.load(open('/home/claude/work/cls_e.pkl','rb'))
+out,J,NAMES,FAM,VEL=pickle.load(open(WORK + '/cls_e.pkl','rb'))
 exec(src[i0:i1])
 segs=[]
 for s in out:

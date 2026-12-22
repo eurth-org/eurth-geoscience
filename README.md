@@ -138,6 +138,8 @@ about 40 MB, so Git LFS is not needed.
 
 ## Quick start
 
+`python tools/run.py --list` lists the maps and the groups (`all`, `atlas`, `igs`); `--check` checks the pipelines.
+
 Requirements: Python 3.10 or newer.
 
 ```bash
@@ -745,7 +747,19 @@ the existing entries, with coordinates on the 4000 × 2000 grid. Then rebuild th
 Maps © Vogels & Ionio (Ulisse Wolf).
 
 The map sheets, overlays and data are published under
-[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (`LICENSE-DATA.md`); the code (the scripts in
+the science folders and in `tools/`) under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/)
+(`LICENSE`): free for any noncommercial use, commercial use only with permission.
+
+**Paths outside the repository.** The pipelines read only the repository. A few older scripts that edited the
+cartographers' files (`topography/scripts/map-editing/`, `topography/scripts/relief/`, `climatology/scripts/classify.py`,
+`topo_diff.py`) read their working PSD layers from the folder named by `EURTH_WORK` (default `work/`), which is not in
+the repository; `basins_model.py` reads the interactive map's river labels from `EURTH_MAP_LABELS` when it is set,
+else `topography/data/river_names_2026.json`.
+
+**Checks.** `python tools/run.py --check` stages the build folder and checks that every step of every pipeline exists
+(generated layer scripts apart); staging stops if two science folders hold a file of the same name, since the build
+folder is flat. `python tools/run.py atlas` rebuilds the IOAA Climate Atlas, `python tools/run.py igs` every IGS sheet.
 
 For the Eurth project, see [eurth.org](https://eurth.org/).
 
@@ -753,6 +767,14 @@ For the Eurth project, see [eurth.org](https://eurth.org/).
 
 The climate plates are published by the IOAA (Ionian Oceanic and Atmospheric
 Administration, Department of Environment); its emblem is in `branding/IOAA/`.
+
+The atlas has 22 plates in 35 sheets: 1a–c temperature, 2a–c precipitation and recharge, 3a–c pressure and winds,
+4a–c the ocean, 5a–b Köppen–Geiger, 6 biomes, 7a–b aridity and drought, 8a–b snow and ice, 9a–b severe storms,
+10a–b tropical cyclones, 11 the Last Glacial Maximum, 12 the climate of 2026, 13 the sun, 14 degree days, 15 tides,
+16 sea level, 17 space weather, 18 ozone and UV, 19 dust, 20 wildfires, 21 wind energy, 22 marine habitats.
+`python tools/run.py atlas` rebuilds them all in order (`GROUPS['atlas']` in `tools/run.py`, from `ORDER`); it needs
+the IGS sheets they read first (land cover, bathymetry, river basins: `python tools/run.py igs`, or `all` for both).
+The `ioaa-plate21` pipeline draws Plates 3c and 13 again after its wind model, which they read.
 
 **Plate 1a, temperature: annual mean and range** (`climatology/scripts/ioaa_t_model.py`,
 `ioaa_p1a_map.py`): the seasonal energy-balance model (`ebm.py`, calibrated on the Earth)

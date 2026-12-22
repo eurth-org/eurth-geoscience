@@ -1,3 +1,4 @@
+import os; WORK = os.environ.get('EURTH_WORK', 'work')   # the cartographers' working files (PSD layers), not in the repository: see README
 import numpy as np, cv2, gc
 from PIL import Image
 from scipy import ndimage as ndi
@@ -8,7 +9,7 @@ E=np.array(Image.fromarray(ndi.gaussian_filter(e4,1.5)).resize((W,H),Image.BILIN
 TH=[50,500,2000,4000,6000]
 lv_old=np.zeros((H,W),np.uint8)
 for i,t in enumerate(TH): lv_old[E>=t]=i+2
-p=PSDImage.open('/home/claude/work/son/Eurth_Map_07122026_1_8.psd')
+p=PSDImage.open(WORK + '/son/Eurth_Map_07122026_1_8.psd')
 g=[x for x in p.descendants() if x.is_group() and x.name=='topography layers'][0]
 names=['0-50m','50-500m','500-2000m','2000-4000m','+4000m','+6000m']
 lv=np.zeros((H,W),np.uint8)
