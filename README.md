@@ -138,6 +138,8 @@ about 40 MB, so Git LFS is not needed.
 
 ## Quick start
 
+AI agents: read [`AGENTS.md`](AGENTS.md) first (rules, layout, how to make, check and deliver a map).
+
 `python tools/run.py --list` lists the maps and the groups (`all`, `atlas`, `igs`); `--check` checks the pipelines.
 
 Requirements: Python 3.10 or newer.
