@@ -12,6 +12,9 @@ plt.rcParams['font.family'] = 'Fira Sans'
 INK = '#1a1a1a'; NAVY = '#0a3566'
 halo = [pe.withStroke(linewidth=1.6, foreground='white')]
 SO = np.load('ioaa_solar.npz'); DS = json.load(open('ioaa_solar.json'))['stats']
+import os
+WBY = json.load(open('ioaa_windpower.json'))['stats']['by_nation'] if os.path.exists('ioaa_windpower.json') else {}   # wind: Plate 21
+for d_ in DS['nations']: d_['wind_twh'] = WBY.get(d_['name'], {}).get('wind_twh', d_['wind_twh'])
 GHI = SO['ghi']; SUN = SO['sun']; PVO = SO['pvout']
 from classes import C as KC
 K8 = np.load('cls3.npy')                                                  # map of record, full resolution (8000 x 4000)
@@ -144,15 +147,15 @@ fig.text(X1, y, "F. SOLAR POTENTIAL OF THE NATIONS", fontsize=10, fontweight='bo
 cx = [X1, X1+0.120, X1+0.165, X1+0.210, X1+0.255, X1+0.300]
 for x_, t in zip(cx, ['Nation', 'Irradiation', 'Sunshine', 'PVOUT', 'Potential', 'Wind']): fig.text(x_, y, t, fontsize=7.0, fontweight='bold', color=INK, va='center', ha='left' if x_ == X1 else 'right')
 y -= 0.009
-for x_, t in zip(cx, ['', 'kWh/m²', 'hours', 'kWh/kWp', 'TWh a year', 'TWh (3c)']): fig.text(x_, y, t, fontsize=6.2, color='#555', va='center', ha='right')
+for x_, t in zip(cx, ['', 'kWh/m²', 'hours', 'kWh/kWp', 'TWh a year', 'TWh (21)']): fig.text(x_, y, t, fontsize=6.2, color='#555', va='center', ha='right')
 y -= 0.005; fig.add_artist(plt.Line2D([X1, cx[-1]], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.009
 for d in DS['nations'][:12]:
     vals = [d['name'], f"{d['ghi']:,.0f}", f"{d['sun']:,.0f}", f"{d['pvout']:,.0f}", f"{d['twh']:,.0f}", f"{d['wind_twh']:,.0f}" if d['wind_twh'] else '–']
     for x_, v in zip(cx, vals): fig.text(x_, y, v, fontsize=6.6, color=INK, va='center', ha='left' if x_ == X1 else 'right')
     y -= 0.0088
 y -= 0.004
-fig.text(X1, y, f"Potential: 1 % of the suited land at 50 MWp per km² ({DS['gwp']/1e3:,.1f} TWp on the planet, {DS['twh']:,.0f} TWh a year). Wind: Plate 3c\n"
-         "(10 % of the windy land at 5 MW per km²). Phase 1 energy sheets of the Ionian Geological Survey give the fossil and geothermal resources.",
+fig.text(X1, y, f"Potential: 1 % of the suited land at 50 MWp per km² ({DS['gwp']/1e3:,.1f} TWp on the planet, {DS['twh']:,.0f} TWh a year). Wind: Plate 21\n"
+         "(land open to wind farms at 5 MW per km² and the sea to 200 km). Phase 1 energy sheets of the Ionian Geological Survey give the fossil and geothermal resources.",
          fontsize=6.2, color='#444', va='top', linespacing=1.4)
 mark('table', fig)
 # ---------- G. places ----------

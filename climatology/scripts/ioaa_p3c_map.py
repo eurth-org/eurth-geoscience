@@ -16,6 +16,13 @@ UJ, VJ, UU, VU = (UP[k].astype(np.float32) for k in ('uj', 'vj', 'uu', 'vu'))
 SJ, SU = np.hypot(UJ, VJ), np.hypot(UU, VU)
 STJ, STU = UP['stj'], UP['stu']; V100 = UP['v100'].astype(np.float32); ONM, OFFM = UP['on'], UP['off']
 H, W = SJ.shape
+import os
+if os.path.exists('ioaa_windpower.json'):                                        # the wind-energy model of Plate 21
+    WPZ = np.load('ioaa_windpower.npz'); WS = json.load(open('ioaa_windpower.json'))['stats']
+    rsz = lambda A: cv2.resize(A.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
+    V100 = rsz(WPZ['v100']); ONM = rsz(WPZ['on']) >= 0.5; OFFM = rsz(WPZ['fix'] | WPZ['flo']) >= 0.5
+    WE = dict(glob=dict(onshore_gw=WS['on_tw']*1e3, offshore_gw=(WS['fix_tw'] + WS['flo_tw'])*1e3, twh=WS['twh'], v100_land=WS['v100_land'], v100_sea=WS['v100_sea']),
+              nations=[dict(nation=d['name'], onshore_gw=d['on_gw'], offshore_gw=d['fix_gw'] + d['flo_gw'], twh=d['twh']) for d in WS['nations']])
 LAND = cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 # ---------------------------------------------------------------- colour scales
 LEV_J = np.arange(0, 71, 5)
@@ -202,8 +209,8 @@ fig.text(cols[0], y, "Eurth", fontsize=7.4, color=INK, fontweight='bold')
 for xx, v in ((cols[2], G['onshore_gw']), (cols[3], G['offshore_gw']), (cols[4], G['twh'])):
     fig.text(xx, y, f"{v:,.0f}", fontsize=7.4, color=INK, ha='right', fontweight='bold')
 y -= 0.004; fig.add_artist(plt.Line2D([X1, X1+0.36], [y, y], transform=fig.transFigure, color=INK, lw=0.9)); y -= 0.010
-fig.text(X1, y, f"Mean speed at 100 m: land {G['v100_land']:.1f} m/s, sea {G['v100_sea']:.1f} m/s. For comparison, the Earth had about 1,300 GW of wind power installed\n"
-         "at the end of 2025 (GWEC-Ionio 2026); the potential listed here is the technical resource, not installed capacity.",
+fig.text(X1, y, f"Mean speed at 100 m: land {G['v100_land']:.1f} m/s, sea {G['v100_sea']:.1f} m/s. Figures from the model of Plate 21. The Earth had about 1,100 GW\n"
+         "of wind power installed at the end of 2024 (GWEC); the potential listed here is the technical resource, not installed capacity.",
          fontsize=6.8, color='#444', va='top', linespacing=1.3)
 # ---------- title block ----------
 mark('table', fig)
@@ -219,9 +226,9 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Wind at 250 hPa
          "+ thermal wind of the 1000–250 hPa layer from the temperatures of Plate 1, + the subtropical jet at the\n"
          "edge of the Hadley cell; zonal means fitted to the Earth's (winter jets 45–50 m/s near 30°). Storm tracks:\n"
          "Eady growth rate of baroclinic waves, most baroclinic 30 million km² in winter, 15 in summer. Cells from\n"
-         "the ITCZ, subtropical highs and subpolar lows of Plate 3a. Wind at 100 m from Plate 3b (power law,\n"
-         "exponent 0.10–0.22 by surface); technical potential at 5 MW/km² on 10 % of the windy area (≥ 6.5 m/s on\n"
-         "land below 3000 m, ≥ 7.5 m/s offshore within 100 km), by national zone. See also SIM 2026–14/15.")
+         "the ITCZ, subtropical highs and subpolar lows of Plate 3a. Wind at 100 m and technical potential (panel D)\n"
+         "from the wind-energy model of Plate 21: land cover, exposure, Weibull law and turbine classes; land open to\n"
+         "wind farms and the sea to 200 km, fixed and floating. See also SIM 2026–14/15 and Plate 21.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
 for r_ in ['Lindzen-Ueda, R.S., and Farelli, B., 1980, A simple approximate result for the maximum growth\n   rate of baroclinic instabilities: Ionian Journal of the Atmospheric Sciences, v. 37, p.\n   1648–1654.',

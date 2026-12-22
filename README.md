@@ -998,7 +998,7 @@ the atmosphere by month (FAO-56, the orbit of the energy-balance model); relativ
 temperature (warm showers leave sunny spells; dull frontal skies poleward of 30 degrees); irradiation by Angstrom and
 Prescott (land mean 1,656 kWh/m2 a year, 495-2,932); sunshine hours (land mean 2,678); photovoltaic output at the best
 tilt with the heat loss of the cells (PVOUT, as the Global Solar Atlas); June and December daily irradiation; solar
-potential by nation (1 % of open land at 50 MWp/km2, 15,382 TWh a year) beside the wind of Plate 3c; the sunniest and
+potential by nation (1 % of open land at 50 MWp/km2, 15,856 TWh a year) beside the wind of Plate 21; the sunniest and
 dullest places. Outputs `ioaa_solar.npz`, `ioaa_solar.json`.
 
 **Plate 17, space weather and aurorae** (`ioaa_space_model.py`, `ioaa_p17_map.py`): the San is the Sun, so the NOAA
@@ -1073,8 +1073,16 @@ with a terrain exposure term (ridges faster, valleys slower) and a soft ceiling 
 gives the power density and, through the power curve of the IEC turbine class each site needs (a 15 MW machine at sea), the capacity factor.
 Land 6.9 m/s and sea 8.6 m/s on average; capacity factor 32 % on land, 47 % at sea. Technical potential, after excluding ice, towns,
 wetlands, protected areas, reefs, high ground and winter sea ice: 18,687 GW onshore, 487 GW fixed-bottom and 8,331 GW floating offshore
-(depths from SIM 2026–25), 88,715 TWh a year; it supersedes the first estimate of Plate 3c. Also the windiest season and a table by nation
+(depths from SIM 2026–25), 88,715 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
+column of Plate 13, now read this model (the `ioaa-plate21` pipeline draws Plates 3c and 13 again after it). Also the windiest season and a table by nation
 with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
+
+**Nations of 20-12-2026 (December 2026).** Every sheet that reads the nations (`nations.npy` and `nations_oil.json`,
+rasterised by `oil_model.py` from `economic-geology/data/nations.geojson`: 123 nations, with Basahlan, Īrīvet, Kaseka,
+Munyara, Rutenland, Shinkaigan, Sonnenland and Tonkah, Eemsmerschen removed) was rebuilt with them: SIM 2026–14b, –15
+and –16 and IOAA Plates 2c, 3c, 4c, 6, 7a, 7b, 8a, 8b, 9a, 9b, 10b, 11, 12, 13, 14, 15, 16, 18, 19 and 20 (the later
+sheets were made with them). The physical fields did not change; the tables, the ecoregion names and the nations
+named in the texts did. The lore basins of the geologic model still read the older raster `nations_2026.png`.
 
 **Plate 22, marine habitats and coral reefs** (`ioaa_marine_model.py`, `ioaa_p22_map.py`), modelled on NOAA Coral Reef Watch,
 the UNEP-WCMC Ocean Data Viewer, the marine ecoregions of Spalding and others (2007) and the cumulative impact of Halpern and others (2008):

@@ -142,7 +142,7 @@ PIPELINES = {
     'ioaa-plate19': ([('clim', 'ioaa_dust_model.py'), ('clim', 'ioaa_p19_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate16': ([('clim', 'ioaa_sealevel_model.py'), ('clim', 'ioaa_p16_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate10b': ([('clim', 'ioaa_cyclone_model.py'), ('clim', 'ioaa_cyclone_risk_model.py'), ('clim', 'ioaa_p10b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
-    'ioaa-plate21': ([('clim', 'ioaa_windpower_model.py'), ('clim', 'ioaa_p21_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
+    'ioaa-plate21': ([('clim', 'ioaa_windpower_model.py'), ('clim', 'ioaa_p21_map.py'), ('clim', 'ioaa_p3c_map.py'), ('clim', 'ioaa_p13_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),   # 3c and 13 take their wind from Plate 21
     'ioaa-plate22': ([('clim', 'ioaa_marine_model.py'), ('clim', 'ioaa_p22_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-temperature': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1a_map.py'), ('clim', 'ioaa_p1b_map.py'), ('clim', 'ioaa_p1c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
 }
