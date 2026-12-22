@@ -268,6 +268,15 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Giri, C., and others, 2011, Status and distribution of mangrove forests of the world using earth observation satellite data: Global Ecology and Biogeography, v. 20, p. 154–159.
 - Ramsar Convention on Wetlands, 2018, Global Wetland Outlook—State of the world's wetlands and their services to people: Gland, Ramsar Convention Secretariat, 88 p.
 
+### SIM 2026–29. Flood Hazard of Eurth
+
+- Dottori, F., Salamon, P., Bianchi, A., Alfieri, L., Hirpa, F.A., and Feyen, L., 2016, Development and evaluation of a framework for global flood hazard mapping: Advances in Water Resources, v. 94, p. 87–102.
+- Ward, P.J., Jongman, B., Weiland, F.S., Bouwman, A., van Beek, R., Bierkens, M.F.P., Ligtvoet, W., and Winsemius, H.C., 2013, Assessing flood risk at the global scale—Model setup, results, and sensitivity: Environmental Research Letters, v. 8, 044019.
+- Leopold, L.B., and Maddock, T., Jr., 1953, The hydraulic geometry of stream channels and some physiographic implications: U.S. Geological Survey Professional Paper 252, 57 p.
+- Nobre, A.D., Cuartas, L.A., Hodnett, M., Rennó, C.D., Rodrigues, G., Silveira, A., Waterloo, M., and Saleska, S., 2011, Height Above the Nearest Drainage—A hydrologically relevant new terrain model: Journal of Hydrology, v. 404, p. 13–29.
+- England, J.F., Jr., and others, 2019, Guidelines for determining flood flow frequency—Bulletin 17C: U.S. Geological Survey Techniques and Methods, book 4, chap. B5, 148 p.
+- Federal Emergency Management Agency, 2021, Guidance for flood risk analysis and mapping: Washington, D.C., FEMA.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -555,15 +564,18 @@ Earth data sets named in the comparisons with the Earth:
 - DeMets, C., Gordon, R.G., and Argus, D.F., 2010, Geologically current plate motions: Geophysical Journal International, v. 181, p. 1–80. *(SIM 2026–1)*
 - Dinerstein, E., and others, 2017, An ecoregion-based approach to protecting half the terrestrial realm: BioScience, v. 67, p. 534–545. *(Plate 6)*
 - Divins, D.L., 2003, Total sediment thickness of the world's oceans and marginal seas: Boulder, Colorado, NOAA National Geophysical Data Center. *(SIM 2026–12)*
+- Dottori, F., Salamon, P., Bianchi, A., Alfieri, L., Hirpa, F.A., and Feyen, L., 2016, Development and evaluation of a framework for global flood hazard mapping: Advances in Water Resources, v. 94, p. 87–102. *(SIM 2026–29)*
 - Döll, P., and Fiedler, K., 2008, Global-scale modeling of groundwater recharge: Hydrology and Earth System Sciences, v. 12, p. 863–885. *(Plate 2c, IGS–IOAA 2026–1)*
 - Egbert, G.D., and Ray, R.D., 2000, Significant dissipation of tidal energy in the deep ocean inferred from satellite altimeter data: Nature, v. 405, p. 775–778. *(Plate 15)*
 - Emanuel, K., Ravela, S., Vivant, E., and Risi, C., 2006, A statistical deterministic approach to hurricane risk assessment: Bulletin of the AMS, v. 87, p. 299–314. *(Plate 10a)*
 - Emanuel, K.A., and Nolan, D.S., 2004, Tropical cyclone activity and the global climate system: 26th Conference on Hurricanes and Tropical Meteorology, AMS, p. 240–241. *(Plate 10a)*
+- England, J.F., Jr., and others, 2019, Guidelines for determining flood flow frequency—Bulletin 17C: U.S. Geological Survey Techniques and Methods, book 4, chap. B5, 148 p. *(SIM 2026–29)*
 - Eswaran, H., and Reich, P., 1998, Desertification: a global assessment and risks to sustainability: Proceedings of the 16th International Congress of Soil Science, Montpellier. *(Plate 7a)*
 - Ewert, J.W., Diefenbach, A.K., and Ramsey, D.W., 2018, 2018 update to the U.S. Geological Survey national volcanic threat assessment: U.S. Geological Survey Scientific Investigations Report 2018–5140, 40 p. *(SIM 2026–18)*
 - Ewert, J.W., Guffanti, M., and Murray, T.L., 2005, An assessment of volcanic threat and monitoring capabilities in the United States—Framework for a National Volcano Early Warning System: U.S. Geological Survey Open-File Report 2005–1164, 62 p. *(SIM 2026–18)*
 - FAO, 2024, The State of World Fisheries and Aquaculture 2024: Rome, Food and Agriculture Organization of the United Nations, 264 p. *(Plate 4c)*
 - Farman, J.C., Gardiner, B.G., and Shanklin, J.D., 1985, Large losses of total ozone in Antarctica reveal seasonal ClOx/NOx interaction: Nature, v. 315, p. 207–210. *(Plate 18)*
+- Federal Emergency Management Agency, 2021, Guidance for flood risk analysis and mapping: Washington, D.C., FEMA. *(SIM 2026–29)*
 - Fenneman, N.M., 1928, Physiographic division of the United States: Annals of the Association of American Geographers, v. 18, p. 261–353. *(SIM 2026–20)*
 - Fenneman, N.M., and Johnson, D.W., 1946, Physical divisions of the United States: U.S. Geological Survey, scale 1:7,000,000. *(SIM 2026–20)*
 - Fetterer, F., and others, 2017, Sea Ice Index, version 3: National Snow and Ice Data Center. *(Plate 8b)*
@@ -619,6 +631,7 @@ Earth data sets named in the comparisons with the Earth:
 - Laske, G., Masters, G., Ma, Z., and Pasyanos, M., 2013, Update on CRUST1.0—A 1-degree global model of Earth's crust: Geophysical Research Abstracts, v. 15, EGU2013-2658. *(SIM 2026–10, SIM 2026–12)*
 - Lehner, B., and Döll, P., 2004, Development and validation of a global database of lakes, reservoirs and wetlands: Journal of Hydrology, v. 296, p. 1–22. *(SIM 2026–28)*
 - Lehner, B., and Grill, G., 2013, Global river hydrography and network routing—Baseline data and new approaches to study the world's large river systems: Hydrological Processes, v. 27, p. 2171–2186. *(SIM 2026–27)*
+- Leopold, L.B., and Maddock, T., Jr., 1953, The hydraulic geometry of stream channels and some physiographic implications: U.S. Geological Survey Professional Paper 252, 57 p. *(SIM 2026–29)*
 - Lindzen, R.S., and Farrell, B., 1980, A simple approximate result for the maximum growth rate of baroclinic instabilities: Journal of the Atmospheric Sciences, v. 37, p. 1648–1654. *(Plate 3c)*
 - Loarie, S.R., and others, 2009, The velocity of climate change: Nature, v. 462, p. 1052–1055. *(Plate 5b)*
 - Lucazeau, F., 2019, Analysis and mapping of an updated terrestrial heat flow data set: Geochemistry, Geophysics, Geosystems, v. 20, p. 4001–4024. *(SIM 2026–3)*
@@ -646,6 +659,7 @@ Earth data sets named in the comparisons with the Earth:
 - NOAA National Centers for Environmental Information, 2021, U.S. Climate Normals 1991–2020: snowfall and snow depth normals. *(Plate 8a)*
 - NOAA National Ocean Service, 2023, Tides and Currents, tidal datums: Silver Spring, Maryland. *(Plate 15)*
 - NOAA Space Weather Prediction Center, 2011, NOAA space weather scales: Boulder, Colorado. *(Plate 17)*
+- Nobre, A.D., Cuartas, L.A., Hodnett, M., Rennó, C.D., Rodrigues, G., Silveira, A., Waterloo, M., and Saleska, S., 2011, Height Above the Nearest Drainage—A hydrologically relevant new terrain model: Journal of Hydrology, v. 404, p. 13–29. *(SIM 2026–29)*
 - North, G.R., Cahalan, R.F., and Coakley, J.A., 1981, Energy balance climate models: Reviews of Geophysics and Space Physics, v. 19, p. 91–121. *(Plate 1a, Plate 1b, Plate 1c)*
 - Nowicki Jessee, M.A., Hamburger, M.W., Allstadt, K., Wald, D.J., Robeson, S.M., Tanyas, H., Hearne, M., and Thompson, E.M., 2018, A global empirical model for near-real-time assessment of seismically induced landslides: Journal of Geophysical Research, Earth Surface, v. 123, p. 1835–1859. *(SIM 2026–19)*
 - Nye, J.F., 1952, The mechanics of glacier flow: Journal of Glaciology, v. 2, p. 82–93. *(Plate 8b)*
@@ -710,6 +724,7 @@ Earth data sets named in the comparisons with the Earth:
 - Vine, F.J., and Matthews, D.H., 1963, Magnetic anomalies over oceanic ridges: Nature, v. 199, p. 947–949. *(SIM 2026–5, SIM 2026–6)*
 - Wald, D.J., and Allen, T.I., 2007, Topographic slope as a proxy for seismic site conditions and amplification: Bulletin of the Seismological Society of America, v. 97, p. 1379–1395. *(SIM 2026–17b)*
 - Walsh, R.P.D., and Lawler, D.M., 1981, Rainfall seasonality: description, spatial patterns and change through time: Weather, v. 36, p. 201–208. *(Plate 2b)*
+- Ward, P.J., Jongman, B., Weiland, F.S., Bouwman, A., van Beek, R., Bierkens, M.F.P., Ligtvoet, W., and Winsemius, H.C., 2013, Assessing flood risk at the global scale—Model setup, results, and sensitivity: Environmental Research Letters, v. 8, 044019. *(SIM 2026–29)*
 - Watts, A.B., 2001, Isostasy and flexure of the lithosphere: Cambridge, Cambridge University Press, 458 p. *(SIM 2026–11, SIM 2026–24)*
 - Weary, D.J., and Doctor, D.H., 2014, Karst in the United States—A digital map compilation and database: U.S. Geological Survey Open-File Report 2014–1156, 23 p. *(SIM 2026–21)*
 - Wells, D.L., and Coppersmith, K.J., 1994, New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement: Bulletin of the Seismological Society of America, v. 84, p. 974–1002. *(SIM 2026–4, SIM 2026–17a, SIM 2026–17b)*

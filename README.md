@@ -63,6 +63,7 @@ map) and a **layered PSD** for each of the two.
 | IGS–IOAA 2026–1 | Groundwater Resources of Eurth (WHYMAP style: hydrogeological settings × recharge, saline groundwater, renewable groundwater per person, transboundary aquifers) | `economic-geology/` | `groundwater` |
 | 2026–27 | River Basins of Eurth (major drainage basins, mean discharge, river regimes, ocean drainage) | `topography/` | `riverbasins` |
 | 2026–28 | Lakes and Wetlands of Eurth (lakes by origin, depth and volume; peatlands, marshes, floodplains, deltas, mangroves, saline marshes) | `geology/` | `lakes` |
+| 2026–29 | Flood Hazard of Eurth (100- and 500-year river and coastal floods, causes, growth factors, storm surge, cities exposed) | `topography/` | `flood` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -564,6 +565,20 @@ relief trial, in `topography/scripts`):
 - Small maps: share of the land under lakes and wetlands, carbon in the peatlands, the lakes by origin and
   size. Needs `soils.npz`, `glacial.npz`, `surficial.npz` and `basins.npz`. `data/lakes.npz` holds the
   rasters, `data/lakes.json` the lakes, the wetland areas and the nations.
+
+**SIM 2026–29, flood hazard** (`flood_model.py`, `flood_map.py`, `make_fl_layers.py`, `fl_extra_overlays.py`,
+`build_fl_psd.py` in `topography/scripts`), after the USGS/FEMA flood zones (1% and 0.2% a year) and the
+global flood maps of the JRC and GLOFRIS:
+- River floods: the 100- and 500-year discharge is the mean discharge of SIM 2026–27 times a growth factor
+  that rises with the variability of the rain (IOAA Plate 2b), the tropical cyclones (Plate 10) and the
+  snowmelt regimes, and falls with the size of the basin (large basins smooth their floods); the rise of the
+  stage by the hydraulic geometry of rivers (depth ~ 0.27 Q^0.39); flooded where the height above the
+  nearest river (HAND) is less than that rise, near the channel. Coastal floods: the 100-year storm surge
+  of IOAA Plate 10b (extratropical surges elsewhere) and half the tide over low coasts joined to the sea.
+- Small maps: the main cause (snowmelt and ice jams, monsoon, tropical cyclones, frontal rain, flash floods,
+  storm surge), the growth factor along the rivers, the surge on the coasts. Tables: the greatest river floods,
+  flood-prone land and cities by nation. `FLOOD_K` (default 4) scales the stage to the 10-km grid. Needs
+  `basins.npz`, `basins.json` and `lakes.npz`. `data/flood.npz` holds the rasters, `data/flood.json` the tables.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
