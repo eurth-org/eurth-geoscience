@@ -804,3 +804,16 @@ Earth data sets named in the comparisons with the Earth:
 ---
 
 Compiled for the Eurth staff · Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0 · https://eurth.org/
+
+## Corrections of 22 December 2026 (review)
+
+Earth sources behind the rules changed in the review (README, "Review of 22 December 2026"):
+
+- Kaplan, J., and DeMaria, M., 1995, A simple empirical model for predicting the decay of tropical cyclone winds after landfall: Journal of Applied Meteorology, v. 34, p. 2499–2512 (Plates 10a, 10b: decay over land).
+- Emanuel, K.A., 1988, The maximum intensity of hurricanes: Journal of the Atmospheric Sciences, v. 45, p. 1143–1155 (Plate 10a: potential intensity over cool seas).
+- Liu, G., and others, 2014, Reef-scale thermal stress monitoring of coral ecosystems: Remote Sensing, v. 6, p. 11579–11606 (Plate 22: hot spots of 1 °C or more).
+- Roberts, J.M., and others, 2009, Cold-Water Corals: Cambridge University Press, 334 p. (Plate 22: depths of cold-water coral under warm seas).
+- Döll, P., and Fiedler, K., 2008, Global-scale modeling of groundwater recharge: Hydrology and Earth System Sciences, v. 12, p. 863–885 (Plate 2c: recharge about 11 % of precipitation).
+- Hock, R., 2003, Temperature index melt modelling in mountain areas: Journal of Hydrology, v. 282, p. 104–115 (Plate 8a: smaller degree-day factor in cold periods).
+- Fetterer, F., and others, 2017, Sea Ice Index, version 3: NSIDC (Plates 4a, 8b: northern March ice of about 15–16 million km²).
+- Pirazzoli, P.A., 1996, Sea-Level Changes: Wiley; Ruddiman, W.F., 2008, Earth's Climate: Freeman (Plate 11: rain falling about 6.5 % per degree of cooling).

@@ -15,14 +15,19 @@ def fbm(scales,amps,seed=0):
     r=np.random.default_rng(seed); o=np.zeros((H,W),np.float32)
     for s,a in zip(scales,amps):
         n=r.standard_normal((H//s+3,W//s+3)).astype(np.float32)
-        o+=a*cv2.resize(n,(W+3*s,H+3*s),interpolation=cv2.INTER_CUBIC)[:H,:W]
+        f=cv2.resize(n,(W+3*s,H+3*s),interpolation=cv2.INTER_CUBIC)[:H]
+        # review C: the field is made continuous across the date line: over the first 3 cells of each scale the
+        # west edge fades into the continuation of the east edge (the rest of the map is unchanged)
+        k=min(3*s,W//4); w=((np.arange(k)+0.5)/k).astype(np.float32)[None,:]
+        g=f[:,:W].copy(); g[:,:k]=(1-w)*f[:,W:W+k]+w*g[:,:k]
+        o+=a*g
     return o
 # ---- elevation levels (from the latest topography, 8000 -> 4000) ----
 lv8=np.load('clim/lv_new.npy'); LV=lv8.reshape(H,2,W,2).max(axis=(1,3)).astype(np.int16)   # 1:0-50 2:50-500 3:500-2000 4:2000-4000 5:4000+
 # ---- rivers (major) ----
 riv8=np.load('geo_rivers8.npy'); RIV=riv8.reshape(H,2,W,2).any(axis=(1,3))
 # ---- climate ----
-c8=np.load('clim/cls2.npy'); CL=c8[::2,::2]
+c8=np.load('clim/cls3.npy'); CL=c8[::2,::2]
 import sys; sys.path.insert(0,'clim'); from classes import C as KC
 kidx={k[0]:i for i,k in enumerate(KC)}
 # ---- plate boundaries rasterised by kind ----
@@ -149,7 +154,11 @@ put('Mzs',L&LORE_RING); put('Ns',L&LORE_CORE)
 put('Qa',L&(LO>0.55)&((dRiv<45+20*n1)|(dCoast<35+20*n2)))
 desert=np.isin(CL,[kidx['BWh'],kidx['BWk']])
 put('Qe',L&ndi.binary_opening(desert,iterations=3)&(HI<0.35)&(n2>-0.4))
-put('Qg',L&(alat>54)&(HI<0.3)&(n4>-0.3)&~desert)
+# review A24: glacial and periglacial deposits where the last ice age's ice stood (Plate 11) and on its periglacial fringe,
+# not poleward of a fixed latitude
+_LG=cv2.resize(np.load('clim/ioaa_lgm.npz')['ice'].astype(np.uint8),(W,H),interpolation=cv2.INTER_NEAREST)>0
+_LGF=cv2.dilate(_LG.astype(np.uint8),np.ones((31,31),np.uint8))>0
+put('Qg',L&(_LGF|(alat>64))&(HI<0.3)&(n4>-0.3)&~desert)
 put('ICE',ICE)
 put('ICE',L&(CL==kidx['EF']))
 # clean speckles: majority filter on land units

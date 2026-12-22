@@ -206,7 +206,7 @@ fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=
 NOTES = ("Equirectangular projection (Sanada, 1987); sphere of radius 6 371 km.\n"
          "Depths in the five zones of the IGS base map (0–200, 200–1 000, 1 000–4 000,\n"
          "4 000–6 000 m and deeper); inside each zone, the plate-cooling curve on the age\n"
-         "of the ocean floor (SIM 2026–6), shelves, slopes and rises, trenches (SIM 2026–1),\n"
+         "of the ocean floor (SIM 2026–5), shelves, slopes and rises, trenches (SIM 2026–1),\n"
          "hotspot swells, seamounts and oceanic plateaus, after the methods of GEBCO.\n"
          "World ocean " + f"{GJ['total']['area']/1e6:.0f}" + " million km², mean depth " + f"{GJ['total']['mean']:,.0f}".replace(',', ' ') + " m, volume " + f"{GJ['total']['vol']/1e9:.2f}" + " billion km³.\n"
          "Names after IHO-IOC Bathymetric Publication B-6 (2019).")

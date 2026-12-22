@@ -64,6 +64,8 @@ for i in order:
     nb = NAT[max(y-2, 0):y+3, max(x-2, 0):x+3].ravel(); nb = nb[nb > 0]
     nat = NATN[int(np.bincount(nb).argmax()) - 1] if len(nb) else 'unclaimed'
     reg = int(REG[y, x]) - 1 if REG[y, x] > 0 else 3                    # regimes 1-7 of SIM 2026-27
+    _b = int(BASIN[y, x])                                               # review O6: a reach takes its river's regime (SIM 2026-27),
+    if _b > 0 and RIV[_b - 1].get('regime') in REGN: reg = REGN.index(RIV[_b - 1]['regime'])   # not its own cell's
     mean_mw = 0.88*P8[i]/1000; cf = float(CF_REG[min(max(reg, 0), 6)])
     SITES.append(dict(x=x, y=y, river=nm, main=main, nation=nat, head=float(HEAD[i]), q=float(q[i]), mean_mw=float(mean_mw),
                       cap_gw=float(mean_mw/cf/1000), twh=float(mean_mw*8.766/1000), regime=REGN[min(max(reg, 0), 6)], cf=cf))

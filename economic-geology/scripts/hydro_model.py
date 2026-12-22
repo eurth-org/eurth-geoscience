@@ -16,7 +16,7 @@ cosl=np.cos(np.radians(lat))
 NAT=np.load('nations.npy'); NATN=json.load(open('nations_oil.json'))['names']
 def nation(x,y):
     k=NAT[y,x]; return NATN[k-1] if k else None
-KC=cv2.resize(np.load('clim/cls2.npy').astype(np.int16),(W,H),interpolation=cv2.INTER_NEAREST)
+KC=cv2.resize(np.load('clim/cls3.npy').astype(np.int16),(W,H),interpolation=cv2.INTER_NEAREST)
 ARID=np.isin(KC,[3,5]); SEMI=np.isin(KC,[4,6]); MED=np.isin(KC,[10,11,12]); COLD=np.isin(KC,[28,29])
 GEO=json.load(open('geothermal.json'))
 # ---------------------------------------------------------------- aquifer classes (IAH/UNESCO)

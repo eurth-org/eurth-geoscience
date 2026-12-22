@@ -24,7 +24,11 @@ def nation(x,y):
 CU=json.load(open('coalu.json')); M13=json.load(open('minerals.json'))
 # ---------------------------------------------------------------- temperature at 3 km
 # T(z) = Ts + q z / k: conductivity 2.5 W/m/K in crystalline rocks, 2.0 in thick sedimentary cover (thermal blanket)
-Ts=np.clip(27-0.55*np.maximum(alat-15,0),-15,27).astype(np.float32)
+# review A30: the ground surface is about 1.5 C above the mean air temperature of Plate 1 (which includes the height)
+import cv2 as _cv2
+_TA=np.load('clim/ioaa_t.npz')['ann'].astype(np.float32)
+_TA=_cv2.resize(np.nan_to_num(_TA,nan=10.0),(W,H),interpolation=_cv2.INTER_LINEAR) if _TA.shape!=(H,W) else np.nan_to_num(_TA,nan=10.0)
+Ts=np.clip(_TA+1.5,-15,30).astype(np.float32)
 k=np.where(SED>=3,2.0,np.where(SED>=1,2.25,2.5)).astype(np.float32)
 T3=Ts+HF*3.0/k
 T3=g(T3,1.5)

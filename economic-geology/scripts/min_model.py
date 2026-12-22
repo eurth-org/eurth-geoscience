@@ -75,7 +75,7 @@ evap=F(u('Pzs','Mzs','Ns')&(n2>0.1),5)*(0.35+F(arid,8))+0.6*F(pv('BA','RF')&arid
 typ('EVP','Marine evaporites (salt and potash)',evap,30,34,[('NaCl',1),('K',.5),('Gy',.6),('S',.15)],'Evaporite and brine basins')
 salar=F(hyper&(LV>=3)&(dArc<700),4)+0.5*F(hyper&pv('RF','BA'),5)
 typ('SAL','Salt-lake brines (salars)',salar,16,30,[('LiB',1),('B',.6),('K',.4),('NaCl',.3)],'Evaporite and brine basins')
-typ('PHO','Sedimentary phosphate',F(u('Mzs','Ns','Pzs')&(np.abs(lat)<38)&(dCoast<700),5)*(0.3+F(arid,8)),18,36,[('P',1),('V',.1),('REE',.1)],'Phosphate basins')
+typ('PHO','Sedimentary phosphate',F(u('Mzs','Ns','Pzs')&(dCoast<700),5)*np.clip((48-np.abs(lat))/20,0.2,1)*(0.3+F(arid,8)),18,36,[('P',1),('V',.1),('REE',.1)],'Phosphate basins')
 typ('SKN','Skarn deposits (iron, tungsten, copper)',F(gran&(dConv<1300),3)*F(u('Mzs','Pzs','Czo','Mzo'),10),20,30,[('W',.7),('Fe',.6),('Cu',.5),('Zn',.3),('Mo',.2)],None)
 typ('EPF','Fluorite-barite veins',F((dD<500)|u('Pzs','Mzs'),6)*F(n1>0.8,3),18,34,[('F',1),('Ba',.7),('Pb',.2)],None)
 typ('SBX','Antimony veins',F(u('Pzo','Mzo','Czo')&(n3>0.9),3),12,36,[('Sb',1),('Au',.3),('W',.2)],None)

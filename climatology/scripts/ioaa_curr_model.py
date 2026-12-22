@@ -14,6 +14,7 @@
 """
 import numpy as np, json, cv2, os, re
 from scipy import ndimage as ndi
+from geodist import geodist                      # km on the sphere (review D)
 from PIL import Image
 from skimage.morphology import skeletonize
 
@@ -40,7 +41,7 @@ beta = 2*OM*np.cos(np.radians(LAT))/Re
 V = curl/(RW*beta)                                                         # Sverdrup transport, m2/s
 PSI = np.zeros((H, W))
 for i in range(H):
-    if not (5 <= abs(lat[i]) <= 66) or lat[i] < -52: continue          # south of 52 S the basins open into the circumpolar passage
+    if not (5 <= abs(lat[i]) <= 75): continue                         # review A13: subpolar gyres too; a row open all round (the circumpolar passage) is skipped below
     sea = SEA[i]
     if sea.all() or not sea.any(): continue
     # basins between land points, integrated westward from the eastern shore
@@ -103,11 +104,11 @@ def circumpolar(a, b):
     return False
 CIRC = dict(passage_45_70=circumpolar(-70, -45), passage_50_65=circumpolar(-65, -50))
 # ---------------------------------------------------------------- upwelling
-dland = ndi.distance_transform_edt(SEA)*km
+dland = geodist(~(SEA), 4000.0)
 nx = (np.roll(dland, -1, 1) - np.roll(dland, 1, 1)); ny = np.zeros_like(dland); ny[1:-1] = dland[:-2] - dland[2:]
 nn = np.hypot(nx, ny) + 1e-9; nx, ny = sm(nx/nn, 2), sm(ny/nn, 2); nn = np.hypot(nx, ny) + 1e-9; nx, ny = nx/nn, ny/nn
 fz = 2*OM*np.sin(np.radians(np.sign(LAT)*np.maximum(np.abs(LAT), 5)))
-coast = SEA & (dland <= 40) & (np.abs(LAT) >= 10) & (np.abs(LAT) <= 45)
+coast = SEA & (dland <= 40) & (np.abs(LAT) >= 4) & (np.abs(LAT) <= 55)   # review A14: Peru from 5 S, Oregon to 48 N on the Earth
 def upw(txm, tym):
     Mx, My = tym/(RW*fz), -txm/(RW*fz)                                    # Ekman transport, m2/s
     return np.where(coast, Mx*nx + My*ny, 0)

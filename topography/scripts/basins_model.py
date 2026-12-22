@@ -47,13 +47,30 @@ for k in range(1, ni + 1):
 lake_open = INLAND & ~SINK
 print('inland waters', len(LAKES), 'endorheic', sum(l['endorheic'] for l in LAKES))
 # ---------- drainage ----------
-E2 = np.where(SINK, -1.0, E) + np.random.default_rng(2727).random((H, W))*0.5
-E2[riv & ~SINK] -= 120.0; E2[lake_open] = np.minimum(E2[lake_open], 1.0)
-F = priority_carve(E2, SINK, 1e-3)
-F[SINK] = -1e4                                                                       # the sinks lie below every river mouth
-REC = d8(F, SINK)
 Q = RUN/1000*area*1e6/31.557e6                                                       # m3/s generated in each cell
-QA = accumulate(F, REC, Q); AA = accumulate(F, REC, area*~SINK)
+# review O5: a lake stays closed only if it can evaporate what flows in (about 1.5 m a year over the lake, as for the
+# Earth's large closed lakes); a lake whose inflow is larger overflows and its basin drains on to the sea
+EVAP_M = 1.5
+for _pass in range(3):
+    E2 = np.where(SINK, -1.0, E) + np.random.default_rng(2727).random((H, W))*0.5
+    E2[riv & ~SINK] -= 120.0; E2[lake_open] = np.minimum(E2[lake_open], 1.0)
+    F = priority_carve(E2, SINK, 1e-3)
+    F[SINK] = -1e4                                                                   # the sinks lie below every river mouth
+    REC = d8(F, SINK)
+    QA = accumulate(F, REC, Q); AA = accumulate(F, REC, area*~SINK)
+    _r = REC.ravel(); _src = (_r >= 0) & ~SINK.ravel()
+    _lk = np.zeros(H*W, np.int64); _lk[_src] = il.ravel()[_r[_src]]
+    INFLOW = np.bincount(_lk[_src], weights=QA.ravel()[_src], minlength=ni + 1)
+    opened = []
+    for l in LAKES:
+        cap = l['area']*1e6*EVAP_M/31.557e6                                         # m3/s the lake can evaporate
+        l['inflow'] = float(INFLOW[l['id']])
+        if l['endorheic'] and l['area'] <= 300000 and l['inflow'] > cap:
+            l['endorheic'] = False; opened.append(l['id'])
+    if not opened: break
+    for k in opened: SINK[il == k] = False
+    lake_open = INLAND & ~SINK
+    print('lakes opened by their inflow:', opened)
 @numba.njit
 def outlets(order, rec):
     out = -np.ones(rec.size, np.int64)

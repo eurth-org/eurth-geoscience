@@ -28,7 +28,7 @@ AR = np.load('ioaa_arid.npz'); AI = np.nan_to_num(AR['ai'], nan=9.0); ARC = AR['
 ELV = np.nan_to_num(ELV)
 GU = cv2.resize(np.load('../geounits.npy').astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST)
 GN = [g[0] for g in json.load(open('../geounits.json'))]
-gid = lambda c: GN.index(c)
+gid = lambda c: GN.index(c) + 1                                  # review L1: geounits.npy numbers the units from 1
 QE = GU == gid('Qe'); QA = GU == gid('Qa'); ICE = (GU == gid('ICE')) | (GU == gid('LK'))
 WSPD = np.load('ioaa_wind.npz'); SJ, SU = WSPD['sj'], WSPD['su']
 SPD = [0.5*(SJ + SU) + 0.5*(SJ - SU)*np.cos(2*np.pi*m/12) for m in range(12)]
@@ -81,7 +81,7 @@ for m in range(12):
     SD[m] = np.nan_to_num(SD[m])*np.clip(Sm/0.35, 0, 1)
     UT[m] = ut
 HB *= 1.0/max(float(np.percentile(HB.sum(0)[LAND], 99.9)), 1e-9)       # normalised: about 12 haboob days at the peak
-SDAYS_m = 30.4*np.clip(SD + 0.4*HB/12*12/30.4, 0, 1)
+SDAYS_m = 30.4*np.clip(SD + 0.4*HB*12/30.4, 0, 1)               # review L2: 12 haboob days a year at the peak
 # storm days counted within 60 km: a gentle smoothing
 SDAYS_m = np.stack([sm(x, 1.2) for x in SDAYS_m])*LAND
 SDAYS_m *= 95/float(np.percentile(SDAYS_m.sum(0)[LAND], 99.97))       # calibration: the worst places about 90-100 days a year (Bodele, Sistan)
@@ -122,7 +122,7 @@ for yr in range(4):
         for s in range(nsteps):
             for j, kk in enumerate(('c', 'f')):
                 x = cv2.remap(B[kk], mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
-                x = cv2.GaussianBlur(x, (0, 0), 0.6, borderType=cv2.BORDER_REFLECT)
+                x = cv2.GaussianBlur(np.concatenate([x[:, -4:], x, x[:, :4]], 1), (0, 0), 0.6, borderType=cv2.BORDER_REFLECT)[:, 4:-4]   # review C: wraps at the date line
                 lam = 1/TAU[kk] + lw
                 x = x*np.exp(-lam*dt) + FR[kk]*src*dt
                 dep += x*(1 - np.exp(-lam*dt))

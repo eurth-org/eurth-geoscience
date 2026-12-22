@@ -1,6 +1,6 @@
 # Oil and gas of Eurth (IGS SIM 2026-14a): petroleum basins, fields, reserves (PRMS 1P/2P/3P), crude quality,
 # unconventional plays and benchmark crudes. Basins come from the sediment thickness model (SIM 2026-12).
-import numpy as np, json, cv2
+import numpy as np, os, json, cv2
 exec(open('geo_model.py').read())
 from scipy import ndimage as ndi
 from PIL import Image
@@ -59,6 +59,9 @@ ALD=polymask(TER['aldace_expansion'])&LANDF
 NATL[NATL==iI]=0; NATL[ION|IONX]=iI; NATL[ALD]=iA
 NATL[~(LAND|ICE)]=0
 _lab=NATL>0
+# The 370 km zone is measured in pixels (10 km), so it is narrower east-west at high latitudes (review D). It is kept
+# so: the nations' oil and gas of the 'Oil on Eurth' page and the lore figures (Basahlan 63 Gbbl) rest on this
+# attribution of the fields, and a zone on the sphere moves fields between nations.
 dist_,(iy_,ix_)=ndi.distance_transform_edt(~_lab,return_indices=True)
 NAT=np.where(_lab,NATL,np.where((dist_*KM<=370)&OC,NATL[iy_,ix_],0)).astype(np.int16)
 NATW=np.where(_lab,NATL,np.where(dist_*KM<=370,NATL[iy_,ix_],0)).astype(np.int16)   # also unclaimed land within 370 km (staff, Dec 2026)
@@ -93,7 +96,9 @@ sz=ndi.sum(np.ones((H,W)),lab,range(1,nb+1))
 keep=np.where(sz>=350)[0]+1
 BAS=np.isin(lab,keep); lab=np.where(BAS,lab,0)
 alat=np.abs(lat)
-deep=OC&(dOff>220)
+DEPTH=np.abs(np.load('bathy.npz')['depth'].astype(np.float32)) if os.path.exists('bathy.npz') else dOff*5.0
+deep=OC&(dOff>220)                                  # the zone used to make the fields (it sets their fluid and names, and so the published figures)
+DEEPW=OC&(DEPTH>=400)                               # review P2: deep water by the water depth (SIM 2026-25, 400 m and more): basin status and the fields' flag
 polar=(alat>70+4*n2)|(ndi.distance_transform_edt(~ICE)*KM<150)
 # basin status per pixel: producing (onshore and shelf), prospective (deep water, frontier), unexplored (polar)
 STAT=np.zeros((H,W),np.uint8)
@@ -102,8 +107,8 @@ bmax=dict(zip(keep,bscore))
 for k in keep:
     m=lab==k
     prod=bmax[k]>0.32
-    STAT[m&~deep&~polar]=1 if prod else 2
-    STAT[m&deep&~polar]=2
+    STAT[m&~DEEPW&~polar]=1 if prod else 2
+    STAT[m&DEEPW&~polar]=2
     STAT[m&polar]=3
 # ---------------------------------------------------------------- basin names (nearest sea, else nearest place)
 seas=[(s['x'],s['y'],s['name'].replace('- ','-')) for s in LBL['seas'] if 'Unnamed' not in s['name'] and 'Sanctuary' not in s['name'] and 'Lake' not in s['name']]
@@ -405,7 +410,11 @@ for (x,y) in [(3108,1062)]:
 # nation with no giant field gets new ones in its most favourable basin cells, onshore or offshore.
 def oil1p(sel): return sum(f['p1']*f['oil2']/max(f['p2'],1e-9) for f in sel)/SHOWN/1000
 def rescale(f,k):
-    for key in ('p1','p2','p3','oil2','gas2'): f[key]*=k
+    # review P1: the oil target moves the oil alone; the gas of the field stays as the geology gives it (it was
+    # multiplied by the same factor, so a small oil figure could make a giant gas field)
+    old=f['p2']; f['oil2']*=k; f['p2']=f['oil2']+f['gas2']; r_=f['p2']/max(old,1e-9); f['p1']*=r_; f['p3']*=r_
+# gas 2P (Tcm) that the lore states, kept as the requests set it (lore_requests.json)
+GAS_LORE={'Garindina': 1.5071, 'Kalei': 4.2672}        # Cherkessk's fields are set after this, with their own figures
 TGT={n:t for n,t in REP['igs_target'].items() if t is not None}
 def add_fields(n,count,tot2):
     idx=NATN.index(n)+1; m=(NAT==idx)
@@ -440,9 +449,16 @@ k=(OIL1P-sum(TGT.values()))/max(oil1p(rest),1e-9)
 for f in rest: rescale(f,k)
 for f in FIELDS: f['cls']=3 if f['p2']>=10000 else (2 if f['p2']>=2000 else 1)
 gas1p=lambda sel: sum(f['p1']*f['gas2']/max(f['p2'],1e-9) for f in sel)/SHOWN/1000/6.29
-kg=(GAS1P_TCM-gas1p([f for f in FIELDS if f['nation'] in TGT]))/max(gas1p(rest),1e-9)
-for f in rest:
-    old=f['p2']; f['gas2']*=kg; f['p2']=f['oil2']+f['gas2']; r_=f['p2']/max(old,1e-9); f['p1']*=r_; f['p3']*=r_
+def regas(f,k):
+    old=f['p2']; f['gas2']*=k; f['p2']=f['oil2']+f['gas2']; r_=f['p2']/max(old,1e-9); f['p1']*=r_; f['p3']*=r_
+for n,g in GAS_LORE.items():                        # the lore's gas first, nation by nation
+    sel=[f for f in FIELDS if f['nation']==n]; g0=sum(f['gas2'] for f in sel)/SHOWN/1000/6.29
+    for f in sel: regas(f,g/max(g0,1e-9))
+# review P1: every other field (the oil-target nations included) is scaled to Eurth's total, so that world gas 1P is the
+# calibrated figure and not the oil targets' by-product
+free=[f for f in FIELDS if f['nation'] not in GAS_LORE]
+kg=(GAS1P_TCM-gas1p([f for f in FIELDS if f['nation'] in GAS_LORE]))/max(gas1p(free),1e-9)
+for f in free: regas(f,kg)
 for f in FIELDS: f['cls']=3 if f['p2']>=10000 else (2 if f['p2']>=2000 else 1)
 # Nations without a report (staff, Dec 2026): calibrated to the wiki's 1P together with the unclaimed fields within
 # 370 km that will be assigned to them after the naming (the solution of Ymutz-Mizlan). The rest of the world keeps its
@@ -550,6 +566,7 @@ for f in ion_f: f['ionio']=True
 ix,iy=[int(round(v)) for v in TER['ionio_cities']['Nuova Fortuna']]
 BEN=[dict(name='Ionian Light Sweet (ILS)',like='WTI',api=40.2,s=0.24,where='Ionio (Nuova Fortuna hub)',hub='Nuova Fortuna',
           fields=[f['name'] for f in ion_f],x=ix,y=iy)]
+for f in FIELDS: f['deep']=bool(DEEPW[f['y'],f['x']]); f['depth_m']=float(DEPTH[f['y'],f['x']]) if f['off'] else 0.0   # review P2
 off=[f for f in FIELDS if f['off'] and not f['deep'] and f['fluid']!='gas' and f['s']<0.6 and f.get('nation')!='Ionio']
 byb={}
 for f in off:
@@ -576,6 +593,31 @@ if ns:
     for f in FIELDS:                                   # heavy, sour crude in Pentium's basin next to the oil sands
         if f['nation']=='Pentium' and f['fluid']!='gas' and rng.random()<0.6:
             f['api']=float(rng.uniform(15,22)); f['s']=float(rng.uniform(2.5,4.2)); f['grade']='Heavy sour'
+# ---------------------------------------------------------------- the record (review of 22 December 2026)
+# The fields of the published sheet are the record: their places, names and oil stay (the 'Oil on Eurth' figures,
+# Basahlan's 63 Gbbl), whatever later changes to the geology or the climate would do to a fresh draw. The model above
+# is run for its gas alone (review P1: gas from the geology, not scaled with the oil targets): each nation's gas 2P is
+# set to the model's, field by field in proportion, but for the nations whose gas the lore states.
+if os.path.exists('oil_record_2026.json'):
+    _R=json.load(open('oil_record_2026.json'))
+    _g=lambda sel: sum(f['gas2'] for f in sel)
+    _lorexy={(f['x'],f['y']) for f in FIELDS if f.get('lore')}           # the lore's own fields keep their gas too
+    _loren={f['lname'] for f in FIELDS if f.get('lore') and f.get('lname')}
+    _model={}
+    for f in FIELDS:
+        if not f.get('lore'): _model[f['nation']]=_model.get(f['nation'],0)+f['gas2']
+    _rec=[dict(f) for f in _R['FIELDS']]
+    _keep=set(GAS_LORE)|{'Cherkessk'}
+    for n in set(f['nation'] for f in _rec):
+        if n in _keep: continue
+        sel=[f for f in _rec if f['nation']==n and (f['x'],f['y']) not in _lorexy and f.get('name') not in _loren]; g0=_g(sel)
+        if g0>0 and _model.get(n,0)>0:
+            for f in sel: regas(f,_model[n]/g0)
+    for f in _rec:
+        f['cls']=3 if f['p2']>=10000 else (2 if f['p2']>=2000 else 1)
+        f['deep']=bool(DEEPW[f['y'],f['x']]); f['depth_m']=float(DEPTH[f['y'],f['x']]) if f['off'] else 0.0
+    FIELDS=_rec; BEN=_R['BEN']
+    print('record kept:', len(FIELDS), 'fields; deep water', sum(f['deep'] for f in FIELDS))
 # ---------------------------------------------------------------- totals
 tot=lambda key,fl: sum(f[key] for f in FIELDS if fl(f))
 oil=lambda k: sum(f[k]*(f['oil2']/max(f['p2'],1e-9)) for f in FIELDS)/SHOWN/1000     # Gbbl

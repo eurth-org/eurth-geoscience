@@ -8,7 +8,8 @@
 2. Antargis ice sheet: the ice caps (EF) poleward of 60 S, on a south polar stereographic grid; surface by the perfectly
    plastic profile of Nye (1952), h = sqrt(2 h0 d), h0 = tau / (rho g) with a basal stress of 70 kPa, d the distance from
    the margin, never below the bed (nunataks); thickness = surface - bed; flow lines down the surface slope.
-   Sea-level equivalent: ice volume x 0.917 / ocean area (361.8 million km2).
+   Sea-level equivalent: ice volume x 0.917 / Eurth's ocean area (about 393 million km2).
+   The map's elevation is the ice surface; the bed lies the Nye thickness below it (review H7).
 3. Permafrost, in the manner of the circum-arctic map of Brown and others (1997): mean annual ground temperature =
    air temperature on the true relief (Plate 8a grid) + the insulation of the snow (+1 C per 30 cm of mean maximum
    depth, at most +3 C); continuous at -7 C or less, discontinuous -7 to -3 C, sporadic -3 to -1 C. Glaciers: the
@@ -77,15 +78,19 @@ SHEET = ndi.binary_fill_holes(SHEET) & SLAND | SHEET
 dpx = ndi.distance_transform_edt(SHEET)*(2*RMAX/NS)/kfac              # km from the margin (true distance, approx.)
 h0 = 70e3/(917*9.81)                                                 # m
 NYE = np.sqrt(2*h0*dpx*1000)
-SURF = np.where(SHEET, np.maximum(SBED, NYE), np.nan)
-THK = np.where(SHEET, np.maximum(SURF - SBED, 0), np.nan)
-THK = np.where(SHEET, np.maximum(THK, np.minimum(80.0, NYE)), np.nan)
-SURF = np.where(SHEET, SBED + THK, np.nan)
+# review H7: the map's elevation bands are the ice *surface* (as Plate 1 and every other plate use them); the thickness
+# is the perfectly plastic (Nye) profile from the margin, and the bed lies that far below the surface (below sea level
+# where the ice is thick, as under much of the Earth's Antarctic ice)
+SURF = np.where(SHEET, np.maximum(SBED, 0), np.nan)
+THK = np.where(SHEET, np.maximum(NYE, 80.0), np.nan)
+SBED = np.where(SHEET, SURF - THK, SBED)
 SS = ndi.gaussian_filter(np.nan_to_num(SURF), 3)
 gy, gx = np.gradient(SS)
 FLOWX = np.where(SHEET, -gx, 0).astype(np.float32); FLOWY = np.where(SHEET, -gy, 0).astype(np.float32)
 sheet_area = float(cell[SHEET].sum()); vol = float((cell*np.nan_to_num(THK)/1000)[SHEET].sum())
-sle = vol*0.917/361.8e6*1000
+_lat1 = 90 - (np.arange(L8.shape[0]) + 0.5)*180/L8.shape[0]
+OCEAN_KM2 = float(((np.pi*6371/L8.shape[0])*(2*np.pi*6371/L8.shape[1])*np.cos(np.radians(_lat1))[:, None]*np.ones((1, L8.shape[1])))[~L8].sum())
+sle = vol*0.917/OCEAN_KM2*1000                                    # review H8: Eurth's own ocean area, not the Earth's
 # ------------------------------------------------------------ 3. permafrost and glaciers (2000 x 4000)
 SN = np.load('ioaa_snow.npz'); MAXD = SN['maxd'].astype(np.float32); PERM = SN['perm']; GLAC = SN['glac']
 Ec = cv2.resize(E8, (W, H), interpolation=cv2.INTER_AREA)

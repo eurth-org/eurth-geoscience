@@ -92,7 +92,7 @@ item(lambda y: EX.plot([4.5], [y], 'o', ms=4.5, color='white', mec='#111', mew=0
 y -= 0.6
 EX.text(0, y, "The six hazards and their scores of 6 (high) and 10", fontsize=8.6, fontstyle='italic', va='top'); y -= 4.0
 ROWS = [("Earthquake", "PGA 10% in 50 years 0.2 g / 0.45 g", "SIM 2026–17"), ("Volcano", "ash, eruption reach of the volcanoes", "SIM 2026–18"),
-        ("Tsunami", "500-year run-up 2 m / 8 m", "SIM 2026–4b"), ("Tropical cyclone", "100-year wind 43 m/s / 65 m/s", "Plate 10b"),
+        ("Tsunami", "maximum-credible run-up 2 m / 8 m", "SIM 2026–7"), ("Tropical cyclone", "100-year wind 43 m/s / 65 m/s", "Plate 10b"),
         ("Flood", "500-year zone 5, 100-year zone 8", "SIM 2026–29"), ("Landslide", "susceptibility high / very high", "SIM 2026–19")]
 for k, (nm, th, src) in enumerate(ROWS):
     EX.add_patch(Rectangle((1, y - 0.9), 4, 1.8, facecolor=HCC[k], edgecolor='#333', lw=0.3))
@@ -181,7 +181,7 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Academy of Sciences and
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.009
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.004
 NOTES = ("Equirectangular projection (Sanada, 1987); sphere of radius 6 371 km.\n"
-         "A synthesis of the hazard maps of the IGS (SIM 2026–4b, –17a, –17b, –18, –19, –29)\n"
+         "A synthesis of the hazard maps of the IGS (SIM 2026–7, –17a, –17b, –18, –19, –29)\n"
          "and of IOAA Plate 10b: each hazard scored 0–10 on fixed thresholds of its intensity,\n"
          "the index from the highest scores (Dilley and others, 2005; INFORM, 2023). People\n"
          f"from SIM 2026–30: {(GJ['total']['people_by_class'][3] + GJ['total']['people_by_class'][4])/1e9:.2f} billion of {GJ['total']['people']/1e9:.2f} billion live in the high and very high classes.\n"

@@ -20,7 +20,8 @@ E = np.load('clim/ioaa_elev.npy').astype(np.float32); GU = np.load('geounits.npy
 LV = np.load('clim/lv_new.npy').reshape(H, 2, W, 2).max(axis=(1, 3))
 PR = np.nan_to_num(up2(np.load('clim/ioaa_prec.npz')['ann'].astype(np.float32)), nan=800.0)
 AI = np.nan_to_num(up2(np.load('clim/ioaa_prec.npz')['ai'].astype(np.float32)), nan=1.0)
-TT = np.load('clim/ioaa_t.npz'); TANN = np.nan_to_num(up2(TT[TT.files[0]].astype(np.float32)), nan=10.0)
+TT = np.load('clim/ioaa_t.npz'); _ta = TT['ann'].astype(np.float32)          # review O1: 'ann' is already 2000 x 4000
+TANN = np.nan_to_num(_ta if _ta.shape == (H, W) else up2(_ta), nan=10.0)
 LG = np.load('clim/ioaa_lgm.npz'); LGMICE = up2(LG['ice'].astype(np.uint8), 0) > 0; LGMLAKE = up2(LG['lake'].astype(np.uint8), 0) > 0
 DU = np.load('clim/ioaa_dust.npz'); ST = up2(DU['stype'].astype(np.uint8), 0); DEP = np.nan_to_num(up2(DU['dep'].astype(np.float32)))
 riv = np.load('geo_rivers8.npy').reshape(H, 2, W, 2).max(axis=(1, 3))

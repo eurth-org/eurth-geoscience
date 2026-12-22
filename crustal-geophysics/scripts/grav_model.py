@@ -39,6 +39,9 @@ FA+=45*np.clip(1-dHP/500,0,1)**1.5
 FA+=-38*np.exp(-(dD/80.0)**2)*landall
 FA+=-15*ndi.gaussian_filter(code('BA').astype(np.float32),6)
 FA+=-25*ndi.gaussian_filter(code('IC').astype(np.float32)*(lat<-60),8)   # post-glacial rebound still in progress
+# review A25: the northern ice sheets of the last glacial (Plate 11) left their rebound lows too (Hudson Bay, -30 mGal on the Earth)
+_LG=cv2.resize(np.load('clim/ioaa_lgm.npz')['sheet'].astype(np.uint8),(W,H),interpolation=cv2.INTER_NEAREST)>0
+FA+=-22*ndi.gaussian_filter((_LG&(lat>0)).astype(np.float32),12)
 # long-wavelength mantle signal
 FA+=14*fbm([300,120],[1.0,0.5],11)
 FA=ndi.gaussian_filter(FA,1.0)

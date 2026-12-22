@@ -252,11 +252,11 @@ fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=
 NOTES = ("Equirectangular projection (maps A, B, D, E); sphere of radius 6 371 km. Sea ice: the seas at the\n"
          "freezing point (-1.8 °C) of Plate 4a; concentration from 15 % at the edge to 100 % about 150 km\n"
          "inside it; 9 model years shifted by the year-to-year spread (about 100 km of edge). Ice sheet: ice\n"
-         "caps (EF, Plate 5a) south of 60° S; surface by the plastic profile of Nye-Kato (1952) with a basal stress of\n"
-         "70 kPa, not below the bed; flow lines down the surface slope. Permafrost: mean annual air temperature\n"
-         "on the relief plus the insulation of the snow (Plate 8a). Icebergs: drift with 2.5 % of the wind\n"
-         "(Plate 3b) and with the gyres (Plate 4b), melting faster in warmer water (Plate 4a). Plate 8a (snow)\n"
-         "completes the set.")
+         "caps (EF, Plate 5a) south of 60° S; the relief of the map is the ice surface, the thickness the\n"
+         "plastic profile of Nye-Kato (1952) with a basal stress of 70 kPa; flow lines down the surface\n"
+         "slope. Permafrost: mean annual air temperature on the relief plus the insulation of the snow\n"
+         "(Plate 8a). Icebergs: drift with 2.5 % of the wind (Plate 3b) and with the gyres (Plate 4b),\n"
+         "melting faster in warmer water (Plate 4a). Plate 8a (snow) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
 for r_ in ['Nye-Kato, J.F., 1952, The mechanics of glacier flow: Journal of Glaciology of Ionio,\n   v. 2, p. 82–93.',

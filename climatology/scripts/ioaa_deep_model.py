@@ -17,6 +17,7 @@ year 2022), shared by production x shelf weight, within the national zones of na
 from ioaa_kmap import kmap
 import numpy as np, json, cv2, os, re
 from scipy import ndimage as ndi
+from geodist import geodist                      # km on the sphere (review D)
 from skimage.graph import route_through_array
 
 def opn(f): return f if os.path.exists(f) else '../' + f
@@ -31,7 +32,7 @@ area = (np.pi*6371/H)*(2*np.pi*6371/W)*cw
 # ---------------------------------------------------------------- depth
 AGE = cv2.resize(np.load(opn('oceanage.npy')).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
 OCR = cv2.resize(np.load(opn('oceanmask.npy')).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-dland = ndi.distance_transform_edt(SEA)*km
+dland = geodist(~(SEA), 4000.0)
 d_oc = np.where(AGE < 20, 2600 + 365*np.sqrt(np.maximum(AGE, 0)), 5651 - 2473*np.exp(-0.0278*AGE))
 d_cc = np.where(dland < 300, 130.0, 450.0)
 DEP = np.where(OCR, d_oc, d_cc)
@@ -48,16 +49,16 @@ evap = np.clip((SAf - 10)/18.0, 0, 1)
 itc = np.exp(-((LAT - itcz[None, :])/5.0)**2)
 storm = np.clip(((UP['ej'].astype(float) + UP['eu'].astype(float))/2 - 0.4)/0.8, 0, 1)
 humid = LAND & ~np.isin(K, [3, 4, 5, 6, 28, 29])
-dh = ndi.distance_transform_edt(~humid)*km
+dh = geodist(~(~humid), 4000.0)
 rflux = sm(humid.astype(float), 25)                                       # size of the humid land behind the coast
 runoff = np.exp(-dh/250.0)*np.clip(rflux*3, 0, 1)*SEA
 polar = np.clip((np.abs(LAT) - 60)/20, 0, 1)
 WARMC = sm(cv2.resize(SD['warm'].astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST).astype(float), 1) if SD['warm'].shape != (H, W) else SD['warm'].astype(float)
-salty = np.exp(-(ndi.distance_transform_edt(WARMC < 0.5)*km/500.0)**2)          # warm currents carry salty water poleward
+salty = np.exp(-(geodist(~(WARMC < 0.5), 4000.0)/500.0)**2)          # warm currents carry salty water poleward
 openness = sm(SEA.astype(float), 50)
 arid = sm(np.isin(K, [3, 4, 5, 6]).astype(float), 25)
 enclosed = np.clip((0.75 - openness)/0.35, 0, 1)*np.clip(arid*2.5, 0, 1)
-S = 34.7 + 1.3*hs*evap + 0.5*evap - 1.1*itc - 0.8*storm - 2.6*runoff - 1.6*polar*(1 - 0.7*salty) + 4.0*enclosed + 0.8*salty*(np.abs(LAT) > 40)
+S = 34.7 + 1.3*hs*evap + 0.5*evap - 1.1*itc - 0.8*storm - 2.6*runoff - 1.6*polar*(1 - 0.7*salty) + 4.0*enclosed + 0.8*salty*np.clip((np.abs(LAT) - 30)/20, 0, 1)
 S = sm(np.where(SEA, S, 34.7), 3)
 S -= float((S*cw)[SEA].sum()/cw[SEA].sum()) - 34.7
 SSS = np.where(SEA, S, np.nan)
@@ -137,8 +138,8 @@ upn = sm(np.clip(upa/1.0, 0, 1.5), 8)
 shelf = (SEA & (DEP < 220)).astype(float); shelf_s = sm(shelf, 3)
 front = sm(CD['fronts'].astype(float), 6)*4
 icey = sm((SEA & (np.nan_to_num(TW, nan=0) <= -1.6)).astype(float), 3)
-cold = np.clip((18 - np.nan_to_num(SA, nan=18))/14.0, 0, 1)*(1 - np.clip((np.abs(LAT) - 65)/15, 0, 1))*(1 - 0.7*icey)
-gyre = np.clip(-np.sign(LAT)*CD['psi'].astype(float)/40.0, 0, 1)*((np.abs(LAT) > 15) & (np.abs(LAT) < 45))  # anticyclonic subtropical interior
+cold = np.clip((18 - np.nan_to_num(SA, nan=18))/14.0, 0, 1)*(1 - 0.8*np.clip((np.abs(LAT) - 70)/25, 0, 1))*(1 - 0.7*icey)   # review A15: the polar night dims it gradually; the ice term does the rest
+gyre = np.clip(np.sign(LAT)*CD['psi'].astype(float)/40.0, 0, 1)*np.clip((np.abs(LAT) - 10)/8, 0, 1)*np.clip((50 - np.abs(LAT))/8, 0, 1)  # anticyclonic subtropical interior (review K2: PSI > 0 in the north)
 NPP = 60 + 180*cold + 650*upn + 260*shelf_s + 120*np.clip(front, 0, 1) - 35*gyre
 NPP = np.where(SEA, np.maximum(NPP, 30), np.nan)
 NPP *= 140.0/float((np.nan_to_num(NPP)*cw)[SEA].sum()/cw[SEA].sum())

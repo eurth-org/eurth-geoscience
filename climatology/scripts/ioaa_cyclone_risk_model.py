@@ -17,6 +17,7 @@ return periods (storms passing within 50 nautical miles, 93 km, of a point of th
 """
 import numpy as np, json, cv2
 from scipy import ndimage as ndi
+from geodist import geodist                      # km on the sphere (review D)
 from ioaa_cyclone_sim import simulate, H, W, lat, lon, LAT, area, kmy, kmx, LAND, SEA, L8
 YEARS = 1000
 TRK, vmax, mo, N, rng = simulate(YEARS, 20)
@@ -58,7 +59,7 @@ _, (jy, jx) = ndi.distance_transform_edt(LAND, return_indices=True)             
 s_coast = shelf_share[jy, jx]
 SURGE = np.where(V100 > 0, 0.0011*V100**2*(0.4 + 0.9*np.clip(s_coast, 0, 1)), 0).astype(np.float32)
 ELV = cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
-dco = ndi.distance_transform_edt(LAND)*kmy
+dco = geodist(~(LAND), 4000.0)
 ZONE = LAND & (dco <= 30) & (ELV < np.maximum(SURGE[jy, jx], 0)) & (SURGE[jy, jx] >= 1)
 # ACE by basin
 kt = V/0.5144
@@ -112,7 +113,7 @@ used = set(); clean = lambda s_: s_.split('(')[0].strip()
 LBLP = json.load(open('../map_labels.json'))['places']
 allp = [(q['x']/2, q['y']/2, q['name']) for q in PL] + [(q['x']/2, q['y']/2, q['name']) for q in LBLP]
 for b in BB:
-    reach = ndi.distance_transform_edt(BAS != b['id'])*kmy <= 1500
+    reach = geodist(~(BAS != b['id']), 4000.0) <= 1500
     pool = {}
     for (x_, y_, nm) in allp:
         x_, y_ = int(x_) % W, int(np.clip(y_, 0, H - 1))

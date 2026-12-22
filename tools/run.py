@@ -224,25 +224,50 @@ def flatten(build, psd, png):
     PSDImage.open(os.path.join(build, psd)).composite(force=True).save(os.path.join(build, png))
 
 
+DONE = set()          # model steps already run in this invocation (a model shared by several plates runs once)
+SKIP = set()          # steps not to run (--skip), e.g. a model already run by hand
+PSD_KEYS = []         # IOAA plates whose PSDs are built once, at the end, by build_ioaa_psd.py KEYS
+
+
+def _apart(fn, *args):
+    """Run a picture step in a child process, so that its memory goes back when it ends (the runner stays small)."""
+    import multiprocessing as mp
+    pr = mp.get_context('spawn').Process(target=fn, args=args); pr.start(); pr.join()
+    if pr.exitcode: raise SystemExit(f'{fn.__name__} {args[1:]} failed (exit code {pr.exitcode})')
+
+
 def run(build, name):
     steps, opsd, opng = PIPELINES[name]
     for st in steps:
         t = time.time()
+        if isinstance(st, tuple) and st[0] == 'clim' and st[1] == 'build_ioaa_psd.py':
+            key = name.replace('ioaa-plate', '') if name.startswith('ioaa-plate') else None
+            for k in ([key] if key else ['1a', '1b', '1c']) + (['3c', '13'] if key == '21' else []):
+                if k not in PSD_KEYS: PSD_KEYS.append(k)
+            continue
+        if isinstance(st, tuple) and st[0] == 'clim' and st[1].endswith('.c'):
+            continue                                   # a C core, compiled by the model that uses it
+        if isinstance(st, tuple) and st[0] == 'clim' and st[1].endswith('_model.py'):
+            if st[1] in DONE:
+                print(f'  [{name}] clim/{st[1]}  (already run)'); continue
+            DONE.add(st[1])
+        if (st if isinstance(st, str) else st[-1] if isinstance(st[-1], str) else '') in SKIP:
+            print(f'  [{name}] {st} (skipped)'); continue
         if isinstance(st, str):
             cmd, cwd, label = [sys.executable, st], build, st
         elif st[0] == 'clim':
             cmd, cwd, label = [sys.executable, st[1]], os.path.join(build, 'clim'), 'clim/' + st[1]
         elif st[0] == 'heat':
-            heat(build, st[1], st[2], st[3]); print(f'  [{name}] heat overlay {st[1]}'); continue
+            _apart(heat, build, st[1], st[2], st[3]); print(f'  [{name}] heat overlay {st[1]}'); continue
         elif st[0] == 'units70':
-            units70(build, st[1]); print(f'  [{name}] units 70% {st[1]}'); continue
+            _apart(units70, build, st[1]); print(f'  [{name}] units 70% {st[1]}'); continue
         r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
         if r.returncode:
             sys.stderr.write(r.stdout[-2000:] + r.stderr[-4000:])
             raise SystemExit(f'[{name}] {label} failed (exit code {r.returncode})')
         print(f'  [{name}] {label}  ({time.time() - t:.0f} s)')
     if opsd:
-        flatten(build, opsd, opng); print(f'  [{name}] {opng}')
+        _apart(flatten, build, opsd, opng); print(f'  [{name}] {opng}')
 
 
 GROUPS = {'atlas': [n for n in ORDER if n.startswith('ioaa-')],
@@ -273,12 +298,14 @@ def main():
     ap.add_argument('maps', nargs='*', help="map names, 'all', 'atlas', 'igs' or 'stage'")
     ap.add_argument('--build', default=os.path.join(ROOT, 'build'))
     ap.add_argument('--list', action='store_true')
+    ap.add_argument('--skip', action='append', default=[], help='a step (script name) not to run')
     ap.add_argument('--check', action='store_true', help='stage and check the pipelines, run nothing')
     a = ap.parse_args()
     if a.check:
         stage(a.build); raise SystemExit(0 if check(a.build) else 1)
     if a.list or not a.maps:
         print('available maps:', ' '.join(ORDER)); print('groups:', ', '.join(f'{k} ({len(v)})' for k, v in GROUPS.items())); return
+    SKIP.update(a.skip)
     stage(a.build)
     names = []
     for m in a.maps:
@@ -288,6 +315,12 @@ def main():
         if n not in PIPELINES:
             raise SystemExit(f'unknown map: {n}')
         print(f'== {n}'); run(a.build, n)
+    if PSD_KEYS:                                       # the IOAA PSDs of the plates built, in one run
+        t = time.time(); print('== IOAA PSDs', ' '.join(PSD_KEYS))
+        r = subprocess.run([sys.executable, 'build_ioaa_psd.py'] + PSD_KEYS, cwd=os.path.join(a.build, 'clim'), capture_output=True, text=True)
+        if r.returncode:
+            sys.stderr.write(r.stdout[-2000:] + r.stderr[-4000:]); raise SystemExit('build_ioaa_psd.py failed')
+        print(f'  build_ioaa_psd.py  ({time.time() - t:.0f} s)')
 
 
 if __name__ == '__main__':

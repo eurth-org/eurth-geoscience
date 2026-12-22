@@ -34,6 +34,7 @@
 from ioaa_kmap import kmap
 import numpy as np, json, cv2
 from scipy import ndimage as ndi
+from geodist import geodist                      # km on the sphere (review D)
 from classes import C, IDX
 
 H8, W8 = 4000, 8000
@@ -68,26 +69,43 @@ BIO = np.zeros((H8, W8), np.int8)
 BIO[isin('Cfa', 'Cfb', 'Dfa', 'Dfb', 'Dwa', 'Dwb')] = 4
 BIO[isin('Cwb') & (AL >= 30)] = 4
 BIO[isin('Cwa') & (AL >= 35) & (P < 1300)] = 4
+# review E1, E2: total rain does not part conifer from broadleaf forest on the Earth (the Pacific Northwest grows at about
+# 1,000 mm, the very wet forests of Chile and New Zealand are broadleaf and mixed); cold and dry summers do. Every
+# conifer class now has the same humidity test, and Dsa and Dsb are forest where wet enough, steppe where not
+HUMID = P >= 1.3*np.maximum(PTH, 1)
 BIO[isin('Dsb', 'Cfc', 'Cwc', 'Csc')] = 5
 BIO[isin('Csb') & (ELEV > 800)] = 5
-BIO[isin('Cfb') & (P > 2000)] = 5
 BIO[isin('Dfb') & (ELEV > 1500)] = 5
+BIO[isin('Dsa') & HUMID] = 4
 BIO[isin('Dfc', 'Dfd', 'Dwc', 'Dwd', 'Dsc', 'Dsd')] = 6
 BIO[isin('Csa') | isin('Csb') & (ELEV <= 800)] = 12
-BIO[isin('BSk') | isin('Dsa')] = 8
+# review E4: a Mediterranean climate with more than 1,500 mm is forest, not scrub (the wet slopes of the Earth's Cs lands)
+BIO[isin('Csa') & (P > 1500)] = 4
+BIO[isin('Csb') & (P > 1500)] = 5
+BIO[isin('BSk') | isin('Dsa') & ~HUMID] = 8
+BIO[isin('Dsb', 'Cfc', 'Cwc', 'Csc', 'Csb') & (BIO == 5) & ~HUMID] = 8
 forest_steppe = isin('Cfa', 'Cfb', 'Dfa', 'Dfb', 'Dwa', 'Dwb', 'Cwa') & (P < 1.4*np.maximum(PTH, 1)) & (BIO == 4)
 BIO[forest_steppe] = 8
 # tropical
 BIO[isin('Af', 'Am')] = 1
 aw = isin('Aw/As')
-BIO[aw & (P >= 1800) & (NDRY <= 4)] = 1
-BIO[aw & (P >= 1000) & (P < 1800) & (NDRY <= 7) | aw & (P >= 1800) & (NDRY > 4)] = 2
-BIO[aw & ((P < 1000) | (NDRY > 7))] = 7
-BIO[isin('Cwa') & (P >= 1300)] = 1
+# review E5, E6: the Earth's tropical moist forests take in the wetter monsoon lands (2,000 mm and up to 6 dry months);
+# savannas run to about 1,500 mm where the dry season is long
+BIO[aw & (P >= 2000) & (NDRY <= 6) | aw & (P >= 1700) & (NDRY <= 3)] = 1
+BIO[aw & (BIO != 1) & (P >= 1200) & (NDRY <= 7)] = 2
+BIO[aw & ((P < 1200) | (NDRY > 7) | (P < 1500) & (NDRY > 5))] = 7
+BIO[isin('Cwa') & (P >= 1300) & (AL < 35)] = 1                                 # review E2: not poleward of 35 degrees
 BIO[isin('Cwa') & (P < 1300) & (AL < 35)] = 2
 BIO[isin('Cfa') & (AL < 30) & (P >= 1500)] = 1
+# review E2: Cwb is pine-oak forest on dry or high ground, montane moist forest where wet and below 2,000 m
 BIO[isin('Cwb') & (AL < 30)] = 3
+BIO[isin('Cwb') & (AL < 30) & (P >= 1800) & (ELEV < 2000)] = 1
+BIO[isin('Cwb') & (AL < 30) & (P < 700)] = 7
 BIO[isin('BSh')] = 7
+# review E3: the Earth's taiga gets about 300-900 mm; under 200 mm it opens to cold steppe, or to tundra where the summer is cool
+_TW = up(np.load('ioaa_t.npz')['warm'])
+BIO[(BIO == 6) & (P < 200) & (_TW >= 14)] = 8
+BIO[(BIO == 6) & (P < 200) & (_TW < 14)] = 11
 # dry
 BIO[isin('BWh', 'BWk')] = 13
 BIO[isin('BSh', 'BSk') & (P < 250)] = 13
@@ -107,7 +125,7 @@ for rq in json.load(open('biome_lore.json'))['requests']:
 # flooded grasslands
 seasonal = isin('Aw/As', 'Am', 'BSh', 'Cwa', 'Cwb')
 lowflat = ndi.gaussian_filter((lv == 1).astype(np.float32), 6) > 0.9
-near_riv = ndi.distance_transform_edt(~RIV)*km < 40
+near_riv = geodist(~(~RIV), 4000.0) < 40
 fl = LAND & seasonal & lowflat & near_riv & (NDRY >= 3) & (P >= 600) & (P <= 1800)
 fl = ndi.binary_opening(fl, iterations=3)
 _l, _n = ndi.label(fl)
@@ -116,7 +134,7 @@ if _n:
 BIO[fl] = 9
 # mangroves
 SEA = ~LAND
-dsea = ndi.distance_transform_edt(LAND)*km
+dsea = geodist(~(LAND), 4000.0)
 seafrac = ndi.uniform_filter(SEA.astype(np.float32), 13)
 mouth = ndi.distance_transform_edt(~(RIV & (dsea < 15)))*km < 60
 sst_near = ndi.grey_dilation(np.where(SEA, SSTc, -9), size=9)
@@ -148,7 +166,7 @@ _, (_iy, _ix) = ndi.distance_transform_edt(~((BIO > 0) | ~LAND), return_indices=
 BIO = np.where(LAND & (BIO == 0), BIO[_iy, _ix], BIO)
 BIO[~LAND] = 0
 # ---------------------------------------------------------------- marine biomes
-doff = ndi.distance_transform_edt(SEA)*km                                     # sea: distance from the coast
+doff = geodist(~(SEA), 4000.0)                                     # sea: distance from the coast
 big_mouth = ndi.distance_transform_edt(~(RIV & (dsea < 15) & (ndi.uniform_filter(RIV.astype(np.float32), 21) > 0.04)))*km < 80
 REEF = SEA & SHELF & (doff <= 20) & (SSTc >= 20) & (SSTw <= 31) & (UPW < 0.5) & ~big_mouth
 KELP = SEA & SHELF & (doff <= 25) & (SSTw <= 20) & (SSTc >= 2) & ((UPW > 0.5) | (SSTc <= 12)) & (AL >= 25) & (AL <= 60)

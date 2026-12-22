@@ -682,11 +682,11 @@ The Köppen–Geiger climate map of Eurth, with 30 classes.
 | `emod.py`, `topo_diff2.py`, `lapse.py` | Update after topographic edits (altitude effects) |
 | `build.py`, `build2.py` | Write the layered climate PSD from the template `src.psd` |
 | `colo.py` | Updates the colophon (date and link) |
-| `cls0.npy`, `cls1.npy`, `cls2.npy` | Base, rule-based and current class grids (8000 × 4000) |
+| `cls0.npy`, `cls1.npy`, `cls2.npy` | Base, rule-based and previous class grids (8000 × 4000); `cls3.npy` (in `data/`) is the map of record |
 | `lv_new.npy` | Current topographic band of each pixel |
 | `land.npy`, `legmask.npy` | Land mask and legend area |
 
-`cls2.npy` and `lv_new.npy` are also read by the geology model.
+`cls3.npy` (the Köppen map of record, revised on 22 December 2026) and `lv_new.npy` are also read by the geology model.
 
 Planetary temperature: `ebm.py` (seasonal two-dimensional energy-balance model),
 `ebm_inputs.py` (Earth and Eurth geography on a 2° grid) and `ebm_eurth.py` (Eurth
@@ -802,7 +802,7 @@ background; `build_ioaa_psd.py` stacks them into `IOAA_Plate_*_Map.psd` (sheet) 
 
 **Plate 1c, temperature: extremes** (`ioaa_p1c_map.py`): mean daily maximum of the warmest month and
 mean daily minimum of the coldest month = monthly mean ± half the mean diurnal range. The diurnal
-range comes from the Köppen class (`cls2.npy`; dry climates 13–16 °C, humid tropics 8 °C, oceans
+range comes from the Köppen class (`cls3.npy`; dry climates 13–16 °C, humid tropics 8 °C, oceans
 1.5 °C), falls near the sea, grows with altitude and shrinks in the polar night. Absolute extremes add
 the day-to-day variability seen on the Earth in each climate. Outputs `ioaa_t_ext.npz` and
 `ioaa_p1c_stats.json`. `python3 tools/run.py ioaa-temperature` rebuilds Plates 1a–1c and their PSDs.
@@ -886,7 +886,7 @@ half-years (ITCZ moving between its January and July positions; storm tracks fro
 under the subtropical highs; more over warm seas; monsoon areas) times, over land, the moisture carried inland by
 the winds of Plate 3b (semi-Lagrangian, e-folding 1800 km, rained out by ascent), with windward enhancement and lee
 shadow, and a Clausius–Clapeyron factor of Plate 1. Then made consistent with the Köppen map of Eurth
-(`cls2.npy`): Pth = 20 T + 280 / 140 / 0 mm; BW below Pth/2, BS between Pth/2 and Pth (the first guess keeps its
+(`cls3.npy`): Pth = 20 T + 280 / 140 / 0 mm; BW below Pth/2, BS between Pth/2 and Pth (the first guess keeps its
 rank inside the class), other climates above Pth, Af ≥ 1700, Am ≥ 1600, Aw 700–2200, EF ≤ 300 mm. Means scaled to
 the Earth's (about 1000 mm globe, 770 mm land, GPCP) + 2 %. Aridity index P/PET (UNEP), PET by Thornthwaite.
 Outputs `ioaa_prec.npz`, `ioaa_prec.json`.
@@ -905,9 +905,11 @@ cell so that every Köppen class of the map of record still holds.
 **Plate 2c, groundwater recharge** (`ioaa_recharge_model.py`, `ioaa_p2c_map.py`): monthly soil-water balance
 (Thornthwaite and Mather) with snow (degree-day melt) on the monthly precipitation of Plate 2b and temperatures of
 Plate 1, soil store 150 mm (100 mm on rocks with practically no groundwater), storm runoff set so that 37 % of the
-land precipitation becomes runoff and recharge (Earth). Recharge = surplus × share of the IAH aquifer class of
-IGS SIM 2026–16 (`hydro_cls.npy`; karst 0.75 … practically none 0.08) × slope and frozen-ground factors (about
-11 % of precipitation, as in Döll and Fiedler 2008). Renewal time of each aquifer system of SIM 2026–16 = stored
+land precipitation becomes runoff and recharge (Earth); snow and melt by the day-to-day spread of the month (3 °C).
+Recharge = (slow surplus + the share of the storm water that soaks in through cracks and macropores, one figure for
+all land, set so that recharge is about 11 % of precipitation, as in Döll and Fiedler 2008) × share of the IAH
+aquifer class of IGS SIM 2026–16 (`hydro_cls.npy`; karst 0.75 … practically none 0.08) × slope and frozen-ground
+factors; the rest of the storm water runs off. Renewal time of each aquifer system of SIM 2026–16 = stored
 groundwater / recharge; renewable groundwater by nation. Outputs `ioaa_recharge.npz`, `ioaa_recharge.json`.
 
 **Plate 5a, Köppen–Geiger classification 1991–2020** (`ioaa_koppen_model.py`, `ioaa_p5a_map.py`): the Köppen
@@ -1147,7 +1149,7 @@ the source Köppen map with the nearest class, for the map and for the check. Al
   conflicts between the Köppen map and relief or latitude, listed with position, area, elevation and the correction
   needed in `ioaa_t_conflicts.json` (mask `ioaa_t_conflict_mask.npy`).
 - *Köppen map revision (19 December 2026, `climatology/data/cls3.npy.gz`, `ioaa_koppen_revision.py`)*: from the map
-  of 14 December 2026 (`cls2.npy`, kept for the IGS sheets), (1) 230 specks (patches under 64 pixels inside another
+  of 14 December 2026 (`cls2.npy`, kept as the previous state), (1) 230 specks (patches under 64 pixels inside another
   class) take the surrounding class; (2) where the map asks for more than relief and latitude allow (areas of 16 or more
   cells of the 20 km grid), the area takes the class of the IOAA normals: a patch of the old class lying mostly in the
   area changes as a whole and keeps its outline, otherwise the part inside a smoothed outline changes, and new classes
@@ -1156,3 +1158,57 @@ the source Köppen map with the nearest class, for the map and for the check. Al
   Cfb/Cfa/Csb on low-latitude highlands. Smaller conflicts are corrected in the model (Plate 1, without limit). The
   models read the map by the class covering most of each grid cell (`ioaa_kmap.py`). Tavok is unchanged. Plate 5a:
   same class on 100 % of the land.
+
+## Review of 22 December 2026 (corrections)
+
+A check of every sheet against its own data (`ionio-full-review.md`, by the eurth-map agent) found rules that leave
+straight edges, distances counted in pixels, breaks at the date line and some coding faults. What was corrected:
+
+- **Köppen map of record** (`climatology/scripts/ioaa_koppen_revision2.py`, `climatology/data/cls3.npy.gz`,
+  `koppen_revision2.json`): 6.37 million km² (5.7 % of the land) take the class the relief and latitude call for, along
+  smooth, noisy limits instead of straight ones: the Cfb/Cfc limit, the tree line, the dry-summer limit in mountains, D
+  climates in the subtropics, A climates too far poleward, Cs near the equator, BSh/BWh at the equator, forest climates on
+  coasts facing year-round ice, hot deserts on high plateaus, warm D climates on high ground. **Tavok and the nations of
+  the players (and the new nations) are protected and unchanged**; specks under 64 pixels revert. The official climate map
+  (`build2.py`) and every model now read `cls3`.
+- **Temperature (Plate 1)**: continentality and the current term no longer walk map rows (sea distances on the sphere,
+  `geodist.py`; fetch smoothed across rows, wrapping); the seasonal swing grows with latitude; B climates and EF are
+  handled as the classes say; Tavok's fields are locked to their published values (`tavok_lock.py`, `data/tavok_lock.npz`).
+  The energy-balance model starts its snow and sea-ice albedo at −2 °C and counts the unclassed land under the old legend
+  box as ice.
+- **Rain (Plate 2)**: soft floors for rainforest and monsoon, a cap for Mediterranean climates, a dryness threshold that
+  follows the season of the rain, a second rainy season near the equator, no steps at class edges; Tavok locked.
+  **Recharge (2c)**: storm runoff is no longer all recharge (see Plate 2c above).
+- **Sea temperature and ice (4a, 8a, 8b)**: the currents are not counted twice; the open ocean stores heat (one month of
+  lag, more offshore and on warm currents), set so that the northern March ice is the Earth's: northern ice now 16.3
+  (March) and 3.4 (September) million km², southern 13.1 and 0.7 (before 27.8, 13.5, 27.9, 1.8). Snowmelt is slower in
+  cold spells; "permanent snow" is described as it is computed (5 years in 9); the map's relief is the ice-sheet surface
+  and the bed lies below it; the sea-level equivalent divides by Eurth's ocean area.
+- **Biomes (6)**: one humidity test for every conifer class, Dsa/Dsb and Cwb by their rain and height, Mediterranean
+  climates over 1,500 mm forested, wet monsoon lands moist forest, savannas to 1,500 mm, dry taiga opening to steppe or
+  tundra. Shares now: moist forest 11.4 %, dry forest 4.4 %, savanna 10.8 %, tundra 1.2 % (before 7.8, 8.7, 9.1, 0.4).
+- **Other plates**: wind at 100 m lower over rough cover and offshore zones clear of the sea ice of 8b (21); smoother
+  trade-wind, monsoon and shear limits (3b, 9a, 9b, 21); CAPE referred to 1,000 hPa; stratus on cold upwelling coasts (13);
+  the ITCZ kept off the desert heat lows (3a); cyclone potential intensity collapsing over cool seas and storms decaying
+  over land (10a, 10b); the subtropical gyre penalty with the right sign, salinity and the polar productivity ramp without
+  steps (4c, 22); seagrass, salt marsh, cold-water coral and heat stress as on the Earth, the vent count and reef merge as
+  the legend says (22); tides to 82° (15); dust with the right geologic units, wrapping at the date line (19); fire regimes
+  for tundra and deserts, frost resetting the fire codes only after a week (20); the 2026 cold spell in each nation's
+  own winter and no step on the 300 mm isohyet (12); the ice age's cooling spread over land and sea, rain falling 6.5 % per
+  degree, cold dry land as tundra, the Holocene seasons fading across the equator (11); space weather, jet search bands
+  and UV days counted day by day (17, 3c, 18).
+- **IGS**: the Moho's height table (N1); the surficial sheet's temperature field (O1); four-degree cells named so (O2);
+  the coastal 500-year flood class (O3); population found whatever the spelling, cities capped and their people on land
+  (O4); lakes that overflow when their inflow exceeds their evaporation (O5); a hydropower reach with its river's regime
+  (O6); volcano windows as discs, fault lengths in km, Vs30 from the neighbouring unit, the tsunami input cited as
+  SIM 2026–7 (N3–N6); the right SIM numbers for heat flow and ocean-floor age; glacial deposits where the ice-age ice
+  stood (A24), its rebound low in the north too (A25), lahar snow from Plate 8a (A26), uranium, peat and geothermal
+  temperatures from the climate (A27, A28, A30), coal rank of young fold belts (P5), noise continuous at the date line (C).
+- **Oil and gas (SIM 2026–14)**: the published fields are the record (`economic-geology/data/oil_record_2026.json`):
+  places, names and oil stay (Basahlan 63 Gbbl). The gas of each nation is no longer scaled with its oil target (P1): it is
+  the geology's, scaled to Eurth's total; the lore's gas (Garindina, Kalei, Cherkessk) stays. World gas 1P 194.9 Tcm (was
+  233.7). Deep water is 400 m of water or more (P2). The 370 km zone stays in pixels, so that no field changes nation.
+
+Not changed, and why: the plates' Euler poles (M1) and the ocean-age cap (M2) would redraw the tectonic and ocean-floor
+sheets; the charted currents of Plate 4b are the cartographers' chart (K3); the magnetic pole of Plate 17 is a lore
+setting (`geomag_pole.json`); ozone stays zonal (A18); the cyclone genesis limit near 5° is the Earth's (A23).

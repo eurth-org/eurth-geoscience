@@ -1,6 +1,7 @@
 """Tropical cyclone genesis and synthetic tracks for Plates 10a-10b (physics described in ioaa_cyclone_model.py)."""
 import numpy as np, json, cv2
 from scipy import ndimage as ndi
+from geodist import geodist                      # km on the sphere (review D)
 H, W = 1000, 2000
 lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
 LAT = lat[:, None]*np.ones((1, W)); area = (np.pi*6371/H)*(2*np.pi*6371/W)*np.cos(np.radians(LAT))
@@ -28,7 +29,7 @@ for m in range(12):
     shear = np.hypot(UUP[m] - USF[m], VUP[m] - VSF[m])
     g = np.minimum(1e5*eta, 6)**1.5*(rh/50)**3*(vpot/70)**3*(1 + 0.1*shear)**-2
     g *= np.clip(sst - 25.5, 0, 1)*np.clip((np.abs(LAT) - 5)/3, 0, 1)*SEA
-    GPI[m] = sm(g, 2)*SEA; VPOT[m] = np.where(sst >= 26.5, vpot, np.minimum(vpot, 28.2 + 55.8*np.exp(0.1813*(sst - 30))))*SEA; SHR[m] = shear
+    GPI[m] = sm(g, 2)*SEA; VPOT[m] = vpot*np.clip((sst - 16.0)/10.5, 0, 1)*SEA                   # review J6: the potential intensity collapses over seas cooler than about 26 C; SHR[m] = shear
 k = 85/float((GPI.sum(0)*area).sum())
 GEN_AUR = 3.0                                                 # extra storms a year in Aurora's gulf (lore)
 GEN = GPI*k                                                   # storms per km2 per month
@@ -38,7 +39,7 @@ GEN = GPI*k                                                   # storms per km2 p
 _NATN = json.load(open('../nations_oil.json'))['names']
 _NAT = cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 _AUR = LAND & (_NAT == _NATN.index('Aurora') + 1)
-_d = ndi.distance_transform_edt(~_AUR)*kmy
+_d = geodist(~(~_AUR), 4000.0)
 GULF = sm((SEA & (_d < 700) & (LAT > 15) & (LAT < 33)).astype(np.float32), 3)*SEA
 GGEN = sm((SEA & (_d < 450) & (LAT > 24) & (LAT < 32)).astype(np.float32), 3)*SEA   # where the extra storms form: off Aurora's coast
 for m in range(5, 10):
@@ -75,12 +76,13 @@ def simulate(YEARS, seed):
         us_ = 0.55*u_sf + 0.30*u_up - 1.0 + NU; vs_ = 0.15*v_sf + 0.30*v_up + 2.5*hem + NV
         us_ = (1 - g_)*us_ + g_*(-4.5 + 0.5*NU); vs_ = (1 - g_)*vs_ + g_*(1.8*hem + 0.5*NV)   # easterlies under the summer ridge: west-northwest
         land = LAND[iy, ix]
-        target = np.where(land, 15.0, np.maximum(vp*EFF*np.clip(1 - sh/60, 0.35, 1)*np.exp(-np.maximum(s*dt/86400 - 6.0, 0)/4.0), 0))   # cold wake and dry air after 6 days: e-folding 4 days
-        rate = np.where(land, dt/(10*3600), np.where(target > V, dt/((2.0 - 1.4*g_)*86400), dt/(3.0*86400)))   # rapid intensification over the gulf
+        target = np.where(land, 8.0,                                       # review J7: decay over land (Kaplan and DeMaria, 1995)
+                           np.maximum(vp*EFF*np.clip(1 - sh/60, 0.35, 1)*np.exp(-np.maximum(s*dt/86400 - 6.0, 0)/4.0), 0))   # cold wake and dry air after 6 days: e-folding 4 days
+        rate = np.where(land, dt/(16*3600), np.where(target > V, dt/((2.0 - 1.4*g_)*86400), dt/(3.0*86400)))   # rapid intensification over the gulf
         V = np.where(alive, V + (target - V)*np.minimum(rate, 1) + rng.normal(0, 0.7, N)*alive, V)
         vmax = np.maximum(vmax, np.where(alive, V, 0))
         TRK.append(np.stack([px.copy(), py.copy(), V.copy(), alive.copy()]).astype(np.float32))
-        dead = (V < 13) & (s > 2) | ((np.abs(lat[iy]) > 30) & (sst < 18)) | (np.abs(lat[iy]) > 60) | (lat[iy]*hem0 < 4.0)   # no Coriolis force near the equator: the vortex dies
+        dead = (V < 13) & (s > 2) | ((np.abs(lat[iy]) > 30) & (sst < 18) & ~land) | (np.abs(lat[iy]) > 60) | (lat[iy]*hem0 < 4.0)   # no Coriolis force near the equator: the vortex dies
         alive &= ~dead
         if not alive.any(): break
         px = (px + us_*dt/1e3/kmx[iy, 0]) % W; py = np.clip(py - vs_*dt/1e3/kmy, 0, H - 1)

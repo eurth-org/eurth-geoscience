@@ -124,7 +124,7 @@ for x, tx, ha in [(0, 'Ma', 'left'), (8, 'Event', 'left'), (100, 'Evidence', 'ri
 OP = GJ['ocean_opening']; BK = GJ['breakup']
 EV = [(300, "The supercontinent assembled; the Palaeozoic orogens are young ranges", "Palaeozoic orogens, SIM 2026–9"),
       (300, "Ice sheets over the south polar part of the supercontinent", "Glacial deposits of the late Palaeozoic")]
-EV += [(min(round(v), 180), f"Oldest floor of the {k}: it begins to open" + (" (about 180 Ma or earlier)" if v >= 179 else ""), "Ocean floor age, SIM 2026–6") for k, v in sorted(OP.items(), key=lambda kv: -kv[1])]
+EV += [(min(round(v), 180), f"Oldest floor of the {k}: it begins to open" + (" (about 180 Ma or earlier)" if v >= 179 else ""), "Ocean floor age, SIM 2026–5") for k, v in sorted(OP.items(), key=lambda kv: -kv[1])]
 EV += [(round(v), f"{k} parts from the supercontinent", "Oldest floor along its margins") for k, v in BK.items() if v < 179]
 EV += [(100, "Highest sea of the period: shallow seas over the low continents", "Sea-level curve (Haq and others, 1987)"),
        (50, "The present mountain ranges rise; Antargis near the south pole", "Cenozoic orogens, SIM 2026–9")]
@@ -160,7 +160,7 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Academy of Sciences", f
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.009
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.004
 NOTES = ("Equirectangular projection (Sanada, 1987) of palaeolatitude and palaeolongitude.\n"
-         "No ocean floor is older than about 180 Ma (SIM 2026–6): the continents with their\n"
+         "No ocean floor is older than about 180 Ma (SIM 2026–5): the continents with their\n"
          "shelves were rebuilt into one landmass by fitting their passive margins (after\n"
          "Bullard and others, 1965), then moved to the present along the shortest path of\n"
          "rotation from the time their oceans began to open. Relief from the base map,\n"

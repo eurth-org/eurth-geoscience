@@ -75,7 +75,8 @@ RET = np.where(BA > 1e-5, 1/np.maximum(BA, 1e-9), np.inf)
 # regime
 REG = np.zeros((H, W), np.int8)
 fire = BA > 2e-4
-grassb = np.isin(BIO, [7, 8, 9, 10, 13]); shrub = BIO == 12; surf = np.isin(BIO, [1, 2, 3, 4, 14]); crown = np.isin(BIO, [5, 6])
+# review L3: tundra burns as grass; deserts only where fuel allows
+grassb = np.isin(BIO, [7, 8, 9, 10, 11]) | (BIO == 13) & (BA > 2e-3); shrub = BIO == 12; surf = np.isin(BIO, [1, 2, 3, 4, 14]); crown = np.isin(BIO, [5, 6])
 REG[fire & grassb] = 1; REG[fire & shrub] = 2; REG[fire & surf] = 3; REG[fire & crown] = 4
 REG[LAND & (BIO != 15) & ~fire] = 5
 REG[fire & surf & (BIO == 1) & (BA < 2e-3)] = 5

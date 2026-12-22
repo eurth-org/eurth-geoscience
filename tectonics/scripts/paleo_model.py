@@ -1,6 +1,6 @@
 # SIM 2026-26 - Palaeogeography of Eurth: the continents 50, 100, 200 and 300 million years ago.
 # After the method of the palaeogeographic atlases (Scotese, 2021; Blakey, 2008) on the plate model of
-# SIM 2026-1, the geologic provinces of SIM 2026-9 and the ages of the ocean floor of SIM 2026-6.
+# SIM 2026-1, the geologic provinces of SIM 2026-9 and the ages of the ocean floor of SIM 2026-5.
 # 1. The blocks: each continent with its shelves and margins (continental crust, wherever its plate
 #    boundaries now run); small islands and fragments travel with the nearest continent.
 # 2. The supercontinent: no ocean floor on Eurth is older than about 180 million years, so 200 million years

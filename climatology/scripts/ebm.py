@@ -50,7 +50,7 @@ def laplacian():
     return sp.csr_matrix((vals, (rows, cols)), shape=(NY*NX, NY*NX))
 
 P = dict(A=210.0, B=2.0, D=0.55, C_ocean=2.1e8, C_land=1.6e7, a0=0.285, a2=0.18, a_land=0.03,
-         a_desert=0.05, a_snow=0.55, a_icesheet=0.68, T_snow=-8.0, co2=360.0)
+         a_desert=0.05, a_snow=0.55, a_icesheet=0.68, T_snow=-2.0, co2=360.0)
 
 def run(land, ice, elev, desert, P, years=25, co2=None, hemi=0.0):
     """land, ice, desert: fractions 0-1 on the 90x180 grid; elev in km. Returns daily surface T (NDAY, NY, NX)."""

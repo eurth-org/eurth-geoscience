@@ -100,7 +100,7 @@ yy, xx = np.nonzero(ok[::4, ::4]); pick = rng.choice(len(yy), 150, replace=False
 for k in pick:
     y0, x0 = yy[k]*4 + 2.0, xx[k]*4 + 2.0; ang = rng.uniform(0, np.pi); n = int(rng.uniform(25, 90)/3) + 2
     lat = 90 - y0/H*180; cl = max(np.cos(np.radians(lat)), 0.15)
-    s = np.arange(n)*3.0 - n*1.5
+    s = (np.arange(n)*3.0 - n*1.5)/KM                                     # review N4: 25-90 km, 3 km steps, in pixels
     p = np.stack([x0 + s*np.cos(ang)/cl, y0 + s*np.sin(ang)], 1)
     t_ = np.array([np.cos(ang)/cl, np.sin(ang)]); t_ /= np.hypot(*t_)
     nr = np.tile([[-t_[1]/(KM*cl), t_[0]/KM]], (n, 1))
@@ -142,6 +142,9 @@ for f in sorted(FAULTS, key=lambda f: -f['slip']*f['L']):
 UNIT_VS = {7: 270, 8: 330, 9: 420, 10: 480, 11: 700, 12: 800, 13: 620, 14: 950, 15: 1200, 16: 650, 17: 900, 18: 1000, 19: 1300, 20: 1600}
 vs = np.full((H, W), np.nan, np.float32)
 for u, v in UNIT_VS.items(): vs[GU == u] = v
+_miss = LANDN & ~np.isfinite(vs)                                            # review N5: land whose unit has no Vs30 takes its
+if _miss.any():                                                             # nearest neighbour's, not the softest class
+    _, (_my, _mx) = ndi.distance_transform_edt(~np.isfinite(vs), return_indices=True); vs[_miss] = vs[_my[_miss], _mx[_miss]]
 E = np.load('clim/ioaa_elev.npy').astype(np.float32)
 gy, gx = np.gradient(ndi.gaussian_filter(E, 0.8))
 lat = 90 - (np.arange(H) + 0.5)/H*180

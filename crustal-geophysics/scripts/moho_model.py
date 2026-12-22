@@ -4,8 +4,9 @@ exec(open('prov_model.py').read())
 from scipy import ndimage as ndi
 code=lambda c:P==PI[c]
 # elevation proxy (km) from topographic bands, regionally smoothed
-MID=np.array([0,0.0,0.025,0.275,1.25,3.0,5.0,6.5])
-Ekm=MID[np.clip(LV,0,7)]
+# review N1: indexed by the band code (1 = 0-50 m ... 5 = 4,000 m and more); the table was one band off
+MID=np.array([0,0.025,0.275,1.25,3.0,5.0,6.5])
+Ekm=MID[np.clip(LV,0,6)]
 Ekm=ndi.gaussian_filter(Ekm,3.0)
 landall=LAND|ICE|code('LK')
 # --- continental crust: Airy isostasy + province corrections ---

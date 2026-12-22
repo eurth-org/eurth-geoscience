@@ -78,7 +78,16 @@ for m, J in enumerate(MIDJ):
     P = np.maximum(PM[m], 0); T = TM[m]
     s = np.clip(0.90 - 0.30*np.log1p(P/(1 + np.maximum(T, 0)/8)/12) - 0.22*f_st*np.clip(P/40, 0, 1), 0.12, 0.92)
     UVC[m] = uvi; UVT[m] = uvi*(0.55 + 0.45*s)
-UVMAX = UVC.max(0); EXTREME = ((UVT >= 11).astype(np.float32)*np.array([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])[:, None, None]).sum(0)
+UVMAX = UVC.max(0)
+# review J13: extreme days counted day by day, the typical noon UVI interpolated between the mid-months
+_mid = np.array([15.5, 45, 74.5, 105, 135.5, 166, 196.5, 227.5, 258, 288.5, 319, 349.5])
+EXTREME = np.zeros((H, W), np.float32)
+for _d in range(365):
+    _k = int(np.searchsorted(_mid, _d + 0.5)) % 12; _a = (_k - 1) % 12
+    _da = _mid[_a] - (365 if _k == 0 else 0); _db = _mid[_k] + (365 if _k == 0 and _d + 0.5 > _mid[-1] else 0)
+    if _k == 0 and _d + 0.5 > _mid[-1]: _da = _mid[-1]
+    _w = float(np.clip((_d + 0.5 - _da)/max(_db - _da, 1e-6), 0, 1))
+    EXTREME += ((1 - _w)*UVT[_a] + _w*UVT[_k]) >= 11
 NATN = json.load(open('../nations_oil.json'))['names']
 NAT = cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 nat = []

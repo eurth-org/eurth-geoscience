@@ -9,7 +9,7 @@
    nearer the equator in winter; windward coasts in the storm tracks get more frontal rain.
 2. Consistency with the Koppen map of Eurth (cls3.npy, the lore map): the Koppen dryness threshold
    Pth = 20 T + 280 (summer rain), + 140 (even) or + 0 (winter rain) mm must hold: BW below Pth/2, BS between Pth/2
-   and Pth, all other classes above Pth; tropical rainforest (Af) at least 1700 mm, monsoon (Am) 1600, savanna (Aw)
+   and Pth, all other classes above Pth; tropical rainforest (Af) from a soft floor of 1500 mm, monsoon (Am) 1300 (review G1), savanna (Aw)
    700-2200 mm; ice caps (EF) at most 300 mm.
 3. Means scaled to the Earth's (GPCP: about 1000 mm a year over the globe, 770 over land) + 2 % for Eurth's 0.9 C
    warmer climate.
@@ -98,19 +98,31 @@ P = np.maximum(sm(P, 2), 25)
 code = {i: c for i, c in enumerate(['Af', 'Am', 'Aw', 'BWh', 'BSh', 'BWk', 'BSk', 'Cfa', 'Cfb', 'Cfc', 'Csa', 'Csb', 'Csc', 'Cwa', 'Cwb', 'Cwc',
                                     'Dfa', 'Dfb', 'Dfc', 'Dfd', 'Dsa', 'Dsb', 'Dsc', 'Dsd', 'Dwa', 'Dwb', 'Dwc', 'Dwd', 'ET', 'EF'])}
 Kc = np.where(LAND, K, -1)
-summer = np.isin(Kc, [1, 2, 13, 14, 15, 24, 25, 26, 27]) | (np.isin(Kc, [3, 4]) & (np.abs(LAT) < 25))
+summer = np.isin(Kc, [1, 2, 13, 14, 15, 24, 25, 26, 27])
 winter = np.isin(Kc, [10, 11, 12, 20, 21, 22, 23])
-PTH = 20*TANN + np.where(summer, 280, np.where(winter, 0, 140))
+# review A6: the hot dry classes take the summer-rain threshold gradually between 20 and 30 degrees (not at exactly 25)
+sw = np.where(np.isin(Kc, [3, 4]), np.clip((30 - np.abs(LAT))/10, 0, 1), summer.astype(float))
+PTH = 20*TANN + 140 + 140*sw - 140*winter
 PTH = np.maximum(PTH, 60)
 def koppen(P):
     Q = P.copy()
     BW = np.isin(Kc, [3, 5]); BS = np.isin(Kc, [4, 6]); B = BW | BS
     r = Q/np.maximum(PTH, 1)                                               # the physical guess keeps its rank within the class
-    Q = np.where(BW, np.maximum(PTH*0.46*np.clip(r/1.6, 0.04, 1), 10), Q)
-    Q = np.where(BS, PTH*(0.54 + 0.42*np.clip(r/2.2, 0, 1)), Q)
+    Q = np.where(BW, np.maximum(PTH*0.48*np.clip(r/1.6, 0.04, 1), 10), Q)
+    Q = np.where(BS, PTH*(0.52 + 0.46*np.clip(r/2.2, 0, 1)), Q)
     nonB = LAND & ~B & (Kc >= 0)
-    Q = np.where(nonB, np.maximum(Q, 1.05*PTH), Q)
-    Q = np.where(Kc == 0, np.maximum(Q, 1700), Q); Q = np.where(Kc == 1, np.maximum(Q, 1600), Q)
+    # review G5: narrower gaps at the class thresholds
+    Q = np.where(nonB, np.maximum(Q, 1.02*PTH), Q)
+    # review G1, G3: soft floors (sqrt(Q^2 + F^2)) instead of hard ones, so no class piles up on its minimum:
+    # rainforest from 1,500 mm (mostly 2,000-3,500), monsoon from 1,300, cold humid forest from 250, tundra from 120
+    soft = lambda Q, F: np.sqrt(Q**2 + F**2)
+    Q = np.where(Kc == 0, soft(Q, 1500), Q); Q = np.where(Kc == 1, soft(Q, 1300), Q)
+    Q = np.where(np.isin(Kc, [18, 19, 22, 23, 26, 27]), soft(Q, 250), Q)
+    Q = np.where(Kc == 28, soft(Q, 120), Q)
+    # review G2: mediterranean rain has a soft ceiling (Earth: Csa about 300-900 mm, Csb up to about 2,000 on west coasts)
+    cap = lambda Q, C: Q/(1 + (Q/C)**4)**0.25
+    Q = np.where(Kc == 10, np.maximum(cap(Q, 1100), 1.02*PTH), Q)
+    Q = np.where(np.isin(Kc, [11, 12]), np.maximum(cap(Q, 2200), 1.02*PTH), Q)
     Q = np.where(Kc == 2, np.clip(Q, 700, 2200), Q)
     Q = np.where(Kc == 29, np.minimum(Q, 300), Q)
     return Q
@@ -122,9 +134,10 @@ for it in range(6):
     lo = float((Pk*area)[SEA].sum()/area[SEA].sum())
     so = (TG*area.sum() - TL*area[LAND].sum())/area[SEA].sum()/lo
     P = np.where(LAND, P*(TL/ll)**0.8, P*so)
-P = koppen(P)
-P = np.where(LAND, koppen(np.maximum(sm(P, 1), 15)), P)
+P = np.where(LAND, koppen(np.maximum(sm(P, 1), 15)), P)            # the class rules once (the soft floors are not idempotent)
 # ---------------------------------------------------------------- PET (Thornthwaite) and aridity
+from tavok_lock import lock
+P = lock(P.astype(np.float32), 'p_ann')                                 # Tavok's rain is lore (AGENTS.md rule 1; here so that Plate 2b's rerun of this tail keeps it too)
 Tm = np.maximum(MON, 0)
 I = ((Tm/5.0)**1.514).sum(0); a = 6.75e-7*I**3 - 7.71e-5*I**2 + 1.792e-2*I + 0.49239
 days = np.array([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]); doy = np.cumsum(days) - days/2

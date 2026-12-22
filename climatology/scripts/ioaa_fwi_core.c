@@ -20,7 +20,7 @@ void run(int n, const float *T, const float *Td, const float *P, const float *U,
          float *fwi, float *dsr, float *d21, float *d38) {
     S ^= (uint64_t)seed * 0x9E3779B97F4A7C15ULL;
     for (int c = 0; c < n; c++) {
-        double ffmc = 85, dmc = 6, dc = 15, tn = 0; int wetprev = 0;
+        double ffmc = 85, dmc = 6, dc = 15, tn = 0; int wetprev = 0, coldn = 0;
         double la = lat[c];
         const double *le = la >= 30 ? LEN : la >= 10 ? LE2 : la > -10 ? 0 : la > -30 ? LE3 : LE4;
         const double *lf = la > 20 ? LFN : la < -20 ? LFS : 0;
@@ -43,8 +43,8 @@ void run(int n, const float *T, const float *Td, const float *P, const float *U,
                     double h = 100 * es(td + 0.5 * tn) / es(tt); if (wet) h += 20; if (h > 100) h = 100; if (h < 5) h = 5;
                     double w = cw * sqrt(-log(rnd()));
                     double f = 0;
-                    if (t + tn < 0) { ffmc = 85; dmc = 6; dc = 15; }   /* snow and frozen ground: codes start again */
-                    else {
+                    if (t + tn < 0) { if (++coldn >= 7) { ffmc = 85; dmc = 6; dc = 15; } }   /* a week of frost (snow, frozen ground): codes start again (review L4) */
+                    else { coldn = 0;
                         /* FFMC */
                         double mo = 147.2 * (101 - ffmc) / (59.5 + ffmc);
                         if (rain > 0.5) {

@@ -6,6 +6,9 @@ SST = surface air temperature over the sea of Plate 1 (ioaa_t.npz, monthly)
         ioaa_current_chart.py): warm currents +2.5 C on their axis,
         cold currents -2.0 C in winter to -3.5 C in summer (upwelling and summer winds), falling off over
         about 300 km; the names and arrows of the chart are not used as currents
+      minus the schematic current term already in the air of Plate 1 (review K1),
+      plus the heat the open ocean stores (one month of lag; more far offshore and on warm currents in the cold season,
+        set so that the northern March ice is near the Earth's 15-16 million km2: review H3, H4),
       floored at -1.8 C (freezing point of sea water) under sea ice.
 """
 import numpy as np, json, cv2
@@ -25,21 +28,45 @@ ARROWS, _masks, red, blue, _V = chart(_WD, LAND, H, W)
 redraw(ARROWS, _masks, H, W)
 print('chart arrows reversed by the gyres:', [(round(a['lat']), round(a['lon']), a['chart_kind'], '->', a['kind']) for a in ARROWS if a['flipped']])
 km = 180.0/H*111.2                                                          # km per pixel (north-south)
-dR = ndi.distance_transform_edt(~red)*km; dB = ndi.distance_transform_edt(~blue)*km
+from geodist import geodist
+dR = geodist(red, 1500.0); dB = geodist(blue, 1500.0)                       # km on the sphere (review D)
 WARM = np.exp(-(dR/300.0)**2); COLD = np.exp(-(dB/300.0)**2)
 WARM = np.where(SEA, WARM, 0); COLD = np.where(SEA, COLD, 0)
 # ---------------------------------------------------------------- SST
 ann = MON.mean(0)
 summer_n = np.array([0, 0, 0, 0.5, 1, 1, 1, 1, 0.5, 0, 0, 0], float)       # weight of the northern summer by month
-SST = np.zeros_like(MON)
-for m in range(12):
-    delta = 0.6 + 0.8*np.clip((ann - MON[m])/5.0, 0, 1.5)
-    su = np.where(LAT > 0, summer_n[m], 1 - summer_n[m])
-    S = MON[m] + delta + 2.5*WARM - (2.0 + 1.5*su)*COLD
-    S = np.where(S > 29, 29 + 1.5*np.tanh((S - 29)/1.5), S)          # the warmest seas of the Earth stay below about 30.5 C
-    S = np.maximum(S, -1.8)
-    S = np.where(SEA, S, np.nan)
-    SST[m] = S
+# review K1: the air over the sea of Plate 1 already carries a schematic current term (ioaa_t_model.py, 'cur'); it is
+# taken out here, so that the charted currents are not counted twice
+CURT = T['cur'].astype(np.float32) if 'cur' in T.files else np.zeros((H, W), np.float32)
+# review H3, H4: the open ocean stores heat (the mixed layer lags the air by about a month and brings up warmer water in
+# winter), most of all far from the coasts and on the warm currents; without it ice formed wherever the monthly air was
+# below about -3 C, twice the Earth's sea ice, with an edge on a circle of latitude
+DCOAST = geodist(LAND, 1500.0)                                             # km offshore
+def build(OHa):
+    out = np.zeros_like(MON)
+    for m in range(12):
+        delta = 0.6 + 0.8*np.clip((ann - MON[m])/5.0, 0, 1.5)
+        su = np.where(LAT > 0, summer_n[m], 1 - summer_n[m])
+        cold_m = np.clip((2 - MON[m])/12, 0, 1)                             # the cold half of the year at high latitudes
+        OH = OHa*cold_m*(0.35 + 0.65*(1 - np.exp(-DCOAST/500.0))) + 3.0*WARM*cold_m
+        lagged = 0.65*MON[m] + 0.35*MON[m - 1]                              # one month of thermal inertia
+        S = lagged + delta + 2.5*WARM - (2.0 + 1.5*su)*COLD - CURT + OH
+        S = np.where(S > 29, 29 + 1.5*np.tanh((S - 29)/1.5), S)            # the warmest seas of the Earth stay below about 30.5 C
+        S = np.maximum(S, -1.8)
+        out[m] = np.where(SEA, S, np.nan)
+    return out
+_cwa = (np.pi*6371/H)*(2*np.pi*6371/W)*np.cos(np.radians(LAT))
+def nh_march(S): return float(_cwa[SEA & (LAT > 0) & (S[2] <= -1.75)].sum()/1e6)
+lo_, hi_ = 0.0, 12.0
+for _ in range(14):                                                         # northern March ice near the Earth's 15-16 million km2
+    mid_ = (lo_ + hi_)/2
+    if nh_march(build(mid_)) > 16.0: lo_ = mid_
+    else: hi_ = mid_
+OHA = (lo_ + hi_)/2
+SST = build(OHA)
+print('ocean heat term %.2f C; ice-covered seas: N March %.1f, N Sept %.1f, S Sept %.1f, S Feb %.1f million km2' % (
+      OHA, nh_march(SST), float(_cwa[SEA & (LAT > 0) & (SST[8] <= -1.75)].sum()/1e6),
+      float(_cwa[SEA & (LAT < 0) & (SST[8] <= -1.75)].sum()/1e6), float(_cwa[SEA & (LAT < 0) & (SST[1] <= -1.75)].sum()/1e6)))
 import warnings; warnings.filterwarnings('ignore')
 SA = np.nanmean(SST, 0); SF, SG = SST[1], SST[7]                            # annual, February, August
 zon = np.array([np.nanmean(SA[i]) if np.isfinite(SA[i]).any() else np.nan for i in range(H)])

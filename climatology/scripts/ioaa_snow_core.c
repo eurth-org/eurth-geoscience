@@ -12,6 +12,9 @@ static inline float tday(const float *m, float d){
     if(k==0){ da-=365.f; } if(k==12){ db+=365.f; }
     float w=(d-da)/(db-da); return m[a]*(1-w)+m[b]*w;
 }
+/* review H1: the degree-day factor is smaller in cold periods (low sun, cold content and refreezing of the pack):
+   30 % of its value at -8 C, all of it from +8 C */
+static inline float ddfk(float T){ float f=0.3f+0.7f*(T+8.f)/16.f; return f<0.3f?0.3f:(f>1.f?1.f:f); }
 static inline int mon(float d){ int k=0; while(k<11 && d>=MID[k]+15.2f) k++; return k; }
 /* T,P: [n][12]; sd: daily sd; sy: interannual sd; cv: precip cv; zt,zp: member quantiles */
 void run(int n, const float *T, const float *P, const float *sd, const float *sy, const float *cv,
@@ -35,7 +38,7 @@ void run(int n, const float *T, const float *P, const float *sd, const float *sy
                     float Td=tday(t,d)+dt; int mo=mon(d);
                     float pr=p[mo]/30.4f*5.f*pm;
                     swe+=pr*Phi((1.0f-Td)/s);
-                    swe-=5.f*ddf*melt(Td,s); if(swe<0) swe=0; if(swe>20000) swe=20000;
+                    swe-=5.f*ddf*ddfk(Td)*melt(Td,s); if(swe<0) swe=0; if(swe>20000) swe=20000;
                     if(y==1){ if(swe>mx) mx=swe; if(swe>=swe_cover){ cd+=5; if(mo==0) cj++; if(mo==6) cl++; } }
                 }
             }
@@ -53,7 +56,7 @@ void ela(int n, const float *T, const float *P, const float *sd, float ddf, floa
         float lo=-6000, hi=9000;
         for(int it=0;it<28;it++){
             float h=0.5f*(lo+hi), B=0, f=fmaxf(0.3f, 1+pgrad*fmaxf(h,0)*1e-3f);
-            for(int k=0;k<12;k++){ float Tk=t[k]-lapse*h; B+=p[k]*f*Phi((1.0f-Tk)/s) - 30.4f*ddf*melt(Tk,s); }
+            for(int k=0;k<12;k++){ float Tk=t[k]-lapse*h; B+=p[k]*f*Phi((1.0f-Tk)/s) - 30.4f*ddf*ddfk(Tk)*melt(Tk,s); }
             if(B>0) hi=h; else lo=h;
         }
         dz[i]=0.5f*(lo+hi);

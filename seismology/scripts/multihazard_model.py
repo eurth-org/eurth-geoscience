@@ -3,7 +3,7 @@
 # Each hazard of the IGS and IOAA maps is scored 0-10 on fixed thresholds of its physical intensity:
 #   earthquakes  - peak ground acceleration with 10 % chance in 50 years, with the site (SIM 2026-17a, -17b)
 #   volcanoes    - ashfall and the reach of the eruptions of the dangerous volcanoes (SIM 2026-18)
-#   tsunamis     - run-up of the 500-year tsunami on the low coasts (SIM 2026-4b)
+#   tsunamis     - maximum-credible tsunami run-up on the low coasts (SIM 2026-7)
 #   cyclones     - 100-year wind of the tropical cyclones (IOAA Plate 10b)
 #   floods       - the 100- and 500-year river and coastal flood zones (SIM 2026-29)
 #   landslides   - landslide susceptibility and earthquake-triggered landslides (SIM 2026-19)
@@ -29,9 +29,10 @@ ash = rs(VZ['ash']); prox = np.zeros((H, W), np.float32)
 lvl = {'Very high': 10, 'High': 8, 'Moderate': 6, 'Low': 4, 'Very low': 2}
 yy, xx = np.mgrid[0:H, 0:W]
 for v in VJ:
-    sc = lvl.get(v['level'], 2); x0, y0 = int(v['x']) % W, int(np.clip(v['y'], 0, H - 1)); r = 12
-    ys, xs = slice(max(y0 - r, 0), min(y0 + r + 1, H)), np.arange(x0 - r, x0 + r + 1) % W
-    d = np.hypot((yy[ys, :][:, xs] - y0)*1.0, (np.arange(-r, r + 1)[None, :]*CL[ys]))*KM
+    sc = lvl.get(v['level'], 2); x0, y0 = int(v['x']) % W, int(np.clip(v['y'], 0, H - 1))
+    r = int(5*(25 + 6*sc)/KM) + 1; rx = int(r/max(float(CL[y0, 0]), 0.1)) + 1       # review N3: a window wide enough for the
+    ys, xs = slice(max(y0 - r, 0), min(y0 + r + 1, H)), np.arange(x0 - rx, x0 + rx + 1) % W   # fall-off (a disc, not a square)
+    d = np.hypot((yy[ys, :][:, xs] - y0)*1.0, (np.arange(-rx, rx + 1)[None, :]*CL[ys]))*KM
     prox[ys, xs] = np.maximum(prox[ys, xs], sc*np.exp(-d/(25 + 6*sc)))
 S_VO = np.maximum(prox, step(ash, [0.002, 0.005, 0.01, 0.02, 0.04], [2, 4, 6, 8, 10]))
 # tsunamis

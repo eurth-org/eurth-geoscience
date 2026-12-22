@@ -101,11 +101,14 @@ hk = T_['hab_km2']; HN = T_['hab_names']
 labA = [f"{HN[k-1]} ({hk[k-1]/1e6:.1f} M km²)" if hk[k-1] >= 1e6 else f"{HN[k-1]} ({hk[k-1]/1e3:,.0f} 000 km²)".replace(',', ' ') for k in range(1, 14)]
 leg(0.030, 0.548, [HC[k] for k in range(1, 14)], labA, 4, 0.118, fs=6.3)
 fig.add_artist(Line2D := plt.Line2D([0.030+3*0.118+0.004], [0.548-3*0.0125], transform=fig.transFigure, marker='*', color='#d32f2f', ms=6, lw=0))
-fig.text(0.030+3*0.118+0.018, 0.548-3*0.0125, f"Hydrothermal vent field (about {T_['vents']} on {T_['ridge_km']/1e3:,.0f} 000 km of ridge)", fontsize=6.3, color='#333', va='center')
+fig.text(0.030+3*0.118+0.018, 0.548-3*0.0125, f"Hydrothermal vent fields (about {T_['vents']}; a star for about 7)", fontsize=6.3, color='#333', va='center')
 bk = T_['reef_bl']; rz = sum(bk)
 leg(0.515, 0.548, [BCOL[k] for k in range(6)], [f"{n} ({100*b/rz:.0f} % of reefs)" for n, b in zip(T_['bl_names'], bk)], 3, 0.155, fs=6.6)
-fig.text(0.515, 0.516, f"Degree heating weeks from the 2026 sea-surface anomaly of Plate 12 (summer anomaly 1.5 times the annual): Alert 1 at 4 °C-weeks, 2 at 8, 3 at 12. "
-         f"{T_['reef_alert']*100:.0f} % of the reef zone\nreached Alert level 1 or more, a mass bleaching year like 2023–24 on the Earth (about 80 % of reefs under bleaching-level stress). "
+_ra = T_['reef_alert']*100
+_cmp = ("a mass bleaching year like 2023–24 on the Earth (about 80 % of reefs under bleaching-level stress)" if _ra >= 50 else
+        "a mild year: the hot spots stayed mostly under the 1 °C that starts the count (Coral Reef Watch)")
+fig.text(0.515, 0.516, f"Degree heating weeks from the 2026 sea-surface anomaly of Plate 12 (summer anomaly 1.5 times the annual; hot spots of 1 °C or more count): Alert 1 at 4 °C-weeks, 2 at 8, 3 at 12. "
+         f"{_ra:.0f} % of the reef zone\nreached Alert level 1 or more, {_cmp}. "
          "Shown only where the warmest month reaches 24 °C.", fontsize=6.2, color='#444', va='center', linespacing=1.35)
 mark('legend', fig)
 # ---------------------------------------------------------------- C, D, E
@@ -191,8 +194,8 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fon
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Reef, kelp and mangrove zones of\n"
-         "Plate 6; seagrass on the inner shelf within 20 km of the coast in seas of 6–31 °C; salt\n"
-         "marshes in estuaries and on tidal coasts (Plates 15, 16) at 25–65°; cold-water coral on the\n"
+         "Plate 6; seagrass on the inner shelf within 20 km of the coast in ice-free seas up to 31 °C; salt\n"
+         "marshes in estuaries and on tidal coasts (Plates 15, 16) beyond the mangroves; cold-water coral on the\n"
          "slopes of 200–1,500 m; seamounts and ridges of IGS SIM 2026–25, vent fields about one per\n"
          "100 km of ridge. Open ocean by productivity (Plate 4c). Heat stress from the 2026 anomaly of\n"
          "Plate 12. Zones where habitats can grow, not surveys of living cover.")

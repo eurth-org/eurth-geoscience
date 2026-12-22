@@ -74,7 +74,10 @@ is_cf = np.isin(Kc, [7, 8, 9, 16, 17, 18, 19]); is_af, is_am, is_aw = Kc == 0, K
 # temperate and continental climates without a dry season (Cf, Df) on coasts facing the westerlies peak in winter
 Qc = (QcJ + QcU)/2
 u_ann = (ns['WD']['uj'] + ns['WD']['uu'])/2
-westc = is_cf & (np.abs(LAT) >= 35) & (np.abs(LAT) <= 65) & (u_ann > 0) & (sm(Qc, 1) > 0.35)
+# review A7: the band's limits wander with longitude (+-2.5 degrees), so no edge runs along 35 or 65 degrees
+_lonr = np.radians(np.linspace(-180, 180, W, endpoint=False))[None, :]
+_wob = 2.5*np.sin(3*_lonr + 0.7) + 1.5*np.sin(7*_lonr + 2.1)
+westc = is_cf & (np.abs(LAT) >= 35 + _wob) & (np.abs(LAT) <= 65 + _wob) & (u_ann > 0) & (sm(Qc, 1) > 0.35)
 peak = np.where(westc, winter_peak, peak)
 peak = np.where(is_cs, winter_peak, np.where(is_am | is_aw, np.where(dist_month(peak, summer_peak) > 3, summer_peak, peak), peak))
 # dry-winter climates (Cw, Dw): the rainy peak in July (January in the south), so that the driest month falls in the
@@ -82,8 +85,14 @@ peak = np.where(is_cs, winter_peak, np.where(is_am | is_aw, np.where(dist_month(
 # of a strongly seasonal regime drier than October, which reads as a dry summer)
 peak = np.where(is_cw, np.where(LAT > 0, 6.0, 0.0), peak)
 KG = np.linspace(0, 3.0, 61)
+# review A8, G4: near the equator the regime has two rainy seasons (the sun passes overhead twice: April and October),
+# growing from 10 degrees to the equator, so the wettest month does not switch along the equator and no place is held to
+# one cosine there
+QEQ = np.clip(1 - np.abs(LAT)/10.0, 0, 1)*np.ones((1, W))
 def months(k, pk):
-    w = np.exp(k[None]*np.cos(2*np.pi*(np.arange(12)[:, None, None] - pk[None])/12)); return w/w.sum(0)
+    mm = np.arange(12)[:, None, None]
+    c1 = np.cos(2*np.pi*(mm - pk[None])/12); c2 = np.cos(4*np.pi*(mm - 3.5)/12)
+    w = np.exp(k[None]*((1 - QEQ[None])*c1 + QEQ[None]*c2)); return w/w.sum(0)
 summ = lambda mm: (np.where(LAT > 0, ((mm >= 3) & (mm <= 8)), ((mm <= 2) | (mm >= 9))))
 smask = np.stack([summ(np.full((H, W), m)) for m in range(12)])
 def select(PA):
@@ -190,6 +199,10 @@ PMON = PMON + _alpha[None]*_add
 _bw = KBASIN & LAND
 print('Kalei basin: winter rain Dec-Mar +%.0f %% (mean), annual +%.0f mm; addition limited by the Koppen classes on %.0f %% of the basin'
       % (100*float((_alpha*_wgt*0.8)[_bw].mean()), float((_alpha[None]*_add).sum(0)[_bw].mean()), 100*float((_alpha < 0.99)[_bw & (_wgt > 0.05)].mean())))
+_R = PMON.sum(0)                                                       # Plate 2a's floor (15 mm a year) kept on land: the monthly
+PMON = PMON*np.where(LAND & (_R < 15), 15/np.maximum(_R, 1e-3), 1)[None]   # split had left a few cold steppe cells at 1-10 mm
+from tavok_lock import lock
+PMON = lock(PMON.astype(np.float32), 'pm_mon')                          # Tavok's rain is lore (AGENTS.md rule 1)
 # the annual totals of Plate 2a follow (and its aridity index and statistics)
 ns2 = dict(ns); ns2['P'] = PMON.sum(0).astype(np.float64)
 _tail = src[src.index('# ---------------------------------------------------------------- Koppen consistency'):src.index('# scale toward')] + \

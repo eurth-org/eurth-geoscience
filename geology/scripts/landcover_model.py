@@ -27,6 +27,7 @@ NAT = np.load('nations.npy'); NATN = json.load(open('nations_oil.json'))['names'
 POP = json.load(open('population_2026.json'))['population']
 CITY = json.load(open('cities_2026.json'))['cities']
 GLC = np.load('glacial.npz')['glaciers']
+import sys as _s; _s.path.insert(0, '.'); from nation_pop import pop   # staged beside it in build/
 # ---------- 1. people ----------
 cm = np.zeros((H, W), np.uint8)
 for c in CITY: cv2.circle(cm, (int(c['x']) % W, int(np.clip(c['y'], 0, H - 1))), 0, 1, -1)
@@ -36,25 +37,36 @@ clim = np.clip((TANN + 8)/16, 0, 1)*np.clip(AI/0.25, 0.15, 1)*np.exp(-np.clip(E 
 Wt = (0.04 + SCORE)*clim*(1 + 6*np.exp(-dCity/80) + 0.8*np.exp(-dCoast/60) + 0.6*np.exp(-dRiv/30))*LANDN
 DENS = np.zeros((H, W), np.float32)
 for i, nm in enumerate(NATN, 1):
-    p = POP.get(nm)
+    p = pop(nm)                                                                  # review O4: by name whatever the spelling
     if not p: continue
     m = (NAT == i) & LANDN
     if m.sum() == 0: continue
     w = Wt[m]*area[m]; DENS[m] = p*0.4*w/w.sum()/area[m]                         # the rural and small-town 40 %
 # ---------- 2. cities ----------
 URB = np.zeros((H, W), bool); CP = []
+_, (_ly, _lx) = ndi.distance_transform_edt(~LANDN, return_indices=True)
 for nm in set(c['nation'] for c in CITY):
-    cs = [c for c in CITY if c['nation'] == nm]; p = POP.get(nm)
+    cs = [c for c in CITY if c['nation'] == nm]; p = pop(nm)
     if not p: continue
     wts = np.array([3.0 if c.get('capital') else 1.0 for c in cs]); wts = wts/wts.sum()
+    left = 0.0
     for c, w in zip(cs, wts):
-        cp = p*0.6*w; CP.append(dict(name=c['name'], nation=nm, pop=cp, x=c['x'], y=c['y']))
+        # review O4: no city holds more than 30 % of its nation or 35 million (the Earth's largest urban areas);
+        # the rest of the urban share goes to the rural and small-town spread
+        cp = min(p*0.6*w, 0.3*p, 3.5e7); left += p*0.6*w - cp
+        CP.append(dict(name=c['name'], nation=nm, pop=cp, x=c['x'], y=c['y']))
         a_km = cp/2800.0; r = np.sqrt(a_km/np.pi)/KM
         x, y = int(c['x']) % W, int(np.clip(c['y'], 0, H - 1))
+        if not LANDN[y, x]:                                                       # review O4: a city drawn on a sea pixel
+            y, x = int(_ly[y, x]), int(_lx[y, x])                                 # puts its people on the nearest land (the city is not moved)
         if r >= 0.45:
             ri = max(1, int(round(r))); cv2.circle(URB.view(np.uint8), (x, y), ri - 1 if ri > 1 else 0, 1, -1)
         cell = (np.arange(H)[:, None] - y)**2 + (np.arange(W)[None, :] - x)**2 if False else None
         DENS[y, x] += cp/area[y, x]                                                # the city's people
+    if left > 0 and nm in NATN:
+        m = (NAT == NATN.index(nm) + 1) & LANDN
+        if m.any():
+            w = Wt[m]*area[m]; DENS[m] += left*w/w.sum()/area[m]
 URB &= LANDN
 DENS = ndi.gaussian_filter(DENS, 0.7)*LANDN
 TOTPOP = float((DENS*area).sum())
@@ -102,7 +114,7 @@ for i, nm in enumerate(NATN, 1):
     if m.sum() < 30: continue
     a = float(area[m].sum()); ba = np.bincount(LC[m], weights=area[m], minlength=15)
     NT.append(dict(name=nm, land=a, crop=float(ba[12]), pasture=float(ba[11]), forest=float(ba[5:9].sum()), urban=float(ba[3]),
-                   pop=POP.get(nm), dens=(POP.get(nm) or 0)/a, hf=float((HF[m]*area[m]).sum()/a)))
+                   pop=pop(nm), dens=(pop(nm) or 0)/a, hf=float((HF[m]*area[m]).sum()/a)))
 np.savez_compressed('landcover.npz', cover=LC, density=np.round(np.clip(DENS, 0, 30000)).astype(np.int16), footprint=np.round(HF*10).astype(np.int16), treecover=TC.astype(np.float32))
 json.dump(dict(classes=LCN, km2=LA, earth=EARTH, land_km2=TOT, pop=TOTPOP, nations=NT, cities=sorted(CP, key=lambda c: -c['pop'])[:30],
                hf_mean=float((HF*area)[LANDN].sum()/area[LANDN].sum()), wild=float(area[LANDN & (HF < 1)].sum())), open('landcover.json', 'w'), ensure_ascii=False)

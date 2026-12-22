@@ -18,6 +18,7 @@ KM = 10.0075; R_E = 6371.0
 LANDN = landm & ~ice
 lat = 90 - (np.arange(H) + 0.5)/H*180; CL = np.cos(np.radians(lat))
 E = np.load('clim/ioaa_elev.npy').astype(np.float32)
+_SN = np.load('clim/ioaa_snow.npz'); SNOWCAP = _SN['perm'] | _SN['glac'] | (np.nan_to_num(_SN['maxd']) >= 50)   # review A26: snow and ice of Plate 8a
 LV = np.load('clim/lv_new.npy').reshape(H, 2, W, 2).max(axis=(1, 3))
 NAT = np.load('nations.npy'); NATN = json.load(open('nations_oil.json'))['names']
 POPN = json.load(open('population_2026.json'))['population']
@@ -99,7 +100,7 @@ for k, v in enumerate(V):
     vmax = VMAX[s] + (1 if (s == 'arc' and v['rate'] > 6) else 0) + (1 if (s == 'hotspot' and land) else 0)
     if not land and s in ('arc', 'rift'): vmax -= 1
     p3 = P3[v['activity']]*(1.0 if land else 0.6)
-    elev = float(E[iy, ix]); snow = land and (elev > 3000 or abs(90 - y/H*180) > 50 or bool(ice[max(iy - 2, 0):iy + 3, max(ix - 2, 0):ix + 3].any()))
+    elev = float(E[iy, ix]); snow = land and (bool(SNOWCAP[max(iy - 2, 0):iy + 3, max(ix - 2, 0):ix + 3].any()) or bool(ice[max(iy - 2, 0):iy + 3, max(ix - 2, 0):ix + 3].any()))
     # hazard factors (NVEWS)
     hz = dict(type=1 if s in EXPLOSIVE else 0, vei=max(0, min(vmax - 2, 4)), explosive500=1 if (s in EXPLOSIVE and v['activity'] in ('high', 'moderate')) else 0,
               recurrence={'high': 4, 'moderate': 3, 'low': 1, 'extinct': 0}[v['activity']], pdc=1 if vmax >= 4 else 0, lahar=1 if land and vmax >= 3 else 0,

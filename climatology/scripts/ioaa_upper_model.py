@@ -62,7 +62,7 @@ print('250 hPa zonal-mean u: Jan max N %.1f at %.0f, S %.1f at %.0f; Jul max N %
 # ---------------------------------------------------------------- jet axes
 def jet_axes(S, U):
     out = {}
-    for name, a, b in (('subtropical_n', 20, 38), ('polar_n', 40, 70), ('subtropical_s', -38, -20), ('polar_s', -70, -40)):
+    for name, a, b in (('subtropical_n', 20, 44), ('polar_n', 44, 72), ('subtropical_s', -44, -20), ('polar_s', -72, -44)):   # review J12: no gap, and the summer jet at 40 inside its band
         band = (lat >= a) & (lat <= b); rows = np.nonzero(band)[0]
         y = np.full(W, np.nan); sp = np.full(W, np.nan)
         for j in range(W):

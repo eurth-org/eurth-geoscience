@@ -6,11 +6,12 @@ NOAA NCEI (snow-cover probability, days with snow on the ground of 1 inch or mor
   precipitation of Plate 2; daily temperatures interpolated between the monthly means, with a day-to-day spread
   (2-5.5 C, more inland) that gives snow and thaw days around the mean;
 - ice caps (Koppen EF of Plate 5a) are permanent snow and ice;
-- each 5-day step: snowfall = precipitation x share of days below +1 C; melt = 3 mm per degree-day above 0 C;
+- each 5-day step: snowfall = precipitation x share of days below +1 C; melt = 3 mm per degree-day above 0 C, less in
+  cold periods (30 % at a 5-day mean of -8 C, all from +8 C: low sun, cold content, refreezing; review H1);
 - an ensemble of 9 years, warmer or colder by the interannual spread of the place (0.6-2.5 C) and wetter or drier by
   the precipitation variability of Plate 7b;
 - snow on the ground: snow water equivalent of 6 mm or more, about 2.5 cm (1 inch) of settled snow (density 0.25);
-- permanent snow: the snowpack survives the summer in every year;
+- permanent snow: the snowpack survives the summer in at least five of the nine model years (review H8);
 - snow line (equilibrium line, the height where the yearly snowfall equals the melt on an ice surface, as for the
   climatic snow line of glaciology): found by bisection, lapse rate 6.5 C/km, precipitation +10 % per km of height.
 """

@@ -197,7 +197,7 @@ for r, q in enumerate(GJ['roots']):
     T2.text(80, yy, f"{q['lab']:.0f}", fontsize=7.2, va='center', ha='right', fontweight='bold'); T2.text(90, yy, f"{q['moho']:.0f}", fontsize=7.2, va='center', ha='right')
     T2.text(100, yy, f"{q['hf']:.0f}", fontsize=7.2, va='center', ha='right')
 yb = 73 - (len(GJ['roots']) - 1)*5.6 - 3; T2.plot([0, 100], [yb, yb], color=INK, lw=1.0)
-T2.text(0, yb - 1.5, "Local maxima under the continents, one a province. LAB and Moho\nin km; q: surface heat flow, mW/m² (SIM 2026–4).", fontsize=6.2, color='#444', va='top', linespacing=1.2)
+T2.text(0, yb - 1.5, "Local maxima under the continents, one a province. LAB and Moho\nin km; q: surface heat flow, mW/m² (SIM 2026–3).", fontsize=6.2, color='#444', va='top', linespacing=1.2)
 # ---------- title block ----------
 X0 = 0.77; y = 0.382
 fig.text(X0, y, "LITHOSPHERIC THICKNESS OF EURTH", fontsize=15.5, fontweight='bold', color=INK, va='top'); y -= 0.021
@@ -208,9 +208,9 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Academy of Sciences", f
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.009
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.004
 NOTES = ("Equirectangular projection (Sanada, 1987); sphere of radius 6 371 km.\n"
-         "Oceans: the plate-cooling model on the age of the ocean floor (SIM 2026–6).\n"
+         "Oceans: the plate-cooling model on the age of the ocean floor (SIM 2026–5).\n"
          "Continents: the thickness of each geologic province (SIM 2026–9) combined with\n"
-         "the conductive thickness from the surface heat flow (SIM 2026–4), T at the base\n"
+         "the conductive thickness from the surface heat flow (SIM 2026–3), T at the base\n"
          "1 330 °C; thinned over the mantle plumes and the large igneous provinces.\n"
          f"Cratonic lithosphere (200 km or more) " + f"{GJ['craton_km2']/1e6:.1f}" + " million km²; thickest " + f"{GJ['max']:.0f}" + " km.\n"
          "Te of the oceans: depth of the 450 °C isotherm; of the continents, a share of the LAB.")

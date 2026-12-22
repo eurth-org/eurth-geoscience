@@ -77,13 +77,13 @@ enso = np.exp(-(LAT/8)**2)*np.exp(-((L360 - 185)/22)**2) - 0.35*np.exp(-(LAT/12)
 enso = enso*np.where(LAND, 0.4, 1.0)
 oi26 = float(OI[-12:].mean()); oi26_ond = float(OI[-3:].mean())
 TANOM = (g26*pat + 1.1*enso*oi26 + np.where(LAND, 0.7, 0.3)*(1 + np.clip((np.abs(LAT) - 30)/40, 0, 1))*smooth_noise(25)).astype(np.float32)
-TANOM = ndi.gaussian_filter(TANOM, 2)
+TANOM = ndi.gaussian_filter(TANOM, 2, mode=('nearest', 'wrap'))
 # precipitation, % of normal
 P0 = np.load('ioaa_prec.npz')['ann']
 penso = 0.55*np.exp(-(LAT/9)**2)*np.exp(-((L360 - 185)/26)**2) - 0.30*np.exp(-(LAT/14)**2)*np.exp(-((L360 - 128)/18)**2)
-noise = smooth_noise(20)*np.where(P0 < 300, 0.30, 0.18)
+noise = smooth_noise(20)*(0.18 + 0.12*np.clip((600 - np.nan_to_num(P0, nan=600))/300, 0, 1))   # review L5: no step on the 300 mm isohyet
 PCT = (100*np.exp(penso*oi26 + noise - 0.04*np.clip(TANOM - g26, 0, None))).astype(np.float32)
-PCT = np.clip(ndi.gaussian_filter(PCT, 2), 25, 300)
+PCT = np.clip(ndi.gaussian_filter(PCT, 2, mode=('nearest', 'wrap')), 25, 300)        # review C: wraps at the date line
 SSTA = np.where(~LAND, g26*0.75 + 1.1*enso*oi26_ond + 0.25*smooth_noise(25), np.nan).astype(np.float32)
 # ---------------------------------------------------------------- notable events
 NAT = cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
@@ -99,11 +99,14 @@ MONS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August'
 def season_hot(d):
     la = np.median(LAT[LAND & (NAT == NATN.index(d['name']) + 1)])
     return rng.choice(['June', 'July', 'August']) if la > 0 else rng.choice(['December', 'January', 'February'])
+def season_cold(d):                                                      # review L5: the cold spell in the nation's own winter
+    la = np.median(LAT[LAND & (NAT == NATN.index(d['name']) + 1)])
+    return rng.choice(['January', 'February']) if la > 0 else rng.choice(['July', 'August'])
 events = []
 for d in hot[:3]: events.append(dict(kind='Heatwave', where=d['name'], when=str(season_hot(d)), text=f"warmest year on record in places; {d['t']:+.1f} °C for the year"))
 for d in dry[:3]: events.append(dict(kind='Drought', where=d['name'], when='the whole year', text=f"{d['p']:.0f} % of the normal rain"))
 for d in wet[:2]: events.append(dict(kind='Floods', where=d['name'], when=str(rng.choice(MONS)), text=f"{d['p']:.0f} % of the normal rain in the year"))
-for d in cold[:1]: events.append(dict(kind='Cold spell', where=d['name'], when=str(rng.choice(['January', 'February'] if True else MONS)), text=f"one of the few cool places: {d['t']:+.1f} °C"))
+for d in cold[:1]: events.append(dict(kind='Cold spell', where=d['name'], when=str(season_cold(d)), text=f"one of the few cool places: {d['t']:+.1f} °C"))
 # ---------------------------------------------------------------- tropical cyclones of 2026
 from ioaa_cyclone_sim import simulate
 TRK, vmax, mo, N, _ = simulate(1, 2026)

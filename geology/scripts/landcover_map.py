@@ -81,7 +81,7 @@ def classimg(cls, cols):
 D_ = GR['density'].astype(np.float32); HF_ = GR['footprint'].astype(np.float32)/10; TC_ = GR['treecover']
 SM = [(0.035, 'B_', classimg(np.where(LANDN, np.digitize(D_, DB_[1:-1]), -1), DC_), "B. POPULATION DENSITY", f"people per km², {GJ['pop']/1e9:.2f} billion people in all", DB_, DC_, '/km²'),
       (0.2785, 'C_', classimg(np.where(LANDN, np.digitize(HF_, HB_[1:-1]), -1), HC_), "C. HUMAN FOOTPRINT", "index 0–50 of the pressure of people on the land, after Venter and others (2016)", HB_, HC_, ''),
-      (0.522, 'D_', classimg(np.where(LANDN & (TC_ >= 0), np.digitize(TC_, TB_[1:-1]), -1), TCc_), "D. FOREST COVER", "share of the land under forest, in cells of two degrees", TB_, TCc_, '%')]
+      (0.522, 'D_', classimg(np.where(LANDN & (TC_ >= 0), np.digitize(TC_, TB_[1:-1]), -1), TCc_), "D. FOREST COVER", "share of the land under forest, in cells of four degrees", TB_, TCc_, '%')]
 for x_, key, img_, ttl, sub, bnd, cols, unit in SM:
     PANEL = key
     sa = fig.add_axes([x_, SMY, SMW, SMH])

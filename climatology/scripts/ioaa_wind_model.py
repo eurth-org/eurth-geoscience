@@ -8,7 +8,7 @@ pressure-gradient flow at the equator. Friction rises near the equator (deep mix
 land; A scales the mean speed over the oceans to the Earth's 7 m/s.
 Katabatic winds: downslope flow on the southern ice sheet, turned 40 degrees to the left by the Coriolis force,
 strongest in the polar winter. Monsoons: seasonal reversal of the wind (Ramage 1971: at least 120 degrees between
-January and July, both at least 2.5 m/s, within 40 degrees of the equator). Local winds of the foehn, bora and sirocco
+January and July, both at least 3.0 m/s, within 38 degrees of the equator over land and 30 at sea). Local winds of the foehn, bora and sirocco
 types are located from the relief, the winds and the temperatures, and named after the nearest place of the map.
 """
 from ioaa_kmap import kmap
@@ -63,7 +63,7 @@ VJ, VU = A*VJ0, A*VU0
 def soft(V, c=11.0): a = np.abs(V); return V*np.where(a > 0, c*np.tanh(a/c)/np.maximum(a, 1e-9), 1)
 VJ, VU = soft(VJ), soft(VU)          # no mean wind above about 11 m/s outside the katabatic flows
 # roughness of land beyond the friction of the balance: speeds over land and high ground
-rough = np.where(LAND, 0.6 - 0.1*np.clip(ELV/3000, 0, 1), 1.0)
+rough = np.where(LAND, 0.6 + 0.1*np.clip(ELV/3000, 0, 1), 1.0)          # high, exposed ground is windier (review J, smaller items)
 VJ, VU = VJ*rough, VU*rough
 # ---------------------------------------------------------------- katabatic winds on the southern ice sheet
 ICE = LAND & (LAT < -50) & ((K == 29) | (LAT < -62))
@@ -81,10 +81,13 @@ VJ = VJ*(1 - 0.5*wi) + VKJ; VU = VU*(1 - 0.5*wi) + VKU
 # its amplitude is set so that the mean speed over the oceans is the Earth's 7 m/s
 sig0 = 2.5 + 4.0*np.exp(-((np.abs(LAT) - 50)/14)**2)
 sig0 = sig0*np.where(LAND, 0.55, 1.0)
-def spd(V, a): return np.sqrt(np.abs(V)**2 + (a*sig0)**2)
+# review J11: the passing weather systems are about a fifth stronger in each hemisphere's winter than in its summer
+_hw = 0.2*np.clip(LAT/30.0, -1, 1)
+sigJ, sigU = sig0*(1 + _hw), sig0*(1 - _hw)
+def spd(V, a, sg=None): return np.sqrt(np.abs(V)**2 + (a*(sig0 if sg is None else sg))**2)
 from scipy.optimize import brentq
-aS = brentq(lambda a: float(((spd(VJ, a) + spd(VU, a))/2*cw)[ocean].sum()/cw[ocean].sum()) - 7.0, 0.05, 3.0)
-SJ, SU = spd(VJ, aS), spd(VU, aS)
+aS = brentq(lambda a: float(((spd(VJ, a, sigJ) + spd(VU, a, sigU))/2*cw)[ocean].sum()/cw[ocean].sum()) - 7.0, 0.05, 3.0)
+SJ, SU = spd(VJ, aS, sigJ), spd(VU, aS, sigU)
 # ---------------------------------------------------------------- monsoons
 ang = np.degrees(np.abs(np.angle(VU/np.where(np.abs(VJ) > 0, VJ, 1))))
 aJ, aU = np.abs(VJ), np.abs(VU)

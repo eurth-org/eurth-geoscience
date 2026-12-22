@@ -5,7 +5,7 @@ from psd_tools.api.layers import PixelLayer
 from psd_tools.api import numpy_io
 from classes import C,IDX
 W,H=8000,4000
-cls=np.load('cls2.npy'); leg=np.load('legmask.npy')
+cls=np.load('cls3.npy'); leg=np.load('legmask.npy')
 p=PSDImage.open('src.psd')
 old=[l for l in list(p) if l.name not in ('Colophon','Eurth Map 14022026')]
 L1=[l for l in p if l.name=='Livello 1'][0]

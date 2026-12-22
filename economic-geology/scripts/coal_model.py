@@ -69,11 +69,14 @@ RANK[COAL&u('Pzs')]=3
 RANK[COAL&u('Pzs','Mzs')&near_orog&(SED>2.5)]=4
 RANK[COAL&u('Pzs')&(SED>5.5)]=4
 RANK[COAL&u('Mzo','Pzo')]=3                                    # coal measures folded into mountain belts
-RANK[COAL&u('Czo')]=4
+RANK[COAL&u('Czo')]=np.where(SED[COAL&u('Czo')]>4,3,2)        # review P5: young coal folded in Cenozoic belts is mostly sub-bituminous to bituminous
 RANK=np.where(COAL,np.maximum(RANK,1),0).astype(np.uint8)
-# peat: wet, flat, young lowlands of high latitudes (shown, not counted in coal reserves)
+# climate of Plates 1 and 2 (review A27, A28: the rules read the climate, not the latitude)
+_AI=cv2.resize(np.nan_to_num(np.load('clim/ioaa_prec.npz')['ai'].astype(np.float32),nan=1.0),(W,H),interpolation=cv2.INTER_LINEAR)
+_TA=cv2.resize(np.nan_to_num(np.load('clim/ioaa_t.npz')['ann'].astype(np.float32),nan=10.0),(W,H),interpolation=cv2.INTER_LINEAR)
+# peat: wet, flat, young lowlands: cool and humid (boreal mires) or very wet and hot (tropical peat swamps); shown, not counted
 LO=ndi.gaussian_filter((LV<=1).astype(np.float32),3.0)
-PEAT=LANDF&u('Qa','Qg')&(alat>48+6*n2)&(LO>0.6)&(n3>0.05)&~COAL
+PEAT=LANDF&u('Qa','Qg')&(((_AI>1.0+0.25*n2)&(_TA<6))|((_AI>1.8+0.25*n2)&(_TA>23)))&(LO>0.6)&(n3>0.05)&~COAL
 PEAT=ndi.binary_opening(g(PEAT,2)>0.5,iterations=2)
 _l,_n=ndi.label(PEAT)
 if _n:
@@ -152,9 +155,9 @@ def sample(code,fav,n,sp,out,cls_p=(0.62,0.30,0.08)):
 # unconformity: basement just below the edge of old sedimentary basins
 sample('UNC',F(u('Pt','Ar')&(dCov<14)&(dCov>0))+0.6*F(u('Pzs','Mzs')&(dPt<12)),14,45,DEPU,(0.45,0.35,0.20))
 # sandstone roll-front: young basin sandstones fed by granite or volcanic source areas
-sample('SST',F(u('Ns','Mzs')&(SED>0.5)&(SED<4)&(dSrc<450)&(alat>12)&(alat<52)),34,35,DEPU,(0.55,0.33,0.12))
-sample('GRN',F(u('Mzi')|(u('Pt','Ar')&(n2>0.6)))*(0.5+0.5*(alat<40)),16,45,DEPU,(0.6,0.3,0.1))
-sample('CAL',F(u('Pt','Ar','Qe')&(dQe<250)&(alat>14)&(alat<36)),11,45,DEPU,(0.6,0.32,0.08))
+sample('SST',F(u('Ns','Mzs')&(SED>0.5)&(SED<4)&(dSrc<450)&(_AI<0.65)),34,35,DEPU,(0.55,0.33,0.12))   # semi-arid basins (oxidising groundwater)
+sample('GRN',F(u('Mzi')|(u('Pt','Ar')&(n2>0.6)))*(0.5+0.5*np.clip((_TA-5)/10,0,1)),16,45,DEPU,(0.6,0.3,0.1))
+sample('CAL',F(u('Pt','Ar','Qe')&(dQe<250)&(_AI<0.2)&(_TA>15)),11,45,DEPU,(0.6,0.32,0.08))           # calcrete: hot arid land
 for d in M13['DEPS']:
     if d['type']=='IOC': DEPU.append(dict(x=d['x'],y=d['y'],type='IOC',cls=d['cls'],lat=d['lat'],lon=d['lon'],by=True))
 # lore uranium (requests of the community, Dec 2026)

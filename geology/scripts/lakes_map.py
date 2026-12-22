@@ -105,8 +105,8 @@ _a = np.cos(np.radians(90 - (np.arange(H) + 0.5)/H*180))[:, None]*np.ones((1, W)
 _c = 44; _num = cv2.resize(PCm*_a, (W//_c, H//_c), interpolation=cv2.INTER_AREA); _den = cv2.resize(LANDN*_a, (W//_c, H//_c), interpolation=cv2.INTER_AREA)
 PCc = cv2.resize(_num/np.maximum(_den, 1e-6), (W, H), interpolation=cv2.INTER_NEAREST)
 imD = classimg(np.full((H, W), -1), ['#ffffff'])
-SM = [(0.035, 'B_', classimg(np.where((FR_ >= 0) & (LANDN | LK_), np.digitize(FR_, FB_[1:-1]), -1), FC_), "B. SHARE OF THE LAND UNDER LAKES AND WETLANDS", "in cells of two degrees", FB_, FC_, '%'),
-      (0.2785, 'C_', classimg(np.where(LANDN & (PCc > 0.5), np.digitize(PCc, PB_[1:-1]), -1), PCc_), "C. CARBON IN THE PEATLANDS", f"peat carbon in the upper metre (SIM 2026–23) per hectare of land, two-degree cells; {GJ['peat_pg']:.0f} Pg in all", PB_, PCc_, 't/ha'),
+SM = [(0.035, 'B_', classimg(np.where((FR_ >= 0) & (LANDN | LK_), np.digitize(FR_, FB_[1:-1]), -1), FC_), "B. SHARE OF THE LAND UNDER LAKES AND WETLANDS", "in cells of four degrees", FB_, FC_, '%'),
+      (0.2785, 'C_', classimg(np.where(LANDN & (PCc > 0.5), np.digitize(PCc, PB_[1:-1]), -1), PCc_), "C. CARBON IN THE PEATLANDS", f"peat carbon in the upper metre (SIM 2026–23) per hectare of land, four-degree cells; {GJ['peat_pg']:.0f} Pg in all", PB_, PCc_, 't/ha'),
       (0.522, 'D_', imD, "D. THE LAKES BY ORIGIN AND SIZE", "every lake of more than 150 km², as a circle of its area", None, None, '')]
 for x_, key, img_, ttl, sub, bnd, cols, unit in SM:
     PANEL = key

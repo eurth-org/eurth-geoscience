@@ -38,7 +38,8 @@ WD = np.load('ioaa_wind.npz')
 def cap(S): return np.where(S > 8, 8 + 2.5*np.tanh((S - 8)/2.5), S)
 SJ = up(ndi.gaussian_filter(cap(WD['sj'].astype(np.float32)), 1)); SU = up(ndi.gaussian_filter(cap(WD['su'].astype(np.float32)), 1))
 S10 = (SJ + SU)/2
-SEAICE = cv2.resize(WD['ice'].astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+# review J2: sea ice of Plate 8b (15 % or more in the median of any month); WD['ice'] is the land ice only
+SEAICE = cv2.resize((np.nan_to_num(np.load('ioaa_ice.npz')['med'].astype(np.float32)).max(0) >= 0.15).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 MONS = cv2.resize(WD['monsoon'].astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 LC = np.load('../landcover.npz')['cover']
 # classes: 0 water, 1 ice, 2 urban, 3 barren, 4-7 forest, 8 shrub, 9 grass, 10 pasture, 11 crops, 12 wetland, 13 tundra
@@ -49,14 +50,18 @@ Es = cv2.resize(ELV, (W//4, H//4), interpolation=cv2.INTER_AREA)
 mean50 = cv2.resize(cv2.GaussianBlur(Es, (0, 0), 3.5), (W, H), interpolation=cv2.INTER_LINEAR)
 TPI = np.where(LAND, ELV - mean50, 0)
 EXPO = 1 + 0.20*np.tanh(TPI/400)
-V100 = S10*10.0**ALPHA*EXPO
+# review J1: the 10 m wind of Plate 3 is that of open grassland; above a rough cover the wind at both heights is lower
+# (the shear exponent is larger because the surface wind is slowed, not because the 100 m wind is faster): at 100 m
+# about 10 % less over forest than over grass, a little more over bare ground
+V100 = np.where(LAND, S10*10.0**0.14*10.0**(-0.4*(ALPHA - 0.14)), S10*10.0**0.11)*EXPO
 V100 = np.where(V100 > 10, 10 + 3*np.tanh((V100 - 10)/3), V100)                 # Earth: annual means at hub height peak near 12-13 m/s
 # Weibull shape
 k = np.full((H, W), 2.0, np.float32)
 k += np.where(~LAND, 0.3, -0.2)
-trade = ~LAND & (np.abs(LAT) < 28) & (np.abs(LAT) > 6)
-dcoast = ndi.distance_transform_edt(~LAND)*10.0                                     # km from the coast (0.09 deg ~ 10 km)
-k += np.where(trade, 0.5*np.clip(dcoast/300, 0, 1), 0)
+trade = np.where(~LAND, np.clip((np.abs(LAT) - 4)/4, 0, 1)*np.clip((32 - np.abs(LAT))/8, 0, 1), 0)   # review A22: the trade-wind belt fades in and out
+from geodist import geodist
+dcoast = geodist(LAND, 400.0)                                                      # km from the coast, on the sphere (review D)
+k += 0.5*trade*np.clip(dcoast/300, 0, 1)
 k -= np.where(MONS, 0.3, 0)
 rough = cv2.resize(cv2.resize(np.abs(ELV - mean50), (W//4, H//4), interpolation=cv2.INTER_AREA), (W, H))
 k -= np.where(LAND, 0.2*np.clip(rough/600, 0, 1), 0)

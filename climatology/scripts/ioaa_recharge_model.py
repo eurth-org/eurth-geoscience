@@ -5,7 +5,7 @@ Monthly soil-water balance (Thornthwaite and Mather 1955) with snow, three years
   PET by Thornthwaite (1948) from the monthly temperatures of Plate 1; soil store 150 mm (100 mm on rocks with
   practically no groundwater); when input < PET the store is drawn down exponentially
   surplus (water beyond the full store) = runoff + recharge
-Recharge = surplus x share of the aquifer class of IGS SIM 2026-16 (IAH/UNESCO: porous 0.55/0.45/0.35, karst
+Recharge = slow surplus (the storm runoff left out) x share of the aquifer class of IGS SIM 2026-16 (IAH/UNESCO: porous 0.55/0.45/0.35, karst
 0.75/0.50, fissured 0.20, practically none 0.08) x slope factor x frozen-ground factor (mean annual T < -2 C).
 Monthly precipitation from Plate 2b. Renewal time of each aquifer system = stored groundwater (SIM 2026-16) /
 recharge; renewable groundwater by nation.
@@ -13,6 +13,7 @@ recharge; renewable groundwater by nation.
 from ioaa_kmap import kmap
 import numpy as np, json, cv2, os
 from scipy import ndimage as ndi
+from scipy.stats import norm
 
 def opn(f): return f if os.path.exists(f) else '../' + f
 T = np.load('ioaa_t.npz'); MON = T['mon'].astype(np.float64); _, H, W = MON.shape
@@ -44,34 +45,37 @@ L0 = LAND & ~((K == 29) | (LAT < -62))
 def balance(cfast):
     """monthly balance; cfast = share of the rain above 30 mm/month that runs off at once (storm runoff, which a
     monthly bucket misses)."""
-    S = SMAX.copy(); SWE = np.zeros((H, W)); AET = np.zeros_like(MON); SUR = np.zeros_like(MON)
+    S = SMAX.copy(); SWE = np.zeros((H, W)); AET = np.zeros_like(MON); SUR = np.zeros_like(MON); FAST = np.zeros_like(MON)
     for year in range(4):
         for m in range(12):
             Tt = MON[m]; P = PM[m]
-            snow = np.where(Tt < 0, P, 0.0); rain = P - snow
+            # review G7: snow and melt by the day-to-day spread of the month (3 C), as on Plate 8a, so that a month
+            # just below 0 C still has thaw days and a month just above it still snow days
+            z = Tt/3.0
+            snow = P*norm.cdf((1.0 - Tt)/3.0); rain = P - snow
             SWE += snow
-            melt = np.where(Tt > 0, np.minimum(SWE, 4.0*Tt*days[m]), 0.0); SWE -= melt
+            melt = np.minimum(SWE, 4.0*days[m]*(3.0*norm.pdf(z) + Tt*norm.cdf(z))); SWE -= melt
             fast = cfast*np.maximum(rain - 30, 0)
             Win = rain + melt - fast; pet = PET[m]
             wet = Win >= pet
             S_new = np.where(wet, S + (Win - pet), S*np.exp(-(pet - Win)/SMAX))
-            sur = np.where(wet, np.maximum(S_new - SMAX, 0), 0.0) + fast
+            slow = np.where(wet, np.maximum(S_new - SMAX, 0), 0.0)
             S_new = np.minimum(S_new, SMAX)
             aet = np.where(wet, pet, Win + (S - S_new))
-            if year == 3: AET[m] = aet; SUR[m] = sur
+            if year == 3: AET[m] = aet; SUR[m] = slow + fast; FAST[m] = fast
             S = S_new
-    return AET, SUR, SWE
+    return AET, SUR, SWE, FAST
 # the share of the land precipitation that leaves as runoff and recharge is set to the Earth's (about 0.37:
 # 42 000 of 115 000 km3 a year; Trenberth et al. 2007)
 def ratio(c):
-    _, SUR_, _ = balance(c); return float((SUR_.sum(0)*area)[L0].sum()/(PM.sum(0)*area)[L0].sum())
+    _, SUR_, _, _ = balance(c); return float((SUR_.sum(0)*area)[L0].sum()/(PM.sum(0)*area)[L0].sum())
 lo_, hi_ = 0.0, 0.6
 for _ in range(7):
     mid = (lo_ + hi_)/2
     if ratio(mid) < 0.37: lo_ = mid
     else: hi_ = mid
 CFAST = (lo_ + hi_)/2
-AET, SUR, SWE = balance(CFAST)
+AET, SUR, SWE, FAST = balance(CFAST)
 print('storm-runoff share', round(CFAST, 3))
 SWE_glacier = SWE > 2000                                                    # perennial snow: not part of the balance
 P_ann = PM.sum(0); AET_a = AET.sum(0); SUR_a = SUR.sum(0)
@@ -82,7 +86,20 @@ slope = np.hypot(np.gradient(hs, axis=1)/(2*np.pi*6371e3/W*cw), np.gradient(hs, 
 f_slope = np.clip(1 - slope/0.06, 0.35, 1)
 TANN = MON.mean(0)
 f_frost = np.where(TANN < -2, np.clip(0.2 + 0.8*(TANN + 6)/4, 0.05, 1), 1.0)
-REC = np.where(LAND & ~ICE, SUR_a*share*f_slope*f_frost, 0.0)
+# review G7: storm runoff was counted as recharge in full. Now the slow surplus (water through the full soil store)
+# recharges by the aquifer share, and of the storm water only the part that soaks in through cracks and macropores
+# (KF, the same everywhere) does; KF is set so that recharge is about 11 % of the land precipitation (Doll and Fiedler, 2008)
+FAST_a = FAST.sum(0); SLOW_a = SUR_a - FAST_a
+def _rec(kf): return np.where(LAND & ~ICE, (SLOW_a + kf*FAST_a)*share*f_slope*f_frost, 0.0)
+_L = LAND & ~ICE
+lo_, hi_ = 0.0, 1.0
+for _ in range(20):
+    KF = (lo_ + hi_)/2
+    if float((_rec(KF)*area)[_L].sum()) < 0.11*float((P_ann*area)[_L].sum()): lo_ = KF
+    else: hi_ = KF
+KF = (lo_ + hi_)/2
+REC = _rec(KF)
+print('storm water that soaks in', round(KF, 3))
 RUN = np.where(LAND & ~ICE, SUR_a - REC, 0.0)
 REC = np.where(LAND, REC, np.nan); RUN = np.where(LAND, RUN, np.nan)
 L = LAND & ~ICE

@@ -68,7 +68,7 @@ TY[C500 & ~F100] = 6                                                           #
 TYN = ['Snowmelt and ice-jam floods', 'Monsoon and long-rain floods', 'Tropical cyclone floods', 'Frontal rain floods', 'Flash floods of the dry lands', 'Coastal storm surge']
 print('floodplain 100 Mkm2', round(float(area[F100].sum()/1e6), 2), '500', round(float(area[F500].sum()/1e6), 2), 'coastal 100', round(float(area[C100].sum()/1e6), 2),
       'share of land', round(100*float(area[F100 | C100].sum()/area[LANDN].sum()), 1))
-Z = np.zeros((H, W), np.int8); Z[F500 | C500] = 2; Z[F100] = 1; Z[C100 & ~F100] = 3; Z[C500 & ~(F100 | C100) & (Z != 2)] = 4
+Z = np.zeros((H, W), np.int8); Z[F500] = 2; Z[F100] = 1; Z[C100 & ~F100] = 3; Z[C500 & ~(F100 | C100 | F500)] = 4   # review O3: class 4 was unreachable
 # ---------- rivers ----------
 RV = []
 for r in BJ['rivers']:

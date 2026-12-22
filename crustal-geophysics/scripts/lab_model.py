@@ -1,7 +1,7 @@
 # SIM 2026-24 - Lithospheric thickness of Eurth: depth of the lithosphere-asthenosphere boundary (LAB).
 # 1. Oceans: the plate-cooling model (Parsons and Sclater, 1977; Stein and Stein, 1992) on the age of
-#    the ocean floor of SIM 2026-6: the thermal lithosphere thickens as 11 km x sqrt(age in Ma) and
-#    levels off near 100 km beyond about 80 Ma.
+#    the ocean floor of SIM 2026-5: the thermal lithosphere thickens as 11 km x sqrt(age in Ma) and
+#    grows to about 76 km at 80 Ma and 88 km at 160 Ma (review N6).
 # 2. Continents: the thickness of each geologic province of SIM 2026-9 (deep cratonic keels under the
 #    shields and platforms, thinner lithosphere under the young orogens and the rifts), combined with
 #    the conductive thickness from the surface heat flow of SIM 2026-4 (z = k (T_LAB - T0) / q, after

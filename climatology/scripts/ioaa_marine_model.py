@@ -21,6 +21,7 @@ impact of Halpern and others (2008, 2019). Grid 4000 x 2000; reefs, kelp and man
 """
 import numpy as np, json, cv2
 from scipy import ndimage as ndi
+from geodist import geodist                      # km on the sphere (review D)
 H, W = 2000, 4000
 lat = 90 - (np.arange(H) + 0.5)*180/H; LAT = lat[:, None]*np.ones((1, W))
 area = (np.pi*6371/H)*(2*np.pi*6371/W)*np.cos(np.radians(LAT))
@@ -40,21 +41,21 @@ v = cv2.resize((~np.isnan(SSTM[0])).astype(np.uint8), (W, H), interpolation=cv2.
 SSTw, SSTc, SSTa = fill(SSTw, v), fill(SSTc, v), fill(SSTa, v)
 BZ = np.load('../bathy.npz'); DEP = BZ['depth'].astype(np.float32); GEO = BZ['geo']
 SHELF = np.load('shelf.npy')[::2, ::2] & SEA
-doff = ndi.distance_transform_edt(SEA)*10.0                                           # km from the coast
-dsea = ndi.distance_transform_edt(LAND)*10.0                                          # km inland
+doff = geodist(~(SEA), 4000.0)                                           # km from the coast
+dsea = geodist(~(LAND), 4000.0)                                          # km inland
 ICEM = cv2.resize(np.load('ioaa_ice.npz')['icemon'].astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST)
 SL = np.load('ioaa_sealevel.npz'); LECZ = SL['lecz']
 TD = np.load('ioaa_tide.npz'); SPR = cv2.resize(np.nan_to_num(TD['spring']).astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST)
 SPR = fill(SPR, cv2.resize(TD['wet'].astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0)
 QA = np.load('../basins.npz')['qa'].astype(np.float32)
 mouthQ = np.where(LAND & (dsea <= 10), QA, 0)
-bigmouth = ndi.distance_transform_edt(~(mouthQ > 3000))*10.0 < 80
+bigmouth = geodist(~(~(mouthQ > 3000)), 4000.0) < 80
 # ---------------------------------------------------------------- habitats
-SEAG = SEA & SHELF & (DEP <= 70) & (doff <= 20) & (SSTc >= 6) & (SSTw <= 31) & ~REEF & ~KELP & ~bigmouth & (ICEM == 0)
-estuary = ndi.distance_transform_edt(~(mouthQ > 500))*10.0 < 120
-MARSH = LAND & (dsea <= 10) & LECZ & (np.abs(LAT) >= 25) & (np.abs(LAT) <= 65) & ~MANG & (estuary | (SPR >= 2.0))
+SEAG = SEA & SHELF & (DEP <= 70) & (doff <= 20) & (SSTc >= -1) & (SSTw <= 31) & ~REEF & ~KELP & ~bigmouth & (ICEM == 0)
+estuary = geodist(~(~(mouthQ > 500)), 4000.0) < 120
+MARSH = LAND & (dsea <= 10) & LECZ & ~MANG & (estuary | (SPR >= 2.0))          # review A19: wherever mangroves do not grow (no latitude test)
 TFLAT = LAND & (dsea <= 10) & LECZ & (SPR >= 3.0) & ~MANG
-CWC = SEA & (GEO == 1) & (DEP >= 200) & (DEP <= 1500) & (SSTa >= 4) & (SSTa <= 20)
+CWC = SEA & (GEO == 1) & (DEP <= 1500) & (SSTa >= 0) & (DEP >= np.where(SSTa > 20, 700, np.where(SSTa > 12, 450, 200)))   # review K7: the water at 200-1,500 m is cold under warm seas too
 SMT = SEA & (GEO == 7)
 SEAICE = SEA & (ICEM >= 1)
 NPP = up(np.load('ioaa_deep.npz')['npp']); NPP = fill(NPP, cv2.resize((~np.isnan(np.load('ioaa_deep.npz')['npp'])).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0)
@@ -83,8 +84,8 @@ for f in BJ['features']:
 n_vents = int(round(ridge_km/100))
 # ---------------------------------------------------------------- bleaching 2026
 SSTA26 = fill(up(np.load('ioaa_soc.npz')['ssta']), cv2.resize((~np.isnan(np.load('ioaa_soc.npz')['ssta'])).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0)
-HOT = 1.5*SSTA26 - 0.3
-DHW = 12*np.clip(HOT, 0, None)
+HOT = 1.5*SSTA26 - 0.3                                                     # hotspot: warm-season anomaly over the climatology
+DHW = 12*np.clip(HOT - 1.0, 0, None)                                        # review K8: only hotspots of 1 C or more accumulate (NOAA Coral Reef Watch)
 CORALW = SEA & (SSTw >= 24)
 BL = np.where(~CORALW, -1, np.select([DHW >= 12, DHW >= 8, DHW >= 4, DHW >= 1, HOT > -0.2], [5, 4, 3, 2, 1], 0)).astype(np.int8)
 BLN = ['No stress', 'Watch', 'Warning', 'Alert level 1', 'Alert level 2', 'Alert level 3 or more']
@@ -131,14 +132,15 @@ NT.sort(key=lambda d: -d['reef'])
 GN = json.load(open('../geo_names_2026.json'))['labels']
 SEAS = [g for g in GN if g['kind'] in ('sea', 'ocean')]
 PRO = json.load(open('protected_lore.json'))['reefs']
-lab, n = ndi.label(ndi.binary_dilation(REEF, iterations=3), structure=np.ones((3, 3)))
+lab, n = ndi.label(ndi.binary_dilation(REEF, iterations=1), structure=np.ones((3, 3)))   # review K7: reefs within about 30 km joined, as the note says
 lab = np.where(REEF, lab, 0)
-for y in np.nonzero(lab[:, 0] & lab[:, -1])[0]:
+for y in np.nonzero((lab[:, 0] > 0) & (lab[:, -1] > 0))[0]:            # review C: both ends painted (not a bitwise AND of labels)
     a_, b_ = lab[y, 0], lab[y, -1]
     if a_ and b_ and a_ != b_: lab[lab == b_] = a_
 ids, cnt = np.unique(lab[lab > 0], return_counts=True)
 sz = ndi.sum(area, lab, ids)
 def wd(a, b): d = abs(a - b); return min(d, W - d)
+_, (_ry, _rx) = ndi.distance_transform_edt(~np.isfinite(RICH), return_indices=True); RICH_F = RICH[_ry, _rx]   # a small system in cooler water takes the nearest richness
 SYS = []
 pick = list(ids[np.argsort(-sz)][:16])
 for r in PRO:
@@ -159,7 +161,7 @@ for k in pick:
     nats = [NATN[j - 1] for j in np.argsort(-nb)[:3] if nb[j] > 0.1*nb.sum()]
     if name is None: name = (nats[0] + ' reefs') if nats else 'Unnamed reefs'
     SYS.append(dict(name=name, canon=canon, x=float(cx), y=float(cy), zone=float(sz[list(ids).index(k)]), length=length, nations=nats,
-                    species=float(np.nanmax(RICH[m])), alert=float(area[m & (BL >= 3)].sum()/area[m].sum())))
+                    species=float(np.nanmax(RICH[m])) if np.isfinite(RICH[m]).any() else float(RICH_F[m].max()), alert=float(area[m & (BL >= 3)].sum()/area[m].sum())))
 from collections import Counter
 c_ = Counter(s['name'] for s in SYS)
 for nm_, c in c_.items():

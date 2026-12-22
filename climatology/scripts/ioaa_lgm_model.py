@@ -12,7 +12,7 @@ are paced alike (Milankovitch); the boundary conditions follow the PMIP4 protoco
    with the storm tracks nearer the equator in winter (up to +80 % at 34 degrees); evaporation falls with the
    temperature (potential evapotranspiration as T^1.5, after Thornthwaite).
 3. Ice sheets: where the glacial equilibrium line (the degree-day balance of Plate 8a under the glacial climate) lies
-   below the surface, spread over the ablation zone below it (up to 600 m under the line) and grown by the plastic
+   below the surface, spread over the ablation zone below it (up to 1,200 m under the line) and grown by the plastic
    profile of Nye (basal stress 70 kPa); three passes let the ice surface rise into the colder air. Sea-level
    equivalent: the ice beyond the present ice, x 0.917 / 361.8 million km2.
 4. Glacial biomes from the glacial climate: polar desert and tundra, steppe-tundra (the cold, dry grassland of the
@@ -49,7 +49,10 @@ EXPO = LGM_LAND & ~LAND
 # ---------------------------------------------------------------- 2. glacial climate
 TM = np.load('ioaa_t.npz')['mon'].astype(np.float32); PM = np.load('ioaa_prec_mon.npz')['mon'].astype(np.float32)
 ELV = cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
-pat = -(1 + 3.5*(np.abs(LAT)/90)**2)*np.where(LGM_LAND, 1.2, 0.8)
+# review A16: the land-sea contrast of the cooling is spread over about 500 km (continental interiors cool most), so the
+# band edges of the cooling map are not parallels and coastlines
+_landsm = ndi.gaussian_filter(LGM_LAND.astype(np.float32), (5, 5), mode=('nearest', 'wrap'))
+pat = -(1 + 3.5*(np.abs(LAT)/90)**2)*(0.8 + 0.4*_landsm)
 s = -6.0/float((pat*area).sum()/area.sum()); DT = (s*pat).astype(np.float32)
 win_n = np.array([1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1], bool)
 TL = TM + DT[None]
@@ -57,7 +60,7 @@ PL_ = np.zeros_like(PM)
 for m in range(12):
     winter = np.where(LAT >= 0, win_n[m], ~win_n[m])
     track = 1 + 0.8*np.exp(-((np.abs(LAT) - 34)/7)**2)*winter
-    PL_[m] = np.maximum(PM[m], 0)*np.clip(1 + 0.06*DT, 0.4, 1)*track
+    PL_[m] = np.maximum(PM[m], 0)*np.exp(0.065*np.minimum(DT, 0))*track      # review L6: about 6.5 % less rain per degree of cooling, no flat floor
 # ---------------------------------------------------------------- 3. ice sheets
 SO = '/tmp/ioaa_snow_core.so'
 subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', os.path.join(os.path.dirname(os.path.realpath(__file__)), 'ioaa_snow_core.c'), '-o', SO, '-lm'], check=True)
@@ -118,9 +121,11 @@ for j, d in enumerate(sheets, 1): SHEETID[lab == d['id']] = j; d['id'] = j
 TA = TL.mean(0); TW = TL.max(0); TC = TL.min(0); PA = PL_.sum(0)
 pth = 20*np.maximum(TA, 0) + 280
 BIO = np.zeros((H, W), np.int8)
-cond = [(TW < 10, 2), ((TW >= 10) & (TW < 15) & (PA < 400), 3), ((TW >= 10) & (TC < -3) & (PA >= 350), 4),
-        ((TC >= -3) & (TW >= 10) & (PA >= 600), 5), ((PA < pth) & (PA >= pth/2), 6), (PA < pth/2, 7),
-        ((TC >= 18) & (PA >= 800) & (PA < 1500), 8), ((TC >= 18) & (PA >= 1500), 9)]
+# review L6: the cold classes come after the dry ones, so cold dry land is polar desert and steppe-tundra, not "Desert"
+cond = [((TW >= 10) & (TW < 19) & (TC < -3) & (PA >= 350), 4), ((TC >= -3) & (TW >= 10) & (PA >= 600) | (TW >= 19) & (TC < -3) & (PA >= 500), 5),   # review E10: warm-summer D lands are mixed forest, not taiga
+        ((PA < pth) & (PA >= pth/2), 6), (PA < pth/2, 7),
+        ((TC >= 18) & (PA >= 800) & (PA < 1500), 8), ((TC >= 18) & (PA >= 1500), 9),
+        ((TW >= 10) & (TW < 15) & (PA < 400), 3), (TW < 10, 2)]
 BIO[LGM_LAND] = 5
 for c, k in cond: BIO[LGM_LAND & c] = k
 BIO[(BIO == 5) & LGM_LAND & (TC >= 18)] = 8
@@ -130,9 +135,10 @@ BNAME = [None, 'Ice sheets', 'Polar desert and tundra', 'Steppe-tundra', 'Taiga'
 # present biomes on the same rules (for the comparison table)
 TA0 = TM.mean(0); TW0 = TM.max(0); TC0 = TM.min(0); PA0 = np.maximum(PM, 0).sum(0); pth0 = 20*np.maximum(TA0, 0) + 280
 B0 = np.zeros((H, W), np.int8); B0[LAND] = 5
-for c, k in [(TW0 < 10, 2), ((TW0 >= 10) & (TW0 < 15) & (PA0 < 400), 3), ((TW0 >= 10) & (TC0 < -3) & (PA0 >= 350), 4),
-             ((TC0 >= -3) & (TW0 >= 10) & (PA0 >= 600), 5), ((PA0 < pth0) & (PA0 >= pth0/2), 6), (PA0 < pth0/2, 7),
-             ((TC0 >= 18) & (PA0 >= 800) & (PA0 < 1500), 8), ((TC0 >= 18) & (PA0 >= 1500), 9)]:
+for c, k in [((TW0 >= 10) & (TW0 < 19) & (TC0 < -3) & (PA0 >= 350), 4), ((TC0 >= -3) & (TW0 >= 10) & (PA0 >= 600) | (TW0 >= 19) & (TC0 < -3) & (PA0 >= 500), 5),
+             ((PA0 < pth0) & (PA0 >= pth0/2), 6), (PA0 < pth0/2, 7),
+             ((TC0 >= 18) & (PA0 >= 800) & (PA0 < 1500), 8), ((TC0 >= 18) & (PA0 >= 1500), 9),
+             ((TW0 >= 10) & (TW0 < 15) & (PA0 < 400), 3), (TW0 < 10, 2)]:              # the same rules as the glacial ones (review E10, L6)
     B0[LAND & c] = k
 B0[(B0 == 5) & LAND & (TC0 >= 18)] = 8; B0[PRES & LAND] = 1
 PF = np.zeros((H, W), np.int8)
@@ -233,7 +239,8 @@ def insol_month(ecc, obl, lperi):
 Q0 = insol_month(0.0167, 23.44, 102.9); Q6 = insol_month(0.018682, 24.105, 0.87)
 dQ = Q6 - Q0
 dQ_jja = dQ[5:8].mean(0); dQ_djf = dQ[[11, 0, 1]].mean(0)
-sumq = np.where(lat >= 0, dQ_jja, dQ_djf)[:, None]*np.ones((1, W))
+_wn = 0.5 + 0.5*np.tanh(lat/8.0)                                          # review A17: the summer season fades across the equator
+sumq = (_wn*dQ_jja + (1 - _wn)*dQ_djf)[:, None]*np.ones((1, W))
 HOL = (sumq*np.where(LAND, 0.04, 0.015)).astype(np.float32)
 HOL = ndi.gaussian_filter(HOL, 2)
 GREEN = LAND & (LAT >= 12) & (LAT <= 30) & (AI0 < 0.2) & (np.load('ioaa_prec.npz')['ann'] < 250)

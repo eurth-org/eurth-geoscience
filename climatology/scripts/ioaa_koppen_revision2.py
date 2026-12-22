@@ -1,0 +1,156 @@
+"""Second revision of the Koppen map of Eurth (cls3.npy, 19 December 2026 -> 22 December 2026), after the review of
+22 December 2026 (sections A.1, I and H5 of the review).
+
+Tavok and the nations of active players are not changed (their climates are lore). Everywhere else:
+
+A. The hard lines of latitude of the rules that made the map (addclim.py) become gradual. A threshold of latitude or
+   height moves with a smooth noise field and with height, so no class edge runs along a parallel:
+   A1-A2  Cfb / Cfc: subpolar oceanic where  lat + 4.5 * warm-current factor ... (see cfc_line), instead of exactly 57
+          degrees, and 50 degrees on warm-current coasts.
+   A3     the strip of 50-51.75 S that skipped every rule is treated like the rest; only the Antargis continent (land
+          joined to the pole) keeps its classes.
+   A4     the tree line (ET) falls with latitude: 4,000 m equatorward of 40 degrees, 3,000 m at 55, 2,000 m at 65,
+          in place of a step from 4,000 to 3,000 m at 50 degrees.
+   A9     mediterranean highlands become Dsb/Dsc above a height that rises equatorward (1,700 m at 35 degrees,
+          2,300 m at 28), not only poleward of 35 degrees.
+I. Conflicts between the map and relief or latitude (review, section I):
+   I1     D climates equatorward of about 33 degrees on low ground take the C class of the same regime;
+   I2-I3  tropical (A) land poleward of about 27 degrees takes the humid subtropical class;
+   I4     Cs within 15 degrees of the equator on low ground takes Aw/As (dry-summer tropical);
+   I5     BWh/BSh within 8 degrees of the equator on low ground take the next wetter class (BSh, Aw/As);
+   I6/H5  Dfc north of about 72 degrees, and Dfc on coasts that face sea ice in September, take ET;
+   I7     BWh/BSh above about 2,000 m take BWk/BSk;
+   I8     Dfa/Dfb above 3,000 m take Dfc.
+The changed pixels are cleaned of specks (patches under 64 pixels take their surroundings). Writes cls3.npy (the class
+map of record that every model reads) and koppen_revision2.json (areas changed, by rule and by class pair).
+usage: python3 ioaa_koppen_revision2.py
+"""
+import json, numpy as np, cv2
+from scipy import ndimage as ndi
+from classes import C, IDX as I
+
+F0 = np.load('cls3.npy'); H, W = F0.shape
+land = np.load('land.npy')
+lat = (90 - (np.arange(H) + 0.5)/H*180)[:, None]*np.ones((1, W), np.float32); alat = np.abs(lat)
+area = np.cos(np.radians(lat))*(40030/W)*(20015/H)
+E = cv2.resize(cv2.GaussianBlur(np.load('e_final.npy').astype(np.float32), (0, 0), 1.5), (W, H), interpolation=cv2.INTER_LINEAR)
+
+# ---- protected land: Tavok and the nations of active players (lore)
+PLAYERS = ['Tavok', 'Sunseong', 'Orioni', 'Aurora', 'Tagmatium', 'Ionio', 'Baltica', 'Centennia-Cardina', 'Flaca-Vul', 'Kíziáuke',
+           'Mikochi', 'Piekinigaje', 'Welkija', 'Charkov', 'Cruciastâda', 'Esonice', 'Aldace', 'Rhodellia', 'Nova Occidentalis', 'Kolhar',
+           'Ymutz-Mizlan', 'Denawar', 'Bamraland', 'Arneland', 'Verraine', 'Ralzawr', 'Helsium', 'Sahra', 'Mejilia', 'Ahrana', 'Marchyydion',
+           'Pentium', 'Poja', 'Stedoria', 'Garindina', 'Erisoria', 'Iverica', 'Cherkessk', 'Ealis', 'Gaellicia', 'Gallambria', 'Luterna',
+           'Neusrya', 'Sokhanistan', 'Suminto', 'Tabaristan', 'Zuydland', 'Breugua', 'Caliveis', 'Coedana', 'Marcendy', 'Kalei',
+           'Sonnenland', 'Shinkaigan', 'Tonkah', 'Rutenland', 'Īrīvet', 'Basahlan', 'Munyara', 'Kaseka']
+NAT = np.load('../nations.npy'); NN = json.load(open('../nations_oil.json'))['names']
+ids = [NN.index(n) + 1 for n in PLAYERS if n in NN]
+miss = [n for n in PLAYERS if n not in NN]
+if miss: print('not on the nations raster:', miss)
+prot = cv2.resize(np.isin(NAT, ids).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+prot = cv2.dilate(prot.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0                    # and their borders
+tav = cv2.resize((NAT == NN.index('Tavok') + 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+
+# ---- Antargis: the land joined to the south pole (the old rule used every row south of 51.75 S)
+lab, k = ndi.label(land)
+south = np.unique(lab[-40:][lab[-40:] > 0])
+ant = np.isin(lab, south)
+print('Antargis: %.1f million km2' % (area[ant].sum()/1e6))
+
+# ---- smooth noise fields (fixed seed), so thresholds wander and no edge follows a parallel
+rng = np.random.default_rng(22)
+def nz(sc):
+    z = ndi.gaussian_filter(rng.standard_normal((H//8, W//8)).astype(np.float32), sc, mode=('nearest', 'wrap'))
+    z = z/z.std(); return cv2.resize(z, (W, H), interpolation=cv2.INTER_LINEAR)
+N1, N2, N3 = nz(4), nz(6), nz(3)
+
+ok = land & ~prot & ~ant
+F = F0.copy()
+done = {}
+def change(mask, frm, to, rule):
+    frm = [I[c] for c in ([frm] if isinstance(frm, str) else frm)]
+    m = mask & ok & np.isin(F, frm)
+    if isinstance(to, dict):
+        for a, b in to.items():
+            mm = m & (F == I[a]); F[mm] = I[b]; done[rule] = done.get(rule, 0) + float(area[mm].sum())
+    else:
+        F[m] = I[to]; done[rule] = done.get(rule, 0) + float(area[m].sum())
+
+# ---- A1-A3: Cfb / Cfc
+cur = cv2.imread('ocean_currents.png')[..., ::-1].astype(int)
+warm = (cur[..., 0] > 200) & (cur[..., 1] < 60) & (cur[..., 2] < 60)
+warm = cv2.resize(warm.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+dsea = ndi.distance_transform_edt(land)
+cosl = np.cos(np.radians(lat))
+dwarm = ndi.distance_transform_edt(~warm)*np.maximum(cosl, 0.2)**0.5                # roughly km/2.5
+wf = np.clip(1 - dwarm/180, 0, 1)*np.clip(1 - dsea/45, 0, 1)                         # warm-current coast, 0-1
+lat_cfc = 57 - 6.0*wf - E/400 + 1.2*N1                                               # Cfc poleward of this latitude
+oceanic = np.isin(F, [I['Cfb'], I['Cfc']]) & (alat >= 46) & (E < 1500)
+change(oceanic & (alat >= lat_cfc), 'Cfb', 'Cfc', 'A1-A3 Cfb to Cfc')
+change(oceanic & (alat < lat_cfc - 0.5), 'Cfc', 'Cfb', 'A1-A3 Cfc to Cfb')
+
+# ---- A4: tree line falling with latitude
+zt = np.interp(alat, [0, 40, 55, 65, 75], [4000, 4000, 3000, 2000, 1000]) + 150*N2
+was_et_rule = (F == I['ET']) & (alat < 62) & (E > 2900)                                # ET made by the old height rule
+nonet = {**{c: c for c in []}}
+# below the new line: back to the class of the surrounding non-ET land
+below = was_et_rule & (E < zt - 100) & ok
+if below.any():
+    other = (F != I['ET']) & (F != I['EF']) & land & (F >= 0)
+    _, (iy, ix) = ndi.distance_transform_edt(~other, return_indices=True)
+    nb = F[iy, ix]
+    m = below; F[m] = nb[m]; done['A4 ET below the tree line'] = float(area[m].sum())
+above = (E > zt) & ok & ~np.isin(F, [I['ET'], I['EF']]) & (F >= 0)
+F[above] = I['ET']; done['A4 ET above the tree line'] = float(area[above].sum())
+
+# ---- A9: mediterranean highlands
+zds = 1700 + np.clip(35 - alat, 0, 10)*85 + 120*N3
+change((alat >= 25) & (E > zds) & (E <= zds + 900), ['Csa', 'Csb'], 'Dsb', 'A9 Cs to Dsb')
+change((alat >= 25) & (E > zds + 900), ['Csa', 'Csb', 'Csc'], 'Dsc', 'A9 Cs to Dsc')
+
+# ---- I1: D climates in the low subtropics
+lat_d = 33 - np.clip(E/1500, 0, 1)*8 + 1.0*N1
+D2C = {'Dfa': 'Cfa', 'Dfb': 'Cfb', 'Dfc': 'Cfb', 'Dfd': 'Cfb', 'Dsa': 'Csa', 'Dsb': 'Csb', 'Dsc': 'Csb', 'Dsd': 'Csb',
+       'Dwa': 'Cwa', 'Dwb': 'Cwb', 'Dwc': 'Cwb', 'Dwd': 'Cwb'}
+change((alat < lat_d) & (E < 1500), list(D2C), D2C, 'I1 D to C')
+# ---- I2-I3: tropical land too far poleward
+lat_a = 27 + 1.0*N2
+change(alat > lat_a, ['Af', 'Am'], 'Cfa', 'I3 Af/Am to Cfa')
+change(alat > lat_a, 'Aw/As', 'Cwa', 'I3 Aw to Cwa')
+# ---- I4: mediterranean climates at the equator
+change((alat < 15 + 1.0*N3) & (E < 1000), ['Csa', 'Csb'], 'Aw/As', 'I4 Cs to As')
+# ---- I5: hot deserts on the equator
+change((alat < 8 + 0.8*N1) & (E < 1000), 'BSh', 'Aw/As', 'I5 BSh to Aw')
+change((alat < 8 + 0.8*N1) & (E < 1000), 'BWh', 'BSh', 'I5 BWh to BSh')
+# ---- I6/H5: subarctic forest in the high Arctic and on coasts against summer sea ice
+ice9 = np.load('ioaa_ice.npz')['med'][8].astype(np.float32)
+if ice9.max() > 1.5: ice9 = ice9/100
+icy = cv2.resize((ice9 >= 0.5).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+icy &= ~land
+near_ice = ndi.distance_transform_edt(~icy) < 6
+change((lat > 72 + 1.0*N2) | (near_ice & (lat > 60)), ['Dfc', 'Dfd'], 'ET', 'I6/H5 Dfc to ET')
+# ---- I7: hot deserts on high ground
+zk = 2000 + 150*N3
+change(E > zk, 'BWh', 'BWk', 'I7 BWh to BWk'); change(E > zk, 'BSh', 'BSk', 'I7 BSh to BSk')
+# ---- I8: warm-summer continental on high ground
+change(E > 3000 + 150*N1, ['Dfa', 'Dfb'], 'Dfc', 'I8 Dfa/Dfb to Dfc')
+
+# ---- specks of the changes take their surroundings
+chg = (F != F0) & land
+for _ in range(2):
+    lab2, k2 = ndi.label(chg, structure=np.ones((3, 3)))
+    sz = np.bincount(lab2.ravel()); small = (sz < 64); small[0] = False
+    sm = small[lab2]
+    F[sm] = F0[sm]; chg = (F != F0) & land
+assert not (chg & tav).any(), 'Tavok changed'
+assert not (chg & prot).any(), 'a protected nation changed'
+pairs = {}
+for a, b in zip(F0[chg].tolist(), F[chg].tolist()):
+    pairs[(a, b)] = pairs.get((a, b), 0) + 1
+tot = float(area[chg].sum())
+rep = dict(changed_km2=tot, share_of_land=tot/float(area[land].sum()), by_rule={k: round(v) for k, v in done.items()},
+           by_pair=sorted([[C[a][0], C[b][0], round(float(n)*float(area[chg].mean()))] for (a, b), n in pairs.items()], key=lambda r: -r[2])[:40],
+           protected=PLAYERS)
+np.save('cls3.npy', F)
+json.dump(rep, open('koppen_revision2.json', 'w'), indent=1, ensure_ascii=False)
+print('changed %.2f million km2 (%.1f %% of land)' % (tot/1e6, 100*rep['share_of_land']))
+for k_, v in done.items(): print(' ', k_, round(v/1e3), 'thousand km2')

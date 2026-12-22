@@ -21,6 +21,8 @@ sys.path.insert(0, '.')
 from ebm import run, gmean, P, LAT, NX, NY
 from ebm_inputs import earth, eurth
 from scipy import ndimage as ndi
+from geodist import geodist
+from tavok_lock import lock
 
 fit = json.load(open('ebm_fit.json')); R = json.load(open('ebm_results.json'))
 Q = dict(P, A=fit['A'], a2=fit['a2'], D=fit['D'], C_land=fit['C_land'], a_snow=fit['a_snow'])
@@ -86,13 +88,18 @@ def side_dist(Lm):
         dE[i]=(ext[np.clip(k,0,len(ext)-1)]-xs); dW[i]=(xs-ext[np.clip(k-1,0,len(ext)-1)])
     return dE*10.0*np.cos(np.radians(lat_hr))[:,None],dW*10.0*np.cos(np.radians(lat_hr))[:,None]   # km
 Lb=land_hr>0.5
-dE,dW=side_dist(Lb)
+# review B2: an island of one cell must not warm the sea on one side and cool it on the other; the row walk is done on
+# the land masses of 40,000 km2 or more, and its distances are smoothed across rows (no steps between neighbouring rows)
+_lab,_n=ndi.label(Lb); _sz=np.bincount(_lab.ravel()); _big=(_sz>=400); _big[0]=False
+dE,dW=side_dist(_big[_lab])
+_rs=lambda D: ndi.gaussian_filter(np.minimum(D,8000.0),(15,2),mode=('nearest','wrap'))
+dE,dW=_rs(dE),_rs(dW)
 al=np.abs(lat_hr)[:,None]
 sub=np.exp(-((al-28)/14)**2); mid=np.exp(-((al-55)/11)**2)
 CUR=(sub*(2.5*np.exp(-dW/900)-3.5*np.exp(-dE/700))+mid*(4.0*np.exp(-dE/1500)-3.0*np.exp(-dW/1000))).astype(np.float32)
 CUR[Lb]=0
 CUR=ndi.gaussian_filter(CUR,12)
-dsea0=ndi.distance_transform_edt(Lb)*10.0
+dsea0=geodist(~Lb,3000.0)                       # km inland, on the sphere (review D)
 CUR=np.where(Lb,CUR*np.exp(-dsea0/400.0),CUR)
 TM+=CUR[None]
 # b) continentality: the 2-degree model smooths the land-sea contrast of the seasons; the seasonal anomaly over land is
@@ -100,12 +107,17 @@ TM+=CUR[None]
 #    In middle latitudes the westerlies carry continental air to the east coasts (Boston, Vladivostok: annual range
 #    25-40 C against 12-15 C on the west coasts at the same latitude), so the distance used there is the larger of the
 #    distance from the sea and 70 % of the fetch over land upwind (westward), weighted by the westerly belt (30-70 deg).
-dsea=ndi.distance_transform_edt(land_hr>0.5)*10.0
+dsea=geodist(~(land_hr>0.5),3000.0)               # km from the sea, on the sphere (review D)
 _, fetchW = side_dist(~Lb)
+# review B1: the fetch walked along one row jumps between a row that touches a bay and the row beside it; it is smoothed
+# across rows (about 300 km) so the seasonal amplitude changes gradually
+fetchW = ndi.gaussian_filter(np.minimum(fetchW, 6000.0), (15, 3), mode=('nearest', 'wrap'))
 wwest = np.exp(-((al - 50)/18)**2)
 deff = np.where(Lb, np.maximum(dsea, wwest*0.7*np.minimum(fetchW, 6000.0)), 0).astype(np.float32)
 del fetchW
-fcont=1+2.2*(1-np.exp(-deff/900.0))
+# review F4: the amplification is weaker in the low latitudes (Earth: largest annual range near 30 degrees about 25 C)
+latf = 0.35 + 0.65*np.clip((al - 15)/35, 0, 1)
+fcont=(1+2.2*latf*(1-np.exp(-deff/900.0))).astype(np.float32)
 _ann=TM.mean(0)
 TM=_ann[None]+(TM-_ann[None])*fcont[None]
 del _ann
@@ -114,7 +126,9 @@ del _ann
 #     ice surfaces (ice caps of the Koppen map and the southern ice sheet) cannot warm the air above about -1 C in
 #     the monthly mean: the energy goes into melting (Antarctic coasts: warmest month about 0 C)
 _K = kmap(W, H)
-ICE_T = ndi.gaussian_filter(((land_hr > 0.5) & ((_K == 29) | (lat_hr[:, None] < -62))).astype(np.float32), 2)
+# review F10: the ice surface is the ice cap class (EF) and the unclassified land of the southern ice sheet, not all land
+# south of 62 S whatever its class
+ICE_T = ndi.gaussian_filter(((land_hr > 0.5) & ((_K == 29) | ((lat_hr[:, None] < -62) & (_K < 0)))).astype(np.float32), 2)
 _ICE_IDX = np.nonzero(ICE_T > 0.01)
 def limits(TM):
     TM = np.array(TM, dtype=np.float32, copy=True)
@@ -132,7 +146,7 @@ L = land_hr > 0.5
 target = R['eurth_1991_2020']
 # land offset: coasts follow the adjacent sea (weight rising with the distance from the sea, e-folding 150 km), so small
 # islands and maritime coasts are not lifted above the sea around them
-wl = ndi.gaussian_filter(L.astype(np.float32), 3)*(1 - np.exp(-ndi.distance_transform_edt(L)*10.0/150.0))
+wl = ndi.gaussian_filter(L.astype(np.float32), 3)*(1 - np.exp(-geodist(~L, 1500.0)/150.0))
 
 fl = float(cosl[L].sum()/cosl.sum())
 TM0 = TM.copy(); OFF = np.zeros_like(TM[0])
@@ -171,7 +185,7 @@ def bound_tables():
             if code == 'EF': hi['h'][i] = 0 - g
             else: lo['h'][i] = 0 + g
             continue
-        lo['h'][i] = 10 + g
+        if G != 'B': lo['h'][i] = 10 + g               # review F11: arid is tested before polar, so B has no summer bound
         if G == 'A': lo['c'][i] = 18 + g
         if G == 'B':
             if code[2] == 'h': lo['m'][i] = 18 + g
@@ -219,6 +233,8 @@ def koppen_consistency(TM):
             v = x + A_*(1 - sw)/2 + B_*(1 + sw)/2
             d = np.where(v < B[k][0], B[k][0] - v, np.where(v > B[k][1], B[k][1] - v, 0))
             A_ += d; B_ += d
+        # review F9: the adjustments must not undo the first step
+        A_ = np.clip(A_, B['c'][0] - tc, B['c'][1] - tc); B_ = np.clip(B_, B['h'][0] - th, B['h'][1] - th)
         return A_*m8, B_*m8
     CAP = 15.0                                   # larger corrections would contradict the relief (see the notes)
     for it in range(120):
@@ -280,7 +296,18 @@ def exact_pass(MONR, LIM=6.0):
     Ts = np.sort(MONR, axis=0)
     r = Lr & (Kr >= 0) & ((need(Ts[0], 'c') != 0) | (need(Ts[11], 'h') != 0) | (need(Ts[8], '4') != 0) | (need(MONR.mean(0), 'm') != 0))
     return MONR, r, big & Lr & (Kr >= 0), size, Kr
+MONR0 = MONR.copy()
 MONR, _rest, _conf, _size, _Kr = exact_pass(MONR)
+# review F8: the 10 km fields (Plates 1a, 1b, 1c) take the exact pass too, not only the monthly normals
+for m in range(12): TM[m] += cv2.resize(MONR[m] - MONR0[m], (W, H), interpolation=cv2.INTER_LINEAR)
+del MONR0
+ann = TM.mean(0); warm = TM.max(0); cold = TM.min(0)
+# Tavok's climate is lore (AGENTS.md rule 1): its published normals are put back inside it
+ann = lock(ann, 't_ann'); warm = lock(warm, 't_warm'); cold = lock(cold, 't_cold')
+TM[0] = lock(TM[0], 't_jan'); TM[6] = lock(TM[6], 't_jul')
+MONR = lock(MONR, 't_mon')
+glob = float((ann*cosl).sum()/cosl.sum())
+nh = float((ann*cosl)[lat_hr > 0].sum()/cosl[lat_hr > 0].sum()); sh = float((ann*cosl)[lat_hr < 0].sum()/cosl[lat_hr < 0].sum())
 _cw = np.cos(np.radians(90 - (np.arange(1000) + 0.5)*0.18))[:, None]*np.ones((1, 2000))
 _Lr = _Kr >= 0
 print('exact pass: temperature thresholds still unmet on %.2f %% of land (conflicts with the relief %.2f %%)' % (
@@ -305,7 +332,7 @@ json.dump(dict(conflicts=CONF, rest_pct=100*float((_cw*_rest).sum()/(_cw*_Lr).su
 np.save('ioaa_t_conflict_mask.npy', _conf)
 np.savez_compressed('ioaa_t.npz', ann=ann.astype(np.float16), warm=warm.astype(np.float16), cold=cold.astype(np.float16),
                     jan=TM[0].astype(np.float16), jul=TM[6].astype(np.float16),
-                    mon=MONR.astype(np.float16))
+                    mon=MONR.astype(np.float16), cur=cv2.resize(CUR, (2000, 1000), interpolation=cv2.INTER_AREA).astype(np.float16))
 # ---------------------------------------------------------------- latitude profiles (zonal means of the annual mean)
 zE = (ann*1).mean(1)
 annT = mT.mean(0); offT = 14.38 - gmean(annT)               # Earth: model shifted to the observed 1991-2020 mean

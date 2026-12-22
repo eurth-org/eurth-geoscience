@@ -2,7 +2,7 @@
 # IHO-IOC GEBCO Gazetteer of Undersea Feature Names (IHO-IOC, 2019, Bathymetric Publication B-6).
 # 1. Depth. The cartographers' map paints five depth zones (0-200, 200-1000, 1000-4000, 4000-6000 m and
 #    deeper); every pixel stays in its zone. Inside a zone the depth follows a model: the plate-cooling
-#    curve on the age of the ocean floor (SIM 2026-6; Stein and Stein, 1992), the continental shelf, slope
+#    curve on the age of the ocean floor (SIM 2026-5; Stein and Stein, 1992), the continental shelf, slope
 #    and rise, the trenches along the subduction zones (SIM 2026-1), the hotspot swells and seamount chains,
 #    and the oceanic plateaus of the large igneous provinces.
 # 2. Undersea features named after IHO-IOC rules (a specific term from a nearby geographic feature, then

@@ -19,6 +19,7 @@ Since the IOAA normals match the map of record on every cell (Plate 5a), the pre
 from ioaa_kmap import kmap
 import numpy as np, json, cv2
 from scipy import ndimage as ndi
+from geodist import geodist                      # km on the sphere (review D)
 from classes import C, IDX
 
 T = np.load('ioaa_t.npz'); MON0 = T['mon'].astype(np.float64); _, H, W = MON0.shape
@@ -93,7 +94,7 @@ valid = LAND & (K >= 0)
 G0 = main(K)
 km_px = 20.0*(0.5 + 0.5*cw)                                                    # cell size, km (mean of the two axes)
 def dist_to(mask):
-    return ndi.distance_transform_edt(~mask)*km_px
+    return geodist(~(~mask), 4000.0)
 def grad(F, s_=8):
     Fs = ndi.gaussian_filter(F, s_, mode=['nearest', 'wrap'])
     gy, gx = np.gradient(Fs)

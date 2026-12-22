@@ -61,7 +61,7 @@ HIGH = ELV > 1500                                                         # redu
 # ---------------------------------------------------------------- ITCZ
 def itcz(P, m):
     band = np.abs(lat) <= 22
-    S = P - 6.0*smooth(DES, 10) + 0.004*np.abs(lat)[:, None]**2          # avoid desert heat lows; keep near the equator
+    S = P + 6.0*smooth(DES, 10) + 0.004*np.abs(lat)[:, None]**2          # avoid desert heat lows (review J5: they are penalised, not sought); keep near the equator
     S = np.where(band[:, None], S, 1e9)
     i = np.argmin(S, axis=0)
     y = lat[i]

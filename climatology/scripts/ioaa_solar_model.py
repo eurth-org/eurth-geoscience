@@ -31,11 +31,16 @@ for m, J in enumerate(MIDJ):
     Ra = 24*60/np.pi*0.0820*(1361/1367)*dr*(ws*np.sin(phi)*np.sin(dec) + np.cos(phi)*np.cos(dec)*np.sin(ws))    # MJ/m2/day
     H0[m] = np.maximum(Ra, 0); N[m] = 24/np.pi*ws
 f_st = np.clip((np.abs(LAT) - 30)/30, 0, 1)
+# review J4: marine stratus and fog over cold upwelling coasts (Lima, the Atacama and Namib coasts), with or without
+# rain: strongest on the coast and over the cold water, fading some 150 km inland
+from geodist import geodist
+_UP = np.nan_to_num(np.load('ioaa_curr.npz')['upm'].astype(np.float32), nan=0) > 0
+FOG = np.exp(-(geodist(_UP, 600.0)/150.0)**2).astype(np.float32)
 S = np.zeros((12, H, W), np.float32)
 for m in range(12):
     P = np.maximum(PM[m], 0); T = TM[m]
     Pe = P/(1 + np.maximum(T, 0)/8)
-    S[m] = np.clip(0.90 - 0.30*np.log1p(Pe/12) - 0.22*f_st*np.clip(P/40, 0, 1), 0.12, 0.92)
+    S[m] = np.clip(0.90 - 0.30*np.log1p(Pe/12) - 0.22*f_st*np.clip(P/40, 0, 1) - 0.38*FOG, 0.12, 0.92)
 alt = 1 + 0.035*np.clip(ELV, 0, 6000)/1000
 GHId = H0*(0.25 + 0.50*S)*alt/3.6                                   # kWh/m2/day
 GHI = (GHId*DAYS[:, None, None]).sum(0)                              # kWh/m2/year

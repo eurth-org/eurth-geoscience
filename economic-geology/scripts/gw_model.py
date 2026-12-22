@@ -22,6 +22,7 @@ REC = cv2.resize(np.nan_to_num(np.load('clim/ioaa_recharge.npz')['rec'], nan=0).
 REC = np.where(LANDN, np.clip(REC, 0, None), 0)
 NAT = np.load('nations.npy'); NATN = json.load(open('nations_oil.json'))['names']
 POP = json.load(open('population_2026.json'))['population']
+import sys as _s; _s.path.insert(0, '.'); from nation_pop import pop as pop_of                                                    # review O4
 # ---------- settings ----------
 SET = np.zeros((H, W), np.int8)
 SET[LANDN] = 3                                                                           # local and shallow aquifers
@@ -61,7 +62,7 @@ NT = []
 for i, nm in enumerate(NATN, 1):
     m = (NAT == i) & LANDN
     if m.sum() < 30: continue
-    rv = float(VOLR[m].sum()); pop = POP.get(nm)
+    rv = float(VOLR[m].sum()); pop = pop_of(nm)
     NT.append(dict(name=nm, area=float(area[m].sum()), renew=rv, pop=pop, percap=(rv*1e9/pop if pop else None),
                    basin=float(area[m & (SET == 1)].sum()/area[m].sum()), saline=float(area[m & BR].sum()/area[m].sum())))
 PC = np.full((H, W), np.nan, np.float32)

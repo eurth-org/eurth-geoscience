@@ -39,14 +39,19 @@ deep = cv2.resize(DEP, (NX, NY), interpolation=cv2.INTER_AREA)/np.maximum(cv2.re
 Hg = np.where(shfrac > 0.5, shf, np.maximum(deep, 50))
 Hg = np.flipud(Hg).astype(np.float32).copy()                                       # south to north
 WET = np.flipud(seaf >= 0.5).copy()
-WET &= (np.abs(latc) <= 76)[:, None]
+WET &= (np.abs(latc) <= 82)[:, None]                                              # review A11: the polar seas to 82 degrees (was 76)
 # keep the world ocean only (no isolated cells)
 lab, n = ndi.label(WET); sz = np.bincount(lab.ravel()); sz[0] = 0; WET = (lab == sz.argmax()) | np.isin(lab, np.nonzero(sz > 200)[0])
 Hg = np.where(WET, np.clip(Hg, 10, 7000), 0).astype(np.float32)
 WETu = WET.astype(np.uint8).copy()
 CONS = {'M2': (0.2427*0.69, 2*np.pi/(12.4206*3600), 2), 'S2': (0.1129*0.69, 2*np.pi/(12.0*3600), 2),
         'K1': (0.1415*0.69, 2*np.pi/(23.9345*3600), 1), 'O1': (0.1005*0.69, 2*np.pi/(25.8193*3600), 1)}
-DT = 30.0; DAYS = 10
+DAYS = 10
+# time step by the CFL condition of the shallow-water waves on the narrowest wet cells (review A11: the polar seas)
+_dx = 6371e3*np.radians(360/NX)*np.cos(np.radians(latc))[:, None]*np.ones((1, NX))
+_c = np.sqrt(9.81*np.maximum(Hg, 10))
+DT = float(min(30.0, 0.6*np.min(np.where(WET, _dx/_c, 1e9))/np.sqrt(2)))
+print('tide time step', round(DT, 1), 's')
 OUT = {}
 for name, (amp, om, sp) in CONS.items():
     per = 2*np.pi/om; nan_ = int(round(np.floor(2*86400/per)*per/DT))

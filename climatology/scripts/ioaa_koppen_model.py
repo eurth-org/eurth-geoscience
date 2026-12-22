@@ -33,8 +33,9 @@ Pwdry = np.where(~summer, PM, np.inf).min(0); Pwwet = np.where(~summer, PM, -np.
 Pdry = PM.min(0)
 pth = 10*np.where(Pw >= 0.7*MAP, 2*MAT, np.where(Ps >= 0.7*MAP, 2*MAT + 28, 2*MAT + 14))
 code = np.full((H, W), '', object)
-E = Th <= 10
-B = ~E & (MAP < pth)
+# review F11: arid (B) is tested first, then polar (E), as in Peel et al. (2007) and Beck et al. (2018)
+B = MAP < pth
+E = ~B & (Th <= 10)
 A = ~E & ~B & (Tc >= 18)
 CD = ~E & ~B & ~A
 out = np.full((H, W), -1, np.int16)

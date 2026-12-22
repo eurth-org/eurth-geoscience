@@ -15,6 +15,7 @@ Viewer and the USGS Coastal Vulnerability Index).
 """
 import numpy as np, json, cv2
 from scipy import ndimage as ndi
+from geodist import geodist                      # km on the sphere (review D)
 H, W = 2000, 4000
 lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
 LAT = lat[:, None]*np.ones((1, W)); LON = np.ones((H, 1))*lon[None, :]
@@ -30,7 +31,7 @@ LG = np.load('ioaa_lgm.npz'); THK = up2(LG['thk']); ICE_L = up2(LG['ice'].astype
 PERM = cv2.resize(np.load('ioaa_snow.npz')['perm'].astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 gone = np.where(ICE_L & ~PERM, THK, 0)                                  # ice that has melted since the glacial maximum
 GIA = 10.0*ndi.gaussian_filter(gone, 15)/3000
-dmarg = ndi.distance_transform_edt(~ICE_L)*km
+dmarg = geodist(~(~ICE_L), 4000.0)
 BULGE = -1.5*np.exp(-((dmarg - 400)/250)**2)*(~ICE_L)*(ndi.gaussian_filter(gone, 40) > 50)
 VLM = (GIA + BULGE).astype(np.float32)                                  # mm a year, + up
 # ---------------------------------------------------------------- deltas
@@ -39,7 +40,7 @@ UDEF = json.load(open('../geounits.json')); code = [u[0] for u in UDEF]
 QA = GU == code.index('Qa') + 1
 RIV8 = np.load('../geo_rivers8.npy')
 RIV = RIV8.reshape(H, 2, W, 2).any(axis=(1, 3))
-dsea = ndi.distance_transform_edt(LAND)*km
+dsea = geodist(~(LAND), 4000.0)
 mouth = RIV & (dsea <= 12)
 lab, n = ndi.label(ndi.binary_dilation(mouth, iterations=3))
 NAT = np.load('../nations.npy'); NATN = json.load(open('../nations_oil.json'))['names']
@@ -70,11 +71,13 @@ SUBS = ndi.gaussian_filter(SUBS, 2)
 CU = np.load('ioaa_curr.npz')
 psi = cv2.resize(np.nan_to_num(CU['psi']).astype(np.float32), (W, H))
 nz = ndi.gaussian_filter(rng.normal(0, 1, (H, W)), 40, mode=('nearest', 'wrap')); nz /= nz.std()
-ocean = 3.4 + 1.2*np.tanh(psi/30) + 0.6*nz
+ocean = 3.4 + 1.2*np.tanh(np.sign(lat)[:, None]*psi/30) + 0.6*nz      # review K5: higher rise in the subtropical gyres of both hemispheres
 ocean = ndi.gaussian_filter(ocean, 6, mode=('nearest', 'wrap'))
 RSLR = (ocean - VLM - SUBS).astype(np.float32)                           # relative, mm a year
 # ---------------------------------------------------------------- inundation with +1 m
-TD = np.load('ioaa_tide.npz'); SPR = cv2.resize(TD['spring'].astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
+TD = np.load('ioaa_tide.npz'); _sp = np.nan_to_num(TD['spring'].astype(np.float32))
+_, (_ty, _tx) = ndi.distance_transform_edt(~(_sp > 0), return_indices=True)    # review K4: the nearest wet cell, as Plates 15 and 22 do
+SPR = cv2.resize(_sp[_ty, _tx], (W, H), interpolation=cv2.INTER_LINEAR)
 _, (iy, ix) = ndi.distance_transform_edt(LAND, return_indices=True)
 MHHW = 0.5*SPR[iy, ix]
 low1 = LAND & (E < 1.0 + MHHW) & (dsea <= 200)
@@ -92,8 +95,8 @@ geo[DELTA > 0] = 5
 slope = np.hypot(*np.gradient(ndi.gaussian_filter(np.where(LAND, E, 0), 2)))/ (km*1000)*100        # % (per cent rise)
 s_r = 6 - np.digitize(slope, [0.02, 0.05, 0.12, 0.3])                    # gentle = 5
 r_r = 1 + np.digitize(RSLR, [1.8, 2.5, 3.0, 3.4])
-WS = np.load('ioaa_wind.npz'); wind = cv2.resize((0.5*(np.hypot(WS['uj'], WS['vj']) + np.hypot(WS['uu'], WS['vu']))).astype(np.float32), (W, H))
-_, (jy, jx) = ndi.distance_transform_edt(~(SEA & (ndi.distance_transform_edt(SEA)*km > 30)), return_indices=True)
+WS = np.load('ioaa_wind.npz'); wind = cv2.resize((0.5*(WS['sj'] + WS['su'])).astype(np.float32), (W, H))     # review K5: the mean speed, storms included, not the mean vector wind
+_, (jy, jx) = ndi.distance_transform_edt(~(SEA & (geodist(~(SEA), 4000.0) > 30)), return_indices=True)
 wave = 0.024*wind[jy, jx]**2                                            # significant wave height, m (fully developed: 0.024 U^2)
 w_r = 1 + np.digitize(wave, [0.55, 0.85, 1.05, 1.25])
 t_r = 5 - np.digitize(2*MHHW, [1, 2, 4, 6])                              # microtidal 5 ... macrotidal 1

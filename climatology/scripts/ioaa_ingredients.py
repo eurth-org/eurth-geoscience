@@ -40,7 +40,8 @@ def month(m):
     LCL = 125*np.maximum(T - Td, 0)
     Tsl = np.where(LAND, T + 0.0065*ELV, T)
     T500 = sm(Tsl, 15) - 36
-    the_s = (T + 273.15) + 2.5e6*q/1004
+    _ex = (1013.0/(1013.0*np.exp(-np.where(LAND, ELV, 0)/8000.0)))**0.286          # review J3: the parcel referred to 1,000 hPa (ground at height)
+    the_s = ((T + 273.15) + 2.5e6*q/1004)*_ex
     the_5 = (T500 + 273.15)*(1000/500)**0.286 + 2.5e6*qs(T500, 500)/1004*(1000/500)**0.286
     uu, vv = UUP[m], VUP[m]; sp = np.maximum(np.hypot(uu, vv), 1e-3)
     eml = np.zeros((H, W), np.float32)
@@ -49,7 +50,7 @@ def month(m):
         eml += cv2.remap(EMLS, (sx % W).astype(np.float32), np.clip(sy, 0, H - 1).astype(np.float32), cv2.INTER_LINEAR)/3
     eml = sm(eml, 3)
     cape = np.clip(9.81*(the_s - the_5)/300*6000*0.5, 0, 6000)*(1 + 0.6*np.clip(eml*2, 0, 1))
-    shear = 0.55*np.hypot(UUP[m] - USF[m], VUP[m] - VSF[m])*np.clip((np.abs(LAT) - 12)/13, 0, 1)
+    shear = 0.55*np.hypot(UUP[m] - USF[m], VUP[m] - VSF[m])*np.clip((np.abs(LAT) - 5)/12, 0, 1)
     llj = np.clip(np.where(LAT >= 0, VSF[m], -VSF[m])/5.0, 0, 1.5)
     storms = 12*(1 - np.exp(-P/80.0))*np.clip((T - 8)/10, 0, 1)
     fzl = np.maximum((T + 0.0065*np.where(LAND, ELV, 0))/0.0065, 0)          # freezing level above sea level, m (6.5 C/km)
