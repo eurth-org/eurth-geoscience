@@ -98,6 +98,11 @@ Follow the latest map of the same agency; copy its structure rather than inventi
 2. Copy the sheet PNG, the overlays and the PSDs to `Map-Archive` (`https://github.com/eurth-org/Map-Archive`, branch
    `main`; folders `IGS/Map|Overlay|PSD` and `IOAA/Map|Overlay|PSD`), add the README row, raise the badge count,
    check the copies with `cmp`, commit and push.
+   The repository was renamed from `map-archive` to `Map-Archive`, and a session may clone it under the old name, so
+   GitHub prints "This repository moved" at every push. Before the first push of a session, run once in the clone:
+   `git config url."https://github.com/eurth-org/Map-Archive".insteadOf "https://github.com/eurth-org/map-archive"`
+   (`git remote get-url origin` must then print `.../Map-Archive`). Do not use `git remote set-url`: the session may
+   write the old address back into `remote.origin.url`; the rule survives that.
 3. Send the owner the sheet PNG alone, with a short summary in his language: what the map shows, the main figures,
    and every choice of yours he may want to change (provisional names, assumed factors).
 
