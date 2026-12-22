@@ -514,6 +514,13 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - San-Miguel-Ayanz, J., and others, 2012, Comprehensive monitoring of wildfires in Europe, the European Forest Fire Information System (EFFIS): InTech, p. 87–108.
 - Olson, D.M., and others, 2001, Terrestrial ecoregions of the world, a new map of life on Earth: BioScience, v. 51, p. 933–938.
 
+### Plate 21. Wind energy
+
+- Davis, N.N., and others, 2023, The Global Wind Atlas: a high-resolution dataset of climatologies and associated web-based application: Bulletin of the American Meteorological Society, v. 104, p. E1507–E1525.
+- Justus, C.G., Hargraves, W.R., and Yalcin, A., 1976, Nationwide assessment of potential output from wind-powered generators: Journal of Applied Meteorology, v. 15, p. 673–678.
+- Musial, W., and others, 2016, Offshore wind energy resource assessment for the United States: National Renewable Energy Laboratory Technical Report NREL/TP-5000-66599, 88 p.
+- International Electrotechnical Commission, 2019, Wind energy generation systems, part 1, design requirements (IEC 61400-1), 4th edition.
+
 ## 3. Also cited in the map text
 
 Works cited in the notes or legends of the plates but not in their reference lists:
@@ -531,6 +538,7 @@ Earth data sets named in the comparisons with the Earth:
 - NOAA U.S. climate normals (New York, Minneapolis degree days) *(Plate 14 (Earth comparison))*
 - NOAA South Pole ozone record *(Plate 18 (Earth comparison))*
 - GFED4s, Global Fire Emissions Database (burned area) *(Plate 20 (Earth comparison))*
+- Global Wind Atlas 3 (DTU and World Bank), and GWEC Global Wind Report 2025 (installed capacity) *(Plate 21 (Earth comparison))*
 
 ## 4. Bibliography (alphabetical)
 
@@ -577,6 +585,7 @@ Earth data sets named in the comparisons with the Earth:
 - Craven, J.P., and Brooks, H.E., 2004, Baseline climatology of sounding derived parameters associated with deep moist convection: National Weather Digest, v. 28, p. 13–24. *(Plate 9b)*
 - Dai, A., and Trenberth, K.E., 2002, Estimates of freshwater discharge from continents—Latitudinal and seasonal variations: Journal of Hydrometeorology, v. 3, p. 660–687. *(SIM 2026–27)*
 - Davies, J.H., 2013, Global map of solid Earth surface heat flow: Geochemistry, Geophysics, Geosystems, v. 14, p. 4608–4622. *(SIM 2026–3)*
+- Davis, N.N., and others, 2023, The Global Wind Atlas: a high-resolution dataset of climatologies and associated web-based application: Bulletin of the American Meteorological Society, v. 104, p. E1507–E1525. *(Plate 21)*
 - DeMaria, M., and Kaplan, J., 1994, Sea surface temperature and the maximum intensity of Atlantic tropical cyclones: Journal of Climate, v. 7, p. 1324–1334. *(Plate 10a)*
 - DeMets, C., Gordon, R.G., and Argus, D.F., 2010, Geologically current plate motions: Geophysical Journal International, v. 181, p. 1–80. *(SIM 2026–1)*
 - Dilley, M., Chen, R.S., Deichmann, U., Lerner-Lam, A.L., and Arnold, M., 2005, Natural disaster hotspots—A global risk analysis: Washington, D.C., The World Bank, Disaster Risk Management Series 5, 132 p. *(SIM 2026–31)*
@@ -638,12 +647,14 @@ Earth data sets named in the comparisons with the Earth:
 - IHO-IOC, 2023, GEBCO Gazetteer of Undersea Feature Names: International Hydrographic Organization and Intergovernmental Oceanographic Commission, online database. *(SIM 2026–25)*
 - International Atomic Energy Agency, 2019, World thorium occurrences, deposits and resources: IAEA-TECDOC-1877, 164 p. *(SIM 2026–14b)*
 - † International Civil Aviation Organization, 2007, Manual on the International Airways Volcano Watch (IAVW), Doc 9766 (2nd ed.): Montreal, ICAO. *(SIM 2026–18)*
+- International Electrotechnical Commission, 2019, Wind energy generation systems, part 1, design requirements (IEC 61400-1), 4th edition. *(Plate 21)*
 - International Organization for Standardization, 2005, ISO 11760:2005, Classification of coals: Geneva, ISO. *(SIM 2026–14b)*
 - IPCC, 2021, Climate Change 2021: The Physical Science Basis, Working Group I contribution to the Sixth Assessment Report: Cambridge University Press, chapters 4 and 8, and Atlas. *(Plate 5b)*
 - IUSS Working Group WRB, 2022, World Reference Base for Soil Resources (4th ed.): International Union of Soil Sciences, Vienna, 234 p. *(SIM 2026–23)*
 - Jelesnianski, C.P., Chen, J., and Shaffer, W.A., 1992, SLOSH, Sea, Lake, and Overland Surges from Hurricanes: NOAA Technical Report NWS 48, 71 p. *(Plate 10b)*
 - Jickells, T.D., and others, 2005, Global iron connections between desert dust, ocean biogeochemistry, and climate: Science, v. 308, p. 67–71. *(Plate 19)*
 - Johns, R.H., and Hirt, W.D., 1987, Derechos, widespread convectively induced windstorms: Weather and Forecasting, v. 2, p. 32–49. *(Plate 9b)*
+- Justus, C.G., Hargraves, W.R., and Yalcin, A., 1976, Nationwide assessment of potential output from wind-powered generators: Journal of Applied Meteorology, v. 15, p. 673–678. *(Plate 21)*
 - Kageyama, M., and others, 2017, The PMIP4 contribution to CMIP6, Part 4: Geoscientific Model Development, v. 10, p. 4035–4055. *(Plate 11)*
 - Kaplan, J., and DeMaria, M., 1995, A simple empirical model for predicting the decay of tropical cyclone winds after landfall: Journal of Applied Meteorology, v. 34, p. 2499–2512. *(Plate 10a)*
 - Kappes, M.S., Keiler, M., von Elverfeldt, K., and Glade, T., 2012, Challenges of analyzing multi-hazard risk—A review: Natural Hazards, v. 64, p. 1925–1958. *(SIM 2026–31)*
@@ -675,6 +686,7 @@ Earth data sets named in the comparisons with the Earth:
 - Mohorovičić, A., 1910, Potres od 8. X. 1909: Godišnje izvješće Zagrebačkog meteorološkog opservatorija za godinu 1909, v. 9, p. 1–56. *(SIM 2026–10)*
 - Morgan, W.J., 1968, Rises, trenches, great faults, and crustal blocks: Journal of Geophysical Research, v. 73, p. 1959–1982. *(SIM 2026–1)*
 - Morgan, W.J., 1971, Convection plumes in the lower mantle: Nature, v. 230, p. 42–43. *(SIM 2026–2)*
+- Musial, W., and others, 2016, Offshore wind energy resource assessment for the United States: National Renewable Energy Laboratory Technical Report NREL/TP-5000-66599, 88 p. *(Plate 21)*
 - Müller, R.D., Sdrolias, M., Gaina, C., and Roest, W.R., 2008, Age, spreading rates, and spreading asymmetry of the world's ocean crust: Geochemistry, Geophysics, Geosystems, v. 9, Q04006. *(SIM 2026–5)*
 - Newell, P.T., Sotirelis, T., and Wing, S., 2009, Diffuse, monoenergetic, and broadband aurora, the OVATION Prime model: Journal of Geophysical Research, v. 114, A09207. *(Plate 17)*
 - Newhall, C.G., and Self, S., 1982, The Volcanic Explosivity Index (VEI)—An estimate of explosive magnitude for historical volcanism: Journal of Geophysical Research, v. 87, p. 1231–1238. *(SIM 2026–18)*

@@ -100,6 +100,7 @@ map) and a **layered PSD** for each of the two.
 | IOAA Plate 16 | Climate Atlas of Eurth: sea level and coastal vulnerability | `climatology/` | `ioaa-plate16` |
 | IOAA Plate 19 | Climate Atlas of Eurth: dust and sandstorms | `climatology/` | `ioaa-plate19` |
 | IOAA Plate 20 | Climate Atlas of Eurth: wildfires | `climatology/` | `ioaa-plate20` |
+| IOAA Plate 21 | Climate Atlas of Eurth: wind energy | `climatology/` | `ioaa-plate21` |
 
 ---
 
@@ -1050,6 +1051,15 @@ Plates 1, 2b and 3b; days of very high or extreme danger (FWI 21.3 or more, IFFI
 daily severity rating and the fuel of the biomes of Plate 6, scaled to the Earth's 4.5 million km² by biome area:
 3.6 million km² a year (3.1 % of the land); fire regime, season and return interval; fire regions are the
 ecoregions of Plate 6 (largest: Ralzawr savannas, 412 thousand km² a year). Outputs `ioaa_fire.npz`, `ioaa_fire.json`.
+
+**Plate 21, wind energy** (`ioaa_windpower_model.py`, `ioaa_p21_map.py`), modelled on the Global Wind Atlas and the offshore
+assessments of NREL: the surface winds of Plate 3b raised to 100 m by a power law whose exponent follows the land cover of IGS SIM 2026–30,
+with a terrain exposure term (ridges faster, valleys slower) and a soft ceiling near 13 m/s; a Weibull law of speeds (shape 1.5–3.2 by regime)
+gives the power density and, through the power curve of the IEC turbine class each site needs (a 15 MW machine at sea), the capacity factor.
+Land 6.9 m/s and sea 8.6 m/s on average; capacity factor 32 % on land, 47 % at sea. Technical potential, after excluding ice, towns,
+wetlands, protected areas, reefs, high ground and winter sea ice: 18,687 GW onshore, 487 GW fixed-bottom and 8,331 GW floating offshore
+(depths from SIM 2026–25), 88,715 TWh a year; it supersedes the first estimate of Plate 3c. Also the windiest season and a table by nation
+with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
 
 **Model revision (December 2026): ice surfaces.** Over ice caps (Köppen EF) and the southern ice sheet the monthly
 air temperature is capped softly near +1 °C, since the energy goes into melting (Antarctic coasts: warmest month

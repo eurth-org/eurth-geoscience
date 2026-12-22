@@ -23,6 +23,10 @@ def panel3b(P, title, vis_open):
     return (title, [('ITCZ', P+'itcz'), ('Streamlines', P+'stream'), ('Coastlines', P+'coast'), ('Graticule', P+'grid'),
                     ('Map frame and coordinates', P+'frame'), ('Mean wind speed', P+'fill')], True, vis_open)
 OVL = {'5a': [('Fill (70%)', 'fill')],
+       '21_speed': [('Wind speed at 100 m (70%)', 'fill')],
+       '21_power': [('Wind power density (70%)', 'fill')],
+       '21_capacity': [('Capacity factor (70%)', 'fill')],
+       '21_offshore': [('Offshore wind foundations (70%)', 'fill')],
        '20_danger': [('Fire danger days', 'fill')],
        '20_burned': [('Burned area', 'fill')],
        '19_storms': [('Sandstorm days', 'fill')],
@@ -349,6 +353,13 @@ def panels20():
                 ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
     return [mp('A', 'FIRE WEATHER', 'Danger days', (), True), mp('B', 'TYPICAL BURNED AREA', 'Burned share', [('Fire region names', 'B_labels')]),
             mp('C', 'FIRE REGIME', 'Regime'), mp('D', 'FIRE SEASON', 'Peak month'), mp('E', 'FIRE RETURN INTERVAL', 'Return interval')]
+PLATES['21'] = ('Plate_21_Wind_Energy', ('WIND SPEED AT 100 M', 'WIND POWER DENSITY'), (('speed', 'Wind speed at 100 m'), ('power', 'Wind power density'), ('capacity', 'Capacity factor'), ('offshore', 'Offshore wind')))
+def panels21():
+    def mp(p, t, fill, extra=(), first=False):
+        return (f'MAP {p} - {t}', list(extra) + [('Coastlines', f'{p}_coast'), ('Graticule', f'{p}_grid'),
+                ('Map frame and coordinates', f'{p}_frame'), (fill, f'{p}_fill')], True, first)
+    return [mp('A', 'MEAN WIND SPEED AT 100 M', 'Wind speed', [('Land open to wind farms', 'A_potential')], True), mp('B', 'WIND POWER DENSITY', 'Power density'),
+            mp('C', 'CAPACITY FACTOR', 'Capacity factor', [('IEC class I sites', 'C_iec')]), mp('D', 'OFFSHORE WIND', 'Foundations'), mp('E', 'WINDIEST SEASON', 'January over July')]
 import sys
 ONLY = sys.argv[1:]
 for k, (name, (ta, tb), ovs) in PLATES.items():
@@ -359,7 +370,8 @@ for k, (name, (ta, tb), ovs) in PLATES.items():
         ('SHEET LAYOUT', [('Header (IOAA)', 'header'), ('Footer', 'footer'), ('Title block', 'title'),
                           ('Panel D (table)', 'table'), ('Panel C (and frames of C, D)', 'profile'),
                           ('Panel titles and colour bars', 'legend'), ('Other', 'misc')], True, False),
-        *(panels20() if k == '20' else
+        *(panels21() if k == '21' else
+          panels20() if k == '20' else
           panels19() if k == '19' else
           panels16() if k == '16' else
           panels15() if k == '15' else
