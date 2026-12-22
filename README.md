@@ -65,6 +65,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–28 | Lakes and Wetlands of Eurth (lakes by origin, depth and volume; peatlands, marshes, floodplains, deltas, mangroves, saline marshes) | `geology/` | `lakes` |
 | 2026–29 | Flood Hazard of Eurth (100- and 500-year river and coastal floods, causes, growth factors, storm surge, cities exposed) | `topography/` | `flood` |
 | 2026–30 | Land Cover and Land Use of Eurth (NLCD classes: forests, grasslands, crops, pasture, cities, water, ice; population density, human footprint, forest cover) | `geology/` | `landcover` |
+| 2026–31 | Multi-hazard Map of Eurth (earthquakes, volcanoes, tsunamis, tropical cyclones, floods, landslides; hotspots, main hazard, people exposed) | `seismology/` | `multihazard` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -594,6 +595,20 @@ footprint of Venter and others (2016); the human side of the biomes of IOAA Plat
   Earth, farmland and forest of the nations with the most cultivated land. A model, not a survey: a nation's
   own figures take its place. Needs `soils.npz`, `lakes.npz` and `basins.npz`. `data/landcover.npz` holds the
   rasters, `data/landcover.json` the classes and the nations.
+
+**SIM 2026–31, multi-hazard map** (`multihazard_model.py`, `multihazard_map.py`, `make_mh_layers.py`,
+`mh_extra_overlays.py`, `build_mh_psd.py` in `seismology/scripts`), after the Natural Disaster Hotspots of
+Dilley and others (2005) and the INFORM Risk Index:
+- Six hazards scored 0–10 on fixed thresholds of their intensity: earthquakes (PGA 10% in 50 years with the
+  site amplification, SIM 2026–17a/b), volcanoes (ashfall and the reach of the volcanoes by threat level,
+  SIM 2026–18), tsunamis (500-year run-up over the low coasts, SIM 2026–4b), tropical cyclones (100-year
+  wind, IOAA Plate 10b), floods (the 100- and 500-year zones of SIM 2026–29), landslides (susceptibility and
+  earthquake-triggered landslides, SIM 2026–19).
+- Index: half the highest score and half the mean of the three highest, in five classes; hotspots where
+  two or more hazards reach 6. Small maps: number of high hazards, main hazard, people exposed (SIM 2026–30).
+  Tables: the most exposed cities with the score of each hazard, people at risk by nation. The last sheet of
+  the plan's series; it reads the other hazard maps, so rebuild it after them. `data/multihazard.npz` holds
+  the index, the counts, the main hazard and the six scores, `data/multihazard.json` the tables.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:

@@ -286,6 +286,14 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - FAO, 2023, FAOSTAT—Land use: Rome, Food and Agriculture Organization of the United Nations, online database.
 - Schiavina, M., Freire, S., and MacManus, K., 2023, GHS-POP R2023A—GHS population grid multitemporal: European Commission, Joint Research Centre, dataset.
 
+### SIM 2026–31. Multi-hazard Map of Eurth
+
+- Dilley, M., Chen, R.S., Deichmann, U., Lerner-Lam, A.L., and Arnold, M., 2005, Natural disaster hotspots—A global risk analysis: Washington, D.C., The World Bank, Disaster Risk Management Series 5, 132 p.
+- Marin-Ferrer, M., Vernaccini, L., and Poljansek, K., 2017, INFORM Index for Risk Management—Concept and methodology, version 2017: Luxembourg, Publications Office of the European Union, EUR 28655 EN.
+- United Nations Office for Disaster Risk Reduction, 2022, Global Assessment Report on Disaster Risk Reduction 2022: Geneva, UNDRR, 256 p.
+- Gill, J.C., and Malamud, B.D., 2014, Reviewing and visualizing the interactions of natural hazards: Reviews of Geophysics, v. 52, p. 680–722.
+- Kappes, M.S., Keiler, M., von Elverfeldt, K., and Glade, T., 2012, Challenges of analyzing multi-hazard risk—A review: Natural Hazards, v. 64, p. 1925–1958.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -571,6 +579,7 @@ Earth data sets named in the comparisons with the Earth:
 - Davies, J.H., 2013, Global map of solid Earth surface heat flow: Geochemistry, Geophysics, Geosystems, v. 14, p. 4608–4622. *(SIM 2026–3)*
 - DeMaria, M., and Kaplan, J., 1994, Sea surface temperature and the maximum intensity of Atlantic tropical cyclones: Journal of Climate, v. 7, p. 1324–1334. *(Plate 10a)*
 - DeMets, C., Gordon, R.G., and Argus, D.F., 2010, Geologically current plate motions: Geophysical Journal International, v. 181, p. 1–80. *(SIM 2026–1)*
+- Dilley, M., Chen, R.S., Deichmann, U., Lerner-Lam, A.L., and Arnold, M., 2005, Natural disaster hotspots—A global risk analysis: Washington, D.C., The World Bank, Disaster Risk Management Series 5, 132 p. *(SIM 2026–31)*
 - Dinerstein, E., and others, 2017, An ecoregion-based approach to protecting half the terrestrial realm: BioScience, v. 67, p. 534–545. *(Plate 6)*
 - Divins, D.L., 2003, Total sediment thickness of the world's oceans and marginal seas: Boulder, Colorado, NOAA National Geophysical Data Center. *(SIM 2026–12)*
 - Dottori, F., Salamon, P., Bianchi, A., Alfieri, L., Hirpa, F.A., and Feyen, L., 2016, Development and evaluation of a framework for global flood hazard mapping: Advances in Water Resources, v. 94, p. 87–102. *(SIM 2026–29)*
@@ -599,6 +608,7 @@ Earth data sets named in the comparisons with the Earth:
 - GEBCO Compilation Group, 2024, GEBCO 2024 Grid: British Oceanographic Data Centre, doi:10.5285/1c44ce99-0a0d-5f4f-e063-7086abc0ea0f. *(SIM 2026–25)*
 - Giardini, D., 1999, The Global Seismic Hazard Assessment Program (GSHAP)—1992/1999: Annali di Geofisica, v. 42, p. 957–974. *(SIM 2026–4)*
 - Giglio, L., Randerson, J.T., and van der Werf, G.R., 2013, Analysis of daily, monthly, and annual burned area using the fourth-generation global fire emissions database (GFED4): JGR Biogeosciences, v. 118, p. 317–328. *(Plate 20)*
+- Gill, J.C., and Malamud, B.D., 2014, Reviewing and visualizing the interactions of natural hazards: Reviews of Geophysics, v. 52, p. 680–722. *(SIM 2026–31)*
 - Gillette, D.A., Adams, J., Endo, A., Smith, D., and Kihl, R., 1980, Threshold velocities for input of soil particles into the air by desert soils: Journal of Geophysical Research, v. 85, p. 5621–5630. *(Plate 19)*
 - Ginoux, P., and others, 2001, Sources and distributions of dust aerosols simulated with the GOCART model: Journal of Geophysical Research, v. 106, p. 20255–20273. *(Plate 19)*
 - Giri, C., and others, 2011, Status and distribution of mangrove forests of the world using earth observation satellite data: Global Ecology and Biogeography, v. 20, p. 154–159. *(SIM 2026–28)*
@@ -636,6 +646,7 @@ Earth data sets named in the comparisons with the Earth:
 - Johns, R.H., and Hirt, W.D., 1987, Derechos, widespread convectively induced windstorms: Weather and Forecasting, v. 2, p. 32–49. *(Plate 9b)*
 - Kageyama, M., and others, 2017, The PMIP4 contribution to CMIP6, Part 4: Geoscientific Model Development, v. 10, p. 4035–4055. *(Plate 11)*
 - Kaplan, J., and DeMaria, M., 1995, A simple empirical model for predicting the decay of tropical cyclone winds after landfall: Journal of Applied Meteorology, v. 34, p. 2499–2512. *(Plate 10a)*
+- Kappes, M.S., Keiler, M., von Elverfeldt, K., and Glade, T., 2012, Challenges of analyzing multi-hazard risk—A review: Natural Hazards, v. 64, p. 1925–1958. *(SIM 2026–31)*
 - Keim, B.D., Muller, R.A., and Stone, G.W., 2007, Spatiotemporal patterns and return periods of tropical storm and hurricane strikes from Texas to Maine: Journal of Climate, v. 20, p. 3498–3509. *(Plate 10b)*
 - Knapp, K.R., and others, 2010, The International Best Track Archive for Climate Stewardship (IBTrACS): Bulletin of the AMS, v. 91, p. 363–376. *(Plate 10a)*
 - Kok, J.F., and others, 2021, Contribution of the world's main dust source regions to the global cycle of desert dust: Atmospheric Chemistry and Physics, v. 21, p. 8169–8193. *(Plate 19)*
@@ -650,6 +661,7 @@ Earth data sets named in the comparisons with the Earth:
 - Lund, J.W., and Toth, A.N., 2021, Direct utilization of geothermal energy 2020 worldwide review: Geothermics, v. 90, 101915. *(SIM 2026–15)*
 - Machette, M.N., Haller, K.M., Dart, R.L., and Rhea, S.B., 2003, Quaternary fault and fold database of the United States: U.S. Geological Survey Open-File Report 03–417. *(SIM 2026–17b)*
 - Madronich, S., 2007, Analytic formula for the clear-sky UV index: Photochemistry and Photobiology, v. 83, p. 1537–1538. *(Plate 18)*
+- Marin-Ferrer, M., Vernaccini, L., and Poljansek, K., 2017, INFORM Index for Risk Management—Concept and methodology, version 2017: Luxembourg, Publications Office of the European Union, EUR 28655 EN. *(SIM 2026–31)*
 - Marticorena, B., and Bergametti, G., 1995, Modeling the atmospheric dust cycle, 1, design of a soil-derived dust emission scheme: Journal of Geophysical Research, v. 100, p. 16415–16430. *(Plate 19)*
 - Mastin, L.G., and others, 2009, A multidisciplinary effort to assign realistic source parameters to models of volcanic ash-cloud transport and dispersion during eruptions: Journal of Volcanology and Geothermal Research, v. 186, p. 10–21. *(SIM 2026–18)*
 - Maus, S., Barckhausen, U., and others, 2009, EMAG2: A 2-arc min resolution Earth Magnetic Anomaly Grid compiled from satellite, airborne, and marine magnetic measurements: Geochemistry, Geophysics, Geosystems, v. 10, Q08005. *(SIM 2026–6)*
@@ -733,6 +745,7 @@ Earth data sets named in the comparisons with the Earth:
 - U.S. Department of Agriculture, 2023, USDA Plant Hardiness Zone Map: Agricultural Research Service. *(Plate 14)*
 - UNEP, 1992, World Atlas of Desertification: London, Edward Arnold, 69 p. *(Plate 7a)*
 - † UNESCO, 1983, International legend for hydrogeological maps (revised edition): Paris, UNESCO, Technical Documents in Hydrology; with Struckmeier, W.F., and Margat, J., 1995, Hydrogeological maps—A guide and a standard legend: International Association of Hydrogeologists, International Contributions to Hydrogeology, v. 17. *(SIM 2026–16)*
+- United Nations Office for Disaster Risk Reduction, 2022, Global Assessment Report on Disaster Risk Reduction 2022: Geneva, UNDRR, 256 p. *(SIM 2026–31)*
 - Van Wagner, C.E., 1987, Development and structure of the Canadian Forest Fire Weather Index System: Canadian Forestry Service, Forestry Technical Report 35, 37 p. *(Plate 20)*
 - Venter, O., and others, 2016, Sixteen years of change in the global terrestrial human footprint and implications for biodiversity conservation: Nature Communications, v. 7, 12558. *(SIM 2026–30)*
 - Vicente-Serrano, S.M., Beguería, S., and López-Moreno, J.I., 2010, A multiscalar drought index sensitive to global warming, the SPEI: Journal of Climate, v. 23, p. 1696–1718. *(Plate 7b)*
