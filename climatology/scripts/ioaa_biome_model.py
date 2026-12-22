@@ -69,8 +69,9 @@ BIO = np.zeros((H8, W8), np.int8)
 BIO[isin('Cfa', 'Cfb', 'Dfa', 'Dfb', 'Dwa', 'Dwb')] = 4
 BIO[isin('Cwb') & (AL >= 30)] = 4
 BIO[isin('Cwa') & (AL >= 35) & (P < 1300)] = 4
-# review E1, E2: total rain does not part conifer from broadleaf forest on the Earth (the Pacific Northwest grows at about
-# 1,000 mm, the very wet forests of Chile and New Zealand are broadleaf and mixed); cold and dry summers do. Every
+# review E1, E2: total rain does not part conifer from broadleaf forest on the Earth (conifers grow in the Csb lowlands of
+# the Pacific Northwest at about 1,000 mm, on its Cfb outer coast at 2,500-3,000 mm and in oceanic Scotland under 1,000 mm,
+# Braemar 939; the very wet forests of Chile and New Zealand are broadleaf and mixed); cold and dry summers do. Every
 # conifer class now has the same humidity test, and Dsa and Dsb are forest where wet enough, steppe where not
 HUMID = P >= 1.3*np.maximum(PTH, 1)
 BIO[isin('Dsb', 'Cfc', 'Cwc', 'Csc')] = 5
@@ -102,7 +103,7 @@ BIO[isin('Cwb') & (AL < 30)] = 3
 BIO[isin('Cwb') & (AL < 30) & (P >= 1800) & (ELEV < 2000)] = 1
 BIO[isin('Cwb') & (AL < 30) & (P < 700)] = 7
 BIO[isin('BSh')] = 7
-# review E3: the Earth's taiga gets about 300-900 mm; under 200 mm it opens to cold steppe, or to tundra where the summer is cool
+# review E3: the Earth's taiga gets about 200-750 mm (Yakutsk 235, none known under 100); under 200 mm it opens to cold steppe, or to tundra where the summer is cool
 _TW = up(np.load('ioaa_t.npz')['warm'])
 BIO[(BIO == 6) & (P < 200) & (_TW >= 14)] = 8
 BIO[(BIO == 6) & (P < 200) & (_TW < 14)] = 11

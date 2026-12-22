@@ -1187,9 +1187,11 @@ straight edges, distances counted in pixels, breaks at the date line and some co
   and the bed lies below it; the sea-level equivalent divides by Eurth's ocean area.
 - **Biomes (6)**: one humidity test for every conifer class, Dsa/Dsb and Cwb by their rain and height, Mediterranean
   climates over 1,500 mm forested, wet monsoon lands moist forest, savannas to 1,500 mm, dry taiga opening to steppe or
-  tundra. Shares now: moist forest 11.4 %, dry forest 4.4 %, savanna 10.8 %, tundra 1.2 % (before 7.8, 8.7, 9.1, 0.4).
+  tundra (the Earth's taiga gets about 200–750 mm, Yakutsk 235). Shares now: moist forest 11.4 %, dry forest 4.4 %, savanna 10.8 %, tundra 1.2 % (before 7.8, 8.7, 9.1, 0.4; Earth 14.4, —, 15.8 and 8.7 % of ice-free land, Dinerstein
+  and others 2017): still short of tundra and savanna, which follow the classes of the map.
 - **Other plates**: wind at 100 m lower over rough cover and offshore zones clear of the sea ice of 8b (21); smoother
-  trade-wind, monsoon and shear limits (3b, 9a, 9b, 21); CAPE referred to 1,000 hPa; stratus on cold upwelling coasts (13);
+  trade-wind, monsoon and shear limits (3b, 9a, 9b, 21); CAPE referred to 1,000 hPa and storms started on high ground
+  as on a lowland of the same potential temperature, so hail does not fall off with height up to about 2,000 m (9b); stratus on cold upwelling coasts (13);
   the ITCZ kept off the desert heat lows (3a); cyclone potential intensity collapsing over cool seas and storms decaying
   over land (10a, 10b); the subtropical gyre penalty with the right sign, salinity and the polar productivity ramp without
   steps (4c, 22); seagrass, salt marsh, cold-water coral and heat stress as on the Earth, the vent count and reef merge as
@@ -1211,5 +1213,7 @@ straight edges, distances counted in pixels, breaks at the date line and some co
   233.7). Deep water is 400 m of water or more (P2). The 370 km zone stays in pixels, so that no field changes nation.
 
 Not changed, and why: the plates' Euler poles (M1) and the ocean-age cap (M2) would redraw the tectonic and ocean-floor
-sheets; the charted currents of Plate 4b are the cartographers' chart (K3); the magnetic pole of Plate 17 is a lore
+sheets; with them the opening of the rifts on land (median 41 mm a year against under 1 to about 6 on the Earth, Afar
+15–20; M7), which comes from the poles. The arc volcanoes, about 305 km from their trenches, are within the Earth's
+100–300 km (means 240–280), at its high end; the charted currents of Plate 4b are the cartographers' chart (K3); the magnetic pole of Plate 17 is a lore
 setting (`geomag_pole.json`); ozone stays zonal (A18); the cyclone genesis limit near 5° is the Earth's (A23).

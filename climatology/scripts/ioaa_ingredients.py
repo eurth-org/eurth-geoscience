@@ -52,7 +52,11 @@ def month(m):
     cape = np.clip(9.81*(the_s - the_5)/300*6000*0.5, 0, 6000)*(1 + 0.6*np.clip(eml*2, 0, 1))
     shear = 0.55*np.hypot(UUP[m] - USF[m], VUP[m] - VSF[m])*np.clip((np.abs(LAT) - 5)/12, 0, 1)
     llj = np.clip(np.where(LAT >= 0, VSF[m], -VSF[m])/5.0, 0, 1.5)
-    storms = 12*(1 - np.exp(-P/80.0))*np.clip((T - 8)/10, 0, 1)
+    # review J3 (checked against sources, 23 December): hail does not fall off with ground height up to about 2,000 m
+    # (the High Plains have the most hail days of North America): a heated high surface starts storms as a lowland of
+    # the same potential temperature does, so the storm term reads the temperature brought down from up to 2,000 m
+    Tst = np.where(LAND, T + 0.0065*np.clip(ELV, 0, 2000), T)
+    storms = 12*(1 - np.exp(-P/80.0))*np.clip((Tst - 8)/10, 0, 1)
     fzl = np.maximum((T + 0.0065*np.where(LAND, ELV, 0))/0.0065, 0)          # freezing level above sea level, m (6.5 C/km)
     return dict(T=T, P=P, q=q, Td=Td, LCL=LCL, cape=cape, shear=shear, llj=llj, storms=storms, fzl=fzl, eml=eml,
                 upper=np.hypot(uu, vv), uu=uu, vv=vv)
