@@ -259,6 +259,15 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Dai, A., and Trenberth, K.E., 2002, Estimates of freshwater discharge from continents—Latitudinal and seasonal variations: Journal of Hydrometeorology, v. 3, p. 660–687.
 - Global Runoff Data Centre, 2020, Major River Basins of the World: Koblenz, Federal Institute of Hydrology (BfG), digital data.
 
+### SIM 2026–28. Lakes and Wetlands of Eurth
+
+- Lehner, B., and Döll, P., 2004, Development and validation of a global database of lakes, reservoirs and wetlands: Journal of Hydrology, v. 296, p. 1–22.
+- Messager, M.L., Lehner, B., Grill, G., Nedeva, I., and Schmitt, O., 2016, Estimating the volume and age of water stored in global lakes using a geo-statistical approach: Nature Communications, v. 7, 13603.
+- Hutchinson, G.E., 1957, A treatise on limnology, volume 1—Geography, physics and chemistry: New York, Wiley, 1015 p.
+- Xu, J., Morris, P.J., Liu, J., and Holden, J., 2018, PEATMAP—Refining estimates of global peatland distribution based on a meta-analysis: Catena, v. 160, p. 134–140.
+- Giri, C., and others, 2011, Status and distribution of mangrove forests of the world using earth observation satellite data: Global Ecology and Biogeography, v. 20, p. 154–159.
+- Ramsar Convention on Wetlands, 2018, Global Wetland Outlook—State of the world's wetlands and their services to people: Gland, Ramsar Convention Secretariat, 88 p.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -569,6 +578,7 @@ Earth data sets named in the comparisons with the Earth:
 - Giglio, L., Randerson, J.T., and van der Werf, G.R., 2013, Analysis of daily, monthly, and annual burned area using the fourth-generation global fire emissions database (GFED4): JGR Biogeosciences, v. 118, p. 317–328. *(Plate 20)*
 - Gillette, D.A., Adams, J., Endo, A., Smith, D., and Kihl, R., 1980, Threshold velocities for input of soil particles into the air by desert soils: Journal of Geophysical Research, v. 85, p. 5621–5630. *(Plate 19)*
 - Ginoux, P., and others, 2001, Sources and distributions of dust aerosols simulated with the GOCART model: Journal of Geophysical Research, v. 106, p. 20255–20273. *(Plate 19)*
+- Giri, C., and others, 2011, Status and distribution of mangrove forests of the world using earth observation satellite data: Global Ecology and Biogeography, v. 20, p. 154–159. *(SIM 2026–28)*
 - Gleeson, T., Befus, K.M., Jasechko, S., Luijendijk, E., and Cardenas, M.B., 2016, The global volume and distribution of modern groundwater: Nature Geoscience, v. 9, p. 161–167. *(SIM 2026–16)*
 - Gleeson, T., Wada, Y., Bierkens, M.F.P., and van Beek, L.P.H., 2012, Water balance of global aquifers revealed by groundwater footprint: Nature, v. 488, p. 197–200. *(IGS–IOAA 2026–1)*
 - Global Runoff Data Centre, 2020, Major River Basins of the World: Koblenz, Federal Institute of Hydrology (BfG), digital data. *(SIM 2026–27)*
@@ -587,6 +597,7 @@ Earth data sets named in the comparisons with the Earth:
 - Hengl, T., and others, 2017, SoilGrids250m—Global gridded soil information based on machine learning: PLOS ONE, v. 12, no. 2, e0169748. *(SIM 2026–23)*
 - Hock, R., 2003, Temperature index melt modelling in mountain areas: Journal of Hydrology, v. 282, p. 104–115. *(Plate 8a)*
 - Hoskins, B.J., and Karoly, D.J., 1981, The steady linear response of a spherical atmosphere to thermal and orographic forcing: Journal of the Atmospheric Sciences, v. 38, p. 1179–1196. *(Plate 3a)*
+- Hutchinson, G.E., 1957, A treatise on limnology, volume 1—Geography, physics and chemistry: New York, Wiley, 1015 p. *(SIM 2026–28)*
 - † Huttrer, G.W., 2021, Geothermal power generation in the world 2015–2020 update report: Proceedings World Geothermal Congress 2020+1, Reykjavik, Iceland (with the country update reports of the International Geothermal Association). *(SIM 2026–15)*
 - IGRAC and UNESCO-IHP, 2021, Transboundary Aquifers of the World map, 1:50 000 000: International Groundwater Resources Assessment Centre, Delft. *(IGS–IOAA 2026–1)*
 - IHO-IOC, 2019, Standardization of undersea feature names—Guidelines, proposal form, terminology (5th ed.): International Hydrographic Organization and Intergovernmental Oceanographic Commission, Bathymetric Publication B-6, 39 p. *(SIM 2026–25)*
@@ -606,6 +617,7 @@ Earth data sets named in the comparisons with the Earth:
 - Kok, J.F., and others, 2021, Contribution of the world's main dust source regions to the global cycle of desert dust: Atmospheric Chemistry and Physics, v. 21, p. 8169–8193. *(Plate 19)*
 - Kostrov, V.V., 1974, Seismic moment and energy of earthquakes, and seismic flow of rock: Izvestiya, Physics of the Solid Earth, v. 1, p. 23–44. *(SIM 2026–17a)*
 - Laske, G., Masters, G., Ma, Z., and Pasyanos, M., 2013, Update on CRUST1.0—A 1-degree global model of Earth's crust: Geophysical Research Abstracts, v. 15, EGU2013-2658. *(SIM 2026–10, SIM 2026–12)*
+- Lehner, B., and Döll, P., 2004, Development and validation of a global database of lakes, reservoirs and wetlands: Journal of Hydrology, v. 296, p. 1–22. *(SIM 2026–28)*
 - Lehner, B., and Grill, G., 2013, Global river hydrography and network routing—Baseline data and new approaches to study the world's large river systems: Hydrological Processes, v. 27, p. 2171–2186. *(SIM 2026–27)*
 - Lindzen, R.S., and Farrell, B., 1980, A simple approximate result for the maximum growth rate of baroclinic instabilities: Journal of the Atmospheric Sciences, v. 37, p. 1648–1654. *(Plate 3c)*
 - Loarie, S.R., and others, 2009, The velocity of climate change: Nature, v. 462, p. 1052–1055. *(Plate 5b)*
@@ -620,6 +632,7 @@ Earth data sets named in the comparisons with the Earth:
 - McGuire, R.K., 2004, Seismic hazard and risk analysis: Earthquake Engineering Research Institute Monograph MNO-10, 221 p. *(SIM 2026–17a)*
 - McKee, T.B., Doesken, N.J., and Kleist, J., 1993, The relationship of drought frequency and duration to time scales: 8th Conference on Applied Climatology, AMS, p. 179–184. *(Plate 7b)*
 - McKenzie, D.P., and Morgan, W.J., 1969, Evolution of triple junctions: Nature, v. 224, p. 125–133. *(SIM 2026–1)*
+- Messager, M.L., Lehner, B., Grill, G., Nedeva, I., and Schmitt, O., 2016, Estimating the volume and age of water stored in global lakes using a geo-statistical approach: Nature Communications, v. 7, 13603. *(SIM 2026–28)*
 - Meybeck, M., Green, P., and Vörösmarty, C., 2001, A new typology for mountains and other relief classes: Mountain Research and Development, v. 21, p. 34–45. *(SIM 2026–20)*
 - Millennium Ecosystem Assessment, 2005, Ecosystems and Human Well-being: Desertification Synthesis: Washington, D.C., World Resources Institute, 26 p. *(Plate 7a)*
 - Mohorovičić, A., 1910, Potres od 8. X. 1909: Godišnje izvješće Zagrebačkog meteorološkog opservatorija za godinu 1909, v. 9, p. 1–56. *(SIM 2026–10)*
@@ -651,6 +664,7 @@ Earth data sets named in the comparisons with the Earth:
 - Pollack, H.N., Hurter, S.J., and Johnson, J.R., 1993, Heat flow from the Earth's interior: Analysis of the global data set: Reviews of Geophysics, v. 31, p. 267–280. *(SIM 2026–3)*
 - Prescott, J.A., 1940, Evaporation from a water surface in relation to solar radiation: Transactions of the Royal Society of South Australia, v. 64, p. 114–118. *(Plate 13)*
 - Ramage, C.S., 1971, Monsoon Meteorology: New York, Academic Press, International Geophysics Series, v. 15, 296 p. *(Plate 3b)*
+- Ramsar Convention on Wetlands, 2018, Global Wetland Outlook—State of the world's wetlands and their services to people: Gland, Ramsar Convention Secretariat, 88 p. *(SIM 2026–28)*
 - Richts, A., Struckmeier, W.F., and Zaepke, M., 2011, WHYMAP and the groundwater resources map of the world 1:25,000,000, in Jones, J.A.A., ed., Sustaining Groundwater Resources: Dordrecht, Springer, p. 159–173. *(IGS–IOAA 2026–1)*
 - Robinson, D.A., Dewey, K.F., and Heim, R.R., 1993, Global snow cover monitoring, an update: Bulletin of the American Meteorological Society, v. 74, p. 1689–1696. *(Plate 8a)*
 - Romps, D.M., Seeley, J.T., Vollaro, D., and Molinari, J., 2014, Projected increase in lightning strikes in the United States due to global warming: Science, v. 346, p. 851–854. *(Plate 9b)*
@@ -706,6 +720,7 @@ Earth data sets named in the comparisons with the Earth:
 - World Meteorological Organization, 2017, WMO guidelines on the calculation of climate normals: WMO-No. 1203, 29 p. *(Plate 1a, Plate 1b, Plate 1c, Plate 2a, Plate 2b, Plate 2c, Plate 3a, Plate 3b, Plate 3c, Plate 4a, Plate 4b, Plate 4c, Plate 5a)*
 - World Meteorological Organization, 2023, Typhoon Committee Operational Manual: WMO/TD 196. *(Plate 10b)*
 - World Meteorological Organization, 2025, State of the Global Climate 2024: WMO-No. 1368. *(Plate 12)*
+- Xu, J., Morris, P.J., Liu, J., and Holden, J., 2018, PEATMAP—Refining estimates of global peatland distribution based on a meta-analysis: Catena, v. 160, p. 134–140. *(SIM 2026–28)*
 - Zhu, J., Baise, L.G., and Thompson, E.M., 2017, An updated geospatial liquefaction model for global application: Bulletin of the Seismological Society of America, v. 107, p. 1365–1385. *(SIM 2026–19)*
 
 ---

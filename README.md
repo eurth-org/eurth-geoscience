@@ -62,6 +62,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–26 | Palaeogeography of Eurth (the continents 300, 200, 100 and 50 million years ago; break-up chronology; palaeolatitudes) | `tectonics/` | `palaeogeography` |
 | IGS–IOAA 2026–1 | Groundwater Resources of Eurth (WHYMAP style: hydrogeological settings × recharge, saline groundwater, renewable groundwater per person, transboundary aquifers) | `economic-geology/` | `groundwater` |
 | 2026–27 | River Basins of Eurth (major drainage basins, mean discharge, river regimes, ocean drainage) | `topography/` | `riverbasins` |
+| 2026–28 | Lakes and Wetlands of Eurth (lakes by origin, depth and volume; peatlands, marshes, floodplains, deltas, mangroves, saline marshes) | `geology/` | `lakes` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -548,6 +549,21 @@ relief trial, in `topography/scripts`):
 - Main map: the forty largest basins, divides, endorheic areas, rivers by discharge; small maps: runoff,
   regimes, ocean drainage; tables: the largest rivers by discharge, river water to each ocean.
   `data/basins.npz` holds the rasters, `data/basins.json` the rivers, the lakes and the tables.
+
+**SIM 2026–28, lakes and wetlands** (`lakes_model.py`, `lakes_map.py`, `make_lw_layers.py`,
+`lw_extra_overlays.py`, `build_lw_psd.py`), after the Global Lakes and Wetlands Database and HydroLAKES:
+- Lakes: the inland waters of the base map larger than 150 km². Origin (after Hutchinson, 1957) from the
+  geology: volcanic near the volcanoes of SIM 2026–2, tectonic in rifts and along plate boundaries, glacial
+  inside the ice of the last glacial maximum (SIM 2026–22), coastal lagoons, interior basins, fluvial.
+  Maximum and mean depth from depth–area relations by origin, deepened by the relief round the lake;
+  volume; open or closed (and saline) after the drainage of SIM 2026–27; Amber Lake open through the
+  Canamo link. Names of the map kept (Chenshas Lake, Amber Lake; Lake Sinora in Tavok from the lore of
+  the Sinora caldera), the others provisional after the city near the lake (marked *).
+- Wetlands: peatlands (Histosols, the peat of SIM 2026–23 and the mires of the cool humid lowlands),
+  freshwater marshes and swamps, floodplain wetlands, deltas, mangroves, saline marshes and playas.
+- Small maps: share of the land under lakes and wetlands, carbon in the peatlands, the lakes by origin and
+  size. Needs `soils.npz`, `glacial.npz`, `surficial.npz` and `basins.npz`. `data/lakes.npz` holds the
+  rasters, `data/lakes.json` the lakes, the wetland areas and the nations.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
