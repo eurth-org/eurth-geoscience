@@ -666,6 +666,8 @@ after the model's own deposits and fields, so nothing else moves:
   Baltica: a new offshore Kauni-Havenburg basin (four fields).
   Tazuaq (prospective NPC, no outline yet): four offshore fields off its western coast, by hand.
   Garindina: a gas-prone Black Mountains Foothills Basin (four onshore fields, about 1.5 trillion m³ 2P).
+  Cherkessk: three fields on the eastern margin of the Eebay Basin at Xishxue (onshore oil, offshore mixed and gas),
+  added after the calibration: 4.9 billion barrels of oil (1P) and 1.4 trillion m³ of gas (2P), about 0.6 million bbl/day.
 - `economic-geology/data/lore_requests.json` lists every request and its status
   (uranium is mapped on SIM 2026–14b).
 
