@@ -277,6 +277,15 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - England, J.F., Jr., and others, 2019, Guidelines for determining flood flow frequency—Bulletin 17C: U.S. Geological Survey Techniques and Methods, book 4, chap. B5, 148 p.
 - Federal Emergency Management Agency, 2021, Guidance for flood risk analysis and mapping: Washington, D.C., FEMA.
 
+### SIM 2026–30. Land Cover and Land Use of Eurth
+
+- Homer, C., Dewitz, J., Jin, S., Xian, G., Costello, C., Danielson, P., Gass, L., Funk, M., Wickham, J., Stehman, S., Auch, R., and Riitters, K., 2020, Conterminous United States land cover change patterns 2001–2016 from the 2016 National Land Cover Database: ISPRS Journal of Photogrammetry and Remote Sensing, v. 162, p. 184–199.
+- Venter, O., and others, 2016, Sixteen years of change in the global terrestrial human footprint and implications for biodiversity conservation: Nature Communications, v. 7, 12558.
+- Ramankutty, N., Evan, A.T., Monfreda, C., and Foley, J.A., 2008, Farming the planet—1. Geographic distribution of global agricultural lands in the year 2000: Global Biogeochemical Cycles, v. 22, GB1003.
+- ESA, 2017, Land Cover CCI Product User Guide, version 2: European Space Agency, Climate Change Initiative, 105 p.
+- FAO, 2023, FAOSTAT—Land use: Rome, Food and Agriculture Organization of the United Nations, online database.
+- Schiavina, M., Freire, S., and MacManus, K., 2023, GHS-POP R2023A—GHS population grid multitemporal: European Commission, Joint Research Centre, dataset.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -570,9 +579,11 @@ Earth data sets named in the comparisons with the Earth:
 - Emanuel, K., Ravela, S., Vivant, E., and Risi, C., 2006, A statistical deterministic approach to hurricane risk assessment: Bulletin of the AMS, v. 87, p. 299–314. *(Plate 10a)*
 - Emanuel, K.A., and Nolan, D.S., 2004, Tropical cyclone activity and the global climate system: 26th Conference on Hurricanes and Tropical Meteorology, AMS, p. 240–241. *(Plate 10a)*
 - England, J.F., Jr., and others, 2019, Guidelines for determining flood flow frequency—Bulletin 17C: U.S. Geological Survey Techniques and Methods, book 4, chap. B5, 148 p. *(SIM 2026–29)*
+- ESA, 2017, Land Cover CCI Product User Guide, version 2: European Space Agency, Climate Change Initiative, 105 p. *(SIM 2026–30)*
 - Eswaran, H., and Reich, P., 1998, Desertification: a global assessment and risks to sustainability: Proceedings of the 16th International Congress of Soil Science, Montpellier. *(Plate 7a)*
 - Ewert, J.W., Diefenbach, A.K., and Ramsey, D.W., 2018, 2018 update to the U.S. Geological Survey national volcanic threat assessment: U.S. Geological Survey Scientific Investigations Report 2018–5140, 40 p. *(SIM 2026–18)*
 - Ewert, J.W., Guffanti, M., and Murray, T.L., 2005, An assessment of volcanic threat and monitoring capabilities in the United States—Framework for a National Volcano Early Warning System: U.S. Geological Survey Open-File Report 2005–1164, 62 p. *(SIM 2026–18)*
+- FAO, 2023, FAOSTAT—Land use: Rome, Food and Agriculture Organization of the United Nations, online database. *(SIM 2026–30)*
 - FAO, 2024, The State of World Fisheries and Aquaculture 2024: Rome, Food and Agriculture Organization of the United Nations, 264 p. *(Plate 4c)*
 - Farman, J.C., Gardiner, B.G., and Shanklin, J.D., 1985, Large losses of total ozone in Antarctica reveal seasonal ClOx/NOx interaction: Nature, v. 315, p. 207–210. *(Plate 18)*
 - Federal Emergency Management Agency, 2021, Guidance for flood risk analysis and mapping: Washington, D.C., FEMA. *(SIM 2026–29)*
@@ -608,6 +619,7 @@ Earth data sets named in the comparisons with the Earth:
 - Hendershott, M.C., 1972, The effects of solid earth deformation on global ocean tides: Geophysical Journal of the Royal Astronomical Society, v. 29, p. 389–402. *(Plate 15)*
 - Hengl, T., and others, 2017, SoilGrids250m—Global gridded soil information based on machine learning: PLOS ONE, v. 12, no. 2, e0169748. *(SIM 2026–23)*
 - Hock, R., 2003, Temperature index melt modelling in mountain areas: Journal of Hydrology, v. 282, p. 104–115. *(Plate 8a)*
+- Homer, C., Dewitz, J., Jin, S., Xian, G., Costello, C., Danielson, P., Gass, L., Funk, M., Wickham, J., Stehman, S., Auch, R., and Riitters, K., 2020, Conterminous United States land cover change patterns 2001–2016 from the 2016 National Land Cover Database: ISPRS Journal of Photogrammetry and Remote Sensing, v. 162, p. 184–199. *(SIM 2026–30)*
 - Hoskins, B.J., and Karoly, D.J., 1981, The steady linear response of a spherical atmosphere to thermal and orographic forcing: Journal of the Atmospheric Sciences, v. 38, p. 1179–1196. *(Plate 3a)*
 - Hutchinson, G.E., 1957, A treatise on limnology, volume 1—Geography, physics and chemistry: New York, Wiley, 1015 p. *(SIM 2026–28)*
 - † Huttrer, G.W., 2021, Geothermal power generation in the world 2015–2020 update report: Proceedings World Geothermal Congress 2020+1, Reykjavik, Iceland (with the country update reports of the International Geothermal Association). *(SIM 2026–15)*
@@ -678,6 +690,7 @@ Earth data sets named in the comparisons with the Earth:
 - Pollack, H.N., Hurter, S.J., and Johnson, J.R., 1993, Heat flow from the Earth's interior: Analysis of the global data set: Reviews of Geophysics, v. 31, p. 267–280. *(SIM 2026–3)*
 - Prescott, J.A., 1940, Evaporation from a water surface in relation to solar radiation: Transactions of the Royal Society of South Australia, v. 64, p. 114–118. *(Plate 13)*
 - Ramage, C.S., 1971, Monsoon Meteorology: New York, Academic Press, International Geophysics Series, v. 15, 296 p. *(Plate 3b)*
+- Ramankutty, N., Evan, A.T., Monfreda, C., and Foley, J.A., 2008, Farming the planet—1. Geographic distribution of global agricultural lands in the year 2000: Global Biogeochemical Cycles, v. 22, GB1003. *(SIM 2026–30)*
 - Ramsar Convention on Wetlands, 2018, Global Wetland Outlook—State of the world's wetlands and their services to people: Gland, Ramsar Convention Secretariat, 88 p. *(SIM 2026–28)*
 - Richts, A., Struckmeier, W.F., and Zaepke, M., 2011, WHYMAP and the groundwater resources map of the world 1:25,000,000, in Jones, J.A.A., ed., Sustaining Groundwater Resources: Dordrecht, Springer, p. 159–173. *(IGS–IOAA 2026–1)*
 - Robinson, D.A., Dewey, K.F., and Heim, R.R., 1993, Global snow cover monitoring, an update: Bulletin of the American Meteorological Society, v. 74, p. 1689–1696. *(Plate 8a)*
@@ -685,6 +698,7 @@ Earth data sets named in the comparisons with the Earth:
 - San-Miguel-Ayanz, J., and others, 2012, Comprehensive monitoring of wildfires in Europe, the European Forest Fire Information System (EFFIS): InTech, p. 87–108. *(Plate 20)*
 - Sandwell, D.T., Müller, R.D., Smith, W.H.F., Garcia, E., and Francis, R., 2014, New global marine gravity model from CryoSat-2 and Jason-1 reveals buried tectonic structure: Science, v. 346, p. 65–67. *(SIM 2026–11)*
 - Satake, K., 2015, Tsunamis, in Schubert, G., ed., Treatise on Geophysics, 2nd ed., v. 4: Oxford, Elsevier, p. 477–504. *(SIM 2026–7)*
+- Schiavina, M., Freire, S., and MacManus, K., 2023, GHS-POP R2023A—GHS population grid multitemporal: European Commission, Joint Research Centre, dataset. *(SIM 2026–30)*
 - Scotese, C.R., 2021, An atlas of Phanerozoic paleogeographic maps—The seas come in and the seas go out: Annual Review of Earth and Planetary Sciences, v. 49, p. 679–728. *(SIM 2026–26)*
 - Sengupta, M., and others, 2018, The National Solar Radiation Data Base (NSRDB): Renewable and Sustainable Energy Reviews, v. 89, p. 51–60. *(Plate 13)*
 - Seton, M., and others, 2012, Global continental and ocean basin reconstructions since 200 Ma: Earth-Science Reviews, v. 113, p. 212–270. *(SIM 2026–26)*
@@ -720,6 +734,7 @@ Earth data sets named in the comparisons with the Earth:
 - UNEP, 1992, World Atlas of Desertification: London, Edward Arnold, 69 p. *(Plate 7a)*
 - † UNESCO, 1983, International legend for hydrogeological maps (revised edition): Paris, UNESCO, Technical Documents in Hydrology; with Struckmeier, W.F., and Margat, J., 1995, Hydrogeological maps—A guide and a standard legend: International Association of Hydrogeologists, International Contributions to Hydrogeology, v. 17. *(SIM 2026–16)*
 - Van Wagner, C.E., 1987, Development and structure of the Canadian Forest Fire Weather Index System: Canadian Forestry Service, Forestry Technical Report 35, 37 p. *(Plate 20)*
+- Venter, O., and others, 2016, Sixteen years of change in the global terrestrial human footprint and implications for biodiversity conservation: Nature Communications, v. 7, 12558. *(SIM 2026–30)*
 - Vicente-Serrano, S.M., Beguería, S., and López-Moreno, J.I., 2010, A multiscalar drought index sensitive to global warming, the SPEI: Journal of Climate, v. 23, p. 1696–1718. *(Plate 7b)*
 - Vine, F.J., and Matthews, D.H., 1963, Magnetic anomalies over oceanic ridges: Nature, v. 199, p. 947–949. *(SIM 2026–5, SIM 2026–6)*
 - Wald, D.J., and Allen, T.I., 2007, Topographic slope as a proxy for seismic site conditions and amplification: Bulletin of the Seismological Society of America, v. 97, p. 1379–1395. *(SIM 2026–17b)*

@@ -64,6 +64,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–27 | River Basins of Eurth (major drainage basins, mean discharge, river regimes, ocean drainage) | `topography/` | `riverbasins` |
 | 2026–28 | Lakes and Wetlands of Eurth (lakes by origin, depth and volume; peatlands, marshes, floodplains, deltas, mangroves, saline marshes) | `geology/` | `lakes` |
 | 2026–29 | Flood Hazard of Eurth (100- and 500-year river and coastal floods, causes, growth factors, storm surge, cities exposed) | `topography/` | `flood` |
+| 2026–30 | Land Cover and Land Use of Eurth (NLCD classes: forests, grasslands, crops, pasture, cities, water, ice; population density, human footprint, forest cover) | `geology/` | `landcover` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -579,6 +580,20 @@ global flood maps of the JRC and GLOFRIS:
   storm surge), the growth factor along the rivers, the surge on the coasts. Tables: the greatest river floods,
   flood-prone land and cities by nation. `FLOOD_K` (default 4) scales the stage to the 10-km grid. Needs
   `basins.npz`, `basins.json` and `lakes.npz`. `data/flood.npz` holds the rasters, `data/flood.json` the tables.
+
+**SIM 2026–30, land cover and land use** (`landcover_model.py`, `landcover_map.py`, `make_lc_layers.py`,
+`lc_extra_overlays.py`, `build_lc_psd.py`), after the USGS National Land Cover Database and the human
+footprint of Venter and others (2016); the human side of the biomes of IOAA Plate 6:
+- People: each nation's population (`population_2026.json`), 60% in the cities of the political map
+  (capitals weighted three times), the rest spread over the land by the agricultural suitability of
+  SIM 2026–23, the climate, the rivers, coasts and nearness to the cities.
+- Land use: built-up land round the cities at 2 800 people a km²; cultivated crops where the soil is
+  suitable and the land is in demand; pasture and rangeland on the grazed grasslands and shrublands.
+  Elsewhere the natural cover of the biomes, the wetlands of SIM 2026–28, lakes, ice and barren land.
+- Small maps: population density, human footprint (0–50), forest cover. Tables: land cover against the
+  Earth, farmland and forest of the nations with the most cultivated land. A model, not a survey: a nation's
+  own figures take its place. Needs `soils.npz`, `lakes.npz` and `basins.npz`. `data/landcover.npz` holds the
+  rasters, `data/landcover.json` the classes and the nations.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:
