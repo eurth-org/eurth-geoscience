@@ -58,6 +58,7 @@ map) and a **layered PSD** for each of the two.
 | 2026–22 | Permafrost and Glacial Geology of Eurth (permafrost zones, ground ice, active layer, ice limits, moraines, drumlins, eskers, glacial lakes) | `geology/` | `glacial` |
 | 2026–23 | Soils of Eurth (soil orders of Soil Taxonomy with WRB equivalents, agricultural suitability, soil organic carbon, soil moisture regimes) | `geology/` | `soils` |
 | 2026–24 | Lithospheric Thickness of Eurth (depth of the lithosphere–asthenosphere boundary, lithospheric mantle, elastic thickness, temperature at 100 km) | `crustal-geophysics/` | `lithosphere` |
+| 2026–25 | Bathymetry and Undersea Features of Eurth (depths, named ridges, trenches, abyssal plains, plateaus, seamount chains, fracture zones; seafloor provinces, gradient, residual depth) | `marine-geology/` | `bathymetry` |
 | — | Köppen climate map of Eurth | `climatology/` | `climate` |
 | IOAA Plate 1a | Climate Atlas of Eurth: temperature, annual mean and range (1991–2020) | `climatology/` | `ioaa-plate1a` |
 | IOAA Plate 1b | Climate Atlas of Eurth: temperature, January and July (1991–2020) | `climatology/` | `ioaa-plate1b` |
@@ -479,6 +480,23 @@ map (SIM 2026–10):
   temperature at 100 km. Tables: thickness by province type and the ten deepest cratonic roots.
   Needs `provinces.npy`, `moho.npy`, `heatflow.npy` and `oceanage.npy`. `data/lab.npz` holds the rasters
   (not to be confused with the plate labels `lab.npy` of `tectonics/`), `data/lab.json` the tables.
+
+**SIM 2026–25, bathymetry and undersea features** (`bathy_model.py`, `bathy_map.py`, `make_bathy_layers.py`,
+`bathy_extra_overlays.py`, `build_bathy_psd.py` in `marine-geology/scripts`), modelled on the GEBCO grid:
+- Depth. The base map paints five depth zones (0–200, 200–1 000, 1 000–4 000, 4 000–6 000 m and deeper),
+  read from its colours (the dark, antialiased coast line is skipped and filled from the water round it,
+  and specks of the hadal colour along the coasts are dropped); every pixel stays in its zone. Inside the
+  zone the depth follows the plate-cooling curve on the age of the ocean floor (Stein and Stein, 1992),
+  the shelf, slope and rise, the trenches along the subduction zones, the axial highs of the ridges, the
+  fracture-zone troughs, the hotspot swells and seamounts, the oceanic plateaus and abyssal hills.
+- Undersea features named after the IHO-IOC rules (B-6): a specific term from a nearby name of the map
+  (ocean, sea, nation, land feature), then the generic term. Mid-ocean ridges and rises (by ocean, or by
+  the plate pair), trenches and their deeps (after the nation on the landward side), abyssal plains,
+  plateaus, seamount chains (by hotspot), fracture zones; the map's DragonRyders Deep is kept.
+- Small maps: seafloor geomorphic provinces (after Harris and others, 2014), gradient, residual depth.
+  Tables: the deepest trenches and the oceans (each with its marginal seas). `data/bathy.npz` holds the
+  rasters (depth in m, zone, provinces, gradient in hundredths of a degree, residual depth), `data/bathy.json`
+  the features and the tables.
 
 Lore requests (community, Dec 2026) are added only where the geology allows them,
 after the model's own deposits and fields, so nothing else moves:

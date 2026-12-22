@@ -224,6 +224,15 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 - Audet, P., and Bürgmann, R., 2011, Dominant role of tectonic inheritance in supercontinent cycles: Nature Geoscience, v. 4, p. 184–187.
 - Fischer, K.M., Ford, H.A., Abt, D.L., and Rychert, C.A., 2010, The lithosphere-asthenosphere boundary: Annual Review of Earth and Planetary Sciences, v. 38, p. 551–575.
 
+### SIM 2026–25. Bathymetry and Undersea Features of Eurth
+
+- GEBCO Compilation Group, 2024, GEBCO 2024 Grid: British Oceanographic Data Centre, doi:10.5285/1c44ce99-0a0d-5f4f-e063-7086abc0ea0f.
+- Harris, P.T., Macmillan-Brown, M., Rupp, J., and Baker, E.K., 2014, Geomorphology of the oceans: Marine Geology, v. 352, p. 4–24.
+- IHO-IOC, 2019, Standardization of undersea feature names—Guidelines, proposal form, terminology (5th ed.): International Hydrographic Organization and Intergovernmental Oceanographic Commission, Bathymetric Publication B-6, 39 p.
+- IHO-IOC, 2023, GEBCO Gazetteer of Undersea Feature Names: International Hydrographic Organization and Intergovernmental Oceanographic Commission, online database.
+- Stein, C.A., and Stein, S., 1992, A model for the global variation in oceanic depth and heat flow with lithospheric age: Nature, v. 359, p. 123–129.
+- Smith, W.H.F., and Sandwell, D.T., 1997, Global sea floor topography from satellite altimetry and ship depth soundings: Science, v. 277, p. 1956–1962.
+
 ## 2. IOAA Climate Atlas of Eurth
 
 ### Plate 1a. Annual Mean and Annual Range
@@ -525,6 +534,7 @@ Earth data sets named in the comparisons with the Earth:
 - Forsyth, D., and Uyeda, S., 1975, On the relative importance of the driving forces of plate motion: Geophysical Journal of the Royal Astronomical Society, v. 43, p. 163–200. *(SIM 2026–1)*
 - Fretwell, P., and others, 2013, Bedmap2, improved ice bed, surface and thickness datasets for Antarctica: The Cryosphere, v. 7, p. 375–393. *(Plate 8b)*
 - Galloway, D.L., Jones, D.R., and Ingebritsen, S.E., eds., 1999, Land subsidence in the United States: U.S. Geological Survey Circular 1182, 177 p. *(SIM 2026–19)*
+- GEBCO Compilation Group, 2024, GEBCO 2024 Grid: British Oceanographic Data Centre, doi:10.5285/1c44ce99-0a0d-5f4f-e063-7086abc0ea0f. *(SIM 2026–25)*
 - Giardini, D., 1999, The Global Seismic Hazard Assessment Program (GSHAP)—1992/1999: Annali di Geofisica, v. 42, p. 957–974. *(SIM 2026–4)*
 - Giglio, L., Randerson, J.T., and van der Werf, G.R., 2013, Analysis of daily, monthly, and annual burned area using the fourth-generation global fire emissions database (GFED4): JGR Biogeosciences, v. 118, p. 317–328. *(Plate 20)*
 - Gillette, D.A., Adams, J., Endo, A., Smith, D., and Kihl, R., 1980, Threshold velocities for input of soil particles into the air by desert soils: Journal of Geophysical Research, v. 85, p. 5621–5630. *(Plate 19)*
@@ -535,6 +545,7 @@ Earth data sets named in the comparisons with the Earth:
 - Gutenberg, B., and Richter, C.F., 1944, Frequency of earthquakes in California: Bulletin of the Seismological Society of America, v. 34, p. 185–188. *(SIM 2026–4)*
 - Halbouty, M.T., ed., 2003, Giant oil and gas fields of the decade 1990–1999: American Association of Petroleum Geologists Memoir 78, 340 p. *(SIM 2026–14a)*
 - Hammond, E.H., 1964, Analysis of properties in land form geography—An application to broad-scale land form mapping: Annals of the Association of American Geographers, v. 54, p. 11–19. *(SIM 2026–20)*
+- Harris, P.T., Macmillan-Brown, M., Rupp, J., and Baker, E.K., 2014, Geomorphology of the oceans: Marine Geology, v. 352, p. 4–24. *(SIM 2026–25)*
 - Hein, J.R., Mizell, K., Koschinsky, A., and Conrad, T.A., 2013, Deep-ocean mineral deposits as a source of critical metals for high- and green-technology applications: Ore Geology Reviews, v. 51, p. 1–14. *(SIM 2026–13)*
 - Heirtzler, J.R., Dickson, G.O., Herron, E.M., Pitman, W.C., and Le Pichon, X., 1968, Marine magnetic anomalies, geomagnetic field reversals, and motions of the ocean floor and continents: Journal of Geophysical Research, v. 73, p. 2119–2136. *(SIM 2026–6)*
 - Held, I.M., and others, 2010, Probing the fast and slow components of global warming by returning abruptly to preindustrial forcing: Journal of Climate, v. 23, p. 2418–2427. *(Plate 12)*
@@ -543,6 +554,8 @@ Earth data sets named in the comparisons with the Earth:
 - Hock, R., 2003, Temperature index melt modelling in mountain areas: Journal of Hydrology, v. 282, p. 104–115. *(Plate 8a)*
 - Hoskins, B.J., and Karoly, D.J., 1981, The steady linear response of a spherical atmosphere to thermal and orographic forcing: Journal of the Atmospheric Sciences, v. 38, p. 1179–1196. *(Plate 3a)*
 - † Huttrer, G.W., 2021, Geothermal power generation in the world 2015–2020 update report: Proceedings World Geothermal Congress 2020+1, Reykjavik, Iceland (with the country update reports of the International Geothermal Association). *(SIM 2026–15)*
+- IHO-IOC, 2019, Standardization of undersea feature names—Guidelines, proposal form, terminology (5th ed.): International Hydrographic Organization and Intergovernmental Oceanographic Commission, Bathymetric Publication B-6, 39 p. *(SIM 2026–25)*
+- IHO-IOC, 2023, GEBCO Gazetteer of Undersea Feature Names: International Hydrographic Organization and Intergovernmental Oceanographic Commission, online database. *(SIM 2026–25)*
 - International Atomic Energy Agency, 2019, World thorium occurrences, deposits and resources: IAEA-TECDOC-1877, 164 p. *(SIM 2026–14b)*
 - † International Civil Aviation Organization, 2007, Manual on the International Airways Volcano Watch (IAVW), Doc 9766 (2nd ed.): Montreal, ICAO. *(SIM 2026–18)*
 - International Organization for Standardization, 2005, ISO 11760:2005, Classification of coals: Geneva, ISO. *(SIM 2026–14b)*
@@ -609,6 +622,7 @@ Earth data sets named in the comparisons with the Earth:
 - Sengupta, M., and others, 2018, The National Solar Radiation Data Base (NSRDB): Renewable and Sustainable Energy Reviews, v. 89, p. 51–60. *(Plate 13)*
 - Seton, M., Müller, R.D., Zahirovic, S., and others, 2020, A global data set of present-day oceanic crustal age and seafloor spreading parameters: Geochemistry, Geophysics, Geosystems, v. 21, e2020GC009214. *(SIM 2026–5)*
 - Singer, D.A., 1995, World class base and precious metal deposits—A quantitative analysis: Economic Geology, v. 90, p. 88–104. *(SIM 2026–13)*
+- Smith, W.H.F., and Sandwell, D.T., 1997, Global sea floor topography from satellite altimetry and ship depth soundings: Science, v. 277, p. 1956–1962. *(SIM 2026–25)*
 - Snyder, J.P., 1987, Map projections—A working manual: U.S. Geological Survey Professional Paper 1395, 383 p. *(SIM 2026–1, SIM 2026–2, SIM 2026–3, SIM 2026–4, SIM 2026–5, SIM 2026–6, SIM 2026–7, SIM 2026–8, SIM 2026–9, SIM 2026–10, SIM 2026–11, SIM 2026–12, SIM 2026–13, SIM 2026–14a, SIM 2026–14b, SIM 2026–15, SIM 2026–16, SIM 2026–17a, SIM 2026–17b, SIM 2026–18, SIM 2026–19, SIM 2026–20, SIM 2026–21, SIM 2026–22)*
 - Society of Petroleum Engineers and others (WPC, AAPG, SPEE, SEG, SPWLA, EAGE), 2018, Petroleum Resources Management System, revised June 2018: SPE, 57 p. *(SIM 2026–14a)*
 - Soil Survey Staff, 1999, Soil Taxonomy—A basic system of soil classification for making and interpreting soil surveys (2nd ed.): U.S. Department of Agriculture, Natural Resources Conservation Service, Agriculture Handbook 436, 869 p. *(SIM 2026–23)*
@@ -619,7 +633,7 @@ Earth data sets named in the comparisons with the Earth:
 - Stanley, T., and Kirschbaum, D.B., 2017, A heuristic approach to global landslide susceptibility mapping: Natural Hazards, v. 87, p. 145–164. *(SIM 2026–19)*
 - Starkov, G.V., 1994, Mathematical model of the auroral boundaries: Geomagnetism and Aeronomy, v. 34, p. 331–336. *(Plate 17)*
 - Stefansson, V., 2005, World geothermal assessment: Proceedings World Geothermal Congress 2005, Antalya, Turkey, 6 p. *(SIM 2026–15)*
-- Stein, C.A., and Stein, S., 1992, A model for the global variation in oceanic depth and heat flow with lithospheric age: Nature, v. 359, p. 123–129. *(SIM 2026–3, SIM 2026–24)*
+- Stein, C.A., and Stein, S., 1992, A model for the global variation in oceanic depth and heat flow with lithospheric age: Nature, v. 359, p. 123–129. *(SIM 2026–3, SIM 2026–24, SIM 2026–25)*
 - Straume, E.O., Gaina, C., Medvedev, S., and others, 2019, GlobSed: Updated total sediment thickness in the world's oceans: Geochemistry, Geophysics, Geosystems, v. 20, p. 1756–1772. *(SIM 2026–12)*
 - Sverdrup, H.U., 1947, Wind-driven currents in a baroclinic ocean: Proceedings of the National Academy of Sciences, v. 33, p. 318–326. *(Plate 4b)*
 - Svoboda, M., and others, 2002, The Drought Monitor: Bulletin of the American Meteorological Society, v. 83, p. 1181–1190. *(Plate 7b)*
