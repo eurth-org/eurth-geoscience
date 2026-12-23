@@ -31,6 +31,8 @@ map (PNG 8000 × 4000) and layered Photoshop files (PSD). The published files li
 9. **Do not send zip files** to the owner: deliver the sheet PNG and publish the rest.
 10. **Names**: a name from the political map, the lore or the owner is canon. A name you invent is provisional, marked
     with `*` on the sheet and said so in your reply. Never present an invented name as canon.
+11. **Adversarial review is mandatory.** No new map, model change or rebuild is delivered as done until a reviewer that
+    did not write the change has tried to break it (section "Adversarial review"). The author never reviews its own work.
 
 ## Layout
 
@@ -99,6 +101,41 @@ Follow the latest map of the same agency; copy its structure rather than inventi
 2. The PSD composite must match the PNG (mean absolute difference about 1e-3 or less).
 3. Numbers on the sheet agree with the JSON and with the other sheets that quote them.
 4. `python tools/run.py --check` passes; `git status` is clean after the commit.
+5. The adversarial review is done and its report is in `docs/reviews/` (section "Adversarial review").
+
+## Adversarial review
+
+Every change that alters what a map shows (a new map, a model or calibration change, a correction, a full rebuild) gets
+an adversarial review before it is reported to the owner as finished. Its purpose is to find what is wrong, not to
+confirm what is right: the reviewer assumes the change is broken until the measurements say otherwise.
+
+- **Who**: a separate agent or session that did not write the change and has not seen the author's reasoning: it gets
+  the commit range, the published files and the request, nothing else. If no second agent can be started, say so to
+  the owner and deliver the work as **unreviewed**; never review your own work and call it reviewed.
+- **What it reads**: the whole diff of the change, and the published outputs (overlay PNGs, fill PNGs in `Fill/`,
+  `.json` and `.npz` data), measured side by side with the issue before, by script. Looking at pictures alone is not a
+  review.
+- **What it must try, at the least**:
+  1. *Artefacts*: band edges along a parallel or a meridian (runs of 100 px or more, 80 px over land), a break or step
+     at the date line, flat sectors from hard clips, lone specks, seams between tiles or grids.
+  2. *Piling*: classes or values gathered at a floor, a ceiling, a clip or a calibration target (read the histogram of
+     each band against the Earth's).
+  3. *Earth comparison*: every figure the sheet or README states against its real source (the README figures included);
+     a figure that moved without a change meant to move it is a finding.
+  4. *Side effects*: what changed in maps the request did not touch (share of each map that changed band), and whether
+     a figure drawn at random changes from run to run when it should be fixed.
+  5. *The rules*: Tavok's climate unchanged (rule 1), protected nations and cities unchanged, settled figures unchanged
+     (rule 5), the credit line on every sheet, provisional names marked.
+  6. *Consistency*: numbers on each sheet against the JSON and against every other sheet that quotes them.
+- **Its report**: `docs/reviews/review-YYYY-MM-DD-N.md`, one finding a line or a short paragraph, each marked
+  **[M]** (measured on the outputs) or **[C]** (read in the code), with the file and line or the map and place, and
+  "fixed", "open" or "not a fault" once dealt with. Findings are numbered and keep their numbers in later reviews.
+- **After it**: every finding is fixed and checked again by the reviewer, or listed as open in `README.md` with its
+  number, or answered with the reason it is not a fault (as T3 of the third check of 23 December 2026). A fix makes a
+  new change, which gets its own review. Tell the owner, in the summary, how many findings there were, what was fixed
+  and what is left open.
+- The owner's own checks (the reviews of 22 and 23 December 2026 by another team's agent) do not replace this one: they
+  come on top of it.
 
 ## Delivery
 
@@ -112,7 +149,7 @@ Follow the latest map of the same agency; copy its structure rather than inventi
    `git config url."https://github.com/eurth-org/Map-Archive".insteadOf "https://github.com/eurth-org/map-archive"`
    (`git remote get-url origin` must then print `.../Map-Archive`). Do not use `git remote set-url`: the session may
    write the old address back into `remote.origin.url`; the rule survives that.
-3. Send the owner the sheet PNG alone, with a short summary in his language: what the map shows, the main figures,
+3. Only after the adversarial review (see above): send the owner the sheet PNG alone, with a short summary in his language: what the map shows, the main figures,
    and every choice of yours he may want to change (provisional names, assumed factors).
 
 ## When something goes wrong
