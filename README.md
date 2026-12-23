@@ -1217,7 +1217,8 @@ straight edges, distances counted in pixels, breaks at the date line and some co
   temperatures from the climate (A27, A28, A30), coal rank of young fold belts (P5), noise continuous at the date line (C).
 - **Oil and gas (SIM 2026–14)**: the published fields are the record (`economic-geology/data/oil_record_2026.json`):
   places, names and oil stay (Basahlan 63 Gbbl). The gas of each nation is no longer scaled with its oil target (P1): it is
-  the geology's, scaled to Eurth's total; the lore's gas (Garindina, Kalei, Cherkessk) stays. World gas 1P 203.0 Tcm (was
+  the geology's, scaled to Eurth's total; the lore's gas (Garindina, Kalei, Cherkessk) stays. Since the third check (T1)
+  the record keeps the gas too, field by field: that of the draw of 23 December, morning. World gas 1P 198.4 Tcm (was
   233.7). Deep water is 400 m of water or more (P2). The 370 km zone stays in pixels, so that no field changes nation.
 
 Also corrected afterwards (the items first left out):
@@ -1254,9 +1255,21 @@ Addendum to the second check: lone specks of 15 px or fewer against land of anot
 round them (outside the protected nations; islands of one zone are kept), and each field of the oil record takes its
 basin number and name from the run's own basins (S13). `tools/run.py --no-ioaa-psd` builds the plates and overlays
 without the IOAA PSDs.
+Third check (23 December; `ionio-third-check.md`), corrected: the gas of each nation is no longer drawn afresh at
+every run (T1, above); where the sea freezes in winter the ice left in summer holds the water near freezing, a term set
+for each hemisphere on its summer minimum (north September 5.8 million km² at 15 %, Earth 6.3; south February 2.9, Earth
+3.1; Tavok's seas left out); in Af, Am, Csa and the cold humid forest the rain keeps each cell's rank but takes the
+class's Earth distribution (Af from 1,750 mm, median 2,500; Csa median 560, mostly 350–950; taiga from 270), so no class
+gathers above a limit (T4); a tundra's summer month (July north, January south) is at least 0.5 °C (S8: ET land under
+0 °C in both months 8.6 %, was 31 %); the wettest month changes hemisphere at the wandering thermal equator (S3); the
+ice-age cooling of the open sea follows today's current anomalies (S9); highland Dfb forest needs the humidity test too
+(S10); the ozone waves have soft limits (no flat sectors); class edges that run 60 px or more along a parallel take a
+wavy course (A3, the wedge at 51.75° S). The Dolch-Adisi plate moves west by its forces (slab pull on its west, ridge
+push on its east), not by a fallback (T3).
 Still open: the isotherms on class edges (F1), F5–F6, the ET step at 50° in high mountains (A4), the maximum
 magnitudes of the faults (N4), the geologic-province boundary on the date line, a few straight edges whose cause is
-not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the northern September sea ice (3.4 against 6.3).
+not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the shape of the southern summer sea ice (January 12.6
+million km², Earth about 5.5: the fall from January to February is too steep, as before).
 
 Not changed: the magnetic pole of Plate 17 (a lore setting, `geomag_pole.json`, at the owner's choice); the arc
 volcanoes, about 305 km from their trenches, within the Earth's 100–300 km (means 240–280).
