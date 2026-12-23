@@ -1217,7 +1217,7 @@ straight edges, distances counted in pixels, breaks at the date line and some co
   temperatures from the climate (A27, A28, A30), coal rank of young fold belts (P5), noise continuous at the date line (C).
 - **Oil and gas (SIM 2026–14)**: the published fields are the record (`economic-geology/data/oil_record_2026.json`):
   places, names and oil stay (Basahlan 63 Gbbl). The gas of each nation is no longer scaled with its oil target (P1): it is
-  the geology's, scaled to Eurth's total; the lore's gas (Garindina, Kalei, Cherkessk) stays. World gas 1P 194.9 Tcm (was
+  the geology's, scaled to Eurth's total; the lore's gas (Garindina, Kalei, Cherkessk) stays. World gas 1P 203.0 Tcm (was
   233.7). Deep water is 400 m of water or more (P2). The 370 km zone stays in pixels, so that no field changes nation.
 
 Also corrected afterwards (the items first left out):

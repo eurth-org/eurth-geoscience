@@ -39,7 +39,7 @@ deep = cv2.resize(DEP, (NX, NY), interpolation=cv2.INTER_AREA)/np.maximum(cv2.re
 Hg = np.where(shfrac > 0.5, shf, np.maximum(deep, 50))
 Hg = np.flipud(Hg).astype(np.float32).copy()                                       # south to north
 WET = np.flipud(seaf >= 0.5).copy()
-WET &= (np.abs(latc) <= 82)[:, None]                                              # review A11: the polar seas to 82 degrees (was 76)
+WET &= (np.abs(latc) <= 76)[:, None]                                              # 82 degrees (review A11) made a polar diurnal mode grow over the 10 days (second check S5): kept at 76
 # keep the world ocean only (no isolated cells)
 lab, n = ndi.label(WET); sz = np.bincount(lab.ravel()); sz[0] = 0; WET = (lab == sz.argmax()) | np.isin(lab, np.nonzero(sz > 200)[0])
 Hg = np.where(WET, np.clip(Hg, 10, 7000), 0).astype(np.float32)
@@ -50,7 +50,7 @@ DAYS = 10
 # time step by the CFL condition of the shallow-water waves on the narrowest wet cells (review A11: the polar seas)
 _dx = 6371e3*np.radians(360/NX)*np.cos(np.radians(latc))[:, None]*np.ones((1, NX))
 _c = np.sqrt(9.81*np.maximum(Hg, 10))
-DT = float(min(30.0, 0.6*np.min(np.where(WET, _dx/_c, 1e9))/np.sqrt(2)))
+DT = float(min(30.0, 0.6*np.min(np.where(WET, _dx/_c, 1e9))/np.sqrt(2)))   # 30 s at 76 degrees
 print('tide time step', round(DT, 1), 's')
 OUT = {}
 for name, (amp, om, sp) in CONS.items():

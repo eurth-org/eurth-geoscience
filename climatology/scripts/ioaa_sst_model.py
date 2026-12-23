@@ -57,15 +57,22 @@ def build(OHa):
     return out
 _cwa = (np.pi*6371/H)*(2*np.pi*6371/W)*np.cos(np.radians(LAT))
 def nh_march(S): return float(_cwa[SEA & (LAT > 0) & (S[2] <= -1.75)].sum()/1e6)
-lo_, hi_ = 0.0, 12.0
-for _ in range(14):                                                         # northern March ice near the Earth's 15-16 million km2
-    mid_ = (lo_ + hi_)/2
-    if nh_march(build(mid_)) > 16.0: lo_ = mid_
-    else: hi_ = mid_
-OHA = (lo_ + hi_)/2
+def sh_sept(S): return float(_cwa[SEA & (LAT < 0) & (S[8] <= -1.75)].sum()/1e6)
+# second check S11: one constant for each hemisphere, set on its winter ice (NSIDC 1981-2010: north 15.4 million km2 in
+# March, south 18.5 in September)
+def fit(target, measure, other):
+    lo_, hi_ = 0.0, 12.0
+    for _ in range(12):
+        mid_ = (lo_ + hi_)/2
+        if measure(build(np.where(LAT > 0, mid_, other[0]) if other[1] == 'N' else np.where(LAT > 0, other[0], mid_))) > target: lo_ = mid_
+        else: hi_ = mid_
+    return (lo_ + hi_)/2
+OHN = fit(15.4, nh_march, (6.0, 'N'))
+OHS = fit(18.5, sh_sept, (OHN, 'S'))
+OHA = np.where(LAT > 0, OHN, OHS).astype(np.float32)
 SST = build(OHA)
-print('ocean heat term %.2f C; ice-covered seas: N March %.1f, N Sept %.1f, S Sept %.1f, S Feb %.1f million km2' % (
-      OHA, nh_march(SST), float(_cwa[SEA & (LAT > 0) & (SST[8] <= -1.75)].sum()/1e6),
+print('ocean heat terms N %.2f S %.2f C; ice-covered seas: N March %.1f, N Sept %.1f, S Sept %.1f, S Feb %.1f million km2' % (
+      OHN, OHS, nh_march(SST), float(_cwa[SEA & (LAT > 0) & (SST[8] <= -1.75)].sum()/1e6),
       float(_cwa[SEA & (LAT < 0) & (SST[8] <= -1.75)].sum()/1e6), float(_cwa[SEA & (LAT < 0) & (SST[1] <= -1.75)].sum()/1e6)))
 import warnings; warnings.filterwarnings('ignore')
 SA = np.nanmean(SST, 0); SF, SG = SST[1], SST[7]                            # annual, February, August

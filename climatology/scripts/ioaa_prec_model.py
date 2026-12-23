@@ -115,13 +115,16 @@ def koppen(P):
     Q = np.where(nonB, np.maximum(Q, 1.02*PTH), Q)
     # review G1, G3: soft floors (sqrt(Q^2 + F^2)) instead of hard ones, so no class piles up on its minimum:
     # rainforest from 1,500 mm (mostly 2,000-3,500), monsoon from 1,300, cold humid forest from 250, tundra from 120
-    soft = lambda Q, F: np.sqrt(Q**2 + F**2)
-    Q = np.where(Kc == 0, soft(Q, 1500), Q); Q = np.where(Kc == 1, soft(Q, 1300), Q)
-    Q = np.where(np.isin(Kc, [18, 19, 22, 23, 26, 27]), soft(Q, 250), Q)
+    # second check S7: a cell under its floor F is lifted into 0.65-1 F in proportion (its rank kept), not onto F, so
+    # no class gathers in the band above its floor
+    soft = lambda Q, F: np.where(Q < F, 0.65*F + 0.35*Q, Q)
+    Q = np.where(Kc == 0, soft(Q, 1700), Q); Q = np.where(Kc == 1, soft(Q, 1500), Q)
+    Q = np.where(np.isin(Kc, [18, 19, 22, 23, 26, 27]), soft(Q, 280), Q)
     Q = np.where(Kc == 28, soft(Q, 120), Q)
-    # review G2: mediterranean rain has a soft ceiling (Earth: Csa about 300-900 mm, Csb up to about 2,000 on west coasts)
+    # review G2: mediterranean rain has a soft ceiling (Earth: Csa mostly 350-800 mm, over 1,000 only on a few steep
+    # coasts; Csb up to about 2,000 on west coasts); Csa runs smoothly toward 950 mm above 600 (second check S7)
     cap = lambda Q, C: Q/(1 + (Q/C)**4)**0.25
-    Q = np.where(Kc == 10, np.maximum(cap(Q, 1100), 1.02*PTH), Q)
+    Q = np.where(Kc == 10, np.maximum(np.where(Q > 600, 600 + 350*np.tanh((Q - 600)/350), Q), 1.02*PTH), Q)
     Q = np.where(np.isin(Kc, [11, 12]), np.maximum(cap(Q, 2200), 1.02*PTH), Q)
     Q = np.where(Kc == 2, np.clip(Q, 700, 2200), Q)
     Q = np.where(Kc == 29, np.minimum(Q, 300), Q)

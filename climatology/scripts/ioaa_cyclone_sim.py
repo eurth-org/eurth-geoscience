@@ -29,7 +29,7 @@ for m in range(12):
     shear = np.hypot(UUP[m] - USF[m], VUP[m] - VSF[m])
     g = np.minimum(1e5*eta, 6)**1.5*(rh/50)**3*(vpot/70)**3*(1 + 0.1*shear)**-2
     g *= np.clip(sst - 25.5, 0, 1)*np.clip((np.abs(LAT) - 3)/9, 0, 1)**1.5*SEA          # review A23: the Coriolis term grows gradually away from the equator
-    GPI[m] = sm(g, 2)*SEA; VPOT[m] = vpot*np.clip((sst - 16.0)/10.5, 0, 1)*SEA                   # review J6: the potential intensity collapses over seas cooler than about 26 C; SHR[m] = shear
+    GPI[m] = sm(g, 2)*SEA; VPOT[m] = vpot*np.clip((sst - 16.0)/10.5, 0, 1)*SEA; SHR[m] = shear   # review J6: the potential intensity collapses over seas cooler than about 26 C
 k = 85/float((GPI.sum(0)*area).sum())
 GEN_AUR = 3.0                                                 # extra storms a year in Aurora's gulf (lore)
 GEN = GPI*k                                                   # storms per km2 per month

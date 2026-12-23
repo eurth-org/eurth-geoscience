@@ -128,7 +128,9 @@ del _ann
 _K = kmap(W, H)
 # review F10: the ice surface is the ice cap class (EF) and the unclassified land of the southern ice sheet, not all land
 # south of 62 S whatever its class
-ICE_T = ndi.gaussian_filter(((land_hr > 0.5) & ((_K == 29) | ((lat_hr[:, None] < -62) & (_K < 0)))).astype(np.float32), 2)
+_ICEM = (land_hr > 0.5) & ((_K == 29) | ((lat_hr[:, None] < -62) & (_K < 0)))
+# second check S8: the cap reaches no classed land that is not ice (it left ET beside the ice caps below 0 C all year)
+ICE_T = ndi.gaussian_filter(_ICEM.astype(np.float32), 2)*(_ICEM | (_K < 0))
 _ICE_IDX = np.nonzero(ICE_T > 0.01)
 def limits(TM):
     TM = np.array(TM, dtype=np.float32, copy=True)

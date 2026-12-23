@@ -88,7 +88,10 @@ KG = np.linspace(0, 3.0, 61)
 # review A8, G4: near the equator the regime has two rainy seasons (the sun passes overhead twice: April and October),
 # growing from 10 degrees to the equator, so the wettest month does not switch along the equator and no place is held to
 # one cosine there
-QEQ = np.clip(1 - np.abs(LAT)/10.0, 0, 1)*np.ones((1, W))
+# second check S3: the band of two rainy seasons follows the wandering of the ITCZ in longitude (its middle a few degrees
+# off the equator, its width 7 to 13 degrees), so its edges are not parallels
+_qc = 2.5*np.sin(2*_lonr + 1.0) + 1.5*np.sin(5*_lonr + 0.3); _qw = 10.0 + 3.0*np.sin(3*_lonr + 2.0)
+QEQ = np.clip(1 - np.abs(LAT - _qc)/_qw, 0, 1)*np.ones((1, W))
 def months(k, pk):
     mm = np.arange(12)[:, None, None]
     c1 = np.cos(2*np.pi*(mm - pk[None])/12); c2 = np.cos(4*np.pi*(mm - 3.5)/12)

@@ -26,7 +26,10 @@ def fbm(scales, amps, seed):
     r = np.random.default_rng(seed); o = np.zeros((H, W), np.float32)
     for s, a in zip(scales, amps):
         n = r.standard_normal((H//s + 3, W//s + 3)).astype(np.float32)
-        o += a*cv2.resize(n, (W + 3*s, H + 3*s), interpolation=cv2.INTER_CUBIC)[s:s + H, s:s + W]
+        f_ = cv2.resize(n, (W + 3*s, H + 3*s), interpolation=cv2.INTER_CUBIC)[s:s + H]
+        k_ = min(2*s, W//4); w_ = ((np.arange(k_) + 0.5)/k_).astype(np.float32)[None, :]     # second check (C): the west edge fades
+        g_ = f_[:, s:s + W].copy(); g_[:, :k_] = (1 - w_)*f_[:, s + W:s + W + k_] + w_*g_[:, :k_]   # into the east edge's continuation
+        o += a*g_
     return o
 wrapd = lambda m, **k: ndi.distance_transform_edt(np.concatenate([m[:, -400:], m, m[:, :400]], 1), **k)
 def dist(m):

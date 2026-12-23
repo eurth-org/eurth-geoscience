@@ -38,7 +38,7 @@ PIPELINES = {
                  H('layers_tsu_overlay', 0.6), 'build_tsu_psd.py'], 'Eurth_Tsunami_Hazard_Overlay.psd', 'eurth_tsunami_hazard_overlay.png'),
     'heatflow': (['heatflow_model.py', 'heatflow_map.py', 'make_hf_layers.py', 'hf_sheet_layers.py', 'hf_overlay_layers.py',
                   'build_hf_psd.py'], 'Eurth_Heat_Flow_Overlay.psd', 'eurth_heat_flow_overlay.png'),
-    'magnetic': (['mag_map.py', 'make_mag_layers.py', 'mag_sheet_layers.py', 'mag_overlay_layers.py',
+    'magnetic': (['mag_model.py', 'mag_map.py', 'make_mag_layers.py', 'mag_sheet_layers.py', 'mag_overlay_layers.py',
                   H('layers_mag_overlay', 0.7, 0.25), 'build_mag_psd.py'], 'Eurth_Magnetic_Anomaly_Overlay.psd', 'eurth_magnetic_anomaly_overlay.png'),
     'oceanage': (['age_map.py', 'make_age_layers.py', 'age_sheet_layers.py', 'age_overlay_layers.py',
                   H('layers_age_overlay', 0.7), 'build_age_psd.py'], 'Eurth_Ocean_Floor_Age_Overlay.psd', 'eurth_ocean_floor_age_overlay.png'),

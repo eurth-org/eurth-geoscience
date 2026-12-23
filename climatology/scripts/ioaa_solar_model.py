@@ -35,7 +35,11 @@ f_st = np.clip((np.abs(LAT) - 30)/30, 0, 1)
 # rain: strongest on the coast and over the cold water, fading some 150 km inland
 from geodist import geodist
 _UP = np.nan_to_num(np.load('ioaa_curr.npz')['upm'].astype(np.float32), nan=0) > 0
-FOG = np.exp(-(geodist(_UP, 600.0)/150.0)**2).astype(np.float32)
+FOG = np.exp(-(geodist(_UP, 600.0)/80.0)**2).astype(np.float32)
+# second check S6: the stratus deck stands over dry coasts of the subtropics (Lima, the Atacama, the Namib), where the
+# cold water meets a dry, stable air mass; elsewhere upwelling coasts are cloudy by their own rain
+_PA = PM.sum(0)
+FOG *= (np.clip((900 - _PA)/600, 0, 1)*np.clip((np.abs(LAT) - 5)/5, 0, 1)*np.clip((40 - np.abs(LAT))/8, 0, 1)).astype(np.float32)
 S = np.zeros((12, H, W), np.float32)
 for m in range(12):
     P = np.maximum(PM[m], 0); T = TM[m]

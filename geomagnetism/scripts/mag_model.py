@@ -35,7 +35,7 @@ mag=ndi.gaussian_filter(mag,1.1,mode=('nearest','wrap'))
 n1=ndi.gaussian_filter(rng.normal(0,1,(H,W)),28,mode='wrap'); n1/=n1.std()
 n2=ndi.gaussian_filter(rng.normal(0,1,(H,W)),5,mode='wrap'); n2/=n2.std()
 cont=55*n1+25*n2
-blend=ndi.gaussian_filter(om.astype(float),2.0)
+blend=ndi.gaussian_filter(om.astype(float),2.0,mode=('nearest','wrap'))   # second check: continuous at the date line
 mag=blend*mag+(1-blend)*cont
 mag=mag.astype(np.float32)
 np.save('maganom.npy',mag)

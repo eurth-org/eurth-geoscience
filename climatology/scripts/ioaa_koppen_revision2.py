@@ -29,7 +29,7 @@ import json, numpy as np, cv2
 from scipy import ndimage as ndi
 from classes import C, IDX as I
 
-F0 = np.load('cls3.npy'); H, W = F0.shape
+F0 = np.load('cls3_19122026.npy'); H, W = F0.shape                     # the map of 19 December 2026 (the input of this revision)
 land = np.load('land.npy')
 lat = (90 - (np.arange(H) + 0.5)/H*180)[:, None]*np.ones((1, W), np.float32); alat = np.abs(lat)
 area = np.cos(np.radians(lat))*(40030/W)*(20015/H)
@@ -53,7 +53,7 @@ tav = cv2.resize((NAT == NN.index('Tavok') + 1).astype(np.uint8), (W, H), interp
 # ---- Antargis: the land joined to the south pole (the old rule used every row south of 51.75 S)
 lab, k = ndi.label(land)
 south = np.unique(lab[-40:][lab[-40:] > 0])
-ant = np.isin(lab, south)
+ant = np.isin(lab, south) & (lat < -58)          # second check S12 (A3): land joined to the pole but north of 58 S is not Antargis
 print('Antargis: %.1f million km2' % (area[ant].sum()/1e6))
 
 # ---- smooth noise fields (fixed seed), so thresholds wander and no edge follows a parallel
@@ -79,10 +79,10 @@ def change(mask, frm, to, rule):
 cur = cv2.imread('ocean_currents.png')[..., ::-1].astype(int)
 warm = (cur[..., 0] > 200) & (cur[..., 1] < 60) & (cur[..., 2] < 60)
 warm = cv2.resize(warm.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-dsea = ndi.distance_transform_edt(land)
-cosl = np.cos(np.radians(lat))
-dwarm = ndi.distance_transform_edt(~warm)*np.maximum(cosl, 0.2)**0.5                # roughly km/2.5
-wf = np.clip(1 - dwarm/180, 0, 1)*np.clip(1 - dsea/45, 0, 1)                         # warm-current coast, 0-1
+from geodist import geodist                                                           # km on the sphere (second check S12)
+dsea = geodist(~land, 1000.0)
+dwarm = geodist(warm, 1500.0)
+wf = np.clip(1 - dwarm/450, 0, 1)*np.clip(1 - dsea/225, 0, 1)                        # warm-current coast, 0-1
 lat_cfc = 57 - 6.0*wf - E/400 + 1.2*N1                                               # Cfc poleward of this latitude
 oceanic = np.isin(F, [I['Cfb'], I['Cfc']]) & (alat >= 46) & (E < 1500)
 change(oceanic & (alat >= lat_cfc), 'Cfb', 'Cfc', 'A1-A3 Cfb to Cfc')
@@ -126,7 +126,7 @@ ice9 = np.load('ioaa_ice.npz')['med'][8].astype(np.float32)
 if ice9.max() > 1.5: ice9 = ice9/100
 icy = cv2.resize((ice9 >= 0.5).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 icy &= ~land
-near_ice = ndi.distance_transform_edt(~icy) < 6
+near_ice = geodist(icy, 200.0) < 30
 change((lat > 72 + 1.0*N2) | (near_ice & (lat > 60)), ['Dfc', 'Dfd'], 'ET', 'I6/H5 Dfc to ET')
 # ---- I7: hot deserts on high ground
 zk = 2000 + 150*N3

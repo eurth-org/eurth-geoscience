@@ -55,6 +55,9 @@ SHELF = np.load('shelf.npy')
 lat = 90 - (np.arange(H8) + 0.5)*180/H8; LAT = lat[:, None]*np.ones((1, W8), np.float32); AL = np.abs(LAT)
 cw = np.cos(np.radians(LAT)); area = (np.pi*6371/H8)*(2*np.pi*6371/W8)*cw
 km = 5.0                                                                    # about 5 km per pixel (N-S)
+# second check S12: the latitude tests of the biome rules carry a noise of about 3 degrees, so they draw no parallels
+_nz = cv2.resize(ndi.gaussian_filter(np.random.default_rng(31).normal(0, 1, (H8//20, W8//20)), 2, mode=('nearest', 'wrap')).astype(np.float32), (W8, H8))
+ALn = AL + 3.0*_nz/max(float(_nz.std()), 1e-6)
 code = np.array([c[0] for c in C] + ['-'])[np.where(K >= 0, K, len(C))]
 isin = lambda *c: np.isin(code, list(c))
 B_ = [None, 'Tropical and subtropical moist broadleaf forests', 'Tropical and subtropical dry broadleaf forests',
@@ -67,13 +70,13 @@ NOUN = [None, 'moist forests', 'dry forests', 'pine-oak forests', 'broadleaf and
 BIO = np.zeros((H8, W8), np.int8)
 # temperate and boreal
 BIO[isin('Cfa', 'Cfb', 'Dfa', 'Dfb', 'Dwa', 'Dwb')] = 4
-BIO[isin('Cwb') & (AL >= 30)] = 4
-BIO[isin('Cwa') & (AL >= 35) & (P < 1300)] = 4
+BIO[isin('Cwb') & (ALn >= 30)] = 4
+BIO[isin('Cwa') & (ALn >= 35) & (P < 1300)] = 4
 # review E1, E2: total rain does not part conifer from broadleaf forest on the Earth (conifers grow in the Csb lowlands of
 # the Pacific Northwest at about 1,000 mm, on its Cfb outer coast at 2,500-3,000 mm and in oceanic Scotland under 1,000 mm,
 # Braemar 939; the very wet forests of Chile and New Zealand are broadleaf and mixed); cold and dry summers do. Every
 # conifer class now has the same humidity test, and Dsa and Dsb are forest where wet enough, steppe where not
-HUMID = P >= 1.3*np.maximum(PTH, 1)
+HUMID = P >= np.maximum(1.3*np.maximum(PTH, 1), 350)          # second check S10: in cold climates PTH is small; forest needs about 350 mm
 BIO[isin('Dsb', 'Cfc', 'Cwc', 'Csc')] = 5
 BIO[isin('Csb') & (ELEV > 800)] = 5
 BIO[isin('Dfb') & (ELEV > 1500)] = 5
@@ -95,13 +98,13 @@ aw = isin('Aw/As')
 BIO[aw & (P >= 2000) & (NDRY <= 6) | aw & (P >= 1700) & (NDRY <= 3)] = 1
 BIO[aw & (BIO != 1) & (P >= 1200) & (NDRY <= 7)] = 2
 BIO[aw & ((P < 1300) | (NDRY > 6) | (P < 1700) & (NDRY > 4))] = 7     # review E9: savanna is about 16 % of the Earth's ice-free land
-BIO[isin('Cwa') & (P >= 1300) & (AL < 35)] = 1                                 # review E2: not poleward of 35 degrees
-BIO[isin('Cwa') & (P < 1300) & (AL < 35)] = 2
-BIO[isin('Cfa') & (AL < 30) & (P >= 1500)] = 1
+BIO[isin('Cwa') & (P >= 1300) & (ALn < 35)] = 1                                 # review E2: not poleward of 35 degrees
+BIO[isin('Cwa') & (P < 1300) & (ALn < 35)] = 2
+BIO[isin('Cfa') & (ALn < 30) & (P >= 1500)] = 1
 # review E2: Cwb is pine-oak forest on dry or high ground, montane moist forest where wet and below 2,000 m
-BIO[isin('Cwb') & (AL < 30)] = 3
-BIO[isin('Cwb') & (AL < 30) & (P >= 1800) & (ELEV < 2000)] = 1
-BIO[isin('Cwb') & (AL < 30) & (P < 700)] = 7
+BIO[isin('Cwb') & (ALn < 30)] = 3
+BIO[isin('Cwb') & (ALn < 30) & (P >= 1800) & (ELEV < 2000)] = 1
+BIO[isin('Cwb') & (ALn < 30) & (P < 700)] = 7
 BIO[isin('BSh')] = 7
 # review E3: the Earth's taiga gets about 200-750 mm (Yakutsk 235, none known under 100); under 200 mm it opens to cold steppe, or to tundra where the summer is cool
 _TW = up(np.load('ioaa_t.npz')['warm'])
@@ -114,7 +117,7 @@ BIO[isin('BSh', 'BSk') & (P < 250)] = 13
 BIO[isin('ET')] = 11
 BIO[isin('EF')] = 15
 mont = (isin('ET') & (ELEV > 1200) & (AL < 60)) | (isin('BSk', 'BWk', 'BSh') & (ELEV > 3000) & ~(isin('BWk') & (ELEV < 3500))) \
-       | (isin('Cwc', 'Csc', 'Cfc') & (ELEV > 2800) & (AL < 35))
+       | (isin('Cwc', 'Csc', 'Cfc') & (ELEV > 2800) & (ALn < 35))
 BIO[mont] = 10
 # lore requests (biome_lore.json): regional flora within a nation's outline; no change to climate or rainfall
 NATL = cv2.resize(np.load('../nations.npy').astype(np.int16), (W8, H8), interpolation=cv2.INTER_NEAREST)
@@ -137,10 +140,10 @@ BIO[fl] = 9
 SEA = ~LAND
 dsea = geodist(~(LAND), 4000.0)
 seafrac = ndi.uniform_filter(SEA.astype(np.float32), 13)
-mouth = ndi.distance_transform_edt(~(RIV & (dsea < 15)))*km < 60
+mouth = geodist(RIV & (dsea < 15), 4000.0) < 60
 sst_near = ndi.grey_dilation(np.where(SEA, SSTc, -9), size=9)
-mouth = ndi.distance_transform_edt(~(RIV & (dsea < 10)))*km < 50
-man = LAND & (dsea <= 6) & (lv <= 1) & (sst_near >= 20) & (AL < 30) & ((seafrac < 0.5) | mouth) & (P >= 1200) & np.isin(BIO, [1, 2, 7, 9, 13])
+mouth = geodist(RIV & (dsea < 10), 4000.0) < 50
+man = LAND & (dsea <= 6) & (lv <= 1) & (sst_near >= 20) & (ALn < 36) & ((seafrac < 0.5) | mouth) & np.isin(BIO, [1, 2, 7, 9, 13])   # review A20: arid coasts too (Red Sea), to about 32 N and 38 S
 _l, _n = ndi.label(man, structure=np.ones((3, 3)))
 if _n: man &= np.isin(_l, 1 + np.where(ndi.sum(np.ones_like(_l), _l, range(1, _n + 1)) >= 5)[0])
 # Aurora (Dec 2026, lore request): mangroves on the sheltered southern coasts of Aurora, on its warm gulf (Plates 10a-10b),
@@ -168,7 +171,7 @@ BIO = np.where(LAND & (BIO == 0), BIO[_iy, _ix], BIO)
 BIO[~LAND] = 0
 # ---------------------------------------------------------------- marine biomes
 doff = geodist(~(SEA), 4000.0)                                     # sea: distance from the coast
-big_mouth = ndi.distance_transform_edt(~(RIV & (dsea < 15) & (ndi.uniform_filter(RIV.astype(np.float32), 21) > 0.04)))*km < 80
+big_mouth = geodist(RIV & (dsea < 15) & (ndi.uniform_filter(RIV.astype(np.float32), 21) > 0.04), 4000.0) < 80
 REEF = SEA & SHELF & (doff <= 20) & (SSTc >= 20) & (SSTw <= 31) & (UPW < 0.5) & ~big_mouth
 KELP = SEA & SHELF & (doff <= 25) & (SSTw <= 20) & (SSTc >= 2) & ((UPW > 0.5) | (SSTc <= 12)) & (AL >= 25) & (AL <= 60)
 for M in (REEF, KELP):

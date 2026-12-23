@@ -14,7 +14,7 @@ are paced alike (Milankovitch); the boundary conditions follow the PMIP4 protoco
 3. Ice sheets: where the glacial equilibrium line (the degree-day balance of Plate 8a under the glacial climate) lies
    below the surface, spread over the ablation zone below it (up to 1,200 m under the line) and grown by the plastic
    profile of Nye (basal stress 70 kPa); three passes let the ice surface rise into the colder air. Sea-level
-   equivalent: the ice beyond the present ice, x 0.917 / 361.8 million km2.
+   equivalent: the ice beyond the present ice, x 0.917 / Eurth's ocean area (about 393 million km2).
 4. Glacial biomes from the glacial climate: polar desert and tundra, steppe-tundra (the cold, dry grassland of the
    ice-age mammoths), taiga, temperate forest, steppe, desert, savanna and rainforest. Permafrost: mean annual
    temperature below -1 C (sporadic), -3 C (discontinuous), -7 C (continuous), on land free of ice.
@@ -35,6 +35,7 @@ area = (np.pi*6371/H)*(2*np.pi*6371/W)*np.cos(np.radians(LAT))
 kmy = 180/H*111.2; kmx = np.maximum(kmy*np.cos(np.radians(LAT)), 1.0)
 L8 = np.load('lv_new.npy') >= 1
 LAND = cv2.resize(L8.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+OCEAN_KM2_EURTH = float(area[~LAND].sum())                  # km2: Eurth's own ocean (second check S12; was the Earth's 361.8 million)
 # ---------------------------------------------------------------- 1. sea level (8000 x 4000)
 import sys
 SEALEVEL = float(os.environ.get('IOAA_LGM_SL', 65))          # the fixed point: the ice of section 3 holds about this much water
@@ -52,7 +53,10 @@ ELV = cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolat
 # review A16: the land-sea contrast of the cooling is spread over about 500 km (continental interiors cool most), so the
 # band edges of the cooling map are not parallels and coastlines
 _landsm = ndi.gaussian_filter(LGM_LAND.astype(np.float32), (5, 5), mode=('nearest', 'wrap'))
-pat = -(1 + 3.5*(np.abs(LAT)/90)**2)*(0.8 + 0.4*_landsm)
+# second check S9: continental interiors far from the sea and high ground cool more, so the pattern varies along the
+# parallels inland too (land share over about 1,500 km, the relief)
+_landwide = ndi.gaussian_filter(LGM_LAND.astype(np.float32), (15, 15), mode=('nearest', 'wrap'))
+pat = -(1 + 3.5*(np.abs(LAT)/90)**2)*(0.7 + 0.3*_landsm + 0.35*_landwide)*(1 + 0.15*np.clip(ELV/2000.0, 0, 1.5))
 s = -6.0/float((pat*area).sum()/area.sum()); DT = (s*pat).astype(np.float32)
 win_n = np.array([1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1], bool)
 TL = TM + DT[None]
@@ -98,7 +102,7 @@ for it in range(3):
 # present ice (Plate 8b): the Antargis sheet and the ice caps
 PRES = np.load('ioaa_snow.npz')['perm']; PRES = cv2.resize(PRES.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 pres_sle = json.load(open('ioaa_ice.json'))['stats']['sheet_sle_m']
-vol = float((area*THK/1000).sum()); sle_tot = vol*0.917/361.8e6*1000
+vol = float((area*THK/1000).sum()); sle_tot = vol*0.917/OCEAN_KM2_EURTH*1000
 # ice sheets by region
 FEAT = json.load(open('map_features_2026.json'))
 REG = [(q['x']/4, q['y']/4, q['name']) for q in FEAT['sub-continents'] + FEAT['continents']]
@@ -109,7 +113,7 @@ for i in range(1, n + 1):
     cy, cx = ndi.center_of_mass(mm)
     near = min(REG, key=lambda q: np.hypot(((q[0] - cx + W/2) % W - W/2)*np.cos(np.radians(lat[int(cy)])), q[1] - cy))[2]
     v = float((area*THK/1000)[mm].sum()); new = float((area*THK/1000)[mm & ~PRES].sum())
-    sheets.append(dict(name=f"{near} Ice Sheet", area_km2=A, vol_km3=v, max_thk=float(THK[mm].max()), sle=v*0.917/361.8e6*1000,
+    sheets.append(dict(name=f"{near} Ice Sheet", area_km2=A, vol_km3=v, max_thk=float(THK[mm].max()), sle=v*0.917/OCEAN_KM2_EURTH*1000,
                        lat=float(lat[int(cy)]), lon=float(lon[int(cx)]), x=float(cx), y=float(cy), id=i, present_share=100*float(area[mm & PRES].sum()/A)))
 sheets.sort(key=lambda d: -d['vol_km3'])
 seen = {}
@@ -239,8 +243,11 @@ def insol_month(ecc, obl, lperi):
 Q0 = insol_month(0.0167, 23.44, 102.9); Q6 = insol_month(0.018682, 24.105, 0.87)
 dQ = Q6 - Q0
 dQ_jja = dQ[5:8].mean(0); dQ_djf = dQ[[11, 0, 1]].mean(0)
-_wn = 0.5 + 0.5*np.tanh(lat/8.0)                                          # review A17: the summer season fades across the equator
-sumq = (_wn*dQ_jja + (1 - _wn)*dQ_djf)[:, None]*np.ones((1, W))
+# review A17, second check S4: the summer season fades across a thermal equator that wanders in longitude
+_lr = np.radians(lon)[None, :]
+_te = 4.0*np.sin(_lr + 0.8) + 2.5*np.sin(3*_lr + 2.2)                      # degrees north of the equator
+_wn = 0.5 + 0.5*np.tanh((lat[:, None] - _te)/8.0)
+sumq = _wn*dQ_jja[:, None] + (1 - _wn)*dQ_djf[:, None]
 HOL = (sumq*np.where(LAND, 0.04, 0.015)).astype(np.float32)
 HOL = ndi.gaussian_filter(HOL, 2)
 GREEN = LAND & (LAT >= 12) & (LAT <= 30) & (AI0 < 0.2) & (np.load('ioaa_prec.npz')['ann'] < 250)

@@ -80,6 +80,7 @@ grassb = np.isin(BIO, [7, 8, 9, 10, 11]) | (BIO == 13) & (BA > 2e-3); shrub = BI
 REG[fire & grassb] = 1; REG[fire & shrub] = 2; REG[fire & surf] = 3; REG[fire & crown] = 4
 REG[LAND & (BIO != 15) & ~fire] = 5
 REG[fire & surf & (BIO == 1) & (BA < 2e-3)] = 5
+REG[LAND & (BIO != 15) & (REG == 0)] = 5                                     # second check S2: a desert that burns a little has rare fires
 RN = ['', 'Savanna and grassland fires', 'Shrubland fires', 'Surface fires in forests', 'Crown fires in conifer and boreal forests', 'Rare fires']
 # ---------- fire regions ----------
 NAT = cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
