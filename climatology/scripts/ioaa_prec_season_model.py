@@ -66,7 +66,10 @@ kphys = np.clip(np.arcsinh(amp*1.2), 0, 3.0)
 # third check S3: the seasons change hemisphere at the wandering thermal equator (the middle of the ITCZ band below),
 # not along the equator itself
 _lonr = np.radians(np.linspace(-180, 180, W, endpoint=False))[None, :]
-NORTH = LAT > 2.5*np.sin(2*_lonr + 1.0) + 1.5*np.sin(5*_lonr + 0.3)
+# review R11: the thermal equator is the model's own, the mean of the January and July ITCZ of Plate 3a (smoothed along
+# the longitudes), not a set curve
+_teq = ndi.gaussian_filter1d(((_ij + _iu)/2)[0], 25, mode='wrap')[None, :]
+NORTH = LAT > _teq
 summer_peak = np.where(NORTH, 7.0, 1.0); winter_peak = np.where(NORTH, 11.5, 5.5)
 in_summer = np.where(NORTH, (peak > 3) & (peak < 9), (peak < 3) | (peak > 9))
 peak = (peak + np.where(in_summer, 0.8, -0.8)) % 12
@@ -94,13 +97,14 @@ KG = np.linspace(0, 3.0, 61)
 # one cosine there
 # second check S3: the band of two rainy seasons follows the wandering of the ITCZ in longitude (its middle a few degrees
 # off the equator, its width 7 to 13 degrees), so its edges are not parallels
-_qc = 2.5*np.sin(2*_lonr + 1.0) + 1.5*np.sin(5*_lonr + 0.3); _qw = 10.0 + 3.0*np.sin(3*_lonr + 2.0)
+_qc = _teq;   # review R11: the band of two rainy seasons is centred on it too
+_qw = 10.0 + 3.0*np.sin(3*_lonr + 2.0)
 QEQ = np.clip(1 - np.abs(LAT - _qc)/_qw, 0, 1)*np.ones((1, W))
 def months(k, pk):
     mm = np.arange(12)[:, None, None]
     c1 = np.cos(2*np.pi*(mm - pk[None])/12); c2 = np.cos(4*np.pi*(mm - 3.5)/12)
     w = np.exp(k[None]*((1 - QEQ[None])*c1 + QEQ[None]*c2)); return w/w.sum(0)
-summ = lambda mm: (np.where(LAT > 0, ((mm >= 3) & (mm <= 8)), ((mm <= 2) | (mm >= 9))))
+summ = lambda mm: (np.where(NORTH, ((mm >= 3) & (mm <= 8)), ((mm <= 2) | (mm >= 9))))   # review R11
 smask = np.stack([summ(np.full((H, W), m)) for m in range(12)])
 def select(PA):
     """the admissible k nearest to the physical one, for the annual totals PA (constraints evaluated on a grid of k)"""
@@ -208,6 +212,32 @@ print('Kalei basin: winter rain Dec-Mar +%.0f %% (mean), annual +%.0f mm; additi
       % (100*float((_alpha*_wgt*0.8)[_bw].mean()), float((_alpha[None]*_add).sum(0)[_bw].mean()), 100*float((_alpha < 0.99)[_bw & (_wgt > 0.05)].mean())))
 _R = PMON.sum(0)                                                       # Plate 2a's floor (15 mm a year) kept on land: the monthly
 PMON = PMON*np.where(LAND & (_R < 15), 15/np.maximum(_R, 1e-3), 1)[None]   # split had left a few cold steppe cells at 1-10 mm
+# review R12: the later scalings left a few Af and Am cells against Koppen's month rule; the driest months are moved
+# inside it, the water taken from (or given to) the wettest month, so the year's total is kept
+def _arule(PM):
+    PM = PM.copy(); R_ = PM.sum(0)
+    for _ in range(12):
+        mn = PM.min(0); im = PM.argmin(0); iw = PM.argmax(0)
+        lo_am = 101 - R_/25
+        tgt = np.where(LAND & is_af & (mn < 61), 61.0, np.where(LAND & is_am & (mn >= 59), 58.0,
+              np.where(LAND & is_am & (mn < lo_am), np.minimum(lo_am + 0.5, 58.0), mn)))
+        d = tgt - mn
+        np.put_along_axis(PM, im[None], (mn + d)[None], 0)
+        np.put_along_axis(PM, iw[None], (np.take_along_axis(PM, iw[None], 0)[0] - d)[None], 0)
+    return PM
+PMON = _arule(PMON)
+# review R2: the monthly split and the dryness test raise some Csa totals again (median 611 mm against the 560 of the
+# class distribution of Plate 2a): where it does not break a Koppen rule, Csa is brought back to that distribution (rank
+# kept, never raised)
+_R = PMON.sum(0); _sel = LAND & (Kc == 10)
+if _sel.sum() > 10:
+    _v = np.log(np.maximum(_R[_sel], 1)) + 0.03*ndi.gaussian_filter(np.random.default_rng(4711).standard_normal((H, W)).astype(np.float32), 6, mode='wrap')[_sel]
+    _u = (np.argsort(np.argsort(_v)) + 0.5)/_v.size
+    _T = np.zeros((H, W)); _T[_sel] = np.exp(np.interp(_u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*340, 340, 560, 950, 1.25*950])))
+    _f = np.where(_sel, np.minimum(_T/np.maximum(_R, 1e-3), 1.0), 1.0)
+    _ok = _kok(PMON*_f[None])
+    PMON = PMON*np.where(_ok, _f, 1.0)[None]
+    print('review R2: Csa brought back on %.0f %% of its cells' % (100*float((_ok & _sel & (_f < 1)).sum())/float(_sel.sum())))
 from tavok_lock import lock
 PMON = lock(PMON.astype(np.float32), 'pm_mon')                          # Tavok's rain is lore (AGENTS.md rule 1)
 # the annual totals of Plate 2a follow (and its aridity index and statistics)

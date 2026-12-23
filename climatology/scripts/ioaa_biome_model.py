@@ -87,7 +87,13 @@ BIO[isin('Csa') | isin('Csb') & (ELEV <= 800)] = 12
 BIO[isin('Csa') & (P > 1500)] = 4
 BIO[isin('Csb') & (P > 1500)] = 5
 BIO[isin('BSk') | isin('Dsa') & ~HUMID] = 8
-BIO[isin('Dsb', 'Cfc', 'Cwc', 'Csc', 'Csb', 'Dfb') & (BIO == 5) & ~HUMID] = 8   # third check S10: Dfb above 1,500 m too
+_TD = np.load('tavok_lock.npz'); _tb = _TD['box4']; _TV = np.zeros((2000, 4000), np.uint8)
+_TV[int(_tb[0]):int(_tb[1]), int(_tb[2]):int(_tb[3])] = _TD['mask4'][:int(_tb[1]) - int(_tb[0]), :int(_tb[3]) - int(_tb[2])]
+_TV = cv2.dilate(cv2.resize(_TV, (W8, H8), interpolation=cv2.INTER_NEAREST), np.ones((15, 15), np.uint8)) > 0
+BIO[isin('Dsb', 'Cfc', 'Cwc', 'Csc', 'Csb') & (BIO == 5) & ~HUMID] = 8
+# third check S10: Dfb above 1,500 m too; review R6: not in Tavok, whose biomes are those of its locked climate as
+# published before the third check
+BIO[isin('Dfb') & (BIO == 5) & ~HUMID & ~_TV] = 8
 forest_steppe = isin('Cfa', 'Cfb', 'Dfa', 'Dfb', 'Dwa', 'Dwb', 'Cwa') & (P < 1.4*np.maximum(PTH, 1)) & (BIO == 4)
 BIO[forest_steppe] = 8
 # tropical

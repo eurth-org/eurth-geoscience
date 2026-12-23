@@ -304,20 +304,24 @@ MONR, _rest, _conf, _size, _Kr = exact_pass(MONR)
 # lifts it only to 0.3 C: on 31 % of ET land both January and July stayed under 0. On the Earth the summer month of a
 # tundra's hemisphere is its thawing month: there it is brought to 0.5 C at least, the curve lifted round its warm side
 def _et_summer(MONR, Kr):
+    # review R4: the lift is spread over the summer (the summer month and, by a cosine, the two either side), so no month
+    # stands alone above its neighbours, and its target varies smoothly from 0.5 to 2.5 C, so the cells do not gather
+    # at one value
     from classes import C as KC
     et = [i for i, (code, *_r) in enumerate(KC) if code == 'ET']
     h, w = MONR.shape[1:]
     latr = 90 - (np.arange(h) + 0.5)*180/h
     ET = np.isin(Kr, et)
     sm_ = np.where(latr[:, None] > 0, 6, 0)*np.ones((1, w), int)
+    nz_ = ndi.gaussian_filter(np.random.default_rng(812).standard_normal((h, w)).astype(np.float32), 8, mode='wrap')
+    tgt = 0.5 + 2.0*np.clip(0.5 + nz_/(4*nz_.std()), 0, 1)
     ts = np.take_along_axis(MONR, sm_[None], 0)[0]
-    d = np.where(ET, np.maximum(0.5 - ts, 0), 0)
-    tc, th = MONR.min(0), MONR.max(0); mid = (th + tc)/2; half = np.maximum((th - tc)/2, 0.5)
-    wt = np.clip((MONR - mid)/half, 0, 1); ws = np.maximum(np.take_along_axis(wt, sm_[None], 0)[0], 0.25)
-    MONR = MONR + d[None]*np.minimum(wt/ws, 1)
-    ts2 = np.take_along_axis(MONR, sm_[None], 0)[0]
-    MONR = MONR + np.where(ET, np.maximum(0.5 - ts2, 0), 0)[None]*(np.arange(12)[:, None, None] == sm_[None])
-    print('third check S8: ET cells whose summer month was under 0.5 C: %d' % int((d > 0).sum()))
+    d = np.where(ET, np.maximum(tgt - ts, 0), 0).astype(np.float32)
+    mm = np.arange(12)[:, None, None]
+    dm = np.abs(mm - sm_[None]) % 12; dm = np.minimum(dm, 12 - dm)
+    wt = np.where(dm <= 2, np.cos(np.pi*dm/6)**2, 0)                     # 1, 0.75, 0.25 for 0, 1, 2 months away
+    MONR = MONR + d[None]*wt
+    print('review R4: ET cells lifted: %d' % int((d > 0).sum()))
     return MONR
 MONR = _et_summer(MONR, _Kr)
 # review F8: the 10 km fields (Plates 1a, 1b, 1c) take the exact pass too, not only the monthly normals

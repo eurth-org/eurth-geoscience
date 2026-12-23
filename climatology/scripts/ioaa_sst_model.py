@@ -55,7 +55,7 @@ def build(OHa):
         S = lagged + delta + 2.5*WARM - (2.0 + 1.5*su)*COLD - CURT + OH
         # third check T2: where the sea freezes in winter, the ice left in summer holds the water near freezing (melt
         # takes up the heat): without it the northern September ice was 2.3 million km2 against the Earth's 6.3
-        S = S - KSA*FROZ*(1 - cold_m)
+        S = S - KSA*FROZ      # review R3: the same in every month (it acted in autumn most and moved the minimum to October)
         S = np.where(S > 29, 29 + 1.5*np.tanh((S - 29)/1.5), S)            # the warmest seas of the Earth stay below about 30.5 C
         S = np.maximum(S, -1.8)
         out[m] = np.where(SEA, S, np.nan)
@@ -66,7 +66,7 @@ def sh_sept(S): return float(_cwa[SEA & (LAT < 0) & (S[8] <= -1.75)].sum()/1e6)
 # second check S11: one constant for each hemisphere, set on its winter ice (NSIDC 1981-2010: north 15.4 million km2 in
 # March, south 18.5 in September)
 def fit(target, measure, other):
-    lo_, hi_ = 0.0, 12.0
+    lo_, hi_ = 0.0, 20.0
     for _ in range(12):
         mid_ = (lo_ + hi_)/2
         if measure(build(np.where(LAT > 0, mid_, other[0]) if other[1] == 'N' else np.where(LAT > 0, other[0], mid_))) > target: lo_ = mid_
@@ -83,7 +83,8 @@ FROZ[:] = ndi.gaussian_filter((SEA & (np.where(LAT > 0, SST[2], SST[8]) <= -1.75
 _TD = np.load('tavok_lock.npz'); _tb = _TD['box4']; _TM = np.zeros((2000, 4000), bool)
 _TM[int(_tb[0]):int(_tb[1]), int(_tb[2]):int(_tb[3])] = _TD['mask4'][:int(_tb[1]) - int(_tb[0]), :int(_tb[3]) - int(_tb[2])]
 _TM = cv2.resize(_TM.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-FROZ *= np.clip((geodist(_TM, 1500.0) - 150.0)/250.0, 0, 1).astype(np.float32)
+_WT = np.clip(1 - (geodist(_TM, 1500.0) - 150.0)/250.0, 0, 1).astype(np.float32)   # 1 within 150 km of Tavok, 0 beyond 400
+FROZ *= 1 - _WT
 def nh_sept(S): return float(_cwa[SEA & (LAT > 0) & (S[8] <= -1.75)].sum()/1e6)
 def sh_feb(S): return float(_cwa[SEA & (LAT < 0) & (S[1] <= -1.75)].sum()/1e6)
 def fit_s(target, measure, north):
@@ -95,10 +96,16 @@ def fit_s(target, measure, north):
         else: hi_ = mid_
     KSA[:] = np.where((LAT > 0) == north, (lo_ + hi_)/2, KSA)
     return (lo_ + hi_)/2
-KSN = fit_s(6.3, nh_sept, True); KSS = fit_s(3.1, sh_feb, False)
-OHN = fit(15.4, nh_march, (OHS, 'N')); OHS = fit(18.5, sh_sept, (OHN, 'S'))   # the winters once more, the term being in
-OHA = np.where(LAT > 0, OHN, OHS).astype(np.float32)
+for _it in range(2):                                          # review R3: summers and winters fitted in turn, twice
+    KSN = fit_s(6.3, nh_sept, True); KSS = fit_s(3.1, sh_feb, False)
+    OHN = fit(15.4, nh_march, (OHS, 'N')); OHS = fit(18.5, sh_sept, (OHN, 'S'))
+    OHA = np.where(LAT > 0, OHN, OHS).astype(np.float32)
 SST = build(OHA)
+# review R6: Tavok's seas keep the sea surface of the issue before the third check (its ocean heat terms, 11.03 and
+# 6.79 C, and no summer term), blended into the new one between 150 and 400 km from Tavok
+_KS = KSA.copy(); KSA[:] = 0
+SST0 = build(np.where(LAT > 0, 11.03, 6.79).astype(np.float32)); KSA[:] = _KS
+SST = np.where(np.isfinite(SST), SST*(1 - _WT[None]) + np.nan_to_num(SST0)*_WT[None], SST)
 print('summer ice terms N %.2f S %.2f C' % (KSN, KSS))
 print('ocean heat terms N %.2f S %.2f C; ice-covered seas: N March %.1f, N Sept %.1f, S Sept %.1f, S Feb %.1f million km2' % (
       OHN, OHS, nh_march(SST), float(_cwa[SEA & (LAT > 0) & (SST[8] <= -1.75)].sum()/1e6),

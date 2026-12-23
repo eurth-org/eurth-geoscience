@@ -166,12 +166,14 @@ done['specks of 15 px or fewer'] = float(spk)*float(area[land].mean())
 # of 19 December) is given a wavy course, up to 6 px either side, outside the protected nations
 wav = 0
 _xx = np.arange(W)
-_sh = np.round(4.0*np.sin(_xx/23.0 + 1.3) + 2.0*np.sin(_xx/7.0 + 0.4)).astype(int)
+_rw = ndi.gaussian_filter1d(np.random.default_rng(5123).standard_normal(W), 9, mode='wrap')   # review R10: an irregular
+_sh = np.round(np.clip(_rw/np.abs(_rw).max()*7, -6, 6)).astype(int)                          # course, not a set wave
+_sh[_sh == 0] = np.where(_rw[_sh == 0] >= 0, 1, -1)                                          # no straight piece left
 _d = (F[1:] != F[:-1]) & land[1:] & land[:-1] & (F[1:] >= 0) & (F[:-1] >= 0)
-for y in np.nonzero(_d.sum(1) >= 60)[0] + 1:
+for y in np.nonzero(_d.sum(1) >= 30)[0] + 1:   # review R10: from 30 px
     row = _d[y - 1].astype(np.int8); e = np.diff(np.concatenate([[0], row, [0]]))
     for x0, x1 in zip(np.nonzero(e == 1)[0], np.nonzero(e == -1)[0]):
-        if x1 - x0 < 60: continue
+        if x1 - x0 < 30: continue
         for x in range(x0, x1):
             k = _sh[x]
             up, dn = F[y - 1, x], F[y, x]
@@ -181,9 +183,13 @@ for y in np.nonzero(_d.sum(1) >= 60)[0] + 1:
                 nv = up if k > 0 else dn
                 if F[yy, x] != nv: F[yy, x] = nv; wav += 1
 done['edges along a parallel made wavy'] = float(wav)*float(area[land].mean())
+# the owner, 23 December 2026: the Köppen map of 23 December (morning) is the only valid map; Tavok and the protected
+# nations keep its classes (review R5)
+REF = np.load('cls3_23122026.npy')
+F = np.where(prot | tav, REF, F)
 chg = (F != F0) & land
-assert not (chg & tav).any(), 'Tavok changed'
-assert not (chg & prot).any(), 'a protected nation changed'
+assert not ((F != REF) & tav).any(), 'Tavok changed'
+assert not ((F != REF) & prot).any(), 'a protected nation changed'
 pairs = {}
 for a, b in zip(F0[chg].tolist(), F[chg].tolist()):
     pairs[(a, b)] = pairs.get((a, b), 0) + 1

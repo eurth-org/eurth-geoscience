@@ -16,6 +16,9 @@ src = open('shaking_model.py').read().split("# ---------- moment balance -------
 src = src.replace("from shaking_gmpe import median_ln, sigma, IMS\n", "")
 exec(src)
 rng = np.random.default_rng(1717)
+# review R7: each draw has a generator of its own, seeded by where it is, so a change in one part of the map (a moved
+# boundary, a new unit) no longer shifts every later draw and redraws every fault
+def _rng_at(*key): return np.random.default_rng([1717] + [int(round(k)) & 0x7fffffff for k in key])
 KM = 10.0075                                                # km per pixel at the equator
 LANDN = landm & ~ice                                        # land without ice
 GU = np.load('geounits.npy'); LV = np.load('clim/lv_new.npy').reshape(H, 2, W, 2).max(axis=(1, 3))
@@ -39,7 +42,7 @@ def chains(kind):
         cur.append(s_)
     if cur: flush(cur)
     return out_
-def wiggle(n, amp_km, corr=8):
+def wiggle(n, amp_km, corr=8, rng=rng):
     w = ndi.gaussian_filter1d(rng.normal(0, 1, n + 2*corr), corr, mode='nearest')[corr:corr + n]
     return w/max(np.abs(w).max(), 1e-6)*amp_km
 FAULTS = []
@@ -47,7 +50,8 @@ def add_trace(pts, nrm, off_km, kind, slip, tag):
     """offset a chain along its normals, add noise, cut into segments on land without ice"""
     pts = np.array(pts, float); nrm = np.array(nrm, float); n = len(pts)
     if n < 4: return
-    off = off_km + wiggle(n, 6 + 0.08*abs(off_km))
+    rng = _rng_at(pts[0, 0] % W, pts[0, 1], pts[-1, 0] % W, pts[-1, 1], off_km, len(tag))
+    off = off_km + wiggle(n, 6 + 0.08*abs(off_km), rng=rng)
     x = pts[:, 0] + nrm[:, 0]*off; y = pts[:, 1] + nrm[:, 1]*off
     on = LANDN[np.clip(y.astype(int), 0, H - 1), x.astype(int) % W]
     lat_ = 90 - y/H*180; cl_ = np.maximum(np.cos(np.radians(lat_)), 0.1)
@@ -96,9 +100,11 @@ for r_ in D['IRIFT']:
     for o in (-20, 20): add_trace(q, nr, o, 'normal', 0.6, 'intraplate rift')
 # slow intraplate faults, preferably on old orogenic belts reactivated (Pzo, Mzo)
 ok = LANDN & np.isin(GU, (17, 18, 19, 20, 16))
-yy, xx = np.nonzero(ok[::4, ::4]); pick = rng.choice(len(yy), 150, replace=False)
+yy, xx = np.nonzero(ok[::4, ::4])
+_key = np.random.default_rng(1718).random(ok[::4, ::4].shape)        # review R7: a fixed score for every cell, so the
+pick = np.argsort(_key[yy, xx])[:150]                                   # picks do not change with the size of the mask
 for k in pick:
-    y0, x0 = yy[k]*4 + 2.0, xx[k]*4 + 2.0; ang = rng.uniform(0, np.pi); n = int(rng.uniform(25, 90)/3) + 2
+    y0, x0 = yy[k]*4 + 2.0, xx[k]*4 + 2.0; rng = _rng_at(x0, y0, 7); ang = rng.uniform(0, np.pi); n = int(rng.uniform(25, 90)/3) + 2
     lat = 90 - y0/H*180; cl = max(np.cos(np.radians(lat)), 0.15)
     s = (np.arange(n)*3.0 - n*1.5)/KM                                     # review N4: 25-90 km, 3 km steps, in pixels
     p = np.stack([x0 + s*np.cos(ang)/cl, y0 + s*np.sin(ang)], 1)
@@ -117,7 +123,7 @@ for f in FAULTS:
     f['L'] = length_km(f['pts']); f['M'] = float(min(5.08 + 1.16*np.log10(max(f['L'], 10)), 8.3))
     near = np.hypot((EVQ[:, 0] - f['pts'][:, 0].mean() + W/2) % W - W/2, EVQ[:, 1] - f['pts'][:, 1].mean())
     big = ((near < 0.6*f['L']/KM) & (EVQ[:, 3] >= 6.5) & (EVQ[:, 2] < 40)).any()
-    s = f['slip']
+    s = f['slip']; rng = _rng_at(f['pts'][0, 0] % W, f['pts'][0, 1], 11)
     f['age'] = 0 if (s >= 5 and (big or rng.random() < 0.3)) else 1 if s >= 1 else 2 if s >= 0.2 else (3 if rng.random() < 0.6 else 4) if s >= 0.05 else 4
     nv = NAT[np.clip(f['pts'][:, 1].astype(int), 0, H - 1), f['pts'][:, 0].astype(int) % W]; nv = nv[nv > 0]
     f['nation'] = NATN[np.bincount(nv).argmax() - 1] if len(nv) else ''
@@ -155,7 +161,7 @@ riv = ndi.binary_dilation(np.load('geo_rivers8.npy').reshape(H, 2, W, 2).max(axi
 val = LANDN & riv & (LV <= 2); vs[val] = np.minimum(vs[val], 320)*0.85       # valley alluvium
 SED = np.load('sediment.npy'); coast = ndi.distance_transform_edt(LANDN | ice) < 3
 delta = LANDN & (LV == 1) & (SED > 3) & coast & (GU == 7); vs[delta] *= 0.62  # deltas and soft coastal clays
-noise = ndi.gaussian_filter(rng.normal(0, 1, (H, W)).astype(np.float32), 2.5); noise /= noise[LANDN].std()
+noise = ndi.gaussian_filter(np.random.default_rng(1719).normal(0, 1, (H, W)).astype(np.float32), 2.5); noise /= noise[LANDN].std()
 vs *= np.exp(0.10*noise); vs = np.clip(vs, 120, 2500); vs[~LANDN] = np.nan
 VSB = [0, 180, 240, 300, 360, 490, 620, 760, 1500, 1e9]
 CLS = np.digitize(np.nan_to_num(vs, nan=0), VSB[1:-1])                     # 0 ... 8, E to A

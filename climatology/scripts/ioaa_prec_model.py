@@ -104,6 +104,8 @@ winter = np.isin(Kc, [10, 11, 12, 20, 21, 22, 23])
 sw = np.where(np.isin(Kc, [3, 4]), np.clip((30 - np.abs(LAT))/10, 0, 1), summer.astype(float))
 PTH = 20*TANN + 140 + 140*sw - 140*winter
 PTH = np.maximum(PTH, 60)
+_QN = ndi.gaussian_filter(np.random.default_rng(4711).standard_normal(LAND.shape).astype(np.float32), 6, mode='wrap')
+_QN = _QN/_QN.std()
 def koppen(P):
     Q = P.copy()
     BW = np.isin(Kc, [3, 5]); BS = np.isin(Kc, [4, 6]); B = BW | BS
@@ -124,6 +126,9 @@ def koppen(P):
     def qmap(Q, sel, q5, q50, q95):
         v = Q[sel]
         if v.size < 10: return Q
+        # review R1: cells of equal rain (the 15 and 25 mm floors) were ranked by their place in the array, in rows, and
+        # came out in stripes along the parallels; ties are now broken by a smooth noise field, with no direction
+        v = np.log(np.maximum(v, 1)) + 0.03*_QN[sel]
         u = (np.argsort(np.argsort(v)) + 0.5)/v.size
         z = np.interp(u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*q5, q5, q50, q95, 1.25*q95]))
         Q = Q.copy(); Q[sel] = np.exp(z); return Q

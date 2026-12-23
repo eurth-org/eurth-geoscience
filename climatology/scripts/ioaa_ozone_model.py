@@ -46,7 +46,7 @@ for m in range(12):
     for h, sel in ((0, lat > 0), (1, lat < 0)):
         wint = (m in (11, 0, 1, 2, 3)) if h == 0 else (m in (5, 6, 7, 8, 9))
         lf = landfrac_lon[h]; wave = (lf - lf.mean())/max(lf.std(), 1e-6)
-        amp = (25 if wint else 8)*np.clip((np.abs(lat[sel]) - 40)/30, 0, 1)
+        amp = (25 if wint else 8)*np.clip((np.abs(lat[sel]) - 20)/50, 0, 1)**1.5   # review R9: from 20 degrees, so 25-40 is not flat
         base[sel] += amp[:, None]*np.tanh(wave[None, :]/2)
     # review A18: the tropics have a zonal wave too (the Earth's wave-1 of about +-5 DU between the Atlantic and the
     # Pacific, from the Walker circulation): more ozone over the subsiding oceans away from the convective continents
