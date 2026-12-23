@@ -273,12 +273,25 @@ def done_running():
     with LOCK: RUNNING[0] -= 1
 
 
+def run_alone():
+    """Wait until nothing else of this run is running (for a step that ran out of memory beside others)."""
+    while True:
+        with LOCK:
+            if RUNNING[0] == 0: RUNNING[0] += 1; return
+        time.sleep(5)
+
+
 def run_cmd(cmd, cwd, label, name):
     t = time.time(); wait_memory()
     try:
         r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
     finally:
         done_running()
+    if r.returncode == -9:                                     # killed for lack of memory: once more, alone
+        print(f'  [{name}] {label} ran out of memory; again, alone', flush=True)
+        run_alone()
+        try: r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+        finally: done_running()
     if r.returncode:
         sys.stderr.write(f'--- [{name}] {label}\n' + r.stdout[-2000:] + r.stderr[-4000:])
         raise SystemExit(f'[{name}] {label} failed (exit code {r.returncode})')
