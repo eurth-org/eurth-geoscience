@@ -10,7 +10,7 @@ up = lambda a: np.repeat(np.repeat(a, 2, 0), 2, 1)
 H, W = G['wetland'].shape
 fr = G['frac']; pc = G['peat_c'].astype(np.float32)
 a = np.cos(np.radians(90 - (np.arange(H) + 0.5)/H*180))[:, None]*np.ones((1, W), np.float32); land = fr >= 0
-c = 44; pcc = cv2.resize(cv2.resize(pc*a, (W//c, H//c), interpolation=cv2.INTER_AREA)/np.maximum(cv2.resize(land*a, (W//c, H//c), interpolation=cv2.INTER_AREA), 1e-6), (W, H), interpolation=cv2.INTER_NEAREST)
+c = 44; pcc = cv2.resize(cv2.resize(pc*a, (W//c, H//c), interpolation=cv2.INTER_AREA)/np.maximum(cv2.resize(land*a, (W//c, H//c), interpolation=cv2.INTER_AREA), 1e-6), (W, H), interpolation=cv2.INTER_LINEAR)
 org = G['origin'].astype(int)
 for key, cls, msk, cols, png in (('frac', np.digitize(fr, FB_[1:-1]), land, FC_, 'eurth_wetland_share_overlay.png'),
                                 ('peat', np.digitize(pcc, PB_[1:-1]), land & (pcc > 0.5), PCc_, 'eurth_peatland_carbon_overlay.png'),

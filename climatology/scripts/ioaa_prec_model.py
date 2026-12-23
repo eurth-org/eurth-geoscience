@@ -106,6 +106,13 @@ PTH = 20*TANN + 140 + 140*sw - 140*winter
 PTH = np.maximum(PTH, 60)
 _QN = ndi.gaussian_filter(np.random.default_rng(4711).standard_normal(LAND.shape).astype(np.float32), 6, mode='wrap')
 _QN = _QN/_QN.std()
+# fourth check U1: inside each remapped class the new distribution is reached over about 60 km from the class's edge,
+# so the rain does not step where the class meets its neighbour
+def _inner(sel):
+    d = cv2.distanceTransform(sel.astype(np.uint8), cv2.DIST_L2, 3)
+    t = np.clip((d - 0.5)/3.0, 0, 1); return t*t*(3 - 2*t)
+_BW = {c: _inner(m) for c, m in (('af', Kc == 0), ('am', Kc == 1), ('cs', Kc == 10),
+                                  ('dc', np.isin(Kc, [18, 19, 22, 23, 26, 27])))}
 def koppen(P):
     Q = P.copy()
     BW = np.isin(Kc, [3, 5]); BS = np.isin(Kc, [4, 6]); B = BW | BS
@@ -123,7 +130,7 @@ def koppen(P):
     # them gives the rainforest too little and Csa too much). Within Af, Am, Csa and the cold humid forest the cells now
     # keep their rank and take the class's Earth distribution (log-linear between the 5, 50 and 95 % quantiles), so the
     # class has its Earth range and its own geography, and no band gathers
-    def qmap(Q, sel, q5, q50, q95):
+    def qmap(Q, sel, q5, q50, q95, bw=None):
         v = Q[sel]
         if v.size < 10: return Q
         # review R1: cells of equal rain (the 15 and 25 mm floors) were ranked by their place in the array, in rows, and
@@ -131,16 +138,17 @@ def koppen(P):
         v = np.log(np.maximum(v, 1)) + 0.03*_QN[sel]
         u = (np.argsort(np.argsort(v)) + 0.5)/v.size
         z = np.interp(u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*q5, q5, q50, q95, 1.25*q95]))
+        if bw is not None: z = np.log(np.maximum(Q[sel], 1)) + bw[sel]*(z - np.log(np.maximum(Q[sel], 1)))
         Q = Q.copy(); Q[sel] = np.exp(z); return Q
-    Q = qmap(Q, Kc == 0, 1750, 2500, 4000)                                 # Af: from 1,500, mostly 2,000-3,500
-    Q = qmap(Q, Kc == 1, 1500, 2200, 3600)                                 # Am
-    Q = qmap(Q, np.isin(Kc, [18, 19, 22, 23, 26, 27]), 270, 450, 850)      # cold humid forest: from 250 mm
+    Q = qmap(Q, Kc == 0, 1750, 2500, 4000, _BW['af'])                                 # Af: from 1,500, mostly 2,000-3,500
+    Q = qmap(Q, Kc == 1, 1500, 2200, 3600, _BW['am'])                                 # Am
+    Q = qmap(Q, np.isin(Kc, [18, 19, 22, 23, 26, 27]), 270, 450, 850, _BW['dc'])      # cold humid forest: from 250 mm
     soft = lambda Q, F: np.where(Q < F, 0.65*F + 0.35*Q, Q)
     Q = np.where(Kc == 28, soft(Q, 120), Q)
     # review G2: mediterranean rain has a soft ceiling (Earth: Csa mostly 350-800 mm, over 1,000 only on a few steep
     # coasts; Csb up to about 2,000 on west coasts); Csa runs smoothly toward 950 mm above 600 (second check S7)
     cap = lambda Q, C: Q/(1 + (Q/C)**4)**0.25
-    Q = np.where(Kc == 10, np.maximum(qmap(Q, Kc == 10, 340, 560, 950), 1.02*PTH), Q)   # third check T4: Csa mostly 350-800
+    Q = np.where(Kc == 10, np.maximum(qmap(Q, Kc == 10, 340, 560, 950, _BW['cs']), 1.02*PTH), Q)   # third check T4: Csa mostly 350-800
     Q = np.where(np.isin(Kc, [11, 12]), np.maximum(cap(Q, 2200), 1.02*PTH), Q)
     Q = np.where(Kc == 2, np.clip(Q, 700, 2200), Q)
     Q = np.where(Kc == 29, np.minimum(Q, 300), Q)

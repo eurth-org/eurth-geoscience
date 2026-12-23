@@ -147,7 +147,7 @@ print('wetlands Mkm2', [round(a/1e6, 2) for a in WA], 'total', round(sum(WA)/1e6
 # share of the land under lakes and wetlands, 2-degree cells
 cell = 44
 wl = ((WT > 0) | INL).astype(np.float32)*area; tl = (LAND | INL).astype(np.float32)*area
-fr = cv2.resize(cv2.resize(wl, (W//cell, H//cell), interpolation=cv2.INTER_AREA)/np.maximum(cv2.resize(tl, (W//cell, H//cell), interpolation=cv2.INTER_AREA), 1e-6), (W, H), interpolation=cv2.INTER_NEAREST)
+fr = cv2.resize(cv2.resize(wl, (W//cell, H//cell), interpolation=cv2.INTER_AREA)/np.maximum(cv2.resize(tl, (W//cell, H//cell), interpolation=cv2.INTER_AREA), 1e-6), (W, H), interpolation=cv2.INTER_LINEAR)
 FRAC = np.where(LAND | INL, fr, np.nan)
 # carbon in peatlands (soil organic carbon of SIM 2026-23 where peat lies)
 SOC = SO['soc'].astype(np.float32)

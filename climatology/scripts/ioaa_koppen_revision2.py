@@ -46,9 +46,21 @@ NAT = np.load('../nations.npy'); NN = json.load(open('../nations_oil.json'))['na
 ids = [NN.index(n) + 1 for n in PLAYERS if n in NN]
 miss = [n for n in PLAYERS if n not in NN]
 if miss: print('not on the nations raster:', miss)
-prot = cv2.resize(np.isin(NAT, ids).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+# fourth check (R5): the protected land is the nations' own land, drawn from the map's borders (nations.geojson), not
+# the oil model's raster, which also gives each nation the sea and coast of its 370 km zone
+def _poly_mask(names):
+    G = json.load(open('../nations.geojson')); m = np.zeros((H, W), np.uint8)
+    for f_ in G['features']:
+        if f_['properties']['name'] not in names: continue
+        gm = f_['geometry']; polys = gm['coordinates'] if gm['type'] == 'MultiPolygon' else [gm['coordinates']]
+        for poly in polys:
+            for k_, ring in enumerate(poly):
+                r = np.array(ring, float); px = np.round(np.stack([(r[:, 0] + 180)/360*W, (90 - r[:, 1])/180*H], 1)*8).astype(np.int32)
+                cv2.fillPoly(m, [px], 0 if k_ else 1, shift=3)
+    return m > 0
+prot = _poly_mask(set(PLAYERS)) & land
 prot = cv2.dilate(prot.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0                    # and their borders
-tav = cv2.resize((NAT == NN.index('Tavok') + 1).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+tav = _poly_mask({'Tavok'}) & land
 
 # ---- Antargis: the land joined to the south pole (the old rule used every row south of 51.75 S)
 lab, k = ndi.label(land)

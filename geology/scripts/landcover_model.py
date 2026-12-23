@@ -106,7 +106,7 @@ HF = (10*(LC == 3) + 7*(LC == 12) + 4*(LC == 11) + np.clip(3.333*np.log10(DENS +
 HF = np.clip(ndi.gaussian_filter(HF.astype(np.float32), 1.0), 0, 50)*LANDN
 TREE = np.isin(LC, (5, 6, 7, 8)).astype(np.float32)
 c = 44; num = cv2.resize(TREE*area, (W//c, H//c), interpolation=cv2.INTER_AREA); den = cv2.resize(LANDN*area, (W//c, H//c), interpolation=cv2.INTER_AREA)
-TC = np.where(LANDN, cv2.resize(num/np.maximum(den, 1e-6), (W, H), interpolation=cv2.INTER_NEAREST), -1)
+TC = np.where(LANDN, cv2.resize(num/np.maximum(den, 1e-6), (W, H), interpolation=cv2.INTER_LINEAR), -1)   # review R13: smooth, not the cells' squares
 # ---------- nations ----------
 NT = []
 for i, nm in enumerate(NATN, 1):

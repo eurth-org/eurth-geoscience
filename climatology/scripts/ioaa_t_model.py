@@ -326,6 +326,10 @@ def _et_summer(MONR, Kr):
 MONR = _et_summer(MONR, _Kr)
 # review F8: the 10 km fields (Plates 1a, 1b, 1c) take the exact pass too, not only the monthly normals
 for m in range(12): TM[m] += cv2.resize(MONR[m] - MONR0[m], (W, H), interpolation=cv2.INTER_LINEAR)
+# fourth check U3: the lift is laid on the 10 km fields too, cell by cell, where the resized correction of the coarse
+# grid falls short (high ground above its cell's mean, and the tundra's edge)
+_K10 = np.where(L, _K, -1)
+TM = _et_summer(TM, _K10)
 del MONR0
 ann = TM.mean(0); warm = TM.max(0); cold = TM.min(0)
 # Tavok's climate is lore (AGENTS.md rule 1): its published normals are put back inside it

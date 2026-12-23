@@ -45,7 +45,8 @@ for m in range(12):
     ph = np.cos(np.pi*m/6.0); wj = (1 + ph)/2                              # 1 in January, 0 in July
     it = gauss(LAT - ((_ij + _iu)/2 + ph*(_ij - _iu)/2), 5.0)
     hs_ = wj*hsJ + (1 - wj)*hsU; st_ = wj*stJ + (1 - wj)*stU
-    mon_w = MON_*np.where(LAT > 0, 1 - wj, wj)
+    _sn = 0.5 + 0.5*np.tanh(LAT/2.0)                                    # fourth check U4: no step at the equator
+    mon_w = MON_*(_sn*(1 - wj) + (1 - _sn)*wj)
     P0 = 420 + 1300*it*(0.4 + 0.6*warm) + 1100*st_ + 700*mon_w - 520*hs_*(1 - np.clip(it, 0, 1))
     # the water vapour of rain on land near the sea comes from the sea, whose temperature changes little through the
     # year: the seasonal part of the land temperature counts only in proportion to the inland (continental) moisture
@@ -234,6 +235,8 @@ if _sel.sum() > 10:
     _v = np.log(np.maximum(_R[_sel], 1)) + 0.03*ndi.gaussian_filter(np.random.default_rng(4711).standard_normal((H, W)).astype(np.float32), 6, mode='wrap')[_sel]
     _u = (np.argsort(np.argsort(_v)) + 0.5)/_v.size
     _T = np.zeros((H, W)); _T[_sel] = np.exp(np.interp(_u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*340, 340, 560, 950, 1.25*950])))
+    _dd = cv2.distanceTransform(_sel.astype(np.uint8), cv2.DIST_L2, 3); _tb = np.clip((_dd - 0.5)/3.0, 0, 1); _tb = _tb*_tb*(3 - 2*_tb)
+    _T = np.where(_sel, np.exp(np.log(np.maximum(_R, 1)) + _tb*(np.log(np.maximum(_T, 1)) - np.log(np.maximum(_R, 1)))), _R)   # U1
     _f = np.where(_sel, np.minimum(_T/np.maximum(_R, 1e-3), 1.0), 1.0)
     _ok = _kok(PMON*_f[None])
     PMON = PMON*np.where(_ok, _f, 1.0)[None]

@@ -42,6 +42,9 @@ CURT = T['cur'].astype(np.float32) if 'cur' in T.files else np.zeros((H, W), np.
 # winter), most of all far from the coasts and on the warm currents; without it ice formed wherever the monthly air was
 # below about -3 C, twice the Earth's sea ice, with an edge on a circle of latitude
 DCOAST = geodist(LAND, 1500.0)                                             # km offshore
+MWN = np.array([0, 0, 0, 0, 0, 0, 0.3, 0.7, 1.0, 1.0, 0.5, 0])              # review R3: by month, north
+MWS = np.array([0.15, 1.0, 1.4, 0.7, 0, 0, 0, 0, 0, 0, 0, 0])                 # and south (Jan small: the cycle of Plate 1 lags there)
+LATW = np.clip((np.abs(LAT) - 65)/15, 0, 1).astype(np.float32)
 FROZ = np.zeros((H, W), np.float32)                                         # third check T2: winter ice (set below)
 KSA = np.zeros((H, W), np.float32)
 def build(OHa):
@@ -50,12 +53,18 @@ def build(OHa):
         delta = 0.6 + 0.8*np.clip((ann - MON[m])/5.0, 0, 1.5)
         su = np.where(LAT > 0, summer_n[m], 1 - summer_n[m])
         cold_m = np.clip((2 - MON[m])/12, 0, 1)                             # the cold half of the year at high latitudes
-        OH = OHa*cold_m*(0.35 + 0.65*(1 - np.exp(-DCOAST/500.0))) + 3.0*WARM*cold_m
+        # fourth check U2: the stored ocean heat fades toward the poles (the central polar seas are the most ice-covered
+        # on the Earth, not open water far from the coasts)
+        OH = OHa*cold_m*(0.35 + 0.65*(1 - np.exp(-DCOAST/500.0)))*(1 - 0.7*np.clip((np.abs(LAT) - 78)/10, 0, 1)) + 3.0*WARM*cold_m
         lagged = 0.65*MON[m] + 0.35*MON[m - 1]                              # one month of thermal inertia
         S = lagged + delta + 2.5*WARM - (2.0 + 1.5*su)*COLD - CURT + OH
         # third check T2: where the sea freezes in winter, the ice left in summer holds the water near freezing (melt
         # takes up the heat): without it the northern September ice was 2.3 million km2 against the Earth's 6.3
-        S = S - KSA*FROZ      # review R3: the same in every month (it acted in autumn most and moved the minimum to October)
+        # review R3 (second pass): the summer term acts round each hemisphere's melt minimum (September north, February
+        # south; 1 in that month, 0.5 a month either side, 0.15 two months off, more after it than before, as the Earth's
+        # ice lags), and most toward the pole (from 65 degrees, U2), so the minimum stays in its month and the ice lies
+        # round the pole rather than on the forest coasts
+        S = S - KSA*FROZ*LATW*np.where(LAT > 0, MWN[m], MWS[m])
         S = np.where(S > 29, 29 + 1.5*np.tanh((S - 29)/1.5), S)            # the warmest seas of the Earth stay below about 30.5 C
         S = np.maximum(S, -1.8)
         out[m] = np.where(SEA, S, np.nan)

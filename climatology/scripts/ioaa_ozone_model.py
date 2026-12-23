@@ -41,6 +41,10 @@ zon = np.stack([np.interp(-lat, -LATN, TAB[:, m]) for m in range(12)])          
 landfrac_lon = [ndi.gaussian_filter1d(LAND[(lat > 45)].mean(0).astype(float), 80, mode='wrap'), ndi.gaussian_filter1d(LAND[(lat < -45)].mean(0).astype(float), 80, mode='wrap')]
 O3 = np.zeros((12, H, W), np.float32)
 _lt = ndi.gaussian_filter1d(LAND[np.abs(lat) < 35].mean(0).astype(float), 60, mode='wrap'); wave_t = (_lt - _lt.mean())/max(_lt.std(), 1e-6)
+# fourth check (ozone): a smooth field of about +-3 DU in latitude and longitude (the Earth's planetary waves and
+# synoptic ridges), so no band edge runs along a parallel where the zonal waves are flat
+_ON = ndi.gaussian_filter(np.random.default_rng(303).standard_normal((len(lat), W)).astype(np.float32), (6, 12), mode=('nearest', 'wrap'))
+_ON = 3.0*_ON/_ON.std()
 for m in range(12):
     base = zon[m][:, None]*np.ones((1, W))
     for h, sel in ((0, lat > 0), (1, lat < 0)):
@@ -51,7 +55,7 @@ for m in range(12):
     # review A18: the tropics have a zonal wave too (the Earth's wave-1 of about +-5 DU between the Atlantic and the
     # Pacific, from the Walker circulation): more ozone over the subsiding oceans away from the convective continents
     base += (5.0*np.exp(-(lat/30.0)**2))[:, None]*np.tanh(-wave_t[None, :]/2)   # third check: a soft limit, no flat sectors
-    O3[m] = base
+    O3[m] = base + _ON                                                   # fourth check: no sector flat along a parallel
 # ozone hole
 def vortex(edge, w=4): return 1/(1 + np.exp(-(np.abs(LAT) - edge)/w*np.sign(LAT)*np.sign(LAT)))
 SH_SEAS = np.array([0, 0, 0, 0, 0, 0, 0.15, 0.55, 0.95, 1.0, 0.55, 0.15]); NH_SEAS = np.array([0.15, 0.5, 0.9, 0.6, 0.15, 0, 0, 0, 0, 0, 0, 0.0])
