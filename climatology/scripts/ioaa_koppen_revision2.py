@@ -30,6 +30,7 @@ from scipy import ndimage as ndi
 from classes import C, IDX as I
 
 F0 = np.load('cls3_19122026.npy'); H, W = F0.shape                     # the map of 19 December 2026 (the input of this revision)
+REF = np.load('cls3.npy')                                               # the latest map of record (review V6)
 land = np.load('land.npy')
 lat = (90 - (np.arange(H) + 0.5)/H*180)[:, None]*np.ones((1, W), np.float32); alat = np.abs(lat)
 area = np.cos(np.radians(lat))*(40030/W)*(20015/H)
@@ -53,7 +54,7 @@ def _poly_mask(names):
     for f_ in G['features']:
         _nm = {f_['properties']['name'], f_['properties']['id']}
         _nm |= {n_.replace('â', 'a') for n_ in _nm}
-        if not (_nm & names) and not ({n_.replace('-', ' ').replace('â', 'a') for n_ in names} & _nm): continue
+        if not (_nm & names) and not ({n_.replace('-', ' ').replace('â', 'a') for n_ in names} & _nm): continue   # (fourth check R5)
         gm = f_['geometry']; polys = gm['coordinates'] if gm['type'] == 'MultiPolygon' else [gm['coordinates']]
         for poly in polys:
             for k_, ring in enumerate(poly):
@@ -61,9 +62,6 @@ def _poly_mask(names):
                 cv2.fillPoly(m, [px], 0 if k_ else 1, shift=3)
     return m > 0
 prot = _poly_mask(set(PLAYERS)) & land
-# the owner, 23 December 2026: the map of that day is the only valid one, so the land the earlier raster also held
-# (coasts in its 370 km zones) keeps that map's classes as well; it is no longer counted as a nation's own land
-prot |= cv2.resize(np.isin(NAT, ids).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 prot = cv2.dilate(prot.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0                    # and their borders
 tav = _poly_mask({'Tavok'}) & land
 
@@ -200,13 +198,13 @@ for y in np.nonzero(_d.sum(1) >= 30)[0] + 1:   # review R10: from 30 px
                 nv = up if k > 0 else dn
                 if F[yy, x] != nv: F[yy, x] = nv; wav += 1
 done['edges along a parallel made wavy'] = float(wav)*float(area[land].mean())
-# the owner, 23 December 2026: the Köppen map of 23 December (morning) is the only valid map; Tavok and the protected
-# nations keep its classes (review R5)
-REF = np.load('cls3_23122026.npy')
+# the owner, 24 December 2026: always the latest map. Tavok and the protected nations keep the classes of the latest
+# map of record (the cls3.npy this run starts from, the published one), the rest follows the rules (review V6)
+# review V7: the rules are checked before the protected land is set, so the asserts can fail
+assert not ((F != F0) & tav).any(), 'a rule changed Tavok'
+assert not ((F != F0) & prot).any(), 'a rule changed a protected nation'
 F = np.where(prot | tav, REF, F)
 chg = (F != F0) & land
-assert not ((F != REF) & tav).any(), 'Tavok changed'
-assert not ((F != REF) & prot).any(), 'a protected nation changed'
 pairs = {}
 for a, b in zip(F0[chg].tolist(), F[chg].tolist()):
     pairs[(a, b)] = pairs.get((a, b), 0) + 1

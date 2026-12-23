@@ -37,6 +37,11 @@ exec(src.split('# --------------------------------------------------------------
 QJ, QU, LJ, LU = ns['QJ'], ns['QU'], ns['LJ'], ns['LU']
 SLP, UP, gauss, warm, MON_ = ns['SLP'], ns['UP'], ns['gauss'], ns['warm'], ns['MON_']
 _ij, _iu = SLP['itcz_jan'].astype(float)[None, :], SLP['itcz_jul'].astype(float)[None, :]
+# review V3: Plate 3a's ITCZ rests on one 0.18 degree row for up to 77 degrees of longitude over the oceans, which drew
+# rain edges along parallels; it is smoothed and given a gentle wandering (about +-1.5 degrees)
+_lw = np.radians(np.linspace(-180, 180, W, endpoint=False))[None, :]
+_wv = 1.0*np.sin(5*_lw + 0.7) + 0.5*np.sin(11*_lw + 2.1)
+_ij = ndi.gaussian_filter1d(_ij, 40, axis=1, mode='wrap') + _wv; _iu = ndi.gaussian_filter1d(_iu, 40, axis=1, mode='wrap') + _wv
 hsJ, hsU, stJ, stU = ns['hsJ'], ns['hsU'], ns['stJ'], ns['stU']
 SSTf, land = ns['SSTf'], ns['land']
 QcJ, QcU, TANN = ns['QcJ'], ns['QcU'], ns['TANN']
@@ -69,7 +74,7 @@ kphys = np.clip(np.arcsinh(amp*1.2), 0, 3.0)
 _lonr = np.radians(np.linspace(-180, 180, W, endpoint=False))[None, :]
 # review R11: the thermal equator is the model's own, the mean of the January and July ITCZ of Plate 3a (smoothed along
 # the longitudes), not a set curve
-_teq = ndi.gaussian_filter1d(((_ij + _iu)/2)[0], 25, mode='wrap')[None, :]
+_teq = ((_ij + _iu)/2)                                                   # (smoothed above, review V3)
 NORTH = LAT > _teq
 summer_peak = np.where(NORTH, 7.0, 1.0); winter_peak = np.where(NORTH, 11.5, 5.5)
 in_summer = np.where(NORTH, (peak > 3) & (peak < 9), (peak < 3) | (peak > 9))
@@ -235,7 +240,7 @@ if _sel.sum() > 10:
     _v = np.log(np.maximum(_R[_sel], 1)) + 0.03*ndi.gaussian_filter(np.random.default_rng(4711).standard_normal((H, W)).astype(np.float32), 6, mode='wrap')[_sel]
     _u = (np.argsort(np.argsort(_v)) + 0.5)/_v.size
     _T = np.zeros((H, W)); _T[_sel] = np.exp(np.interp(_u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*340, 340, 560, 950, 1.25*950])))
-    _dd = cv2.distanceTransform(_sel.astype(np.uint8), cv2.DIST_L2, 3); _tb = np.clip((_dd - 0.5)/3.0, 0, 1); _tb = _tb*_tb*(3 - 2*_tb)
+    _dd = cv2.distanceTransform((_sel | ~LAND).astype(np.uint8), cv2.DIST_L2, 3); _tb = np.clip((_dd - 0.5)/2.0, 0, 1); _tb = _tb*_tb*(3 - 2*_tb)   # V1
     _T = np.where(_sel, np.exp(np.log(np.maximum(_R, 1)) + _tb*(np.log(np.maximum(_T, 1)) - np.log(np.maximum(_R, 1)))), _R)   # U1
     _f = np.where(_sel, np.minimum(_T/np.maximum(_R, 1e-3), 1.0), 1.0)
     _ok = _kok(PMON*_f[None])

@@ -35,7 +35,13 @@ TM = np.load('ioaa_t.npz')['mon'].astype(np.float32)
 SST = np.nan_to_num(np.load('ioaa_sst.npz')['mon'].astype(np.float32), nan=10)
 # ------------------------------------------------------------ 1. sea ice
 def edt_km(mask):                                                   # km from each True cell to the nearest False cell
-    d = np.zeros((H, W), np.float32)
+    # review V5: the map wraps at the date line, so the distance is measured on the grid padded by a quarter of its
+    # width on each side
+    P_ = W//4; mask = np.concatenate([mask[:, -P_:], mask, mask[:, :P_]], 1)
+    return _edt_km(mask)[:, P_:P_ + W]
+def _edt_km(mask):
+    W_ = mask.shape[1]
+    d = np.zeros((H, W_), np.float32)
     for j0 in range(0, H, 50):
         j1 = min(j0 + 50, H); jm = (j0 + j1)//2; s = slice(max(j0 - 100, 0), min(j1 + 100, H))
         dd = ndi.distance_transform_edt(mask[s], sampling=(kmy, max(kmx[jm, 0], 2.0)))

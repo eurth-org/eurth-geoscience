@@ -44,9 +44,14 @@ CURT = T['cur'].astype(np.float32) if 'cur' in T.files else np.zeros((H, W), np.
 DCOAST = geodist(LAND, 1500.0)                                             # km offshore
 MWN = np.array([0, 0, 0, 0, 0, 0, 0.3, 0.7, 1.0, 1.0, 0.5, 0])              # review R3: by month, north
 MWS = np.array([0.15, 1.0, 1.4, 0.7, 0, 0, 0, 0, 0, 0, 0, 0])                 # and south (Jan small: the cycle of Plate 1 lags there)
-LATW = np.clip((np.abs(LAT) - 65)/15, 0, 1).astype(np.float32)
+# review V4: the weight rises smoothly over 65-85 degrees, from a latitude that wanders by about +-3 degrees, so the
+# September ice edge does not lie on a parallel
+_lnz = ndi.gaussian_filter(np.random.default_rng(65).standard_normal((H, W)).astype(np.float32), (H/60, W/60), mode=('nearest', 'wrap'))
+_lnz = 3.0*_lnz/max(float(_lnz.std()), 1e-6)
+_t = np.clip((np.abs(LAT) + _lnz - 65)/20, 0, 1); LATW = (_t*_t*(3 - 2*_t)).astype(np.float32)
 FROZ = np.zeros((H, W), np.float32)                                         # third check T2: winter ice (set below)
 KSA = np.zeros((H, W), np.float32)
+_tp = np.clip((np.abs(LAT) - 76)/12, 0, 1); POLF = (_tp*_tp*(3 - 2*_tp)).astype(np.float32)   # V4: smooth
 def build(OHa):
     out = np.zeros_like(MON)
     for m in range(12):
@@ -55,7 +60,7 @@ def build(OHa):
         cold_m = np.clip((2 - MON[m])/12, 0, 1)                             # the cold half of the year at high latitudes
         # fourth check U2: the stored ocean heat fades toward the poles (the central polar seas are the most ice-covered
         # on the Earth, not open water far from the coasts)
-        OH = OHa*cold_m*(0.35 + 0.65*(1 - np.exp(-DCOAST/500.0)))*(1 - 0.7*np.clip((np.abs(LAT) - 78)/10, 0, 1)) + 3.0*WARM*cold_m
+        OH = OHa*cold_m*(0.35 + 0.65*(1 - np.exp(-DCOAST/500.0)))*(1 - 0.7*POLF) + 3.0*WARM*cold_m
         lagged = 0.65*MON[m] + 0.35*MON[m - 1]                              # one month of thermal inertia
         S = lagged + delta + 2.5*WARM - (2.0 + 1.5*su)*COLD - CURT + OH
         # third check T2: where the sea freezes in winter, the ice left in summer holds the water near freezing (melt
@@ -123,6 +128,7 @@ import warnings; warnings.filterwarnings('ignore')
 SA = np.nanmean(SST, 0); SF, SG = SST[1], SST[7]                            # annual, February, August
 zon = np.array([np.nanmean(SA[i]) if np.isfinite(SA[i]).any() else np.nan for i in range(H)])
 ANOM = SA - zon[:, None]
+ANOM = np.where(np.abs(ANOM) < 0.05, 0.0, ANOM)          # review V8: the frozen seas (anomaly 0) no longer flip sign by rounding
 cw = np.cos(np.radians(LAT))
 def mean(F, m): m = m & np.isfinite(F); return float((F*cw)[m].sum()/cw[m].sum())
 area = (np.pi*6371/H)*(2*np.pi*6371/W)*cw

@@ -316,11 +316,14 @@ def _et_summer(MONR, Kr):
     nz_ = ndi.gaussian_filter(np.random.default_rng(812).standard_normal((h, w)).astype(np.float32), 8, mode='wrap')
     tgt = 0.5 + 2.0*np.clip(0.5 + nz_/(4*nz_.std()), 0, 1)
     ts = np.take_along_axis(MONR, sm_[None], 0)[0]
-    d = np.where(ET, np.maximum(tgt - ts, 0), 0).astype(np.float32)
-    mm = np.arange(12)[:, None, None]
-    dm = np.abs(mm - sm_[None]) % 12; dm = np.minimum(dm, 12 - dm)
-    wt = np.where(dm <= 2, np.cos(np.pi*dm/6)**2, 0)                     # 1, 0.75, 0.25 for 0, 1, 2 months away
-    MONR = MONR + d[None]*wt
+    d = np.where(ET, np.maximum(tgt - ts, 0), 0).astype(np.float32); del ts, tgt, nz_
+    # review V11: month by month in float32 (the 10 km fields are 12 x 2,000 x 4,000)
+    north = (latr[:, None] > 0)
+    for m_ in range(12):
+        dm = np.where(north, min(abs(m_ - 6), 12 - abs(m_ - 6)), min(m_, 12 - m_))
+        wt = np.where(dm <= 2, np.cos(np.pi*dm/6)**2, 0).astype(np.float32)   # 1, 0.75, 0.25 for 0, 1, 2 months away
+        MONR[m_] += d*wt
+    MONR = MONR.astype(np.float32)
     print('review R4: ET cells lifted: %d' % int((d > 0).sum()))
     return MONR
 MONR = _et_summer(MONR, _Kr)

@@ -63,6 +63,9 @@ QcJ, _ = transport(WD['uj'], WD['vj'], n_iter=12, L=300e3); QcU, _ = transport(W
 def gauss(x, w): return np.exp(-(x/w)**2)
 # the ITCZ moves between its January and July positions through the year: the half-year around each month is used
 _ij, _iu = SLP['itcz_jan'].astype(float)[None, :], SLP['itcz_jul'].astype(float)[None, :]
+_lw = np.radians(np.linspace(-180, 180, W, endpoint=False))[None, :]                 # review V3, as in Plate 2b
+_wv = 1.0*np.sin(5*_lw + 0.7) + 0.5*np.sin(11*_lw + 2.1)
+_ij = ndi.gaussian_filter1d(_ij, 40, axis=1, mode='wrap') + _wv; _iu = ndi.gaussian_filter1d(_iu, 40, axis=1, mode='wrap') + _wv
 def itc_half(start):
     acc = 0
     for m in range(6):
@@ -109,8 +112,9 @@ _QN = _QN/_QN.std()
 # fourth check U1: inside each remapped class the new distribution is reached over about 60 km from the class's edge,
 # so the rain does not step where the class meets its neighbour
 def _inner(sel):
-    d = cv2.distanceTransform(sel.astype(np.uint8), cv2.DIST_L2, 3)
-    t = np.clip((d - 0.5)/3.0, 0, 1); return t*t*(3 - 2*t)
+    # review V1: only an edge against other land counts (the coast is no class edge), and the blend is 2 cells wide
+    d = cv2.distanceTransform((sel | ~LAND).astype(np.uint8), cv2.DIST_L2, 3)
+    t = np.clip((d - 0.5)/2.0, 0, 1); return t*t*(3 - 2*t)
 _BW = {c: _inner(m) for c, m in (('af', Kc == 0), ('am', Kc == 1), ('cs', Kc == 10),
                                   ('dc', np.isin(Kc, [18, 19, 22, 23, 26, 27])))}
 def koppen(P):
@@ -138,10 +142,13 @@ def koppen(P):
         v = np.log(np.maximum(v, 1)) + 0.03*_QN[sel]
         u = (np.argsort(np.argsort(v)) + 0.5)/v.size
         z = np.interp(u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*q5, q5, q50, q95, 1.25*q95]))
-        if bw is not None: z = np.log(np.maximum(Q[sel], 1)) + bw[sel]*(z - np.log(np.maximum(Q[sel], 1)))
+        if bw is not None:
+            z0 = np.clip(np.log(np.maximum(Q[sel], 1)), np.log(0.7*q5), np.log(1.5*q95))   # V1: bounded at the edge
+            z = z0 + bw[sel]*(z - z0)
         Q = Q.copy(); Q[sel] = np.exp(z); return Q
     Q = qmap(Q, Kc == 0, 1750, 2500, 4000, _BW['af'])                                 # Af: from 1,500, mostly 2,000-3,500
-    Q = qmap(Q, Kc == 1, 1500, 2200, 3600, _BW['am'])                                 # Am
+    Q = qmap(Q, Kc == 1, 1500, 2200, 3600, _BW['am'])
+    Q = np.where(Kc == 1, np.maximum(Q, 1060), Q)          # review V2: under about 1,000 mm no month rule can make Am                                 # Am
     Q = qmap(Q, np.isin(Kc, [18, 19, 22, 23, 26, 27]), 270, 450, 850, _BW['dc'])      # cold humid forest: from 250 mm
     soft = lambda Q, F: np.where(Q < F, 0.65*F + 0.35*Q, Q)
     Q = np.where(Kc == 28, soft(Q, 120), Q)
