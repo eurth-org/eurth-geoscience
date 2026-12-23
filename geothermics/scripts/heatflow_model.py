@@ -49,8 +49,13 @@ age=np.full(len(G),120.0)
 for k,pts in ridge_by_plate.items():
     pts=np.array(pts); m=(PL==k)
     d,rate=nearest(pts[:,:2],pts[:,2],m)
-    half=np.clip(rate/2,0.4,8)                       # cm/yr
-    age[m]=np.clip(d[m]*1e5/half[m]/1e6,0.05,180)     # Myr
+    # review M2: the floor moves away from its ridge at about the plate's own speed; a slow nearby ridge segment does
+    # not make the whole plate old (the half-rate of the nearest segment, but at least 0.7 of the plate's mean speed)
+    half=np.clip(np.maximum(rate/2,0.7*V[k]),0.4,10)   # cm/yr
+    a_=np.clip(d[m]*1e5/half[m]/1e6,0.05,None)        # Myr
+    # review M2: no flat cap at 180 Myr (16 % of the ocean floor sat on it): beyond 150 Myr the age grows ever more
+    # slowly to about 230 Myr (the Earth's oldest floor in place is about 180-200 Myr, the Ionian Sea's some 280)
+    age[m]=np.where(a_<150,a_,150+80*np.tanh((a_-150)/80))
 q_ocean=np.where(age<55,510/np.sqrt(age),48+96*np.exp(-0.0278*age))   # Stein & Stein (1992)-type GDH1
 q_ocean=np.clip(q_ocean,45,320)
 # ---------- continental heat flow ----------
@@ -111,4 +116,18 @@ for k,nm in NAMES.items():
     m=(PL==k); stats[nm]=dict(mean=float(np.average(qq[m],weights=area[m])),
         ocean_frac=float(np.average(oceanic[m],weights=area[m])),max=float(qq[m].max()))
 json.dump(stats,open('heatflow_stats.json','w'),indent=1)
+# ---------- ocean-floor age statistics (SIM 2026-5: Table 2 and the explanation) ----------
+cell=(40030/gw)*(20015/gh)*area/1e3                                  # thousand km2
+ag=age.reshape(-1); oc=oceanic
+AST={}
+for k,nm in NAMES.items():
+    m=oc&(PL==k)
+    if not m.any(): continue
+    AST[nm]=dict(mean=float(np.average(ag[m],weights=cell[m])),oldest=float(ag[m].max()),area=float(cell[m].sum()))
+tot=sum(v['area'] for v in AST.values())
+for v in AST.values(): v['share']=100*v['area']/tot
+json.dump(AST,open('age_stats.json','w'))
+edges=[0,10,20,40,60,80,100,120,140,160,1e9]
+json.dump([float(100*cell[oc&(ag>=a0)&(ag<a1)].sum()/cell[oc].sum()) for a0,a1 in zip(edges[:-1],edges[1:])],open('age_hist.json','w'))
+print('ocean floor: mean age %.0f Myr, oldest %.0f, share over 160 %.1f %%'%(np.average(ag[oc],weights=cell[oc]),ag[oc].max(),100*cell[oc&(ag>=160)].sum()/cell[oc].sum()))
 for nm,v in sorted(stats.items(),key=lambda kv:-kv[1]['mean']): print(f"{nm:12s} mean {v['mean']:5.0f}  ocean {v['ocean_frac']:.2f}")

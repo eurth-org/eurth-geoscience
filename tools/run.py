@@ -28,7 +28,7 @@ def H(d, a, land=None):
 
 PIPELINES = {
     # name: (steps, overlay PSD to flatten into a PNG or None, overlay PNG)
-    'tectonic': (['render_igs.py', 'render_igs_flat.py', 'flat_4000.py', 'overlay.py', 'make_layered.py',
+    'tectonic': (['euler_forces.py', 'render_igs.py', 'render_igs_flat.py', 'flat_4000.py', 'overlay.py', 'make_layered.py',
                   'sheet_layers.py', 'overlay_layers.py', 'build_psd.py'], None, None),
     'volcanic': (['make_volc_layers.py', 'volcano_map.py', 'volc_sheet_layers.py', 'volc_overlay_layers.py',
                   'build_volc_psd.py'], 'Eurth_Volcanic_Overlay.psd', 'eurth_volcanic_overlay.png'),
@@ -36,7 +36,7 @@ PIPELINES = {
                  H('layers_sz_overlay', 0.6), 'build_sz_psd.py'], 'Eurth_Seismic_Hazard_Overlay.psd', 'eurth_seismic_hazard_overlay.png'),
     'tsunami': (['tsunami_map.py', 'make_tsu_layers.py', 'tsu_sheet_layers.py', 'tsu_overlay_layers.py',
                  H('layers_tsu_overlay', 0.6), 'build_tsu_psd.py'], 'Eurth_Tsunami_Hazard_Overlay.psd', 'eurth_tsunami_hazard_overlay.png'),
-    'heatflow': (['heatflow_map.py', 'make_hf_layers.py', 'hf_sheet_layers.py', 'hf_overlay_layers.py',
+    'heatflow': (['heatflow_model.py', 'heatflow_map.py', 'make_hf_layers.py', 'hf_sheet_layers.py', 'hf_overlay_layers.py',
                   'build_hf_psd.py'], 'Eurth_Heat_Flow_Overlay.psd', 'eurth_heat_flow_overlay.png'),
     'magnetic': (['mag_map.py', 'make_mag_layers.py', 'mag_sheet_layers.py', 'mag_overlay_layers.py',
                   H('layers_mag_overlay', 0.7, 0.25), 'build_mag_psd.py'], 'Eurth_Magnetic_Anomaly_Overlay.psd', 'eurth_magnetic_anomaly_overlay.png'),
@@ -236,8 +236,97 @@ def _apart(fn, *args):
     if pr.exitcode: raise SystemExit(f'{fn.__name__} {args[1:]} failed (exit code {pr.exitcode})')
 
 
+# ---------------------------------------------------------------- parallel tails (--parallel N)
+# The drawing tail of an IGS pipeline (make_*_layers.py and everything after it: sheet and overlay layers, heat
+# overlays, the PSD and its flattening) reads only that pipeline's own outputs and is read by no model, so it can run
+# while the next pipelines' models go on. Each step starts only when the machine has the memory for it.
+import threading
+PAR = 1
+FAIL = []
+TAILS = []
+SLOTS = None
+MEM_NEED = float(os.environ.get('EURTH_MEM_NEED_GB', 6.5))
+
+
+def mem_available():
+    try:
+        for line in open('/proc/meminfo'):
+            if line.startswith('MemAvailable:'): return int(line.split()[1])/1e6
+    except OSError: pass
+    return 1e9
+
+
+RUNNING = [0]
+LOCK = threading.Lock()
+
+
+def wait_memory():
+    """Wait until a heavy step fits: enough free memory, or nothing else running."""
+    while True:
+        with LOCK:
+            if RUNNING[0] == 0 or mem_available() > MEM_NEED:
+                RUNNING[0] += 1; return
+        time.sleep(5)
+
+
+def done_running():
+    with LOCK: RUNNING[0] -= 1
+
+
+def run_cmd(cmd, cwd, label, name):
+    t = time.time(); wait_memory()
+    try:
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    finally:
+        done_running()
+    if r.returncode:
+        sys.stderr.write(f'--- [{name}] {label}\n' + r.stdout[-2000:] + r.stderr[-4000:])
+        raise SystemExit(f'[{name}] {label} failed (exit code {r.returncode})')
+    print(f'  [{name}] {label}  ({time.time() - t:.0f} s)', flush=True)
+
+
+def tail_worker(build, name, steps, opsd, opng):
+    try:
+        with SLOTS:
+            for st in steps: one_step(build, name, st)
+            if opsd:
+                wait_memory()
+                try: _apart(flatten, build, opsd, opng)
+                finally: done_running()
+                print(f'  [{name}] {opng}', flush=True)
+    except BaseException as e:                                 # noqa: BLE001 (reported at the end)
+        FAIL.append(f'{name}: {e}')
+
+
+def one_step(build, name, st):
+    if isinstance(st, str):
+        run_cmd([sys.executable, st], build, st, name)
+    elif st[0] == 'clim':
+        run_cmd([sys.executable, st[1]], os.path.join(build, 'clim'), 'clim/' + st[1], name)
+    elif st[0] == 'heat':
+        wait_memory()
+        try: _apart(heat, build, st[1], st[2], st[3])
+        finally: done_running()
+        print(f'  [{name}] heat overlay {st[1]}', flush=True)
+    elif st[0] == 'units70':
+        wait_memory()
+        try: _apart(units70, build, st[1])
+        finally: done_running()
+        print(f'  [{name}] units 70% {st[1]}', flush=True)
+
+
 def run(build, name):
     steps, opsd, opng = PIPELINES[name]
+    if PAR > 1:
+        cut = next((i for i, st in enumerate(steps) if isinstance(st, str) and st.startswith('make_')), None)
+        if cut is not None and not name.startswith('ioaa-'):
+            run_steps(build, name, steps[:cut], None, None)
+            th = threading.Thread(target=tail_worker, args=(build, name, steps[cut:], opsd, opng)); th.start(); TAILS.append(th)
+            return
+    run_steps(build, name, steps, opsd, opng)
+
+
+def run_steps(build, name, steps, opsd, opng):
     for st in steps:
         t = time.time()
         if isinstance(st, tuple) and st[0] == 'clim' and st[1] == 'build_ioaa_psd.py':
@@ -253,21 +342,12 @@ def run(build, name):
             DONE.add(st[1])
         if (st if isinstance(st, str) else st[-1] if isinstance(st[-1], str) else '') in SKIP:
             print(f'  [{name}] {st} (skipped)'); continue
-        if isinstance(st, str):
-            cmd, cwd, label = [sys.executable, st], build, st
-        elif st[0] == 'clim':
-            cmd, cwd, label = [sys.executable, st[1]], os.path.join(build, 'clim'), 'clim/' + st[1]
-        elif st[0] == 'heat':
-            _apart(heat, build, st[1], st[2], st[3]); print(f'  [{name}] heat overlay {st[1]}'); continue
-        elif st[0] == 'units70':
-            _apart(units70, build, st[1]); print(f'  [{name}] units 70% {st[1]}'); continue
-        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
-        if r.returncode:
-            sys.stderr.write(r.stdout[-2000:] + r.stderr[-4000:])
-            raise SystemExit(f'[{name}] {label} failed (exit code {r.returncode})')
-        print(f'  [{name}] {label}  ({time.time() - t:.0f} s)')
+        one_step(build, name, st)
     if opsd:
-        _apart(flatten, build, opsd, opng); print(f'  [{name}] {opng}')
+        wait_memory()
+        try: _apart(flatten, build, opsd, opng)
+        finally: done_running()
+        print(f'  [{name}] {opng}', flush=True)
 
 
 GROUPS = {'atlas': [n for n in ORDER if n.startswith('ioaa-')],
@@ -299,6 +379,7 @@ def main():
     ap.add_argument('--build', default=os.path.join(ROOT, 'build'))
     ap.add_argument('--list', action='store_true')
     ap.add_argument('--skip', action='append', default=[], help='a step (script name) not to run')
+    ap.add_argument('--parallel', type=int, default=1, help='drawing tails and IOAA PSDs running side by side (memory permitting)')
     ap.add_argument('--check', action='store_true', help='stage and check the pipelines, run nothing')
     a = ap.parse_args()
     if a.check:
@@ -306,6 +387,8 @@ def main():
     if a.list or not a.maps:
         print('available maps:', ' '.join(ORDER)); print('groups:', ', '.join(f'{k} ({len(v)})' for k, v in GROUPS.items())); return
     SKIP.update(a.skip)
+    global PAR, SLOTS
+    PAR = max(1, a.parallel); SLOTS = threading.BoundedSemaphore(PAR)
     stage(a.build)
     names = []
     for m in a.maps:
@@ -315,12 +398,19 @@ def main():
         if n not in PIPELINES:
             raise SystemExit(f'unknown map: {n}')
         print(f'== {n}'); run(a.build, n)
-    if PSD_KEYS:                                       # the IOAA PSDs of the plates built, in one run
-        t = time.time(); print('== IOAA PSDs', ' '.join(PSD_KEYS))
-        r = subprocess.run([sys.executable, 'build_ioaa_psd.py'] + PSD_KEYS, cwd=os.path.join(a.build, 'clim'), capture_output=True, text=True)
-        if r.returncode:
-            sys.stderr.write(r.stdout[-2000:] + r.stderr[-4000:]); raise SystemExit('build_ioaa_psd.py failed')
-        print(f'  build_ioaa_psd.py  ({time.time() - t:.0f} s)')
+    if PSD_KEYS:                                       # the IOAA PSDs of the plates built (in PAR runs side by side)
+        print('== IOAA PSDs', ' '.join(PSD_KEYS), flush=True)
+        chunks = [PSD_KEYS[i::PAR] for i in range(PAR) if PSD_KEYS[i::PAR]]
+        def psd(keys):
+            try: run_cmd([sys.executable, 'build_ioaa_psd.py'] + keys, os.path.join(a.build, 'clim'), 'build_ioaa_psd.py ' + ' '.join(keys), 'IOAA PSDs')
+            except BaseException as e: FAIL.append(f'IOAA PSDs {keys}: {e}')    # noqa: BLE001
+        ths = [threading.Thread(target=psd, args=(c,)) for c in chunks]
+        for th in ths: th.start()
+        for th in ths: th.join()
+    for th in TAILS: th.join()
+    if FAIL:
+        for f in FAIL: print('FAILED', f)
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':

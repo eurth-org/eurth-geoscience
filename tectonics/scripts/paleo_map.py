@@ -124,7 +124,7 @@ for x, tx, ha in [(0, 'Ma', 'left'), (8, 'Event', 'left'), (100, 'Evidence', 'ri
 OP = GJ['ocean_opening']; BK = GJ['breakup']
 EV = [(300, "The supercontinent assembled; the Palaeozoic orogens are young ranges", "Palaeozoic orogens, SIM 2026–9"),
       (300, "Ice sheets over the south polar part of the supercontinent", "Glacial deposits of the late Palaeozoic")]
-EV += [(min(round(v), 180), f"Oldest floor of the {k}: it begins to open" + (" (about 180 Ma or earlier)" if v >= 179 else ""), "Ocean floor age, SIM 2026–5") for k, v in sorted(OP.items(), key=lambda kv: -kv[1])]
+EV += [(min(round(v), 200), f"Oldest floor of the {k}: it begins to open" + (" (about 200 Ma or earlier)" if v >= 199 else ""), "Ocean floor age, SIM 2026–5") for k, v in sorted(OP.items(), key=lambda kv: -kv[1])]
 EV += [(round(v), f"{k} parts from the supercontinent", "Oldest floor along its margins") for k, v in BK.items() if v < 179]
 EV += [(100, "Highest sea of the period: shallow seas over the low continents", "Sea-level curve (Haq and others, 1987)"),
        (50, "The present mountain ranges rise; Antargis near the south pole", "Cenozoic orogens, SIM 2026–9")]
@@ -134,7 +134,7 @@ for r, (ma, ev, src) in enumerate(EV):
     TB.text(0, yy, f"{ma}", fontsize=7.2, va='center', fontweight='bold'); TB.text(8, yy, ev, fontsize=7.2, va='center')
     TB.text(100, yy, src, fontsize=6.8, va='center', ha='right', color='#555', fontstyle='italic')
 yb = 75 - (len(EV) - 1)*5.6 - 3; TB.plot([0, 100], [yb, yb], color=INK, lw=1.0)
-TB.text(0, yb - 1.2, "Ma: millions of years before the present. No ocean floor on Eurth is older than about 180 Ma: older oceans have all been subducted.", fontsize=6.2, color='#444', va='top')
+TB.text(0, yb - 1.2, "Ma: millions of years before the present. Almost no ocean floor on Eurth is older than about 200 Ma: older oceans have been subducted.", fontsize=6.2, color='#444', va='top')
 # ---------- Table 2: palaeolatitudes ----------
 T2 = fig.add_axes([0.485, 0.026, 0.255, 0.150]); T2.set_xlim(0, 100); T2.set_ylim(0, 100); T2.axis('off')
 T2.text(0, 101, "TABLE 2. PALAEOLATITUDE OF THE CONTINENTS", fontsize=10, fontweight='bold', va='top')
@@ -160,10 +160,11 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Academy of Sciences", f
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.009
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.004
 NOTES = ("Equirectangular projection (Sanada, 1987) of palaeolatitude and palaeolongitude.\n"
-         "No ocean floor is older than about 180 Ma (SIM 2026–5): the continents with their\n"
-         "shelves were rebuilt into one landmass by fitting their passive margins (after\n"
-         "Bullard and others, 1965), then moved to the present along the shortest path of\n"
-         "rotation from the time their oceans began to open. Relief from the base map,\n"
+         "Almost no ocean floor is older than about 200 Ma (SIM 2026–5): the continents with\n"
+         "their shelves were rebuilt into one landmass by fitting their passive margins (after\n"
+         "Bullard and others, 1965), then moved along the shortest path of rotation from the\n"
+         "time their oceans began to open; the last 40 Myr follow the plates' present Euler\n"
+         "poles (SIM 2026–1). Relief from the base map,\n"
          "less the mountains not yet formed (SIM 2026–9); sea level after Haq and others (1987).\n"
          "A model for the long-past geography, not a record: not canon unless adopted.")
 fig.text(X0, y, NOTES, fontsize=6.3, color='#333', va='top', linespacing=1.3); y -= 0.0081*(NOTES.count('\n') + 1) + 0.005

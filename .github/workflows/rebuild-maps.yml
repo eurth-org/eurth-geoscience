@@ -1,0 +1,106 @@
+# Rebuild the maps of eurth-geoscience on a GitHub runner and put the results in eurth-org/Map-Archive.
+#
+# Run it by hand: Actions > "Rebuild the maps" > Run workflow. Inputs:
+#   maps      what to build, as for tools/run.py: "all", "igs", "atlas", or map names separated by spaces
+#   parallel  drawing tails and IOAA PSDs side by side (tools/run.py --parallel); the runner has 4 CPUs and 16 GB
+#   publish   copy the new sheets, overlays and PSDs into Map-Archive and push them (main)
+# Needs the secret MAP_ARCHIVE_TOKEN: a fine-grained token with "Contents: read and write" on eurth-org/Map-Archive.
+name: Rebuild the maps
+
+on:
+  workflow_dispatch:
+    inputs:
+      maps:
+        description: 'Maps to build (all, igs, atlas, or names)'
+        required: true
+        default: 'all'
+      parallel:
+        description: 'Steps side by side'
+        required: true
+        default: '3'
+      publish:
+        description: 'Publish to Map-Archive'
+        type: boolean
+        default: true
+
+concurrency:
+  group: rebuild-maps
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: tools/requirements-ci.txt
+
+      - name: Python packages
+        run: pip install -r tools/requirements-ci.txt
+
+      - name: Fonts (Fira Sans, Crimson Text, Gelasio, Liberation)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-liberation fonts-dejavu-core
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/google/fonts /tmp/gfonts
+          git -C /tmp/gfonts sparse-checkout set ofl/firasans ofl/crimsontext ofl/gelasio
+          sudo mkdir -p /usr/share/fonts/truetype/google-fonts/ofl
+          sudo cp -r /tmp/gfonts/ofl/firasans /tmp/gfonts/ofl/crimsontext /tmp/gfonts/ofl/gelasio /usr/share/fonts/truetype/google-fonts/ofl/
+          fc-cache -f > /dev/null
+          rm -rf ~/.cache/matplotlib
+          fc-list | grep -c -i "fira sans"
+
+      - name: Check the pipelines
+        run: python tools/run.py --check
+
+      - name: Build
+        run: |
+          set -o pipefail
+          python -u tools/run.py --parallel ${{ inputs.parallel }} ${{ inputs.maps }} 2>&1 | tee build.log
+
+      - name: Data files changed by the build
+        if: always()
+        run: |
+          git status --short | tee changed.txt
+          echo '### Data files changed in eurth-geoscience' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat changed.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            build.log
+            changed.txt
+          retention-days: 14
+
+      - name: Check out Map-Archive
+        if: inputs.publish
+        uses: actions/checkout@v4
+        with:
+          repository: eurth-org/Map-Archive
+          ref: main
+          token: ${{ secrets.MAP_ARCHIVE_TOKEN }}
+          path: map-archive
+
+      - name: Publish to Map-Archive
+        if: inputs.publish
+        run: |
+          python tools/publish_archive.py build map-archive
+          cd map-archive
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A IGS IOAA
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -q -m "Maps rebuilt by eurth-geoscience (${{ inputs.maps }}), run ${{ github.run_number }} of ${GITHUB_SHA::7}"
+          git push origin main

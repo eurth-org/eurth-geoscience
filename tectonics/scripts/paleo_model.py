@@ -3,8 +3,8 @@
 # SIM 2026-1, the geologic provinces of SIM 2026-9 and the ages of the ocean floor of SIM 2026-5.
 # 1. The blocks: each continent with its shelves and margins (continental crust, wherever its plate
 #    boundaries now run); small islands and fragments travel with the nearest continent.
-# 2. The supercontinent: no ocean floor on Eurth is older than about 180 million years, so 200 million years
-#    ago every present ocean was still closed and the continents formed one landmass. It is rebuilt by
+# 2. The supercontinent: almost no ocean floor on Eurth is older than about 200 million years (SIM 2026-5), so 200
+#    million years ago every present ocean was still closed and the continents formed one landmass. It is rebuilt by
 #    moving each block, in turn, toward the others by small rotations on the sphere until it touches them,
 #    with the largest (Europa) held fixed; the whole is then set in the hotspot frame by the present motion
 #    of the Europa plate.
@@ -144,13 +144,20 @@ dc = ndi.distance_transform_edt(OCN == 0)                                  # dis
 BRK = {}
 for k in PTS:
     m = OCN & (ndi.binary_dilation(OWNALL == k, iterations=60)) & (dc < 60)
-    BRK[k] = float(np.clip(np.percentile(AGE[m], 98) if m.sum() > 100 else 180, 20, 185))
+    BRK[k] = float(np.clip(np.percentile(AGE[m], 98) if m.sum() > 100 else 180, 20, 200))
 print('break-up', {BNAME[k] or k: round(v) for k, v in BRK.items()})
+# review M3: the last 40 Myr follow the present Euler pole of each block's plate (SIM 2026-1, in the hotspot frame);
+# from there the rotation runs on to the supercontinent as before, so recent motion is the plates' own
+T_POLE = 40.0
+PLATE = {k: int(np.bincount(F[OWNALL == k].ravel()).argmax()) for k in PTS}
+def back(k, t): return Rot.from_rotvec(-np.asarray(OMG[PLATE[k]], float)*t)          # omega in rad/Myr
 def rot_at(k, t):
     if t >= 300: return G300*ROT[k]
     if t >= 200: return R200[k]
-    f = np.clip(t/BRK[k], 0, 1)
-    sl = Slerp([0, 1], Rot.concatenate([Rot.identity(), R200[k]]))
+    t0 = min(T_POLE, 0.5*BRK[k])
+    if t <= t0: return back(k, t)
+    f = np.clip((t - t0)/max(BRK[k] - t0, 1e-6), 0, 1)
+    sl = Slerp([0, 1], Rot.concatenate([back(k, t0), R200[k]]))
     return sl([f])[0]
 # ---------- 4. render ----------
 TIMES = [50, 100, 200, 300]

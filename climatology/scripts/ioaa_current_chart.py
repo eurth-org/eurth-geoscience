@@ -2,7 +2,7 @@
 
 1. The arrows of the chart (ocean_currents.png; red warm, blue cold, black neither) are vectorised: skeleton, the
    arrowhead end gives the direction.
-2. Each warm or cold boundary current between 15 and 55 degrees (its north-south stretch) is compared with the Sverdrup flow of the annual wind
+2. Each warm or cold boundary current between 10 and 65 degrees (its north-south stretch) is compared with the Sverdrup flow of the annual wind
    stress of Plate 3b. Along a west coast of a continent (eastern side of a basin) the current follows the interior
    flow of the gyre; along an east coast (western side of a basin) it returns it (western boundary current). Where the
    chart's arrow runs against the gyre, its direction is reversed, and it becomes cold if it now flows toward the
@@ -83,8 +83,23 @@ def chart(WD, LAND, H, W, src='ocean_currents.png'):
                                lat=float(lat[int(np.median(py))]), lon=float(lon[int(np.median(px))]), py=py, px=px, flipped=False))
             masks.append(full)
     # ---- check against the gyres
+    # review K3: a long zonal arrow (a drift across a basin) runs with the mean surface wind over it: eastward under the
+    # westerlies, westward under the trades and the polar easterlies; one that runs against a wind of 2 m/s or more is
+    # reversed (its line is the chart's)
+    U = (WD['uj'] + WD['uu'])/2
     for a, full in zip(ARROWS, masks):
-        if a['kind'] == 'neutral' or not (15 <= abs(a['lat']) <= 55): continue
+        if a['flipped']: continue
+        py, px = a['py'], a['px']
+        dxk = float(((px[-1] - px[0] + W/2) % W - W/2)*km*np.cos(np.radians(a['lat']))); dyk = float(-(py[-1] - py[0])*km)
+        if abs(dxk) < 1500 or abs(dxk) < 2*abs(dyk): continue
+        rows = np.clip(py, 0, H - 1); cols = px % W; sea = SEA[rows, cols]
+        if sea.sum() < 10: continue
+        u = float(U[rows, cols][sea].mean())
+        a['u_wind'] = u
+        if abs(u) < 2.0 or np.sign(u) == np.sign(dxk): continue
+        a['head'], a['tail'] = a['tail'], a['head']; a['py'], a['px'] = a['py'][::-1], a['px'][::-1]; a['flipped'] = True
+    for a, full in zip(ARROWS, masks):
+        if a['kind'] == 'neutral' or a['flipped'] or not (10 <= abs(a['lat']) <= 65): continue      # review K3: 10-65 (was 15-55)
         py, px = a['py'], a['px']
         # the stretch of the arrow that runs north-south (an arrow can turn along a coast): local direction over ~150 km
         k_ = 8
@@ -96,7 +111,7 @@ def chart(WD, LAND, H, W, src='ocean_currents.png'):
         if abs(dyk) < 500: continue                                          # mostly zonal: not a boundary current
         rows = np.clip(py[sel], 0, H - 1); px = px[sel]
         la_m = float(np.mean(lat[rows]))
-        if not (15 <= abs(la_m) <= 55): continue
+        if not (10 <= abs(la_m) <= 65): continue
         step = int(round(600/(km*np.cos(np.radians(la_m)))))
         land_e = np.mean([LAND[i, (j + 1 + np.arange(step)) % W].any() for i, j in zip(rows[::5], px[::5])])
         land_w = np.mean([LAND[i, (j - 1 - np.arange(step)) % W].any() for i, j in zip(rows[::5], px[::5])])
@@ -170,7 +185,7 @@ def redraw(ARROWS, masks, H, W, src='ocean_currents.png', dst='ioaa_current_char
     im = np.asarray(Image.open(src).convert('RGB')).copy()
     h, w = im.shape[:2]; fy, fx = h/H, w/W
     bg = np.array([219, 227, 236], np.uint8)
-    COLS = {'warm': (255, 0, 0), 'cold': (0, 0, 255)}
+    COLS = {'warm': (255, 0, 0), 'cold': (0, 0, 255), 'neutral': (0, 0, 0)}
     for a, full in zip(ARROWS, masks):
         if not a['flipped']: continue
         er = cv2.resize(full.astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0
@@ -192,7 +207,7 @@ def redraw(ARROWS, masks, H, W, src='ocean_currents.png', dst='ioaa_current_char
     COLD_PX = lambda A: (A[..., 2] > 190) & (A[..., 0] < 90) & (A[..., 1] < 120)
     WARM_PX = lambda A: (A[..., 0] > 190) & (A[..., 1] < 90) & (A[..., 2] < 90)
     for a in ARROWS:
-        if not a['flipped'] or a.get('lore') or a['name'] is None or a['name'] not in LAB: continue
+        if not a['flipped'] or a['kind'] == a['chart_kind'] or a.get('lore') or a['name'] is None or a['name'] not in LAB: continue
         # the chart's own label of a reversed current takes the new colour
         old = WARM_PX if a['chart_kind'] == 'warm' else COLD_PX
         lab, n = ndi.label(old(im), structure=np.ones((3, 3)))

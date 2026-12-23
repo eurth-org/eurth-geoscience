@@ -204,7 +204,7 @@ convergent (subduction or collision) or transform, Euler poles and plate speeds.
 |---|---|---|
 | Plate segmentation from the source drawing | `plates.py`, `seg.py`, `step2.py` | `pid.npy`, `fam.npy`, `land.npy`, `lab.npy`, `F.npy` |
 | Boundary extraction and classification | `analyze.py`, `classify.py` | `raw.pkl`, `cls.pkl` |
-| Euler poles and plate velocities | `euler.py`, `speeds.py` | `euler.pkl`, `cls_e.pkl`, `speeds.pkl`, `cls_v.pkl` |
+| Euler poles and plate velocities | `euler.py` (boundary types, force-model speeds), `euler_forces.py` (poles from the torque of the forces, 22 December 2026), `speeds.py` | `euler.pkl`, `cls_e.pkl`, `euler_force_speeds.json`, `speeds.pkl`, `cls_v.pkl` |
 | Sheets | `render_igs.py` (relief), `render_igs_flat.py` (flat, also the shared engine), `flat_4000.py`, `overlay.py` | sheet, overlay |
 
 `F.npy` (plate id on a 4000 × 2000 grid) and `cls_e.pkl` (classified boundary
@@ -711,6 +711,14 @@ was edited.
 
 ---
 
+## Building on GitHub
+
+The workflow **Rebuild the maps** (`.github/workflows/rebuild-maps.yml`) runs the pipelines on a GitHub runner and
+publishes the sheets, overlays and PSDs to Map-Archive. Start it from the Actions tab with the maps to build (`all`,
+`igs`, `atlas` or names), the number of steps side by side (`--parallel`, default 3) and whether to publish. It needs
+the repository secret `MAP_ARCHIVE_TOKEN`. Locally, `python tools/run.py --parallel 2 igs` does the same build with the
+drawing steps (layers, PSDs) of each sheet running beside the next models, each started only when there is memory.
+
 ## Conventions
 
 | Item | Convention |
@@ -1212,8 +1220,23 @@ straight edges, distances counted in pixels, breaks at the date line and some co
   the geology's, scaled to Eurth's total; the lore's gas (Garindina, Kalei, Cherkessk) stays. World gas 1P 194.9 Tcm (was
   233.7). Deep water is 400 m of water or more (P2). The 370 km zone stays in pixels, so that no field changes nation.
 
-Not changed, and why: the plates' Euler poles (M1) and the ocean-age cap (M2) would redraw the tectonic and ocean-floor
-sheets; with them the opening of the rifts on land (median 41 mm a year against under 1 to about 6 on the Earth, Afar
-15–20; M7), which comes from the poles. The arc volcanoes, about 305 km from their trenches, are within the Earth's
-100–300 km (means 240–280), at its high end; the charted currents of Plate 4b are the cartographers' chart (K3); the magnetic pole of Plate 17 is a lore
-setting (`geomag_pole.json`); ozone stays zonal (A18); the cyclone genesis limit near 5° is the Earth's (A23).
+Also corrected afterwards (the items first left out):
+- **Plate motions (M1, M3, M7)** (`tectonics/scripts/euler_forces.py`): each plate turns about the axis of the torque of
+  the forces its boundaries put on it (slab pull, ridge push, collision resistance) against basal drag, at the speed of
+  the force model of `euler.py`; no plate moves due north, south, east or west any more. The boundary types, volcanoes
+  and earthquakes are kept: 96 % of the divergent and 96 % of the convergent boundary samples move as their type says.
+  Plates joined by rifts inside continents are coupled, so those rifts open at a median 2.8 mm a year (p10 0.8, p90 6.0;
+  Earth under 1 to about 6, Afar 15–20; before 48). The hotspot tracks, speeds and azimuths of `volc.json` follow the
+  new poles, and the palaeogeography follows them for the last 40 Myr.
+- **Ocean-floor age (M2)** (`geothermics/scripts/heatflow_model.py`, now in the `heatflow` pipeline): the floor moves away
+  from its ridge at least at 0.7 of its plate's speed, and beyond 150 Myr the age grows ever more slowly (to about 230)
+  instead of stopping at 180: 3.5 % of the floor is older than 160 Myr (before 17.5 %, most of it exactly 180); mean age
+  55 Myr. The age statistics of SIM 2026–5 are written by the same script.
+- **Charted currents (K3)**: a long zonal arrow runs with the mean surface wind over it, and the boundary currents are
+  checked from 10° to 65° (was 15–55).
+- **Ozone (A18)**: a tropical zonal wave of about ±5 DU. **Cyclone genesis (A23)**: a gradual ramp from 3° to 12°.
+- **Savanna (E9)**: tropical savanna climates with up to 1,700 mm and a dry season of more than four months.
+- **The 370 km zone (D)** is measured on the sphere; the published oil fields keep their nations (the record).
+
+Not changed: the magnetic pole of Plate 17 (a lore setting, `geomag_pole.json`, at the owner's choice); the arc
+volcanoes, about 305 km from their trenches, within the Earth's 100–300 km (means 240–280).

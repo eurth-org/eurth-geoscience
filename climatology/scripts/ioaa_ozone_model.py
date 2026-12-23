@@ -40,6 +40,7 @@ zon = np.stack([np.interp(-lat, -LATN, TAB[:, m]) for m in range(12)])          
 # planetary wave 1 from the winter land-sea contrast poleward of 45 degrees
 landfrac_lon = [ndi.gaussian_filter1d(LAND[(lat > 45)].mean(0).astype(float), 80, mode='wrap'), ndi.gaussian_filter1d(LAND[(lat < -45)].mean(0).astype(float), 80, mode='wrap')]
 O3 = np.zeros((12, H, W), np.float32)
+_lt = ndi.gaussian_filter1d(LAND[np.abs(lat) < 35].mean(0).astype(float), 60, mode='wrap'); wave_t = (_lt - _lt.mean())/max(_lt.std(), 1e-6)
 for m in range(12):
     base = zon[m][:, None]*np.ones((1, W))
     for h, sel in ((0, lat > 0), (1, lat < 0)):
@@ -47,6 +48,9 @@ for m in range(12):
         lf = landfrac_lon[h]; wave = (lf - lf.mean())/max(lf.std(), 1e-6)
         amp = (25 if wint else 8)*np.clip((np.abs(lat[sel]) - 40)/30, 0, 1)
         base[sel] += amp[:, None]*np.clip(wave[None, :], -2, 2)/2
+    # review A18: the tropics have a zonal wave too (the Earth's wave-1 of about +-5 DU between the Atlantic and the
+    # Pacific, from the Walker circulation): more ozone over the subsiding oceans away from the convective continents
+    base += (5.0*np.exp(-(lat/30.0)**2))[:, None]*np.clip(-wave_t[None, :], -2, 2)/2
     O3[m] = base
 # ozone hole
 def vortex(edge, w=4): return 1/(1 + np.exp(-(np.abs(LAT) - edge)/w*np.sign(LAT)*np.sign(LAT)))

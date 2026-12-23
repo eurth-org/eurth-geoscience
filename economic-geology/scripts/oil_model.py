@@ -59,12 +59,13 @@ ALD=polymask(TER['aldace_expansion'])&LANDF
 NATL[NATL==iI]=0; NATL[ION|IONX]=iI; NATL[ALD]=iA
 NATL[~(LAND|ICE)]=0
 _lab=NATL>0
-# The 370 km zone is measured in pixels (10 km), so it is narrower east-west at high latitudes (review D). It is kept
-# so: the nations' oil and gas of the 'Oil on Eurth' page and the lore figures (Basahlan 63 Gbbl) rest on this
-# attribution of the fields, and a zone on the sphere moves fields between nations.
-dist_,(iy_,ix_)=ndi.distance_transform_edt(~_lab,return_indices=True)
-NAT=np.where(_lab,NATL,np.where((dist_*KM<=370)&OC,NATL[iy_,ix_],0)).astype(np.int16)
-NATW=np.where(_lab,NATL,np.where(dist_*KM<=370,NATL[iy_,ix_],0)).astype(np.int16)   # also unclaimed land within 370 km (staff, Dec 2026)
+# review D: the 370 km zone on the sphere, as wide east-west as north-south and across the date line. The published
+# fields keep their nations (the record, below), so the oil figures do not move with it.
+import sys as _sys; _sys.path.insert(0,'clim')
+from geodist import geodist
+dkm_,(iy_,ix_)=geodist(_lab,400.0,indices=True)
+NAT=np.where(_lab,NATL,np.where((dkm_<=370)&OC,NATL[iy_,ix_],0)).astype(np.int16)
+NATW=np.where(_lab,NATL,np.where(dkm_<=370,NATL[iy_,ix_],0)).astype(np.int16)   # also unclaimed land within 370 km (staff, Dec 2026)
 LBL['places']+= [dict(name=k,x=v[0],y=v[1]) for k,v in TER['ionio_cities'].items()]
 _known=list(LBL['places'])
 for _q in json.load(open('map_places_2026.json'))['places']:         # towns read from the political map of 14-12-2026

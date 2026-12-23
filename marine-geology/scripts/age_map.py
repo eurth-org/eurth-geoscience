@@ -160,7 +160,8 @@ for r,(nm,v) in enumerate(rows2):
     T2.text(0,yy,nm,fontsize=8.2,va='center'); T2.text(48,yy,f"{v['share']:.1f}",fontsize=8.2,va='center',ha='right')
     T2.text(74,yy,f"{v['mean']:.0f}",fontsize=8.2,va='center',ha='right',fontweight='bold'); T2.text(100,yy,f"{min(v['oldest'],200):.0f}",fontsize=8.2,va='center',ha='right')
 yb=80-len(rows2)*5.3+2.6; T2.plot([0,100],[yb,yb],color=INK,lw=1.0)
-T2.text(0,yb-2,"Area-weighted. Mean age of all ocean floor: 75 Myr.",fontsize=6.8,color='#444',va='top')
+_ma=sum(v['mean']*v['area'] for v in STATS.values())/sum(v['area'] for v in STATS.values())
+T2.text(0,yb-2,f"Area-weighted. Mean age of all ocean floor: {_ma:.0f} Myr.",fontsize=6.8,color='#444',va='top')
 # ---------- Notes ----------
 NT=fig.add_axes([0.605,0.035,0.145,0.27]); NT.set_xlim(0,100); NT.set_ylim(0,100); NT.axis('off')
 NT.text(0,99,"OCEAN-FLOOR PROVINCES",fontsize=10.5,fontweight='bold',va='top')

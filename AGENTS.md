@@ -60,6 +60,15 @@ python tools/run.py igs | atlas | all
 - `build_ioaa_psd.py` without arguments rebuilds every IOAA PSD (about half an hour); give it the plate keys
   (`python build_ioaa_psd.py 21 22`) when only some changed.
 
+## Building on GitHub
+
+`.github/workflows/rebuild-maps.yml` ("Rebuild the maps", started by hand from the Actions tab) builds on a GitHub runner
+(4 CPUs, 16 GB, free for this public repository) with `tools/run.py --parallel N`, and with `publish` on copies the
+results into `eurth-org/Map-Archive` (`tools/publish_archive.py`: only files already in the archive, byte-checked) and
+pushes them. It needs the secret `MAP_ARCHIVE_TOKEN` (Contents: read and write on Map-Archive). It does not commit
+back to this repository: the data files a build changed are listed in the run summary. A new map still gets its
+README row and badge in Map-Archive by hand. Package versions for the runner are pinned in `tools/requirements-ci.txt`.
+
 ## Making a new map
 
 Follow the latest map of the same agency; copy its structure rather than inventing one.

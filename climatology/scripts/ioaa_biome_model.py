@@ -94,7 +94,7 @@ aw = isin('Aw/As')
 # savannas run to about 1,500 mm where the dry season is long
 BIO[aw & (P >= 2000) & (NDRY <= 6) | aw & (P >= 1700) & (NDRY <= 3)] = 1
 BIO[aw & (BIO != 1) & (P >= 1200) & (NDRY <= 7)] = 2
-BIO[aw & ((P < 1200) | (NDRY > 7) | (P < 1500) & (NDRY > 5))] = 7
+BIO[aw & ((P < 1300) | (NDRY > 6) | (P < 1700) & (NDRY > 4))] = 7     # review E9: savanna is about 16 % of the Earth's ice-free land
 BIO[isin('Cwa') & (P >= 1300) & (AL < 35)] = 1                                 # review E2: not poleward of 35 degrees
 BIO[isin('Cwa') & (P < 1300) & (AL < 35)] = 2
 BIO[isin('Cfa') & (AL < 30) & (P >= 1500)] = 1
