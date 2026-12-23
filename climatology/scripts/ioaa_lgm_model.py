@@ -57,6 +57,13 @@ _landsm = ndi.gaussian_filter(LGM_LAND.astype(np.float32), (5, 5), mode=('neares
 # parallels inland too (land share over about 1,500 km, the relief)
 _landwide = ndi.gaussian_filter(LGM_LAND.astype(np.float32), (15, 15), mode=('nearest', 'wrap'))
 pat = -(1 + 3.5*(np.abs(LAT)/90)**2)*(0.7 + 0.3*_landsm + 0.35*_landwide)*(1 + 0.15*np.clip(ELV/2000.0, 0, 1.5))
+# third check S9: over the open sea too the cooling is not a function of latitude alone. The glacial seas cooled most
+# where warm currents now carry heat poleward (the polar front moved equatorward; CLIMAP, MARGO 2009) and least in the
+# subtropical gyres: today's SST anomaly from the zonal mean (Plate 4a) sets a sea factor of 0.75 to 1.25
+_an = np.nan_to_num(np.load('ioaa_sst.npz')['anom'].astype(np.float32))
+_an = cv2.resize(_an, (W, H), interpolation=cv2.INTER_LINEAR)
+_an = ndi.gaussian_filter(_an, (3, 3), mode=('nearest', 'wrap'))
+pat = pat*np.where(LGM_LAND, 1.0, 1 + 0.25*np.clip(_an/4.0, -1, 1)*(1 - _landsm))
 s = -6.0/float((pat*area).sum()/area.sum()); DT = (s*pat).astype(np.float32)
 win_n = np.array([1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1], bool)
 TL = TM + DT[None]

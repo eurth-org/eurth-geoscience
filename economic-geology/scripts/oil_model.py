@@ -610,7 +610,7 @@ if os.path.exists('oil_record_2026.json'):
     _rec=[dict(f) for f in _R['FIELDS']]
     _keep=set(GAS_LORE)|{'Cherkessk'}
     for n in set(f['nation'] for f in _rec):
-        if n in _keep: continue
+        if n in _keep or _R.get('gas_fixed'): continue   # third check T1: the record keeps the gas too (23 Dec 2026)
         sel=[f for f in _rec if f['nation']==n and (f['x'],f['y']) not in _lorexy and f.get('name') not in _loren]; g0=_g(sel)
         if g0>0 and _model.get(n,0)>0:
             for f in sel: regas(f,_model[n]/g0)

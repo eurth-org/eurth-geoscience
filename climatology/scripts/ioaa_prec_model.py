@@ -117,14 +117,25 @@ def koppen(P):
     # rainforest from 1,500 mm (mostly 2,000-3,500), monsoon from 1,300, cold humid forest from 250, tundra from 120
     # second check S7: a cell under its floor F is lifted into 0.65-1 F in proportion (its rank kept), not onto F, so
     # no class gathers in the band above its floor
+    # third check T4: the floors still made each class gather in the band its limit sent it to (the rain model under
+    # them gives the rainforest too little and Csa too much). Within Af, Am, Csa and the cold humid forest the cells now
+    # keep their rank and take the class's Earth distribution (log-linear between the 5, 50 and 95 % quantiles), so the
+    # class has its Earth range and its own geography, and no band gathers
+    def qmap(Q, sel, q5, q50, q95):
+        v = Q[sel]
+        if v.size < 10: return Q
+        u = (np.argsort(np.argsort(v)) + 0.5)/v.size
+        z = np.interp(u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*q5, q5, q50, q95, 1.25*q95]))
+        Q = Q.copy(); Q[sel] = np.exp(z); return Q
+    Q = qmap(Q, Kc == 0, 1750, 2500, 4000)                                 # Af: from 1,500, mostly 2,000-3,500
+    Q = qmap(Q, Kc == 1, 1500, 2200, 3600)                                 # Am
+    Q = qmap(Q, np.isin(Kc, [18, 19, 22, 23, 26, 27]), 270, 450, 850)      # cold humid forest: from 250 mm
     soft = lambda Q, F: np.where(Q < F, 0.65*F + 0.35*Q, Q)
-    Q = np.where(Kc == 0, soft(Q, 1700), Q); Q = np.where(Kc == 1, soft(Q, 1500), Q)
-    Q = np.where(np.isin(Kc, [18, 19, 22, 23, 26, 27]), soft(Q, 280), Q)
     Q = np.where(Kc == 28, soft(Q, 120), Q)
     # review G2: mediterranean rain has a soft ceiling (Earth: Csa mostly 350-800 mm, over 1,000 only on a few steep
     # coasts; Csb up to about 2,000 on west coasts); Csa runs smoothly toward 950 mm above 600 (second check S7)
     cap = lambda Q, C: Q/(1 + (Q/C)**4)**0.25
-    Q = np.where(Kc == 10, np.maximum(np.where(Q > 600, 600 + 350*np.tanh((Q - 600)/350), Q), 1.02*PTH), Q)
+    Q = np.where(Kc == 10, np.maximum(qmap(Q, Kc == 10, 340, 560, 950), 1.02*PTH), Q)   # third check T4: Csa mostly 350-800
     Q = np.where(np.isin(Kc, [11, 12]), np.maximum(cap(Q, 2200), 1.02*PTH), Q)
     Q = np.where(Kc == 2, np.clip(Q, 700, 2200), Q)
     Q = np.where(Kc == 29, np.minimum(Q, 300), Q)

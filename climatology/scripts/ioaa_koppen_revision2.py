@@ -162,6 +162,25 @@ for _pass in range(2):
             if len(nb) == 0: continue                                          # an island of one zone
             F[y0:y1, x0:x1][m] = np.bincount(nb).argmax(); spk += int(m.sum())
 done['specks of 15 px or fewer'] = float(spk)*float(area[land].mean())
+# third check A3: a class edge that runs along a parallel for 60 px or more (the wedge at 51.75 S, inherited from the map
+# of 19 December) is given a wavy course, up to 6 px either side, outside the protected nations
+wav = 0
+_xx = np.arange(W)
+_sh = np.round(4.0*np.sin(_xx/23.0 + 1.3) + 2.0*np.sin(_xx/7.0 + 0.4)).astype(int)
+_d = (F[1:] != F[:-1]) & land[1:] & land[:-1] & (F[1:] >= 0) & (F[:-1] >= 0)
+for y in np.nonzero(_d.sum(1) >= 60)[0] + 1:
+    row = _d[y - 1].astype(np.int8); e = np.diff(np.concatenate([[0], row, [0]]))
+    for x0, x1 in zip(np.nonzero(e == 1)[0], np.nonzero(e == -1)[0]):
+        if x1 - x0 < 60: continue
+        for x in range(x0, x1):
+            k = _sh[x]
+            up, dn = F[y - 1, x], F[y, x]
+            rr = range(y, min(y + k, H)) if k > 0 else range(max(y + k, 0), y)
+            for yy in rr:
+                if prot[yy, x] or not land[yy, x]: continue
+                nv = up if k > 0 else dn
+                if F[yy, x] != nv: F[yy, x] = nv; wav += 1
+done['edges along a parallel made wavy'] = float(wav)*float(area[land].mean())
 chg = (F != F0) & land
 assert not (chg & tav).any(), 'Tavok changed'
 assert not (chg & prot).any(), 'a protected nation changed'

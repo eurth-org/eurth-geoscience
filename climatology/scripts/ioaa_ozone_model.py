@@ -47,10 +47,10 @@ for m in range(12):
         wint = (m in (11, 0, 1, 2, 3)) if h == 0 else (m in (5, 6, 7, 8, 9))
         lf = landfrac_lon[h]; wave = (lf - lf.mean())/max(lf.std(), 1e-6)
         amp = (25 if wint else 8)*np.clip((np.abs(lat[sel]) - 40)/30, 0, 1)
-        base[sel] += amp[:, None]*np.clip(wave[None, :], -2, 2)/2
+        base[sel] += amp[:, None]*np.tanh(wave[None, :]/2)
     # review A18: the tropics have a zonal wave too (the Earth's wave-1 of about +-5 DU between the Atlantic and the
     # Pacific, from the Walker circulation): more ozone over the subsiding oceans away from the convective continents
-    base += (5.0*np.exp(-(lat/30.0)**2))[:, None]*np.clip(-wave_t[None, :], -2, 2)/2
+    base += (5.0*np.exp(-(lat/30.0)**2))[:, None]*np.tanh(-wave_t[None, :]/2)   # third check: a soft limit, no flat sectors
     O3[m] = base
 # ozone hole
 def vortex(edge, w=4): return 1/(1 + np.exp(-(np.abs(LAT) - edge)/w*np.sign(LAT)*np.sign(LAT)))

@@ -63,8 +63,12 @@ amp = 2*np.hypot(c1, s1)/12/np.maximum(mean, 1e-3)                        # rela
 kphys = np.clip(np.arcsinh(amp*1.2), 0, 3.0)
 # the rains lag the sun: summer rains peak about a month after the solstice (August, February), winter storms in
 # early winter (December, June) -- the physical guess, built from January and July only, cannot show the lag
-summer_peak = np.where(LAT > 0, 7.0, 1.0); winter_peak = np.where(LAT > 0, 11.5, 5.5)
-in_summer = np.where(LAT > 0, (peak > 3) & (peak < 9), (peak < 3) | (peak > 9))
+# third check S3: the seasons change hemisphere at the wandering thermal equator (the middle of the ITCZ band below),
+# not along the equator itself
+_lonr = np.radians(np.linspace(-180, 180, W, endpoint=False))[None, :]
+NORTH = LAT > 2.5*np.sin(2*_lonr + 1.0) + 1.5*np.sin(5*_lonr + 0.3)
+summer_peak = np.where(NORTH, 7.0, 1.0); winter_peak = np.where(NORTH, 11.5, 5.5)
+in_summer = np.where(NORTH, (peak > 3) & (peak < 9), (peak < 3) | (peak > 9))
 peak = (peak + np.where(in_summer, 0.8, -0.8)) % 12
 def dist_month(a, b): d = np.abs(a - b) % 12; return np.minimum(d, 12 - d)
 is_cs = np.isin(Kc, [10, 11, 12, 20, 21, 22, 23]); is_cw = np.isin(Kc, [13, 14, 15, 24, 25, 26, 27])
@@ -83,7 +87,7 @@ peak = np.where(is_cs, winter_peak, np.where(is_am | is_aw, np.where(dist_month(
 # dry-winter climates (Cw, Dw): the rainy peak in July (January in the south), so that the driest month falls in the
 # middle of winter and no summer month is drier than the winter (the August peak of a lagged curve would make the April
 # of a strongly seasonal regime drier than October, which reads as a dry summer)
-peak = np.where(is_cw, np.where(LAT > 0, 6.0, 0.0), peak)
+peak = np.where(is_cw, np.where(NORTH, 6.0, 0.0), peak)
 KG = np.linspace(0, 3.0, 61)
 # review A8, G4: near the equator the regime has two rainy seasons (the sun passes overhead twice: April and October),
 # growing from 10 degrees to the equator, so the wettest month does not switch along the equator and no place is held to

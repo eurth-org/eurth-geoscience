@@ -300,6 +300,26 @@ def exact_pass(MONR, LIM=6.0):
     return MONR, r, big & Lr & (Kr >= 0), size, Kr
 MONR0 = MONR.copy()
 MONR, _rest, _conf, _size, _Kr = exact_pass(MONR)
+# third check S8: a tundra's warmest month is over 0 C, but it need not be January or July, and the correction above
+# lifts it only to 0.3 C: on 31 % of ET land both January and July stayed under 0. On the Earth the summer month of a
+# tundra's hemisphere is its thawing month: there it is brought to 0.5 C at least, the curve lifted round its warm side
+def _et_summer(MONR, Kr):
+    from classes import C as KC
+    et = [i for i, (code, *_r) in enumerate(KC) if code == 'ET']
+    h, w = MONR.shape[1:]
+    latr = 90 - (np.arange(h) + 0.5)*180/h
+    ET = np.isin(Kr, et)
+    sm_ = np.where(latr[:, None] > 0, 6, 0)*np.ones((1, w), int)
+    ts = np.take_along_axis(MONR, sm_[None], 0)[0]
+    d = np.where(ET, np.maximum(0.5 - ts, 0), 0)
+    tc, th = MONR.min(0), MONR.max(0); mid = (th + tc)/2; half = np.maximum((th - tc)/2, 0.5)
+    wt = np.clip((MONR - mid)/half, 0, 1); ws = np.maximum(np.take_along_axis(wt, sm_[None], 0)[0], 0.25)
+    MONR = MONR + d[None]*np.minimum(wt/ws, 1)
+    ts2 = np.take_along_axis(MONR, sm_[None], 0)[0]
+    MONR = MONR + np.where(ET, np.maximum(0.5 - ts2, 0), 0)[None]*(np.arange(12)[:, None, None] == sm_[None])
+    print('third check S8: ET cells whose summer month was under 0.5 C: %d' % int((d > 0).sum()))
+    return MONR
+MONR = _et_summer(MONR, _Kr)
 # review F8: the 10 km fields (Plates 1a, 1b, 1c) take the exact pass too, not only the monthly normals
 for m in range(12): TM[m] += cv2.resize(MONR[m] - MONR0[m], (W, H), interpolation=cv2.INTER_LINEAR)
 del MONR0

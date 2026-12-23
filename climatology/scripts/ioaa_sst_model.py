@@ -42,6 +42,8 @@ CURT = T['cur'].astype(np.float32) if 'cur' in T.files else np.zeros((H, W), np.
 # winter), most of all far from the coasts and on the warm currents; without it ice formed wherever the monthly air was
 # below about -3 C, twice the Earth's sea ice, with an edge on a circle of latitude
 DCOAST = geodist(LAND, 1500.0)                                             # km offshore
+FROZ = np.zeros((H, W), np.float32)                                         # third check T2: winter ice (set below)
+KSA = np.zeros((H, W), np.float32)
 def build(OHa):
     out = np.zeros_like(MON)
     for m in range(12):
@@ -51,6 +53,9 @@ def build(OHa):
         OH = OHa*cold_m*(0.35 + 0.65*(1 - np.exp(-DCOAST/500.0))) + 3.0*WARM*cold_m
         lagged = 0.65*MON[m] + 0.35*MON[m - 1]                              # one month of thermal inertia
         S = lagged + delta + 2.5*WARM - (2.0 + 1.5*su)*COLD - CURT + OH
+        # third check T2: where the sea freezes in winter, the ice left in summer holds the water near freezing (melt
+        # takes up the heat): without it the northern September ice was 2.3 million km2 against the Earth's 6.3
+        S = S - KSA*FROZ*(1 - cold_m)
         S = np.where(S > 29, 29 + 1.5*np.tanh((S - 29)/1.5), S)            # the warmest seas of the Earth stay below about 30.5 C
         S = np.maximum(S, -1.8)
         out[m] = np.where(SEA, S, np.nan)
@@ -71,6 +76,30 @@ OHN = fit(15.4, nh_march, (6.0, 'N'))
 OHS = fit(18.5, sh_sept, (OHN, 'S'))
 OHA = np.where(LAT > 0, OHN, OHS).astype(np.float32)
 SST = build(OHA)
+# third check T2: the summer term, one constant for each hemisphere, set on its summer minimum (NSIDC: north 6.3 million
+# km2 in September, south 3.1 in February), the winter fit above unchanged (the term is nil in the cold months)
+FROZ[:] = ndi.gaussian_filter((SEA & (np.where(LAT > 0, SST[2], SST[8]) <= -1.75)).astype(np.float32), 4)*SEA
+# rule 1: Tavok's seas keep their ice seasons; the summer term fades out within 400 km of Tavok
+_TD = np.load('tavok_lock.npz'); _tb = _TD['box4']; _TM = np.zeros((2000, 4000), bool)
+_TM[int(_tb[0]):int(_tb[1]), int(_tb[2]):int(_tb[3])] = _TD['mask4'][:int(_tb[1]) - int(_tb[0]), :int(_tb[3]) - int(_tb[2])]
+_TM = cv2.resize(_TM.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+FROZ *= np.clip((geodist(_TM, 1500.0) - 150.0)/250.0, 0, 1).astype(np.float32)
+def nh_sept(S): return float(_cwa[SEA & (LAT > 0) & (S[8] <= -1.75)].sum()/1e6)
+def sh_feb(S): return float(_cwa[SEA & (LAT < 0) & (S[1] <= -1.75)].sum()/1e6)
+def fit_s(target, measure, north):
+    lo_, hi_ = 0.0, 20.0
+    for _ in range(12):
+        mid_ = (lo_ + hi_)/2
+        KSA[:] = np.where((LAT > 0) == north, mid_, KSA)
+        if measure(build(OHA)) < target: lo_ = mid_
+        else: hi_ = mid_
+    KSA[:] = np.where((LAT > 0) == north, (lo_ + hi_)/2, KSA)
+    return (lo_ + hi_)/2
+KSN = fit_s(6.3, nh_sept, True); KSS = fit_s(3.1, sh_feb, False)
+OHN = fit(15.4, nh_march, (OHS, 'N')); OHS = fit(18.5, sh_sept, (OHN, 'S'))   # the winters once more, the term being in
+OHA = np.where(LAT > 0, OHN, OHS).astype(np.float32)
+SST = build(OHA)
+print('summer ice terms N %.2f S %.2f C' % (KSN, KSS))
 print('ocean heat terms N %.2f S %.2f C; ice-covered seas: N March %.1f, N Sept %.1f, S Sept %.1f, S Feb %.1f million km2' % (
       OHN, OHS, nh_march(SST), float(_cwa[SEA & (LAT > 0) & (SST[8] <= -1.75)].sum()/1e6),
       float(_cwa[SEA & (LAT < 0) & (SST[8] <= -1.75)].sum()/1e6), float(_cwa[SEA & (LAT < 0) & (SST[1] <= -1.75)].sum()/1e6)))

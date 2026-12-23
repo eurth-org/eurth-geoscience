@@ -87,7 +87,7 @@ BIO[isin('Csa') | isin('Csb') & (ELEV <= 800)] = 12
 BIO[isin('Csa') & (P > 1500)] = 4
 BIO[isin('Csb') & (P > 1500)] = 5
 BIO[isin('BSk') | isin('Dsa') & ~HUMID] = 8
-BIO[isin('Dsb', 'Cfc', 'Cwc', 'Csc', 'Csb') & (BIO == 5) & ~HUMID] = 8
+BIO[isin('Dsb', 'Cfc', 'Cwc', 'Csc', 'Csb', 'Dfb') & (BIO == 5) & ~HUMID] = 8   # third check S10: Dfb above 1,500 m too
 forest_steppe = isin('Cfa', 'Cfb', 'Dfa', 'Dfb', 'Dwa', 'Dwb', 'Cwa') & (P < 1.4*np.maximum(PTH, 1)) & (BIO == 4)
 BIO[forest_steppe] = 8
 # tropical
