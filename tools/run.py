@@ -392,6 +392,7 @@ def main():
     ap.add_argument('--build', default=os.path.join(ROOT, 'build'))
     ap.add_argument('--list', action='store_true')
     ap.add_argument('--skip', action='append', default=[], help='a step (script name) not to run')
+    ap.add_argument('--no-ioaa-psd', action='store_true', help='skip the IOAA PSDs (the plates and overlays are PNGs of their own)')
     ap.add_argument('--parallel', type=int, default=1, help='drawing tails and IOAA PSDs running side by side (memory permitting)')
     ap.add_argument('--check', action='store_true', help='stage and check the pipelines, run nothing')
     a = ap.parse_args()
@@ -411,7 +412,8 @@ def main():
         if n not in PIPELINES:
             raise SystemExit(f'unknown map: {n}')
         print(f'== {n}'); run(a.build, n)
-    if PSD_KEYS:                                       # the IOAA PSDs of the plates built (in PAR runs side by side)
+    if PSD_KEYS and a.no_ioaa_psd: print('IOAA PSDs skipped:', ' '.join(PSD_KEYS))
+    if PSD_KEYS and not a.no_ioaa_psd:                 # the IOAA PSDs of the plates built (in PAR runs side by side)
         print('== IOAA PSDs', ' '.join(PSD_KEYS), flush=True)
         chunks = [PSD_KEYS[i::PAR] for i in range(PAR) if PSD_KEYS[i::PAR]]
         def psd(keys):

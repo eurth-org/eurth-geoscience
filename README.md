@@ -1238,5 +1238,25 @@ Also corrected afterwards (the items first left out):
 - **Savanna (E9)**: tropical savanna climates with up to 1,700 mm and a dry season of more than four months.
 - **The 370 km zone (D)** is measured on the sphere; the published oil fields keep their nations (the record).
 
+Second check (22 December, late; S1–S12 of `ionio-second-check.md`), corrected: the wind-shear map of Plate 10a (a
+line lost in a comment); deserts that burn a little have "rare fires"; the band of two rainy seasons (2b) and the
+Holocene seasons (11) follow a wandering thermal equator, not parallels; the tides are back at 76° and a 30 s step
+(at 82° a polar once-a-day mode grew over the ten days of the run); the stratus term only on dry subtropical coasts
+within about 80 km; rain under a class floor is lifted into 0.65–1 of the floor in proportion and Csa runs smoothly
+toward 950 mm, so no class gathers above its floor; the ice-cap cap of Plate 1 no longer reaches the tundra beside it;
+the ice-age cooling varies inland with the continents and the relief, and its sea-level figures use Eurth's ocean;
+conifer forest needs 350 mm; the sea ice is set for each hemisphere on its winter (north 15.4, south 18.5 million km²);
+the biome rules' latitude tests carry a noise of about 3°, and mangroves grow on arid coasts to about 36°; in the
+Köppen revision Antargis is the land south of 58° S joined to the pole and its distances are on the sphere (it now
+reads the map of 19 December, `cls3_19122026.npy.gz`); the bathymetry noise and the magnetic blend join at the date
+line, and `mag_model.py` is in the `magnetic` pipeline, so the stripes follow the new ocean ages.
+Addendum to the second check: lone specks of 15 px or fewer against land of another zone take the commonest class
+round them (outside the protected nations; islands of one zone are kept), and each field of the oil record takes its
+basin number and name from the run's own basins (S13). `tools/run.py --no-ioaa-psd` builds the plates and overlays
+without the IOAA PSDs.
+Still open: the isotherms on class edges (F1), F5–F6, the ET step at 50° in high mountains (A4), the maximum
+magnitudes of the faults (N4), the geologic-province boundary on the date line, a few straight edges whose cause is
+not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the northern September sea ice (3.4 against 6.3).
+
 Not changed: the magnetic pole of Plate 17 (a lore setting, `geomag_pole.json`, at the owner's choice); the arc
 volcanoes, about 305 km from their trenches, within the Earth's 100–300 km (means 240–280).

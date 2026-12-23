@@ -615,6 +615,8 @@ if os.path.exists('oil_record_2026.json'):
         if g0>0 and _model.get(n,0)>0:
             for f in sel: regas(f,_model[n]/g0)
     for f in _rec:
+        # second check S13: the basin of each field from this run's basins (numbered and named anew at each run)
+        f['basin']=int(lab[f['y'],f['x']]); f['basin_name']=BI[f['basin']]['name'] if f['basin'] in BI else 'Frontier'
         f['cls']=3 if f['p2']>=10000 else (2 if f['p2']>=2000 else 1)
         f['deep']=bool(DEEPW[f['y'],f['x']]); f['depth_m']=float(DEPTH[f['y'],f['x']]) if f['off'] else 0.0
     FIELDS=_rec; BEN=_R['BEN']

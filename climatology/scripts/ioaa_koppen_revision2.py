@@ -141,6 +141,28 @@ for _ in range(2):
     sz = np.bincount(lab2.ravel()); small = (sz < 64); small[0] = False
     sm = small[lab2]
     F[sm] = F0[sm]; chg = (F != F0) & land
+# second check (addendum): lone specks of 15 px or fewer against land of another zone (an island of one zone is not
+# one) take the commonest class round them, outside the protected nations; old specks of the map of 19 December too
+spk = 0
+for _pass in range(2):
+    for c in np.unique(F[land & (F >= 0)]):
+        labc, nc = ndi.label(land & (F == c), structure=np.ones((3, 3)))
+        if nc == 0: continue
+        szc = np.bincount(labc.ravel()); cand = np.nonzero((szc <= 15) & (np.arange(len(szc)) > 0))[0]
+        if len(cand) == 0: continue
+        sl = ndi.find_objects(labc)
+        for k in cand:
+            y0, y1 = max(sl[k - 1][0].start - 1, 0), min(sl[k - 1][0].stop + 1, H)
+            x0, x1 = max(sl[k - 1][1].start - 1, 0), min(sl[k - 1][1].stop + 1, W)
+            m = labc[y0:y1, x0:x1] == k
+            if (prot[y0:y1, x0:x1] & m).any(): continue
+            ring = ndi.binary_dilation(m, structure=np.ones((3, 3))) & ~m
+            nb = F[y0:y1, x0:x1][ring & land[y0:y1, x0:x1]]
+            nb = nb[(nb >= 0) & (nb != c)]
+            if len(nb) == 0: continue                                          # an island of one zone
+            F[y0:y1, x0:x1][m] = np.bincount(nb).argmax(); spk += int(m.sum())
+done['specks of 15 px or fewer'] = float(spk)*float(area[land].mean())
+chg = (F != F0) & land
 assert not (chg & tav).any(), 'Tavok changed'
 assert not (chg & prot).any(), 'a protected nation changed'
 pairs = {}
