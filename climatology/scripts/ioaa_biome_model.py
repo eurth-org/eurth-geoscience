@@ -168,12 +168,12 @@ for b in range(1, 16):
     m = BIO == b
     if not m.any() or b in (9, 14): continue
     lab_, n_ = ndi.label(m)
-    sz = ndi.sum(np.ones_like(lab_), lab_, range(1, n_ + 1))
-    small = np.isin(lab_, 1 + np.where(sz < 40)[0])
+    sz = np.bincount(lab_.ravel())[1:]                                   # (memory: no array of ones)
+    small = (np.r_[False, sz < 40])[lab_]; del lab_
     if small.any():
         BIO[small] = 0
-_, (_iy, _ix) = ndi.distance_transform_edt(~((BIO > 0) | ~LAND), return_indices=True)
-BIO = np.where(LAND & (BIO == 0), BIO[_iy, _ix], BIO)
+_iy, _ix = ndi.distance_transform_edt(~((BIO > 0) | ~LAND), return_distances=False, return_indices=True)
+BIO = np.where(LAND & (BIO == 0), BIO[_iy, _ix], BIO); del _iy, _ix
 BIO[~LAND] = 0
 # ---------------------------------------------------------------- marine biomes
 doff = geodist(~(SEA), 4000.0)                                     # sea: distance from the coast
