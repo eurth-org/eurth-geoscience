@@ -1,6 +1,8 @@
 """Copy the rebuilt sheets, overlays and PSDs into a clone of eurth-org/Map-Archive.
 
-    python tools/publish_archive.py BUILD MAP_ARCHIVE
+    python tools/publish_archive.py BUILD MAP_ARCHIVE [--png-only]
+
+--png-only leaves the PSD folders alone (a build made without the PSDs).
 
 Every file of MAP_ARCHIVE/IGS|IOAA/Map|Overlay|PSD is looked for, by name, in BUILD and BUILD/clim; a file found there
 that differs is copied over it (and checked byte for byte after the copy). New maps, whose names are not yet in the
@@ -11,6 +13,7 @@ Prints what was copied and which archive files this build did not make.
 import filecmp, os, shutil, sys
 
 build, arch = sys.argv[1], sys.argv[2]
+SUBS = ('Map', 'Overlay') if '--png-only' in sys.argv else ('Map', 'Overlay', 'PSD')
 src = {}
 for d in (build, os.path.join(build, 'clim')):
     for f in os.listdir(d):
@@ -19,7 +22,7 @@ for d in (build, os.path.join(build, 'clim')):
             src.setdefault(f, p)
 copied, missing = [], []
 for top in ('IGS', 'IOAA'):
-    for sub in ('Map', 'Overlay', 'PSD'):
+    for sub in SUBS:
         folder = os.path.join(arch, top, sub)
         if not os.path.isdir(folder): continue
         for f in sorted(os.listdir(folder)):

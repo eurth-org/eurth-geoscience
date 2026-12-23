@@ -104,7 +104,7 @@ jobs:
       - name: Publish to Map-Archive
         if: inputs.publish
         run: |
-          python tools/publish_archive.py build map-archive
+          python tools/publish_archive.py build map-archive $( [ "${{ inputs.psd }}" != "true" ] && echo --png-only )
           mkdir -p map-archive/Fill && cp -r fills/* map-archive/Fill/
           cd map-archive
           git config user.name "github-actions[bot]"
