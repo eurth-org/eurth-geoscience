@@ -20,6 +20,10 @@ def add(parent,d,item):
     im,bb=r
     parent.create_pixel_layer(im,name=name,top=bb[1],left=bb[0])
 def build(path,size,d,tree):
+    # the sheet PSDs (4800 x 3400) can be left out while maps are checked: EURTH_NO_SHEET_PSD=1, or a file .no_sheet_psd in
+    # the build folder; the overlay PSDs are always made (the overlay PNG is flattened from them)
+    if tuple(size)==(4800,3400) and (os.environ.get('EURTH_NO_SHEET_PSD')=='1' or os.path.exists('.no_sheet_psd')):
+        print('sheet PSD skipped',path); return
     psd=PSDImage.new('RGB',size,color=(255,255,255))
     for it in reversed(tree): add(psd,d,it)
     from psd_tools.constants import Compression

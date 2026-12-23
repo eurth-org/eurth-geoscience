@@ -3,7 +3,9 @@
 # Run it by hand: Actions > "Rebuild the maps" > Run workflow. Inputs:
 #   maps      what to build, as for tools/run.py: "all", "igs", "atlas", or map names separated by spaces
 #   parallel  drawing tails and IOAA PSDs side by side (tools/run.py --parallel); the runner has 4 CPUs and 16 GB
-#   publish   copy the new sheets, overlays and PSDs into Map-Archive and push them (main)
+#   publish   copy the new sheets, overlays and PSDs into Map-Archive and push them (main), with the fills (Fill/)
+#   psd       make the PSDs too (off: only the PNGs, the overlay PSDs of the IGS sheets that the overlay PNGs come from,
+#             and the fills: tools/export_fills.py)
 # Needs the secret MAP_ARCHIVE_TOKEN: a fine-grained token with "Contents: read and write" on eurth-org/Map-Archive.
 name: Rebuild the maps
 
@@ -22,6 +24,10 @@ on:
         description: 'Publish to Map-Archive'
         type: boolean
         default: true
+      psd:
+        description: 'Make the PSDs (sheets and IOAA overlays); off: PNGs only, faster, for checking'
+        type: boolean
+        default: false
 
 concurrency:
   group: rebuild-maps
@@ -65,7 +71,9 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          python -u tools/run.py --parallel ${{ inputs.parallel }} ${{ inputs.maps }} 2>&1 | tee build.log
+          if [ "${{ inputs.psd }}" != "true" ]; then export EURTH_NO_SHEET_PSD=1; NOPSD=--no-ioaa-psd; fi
+          python -u tools/run.py --parallel ${{ inputs.parallel }} $NOPSD ${{ inputs.maps }} 2>&1 | tee build.log
+          python tools/export_fills.py build fills | tee -a build.log
 
       - name: Data files changed by the build
         if: always()
@@ -97,10 +105,11 @@ jobs:
         if: inputs.publish
         run: |
           python tools/publish_archive.py build map-archive
+          mkdir -p map-archive/Fill && cp -r fills/* map-archive/Fill/
           cd map-archive
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A IGS IOAA
+          git add -A IGS IOAA Fill
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -q -m "Maps rebuilt by eurth-geoscience (${{ inputs.maps }}), run ${{ github.run_number }} of ${GITHUB_SHA::7}"
           git push origin main
