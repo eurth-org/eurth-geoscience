@@ -1266,10 +1266,22 @@ ice-age cooling of the open sea follows today's current anomalies (S9); highland
 (S10); the ozone waves have soft limits (no flat sectors); class edges that run 60 px or more along a parallel take a
 wavy course (A3, the wedge at 51.75° S). The Dolch-Adisi plate moves west by its forces (slab pull on its west, ridge
 push on its east), not by a fallback (T3).
+Review of 23 December (`docs/reviews/review-2026-12-23-1.md`, R1–R13) and the fourth check (U1–U4), corrected: rain of
+equal value is ranked by a smooth noise field, not by rows (R1); Csa is brought back to its distribution after the
+monthly split (R2); the summer sea-ice term acts round each hemisphere's melt minimum and toward the pole, and the
+ocean heat fades beyond 78° (R3, U2: north 6.3 million km² in September, its minimum, 99 % of 80–85° N covered; south
+3.1 in February, its minimum, January 6.9); the tundra lift spreads over the summer months, toward 0.5–2.5 °C, on the
+10 km fields too (R4, U3: ET under 0 °C in January and July 0.4 %); Tavok's biomes and seas as before the third check
+(R6); each fault draw is seeded by its place (R7); the ozone has a smooth field in latitude and longitude and its mid-
+latitude wave starts at 20° (R9); class edges of 30 px or more along a parallel take an irregular course (R10); the
+thermal equator is the model's ITCZ (R11, U4); Af and Am keep Köppen's driest-month rule (R12); the gridded shares of
+tree cover, wetlands and peat are drawn smoothly, not as 44 km squares (R13); the remapped rain is reached over about
+60 km inside each class (U1). The protected nations are taken from the map's borders (R5), and the Köppen map of
+23 December is kept wherever the earlier raster protected it (the owner: the only valid map).
 Still open: the isotherms on class edges (F1), F5–F6, the ET step at 50° in high mountains (A4), the maximum
 magnitudes of the faults (N4), the geologic-province boundary on the date line, a few straight edges whose cause is
-not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the shape of the southern summer sea ice (January 12.6
-million km², Earth about 5.5: the fall from January to February is too steep, as before).
+not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the southern January sea ice (6.9 million km², Earth about 5.5:
+the air of Plate 1 at 60° S is warmest in March).
 
 Not changed: the magnetic pole of Plate 17 (a lore setting, `geomag_pole.json`, at the owner's choice); the arc
 volcanoes, about 305 km from their trenches, within the Earth's 100–300 km (means 240–280).
