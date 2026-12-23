@@ -41,8 +41,12 @@ for d in sorted(glob.glob(os.path.join(build, 'clim', 'layers_ioaa*_overlay'))):
     f = os.path.join(d, 'fill.png')
     if m and os.path.exists(f): write(f, os.path.join(out, 'IOAA', f'ioaa_plate{m.group(1)}_{m.group(2)}_fill.png'))
 for d in sorted(glob.glob(os.path.join(build, 'layers_*'))):
-    f = os.path.join(d, 'heat.png'); name = os.path.basename(d)[len('layers_'):]
-    if name.endswith('_sheet') or not os.path.exists(f): continue
+    name = os.path.basename(d)[len('layers_'):]
+    if name.endswith('_sheet'): continue
+    # the band layer: heat.png (before its transparency), else heat_overlay.png (the extra overlays), else units.png
+    # (the geologic map and provinces); an overlay of lines and symbols only has none
+    f = next((os.path.join(d, c) for c in ('heat.png', 'heat_overlay.png', 'units.png') if os.path.exists(os.path.join(d, c))), None)
+    if f is None: continue
     write(f, os.path.join(out, 'IGS', f'{name}_fill.png'))
 json.dump(INFO, open(os.path.join(out, 'fills.json'), 'w'), indent=1)
 print(len(INFO), 'fills;', sum(v['kind'] == 'indexed' for v in INFO.values()), 'indexed')
