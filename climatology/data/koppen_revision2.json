@@ -1,226 +1,226 @@
 {
- "changed_km2": 6872857.51453548,
- "share_of_land": 0.06151793138659804,
+ "changed_km2": 6392752.849902825,
+ "share_of_land": 0.05722058552211688,
  "by_rule": {
-  "A1-A3 Cfb to Cfc": 31104,
+  "A1-A3 Cfb to Cfc": 31050,
   "A1-A3 Cfc to Cfb": 93575,
-  "A4 ET below the tree line": 177854,
-  "A4 ET above the tree line": 474585,
+  "A4 ET below the tree line": 155943,
+  "A4 ET above the tree line": 455129,
   "A9 Cs to Dsb": 3035,
   "A9 Cs to Dsc": 0,
-  "I1 D to C": 1534113,
+  "I1 D to C": 1345603,
   "I3 Af/Am to Cfa": 0,
-  "I3 Aw to Cwa": 363684,
-  "I4 Cs to As": 398089,
-  "I5 BSh to Aw": 952101,
-  "I5 BWh to BSh": 912823,
-  "I6/H5 Dfc to ET": 571456,
-  "I7 BWh to BWk": 590164,
-  "I7 BSh to BSk": 815032,
-  "I8 Dfa/Dfb to Dfc": 54917,
-  "specks of 15 px or fewer": 10243,
-  "edges along a parallel made wavy": 3501
+  "I3 Aw to Cwa": 355922,
+  "I4 Cs to As": 310473,
+  "I5 BSh to Aw": 894567,
+  "I5 BWh to BSh": 884488,
+  "I6/H5 Dfc to ET": 543904,
+  "I7 BWh to BWk": 534650,
+  "I7 BSh to BSk": 804879,
+  "I8 Dfa/Dfb to Dfc": 46858,
+  "specks of 15 px or fewer": 9321,
+  "edges along a parallel made wavy": 3515
  },
  "by_pair": [
   [
    "Dfc",
    "ET",
-   2213910
+   2133535
+  ],
+  [
+   "BSh",
+   "Aw/As",
+   638101
+  ],
+  [
+   "BWh",
+   "BSh",
+   632925
   ],
   [
    "Dfa",
    "Cfa",
-   697765
-  ],
-  [
-   "BSh",
-   "Aw/As",
-   686360
-  ],
-  [
-   "BWh",
-   "BSh",
-   660429
+   604813
   ],
   [
    "BSh",
    "BSk",
-   596205
+   585055
   ],
   [
    "BWh",
    "BWk",
-   424285
-  ],
-  [
-   "Dfb",
-   "Cfb",
-   318124
+   379976
   ],
   [
    "Aw/As",
    "Cwa",
-   305402
+   296106
   ],
   [
-   "Csa",
-   "Aw/As",
-   288295
+   "Dfb",
+   "Cfb",
+   270583
   ],
   [
    "Dwa",
    "Cwa",
-   227120
+   224641
+  ],
+  [
+   "Csa",
+   "Aw/As",
+   222553
   ],
   [
    "Cfc",
    "Cfb",
-   110637
+   109429
   ],
   [
-   "ET",
-   "BSk",
-   50040
+   "Cfb",
+   "Cfc",
+   39749
   ],
   [
    "Dfb",
    "Dfc",
-   46214
+   38660
   ],
   [
-   "Cfb",
-   "Cfc",
-   40187
+   "ET",
+   "BSk",
+   37464
   ],
   [
    "Dfb",
    "ET",
-   29577
-  ],
-  [
-   "ET",
-   "Cwc",
-   22178
+   29254
   ],
   [
    "ET",
    "BWk",
-   21835
+   21597
+  ],
+  [
+   "ET",
+   "Cwc",
+   21579
   ],
   [
    "Dfd",
    "ET",
-   21600
-  ],
-  [
-   "Dsa",
-   "Csa",
-   16692
+   16385
   ],
   [
    "ET",
    "Cwb",
-   13805
+   13654
   ],
   [
    "BWk",
    "ET",
-   13642
+   13493
   ],
   [
    "BSk",
    "ET",
-   12433
-  ],
-  [
-   "BSh",
-   "ET",
-   9456
+   10941
   ],
   [
    "Csb",
    "ET",
-   9366
+   9263
+  ],
+  [
+   "BSh",
+   "ET",
+   8996
   ],
   [
    "ET",
    "Dfc",
-   8048
+   7443
   ],
   [
    "Cfb",
    "ET",
-   5811
+   5747
   ],
   [
    "Csc",
    "ET",
-   3393
+   3356
   ],
   [
    "Dfc",
    "Cfb",
-   2111
+   2088
   ],
   [
    "Dsc",
    "ET",
-   1570
-  ],
-  [
-   "ET",
-   "Dsb",
-   1353
+   1553
   ],
   [
    "Dwb",
    "Cwb",
-   1191
+   1178
   ],
   [
    "Dfb",
    "Cfa",
-   1047
+   1035
   ],
   [
    "BSh",
    "BWh",
-   1029
+   1017
   ],
   [
    "BWh",
    "ET",
-   920
-  ],
-  [
-   "Cfa",
-   "Cfb",
-   920
+   910
   ],
   [
    "EF",
    "ET",
-   902
+   892
   ],
   [
    "BWh",
    "BSk",
-   902
+   892
   ],
   [
    "Dfc",
    "Cfc",
-   830
+   803
   ],
   [
    "Cwc",
    "ET",
-   776
+   714
   ],
   [
    "Cfc",
    "Dfc",
-   704
+   696
+  ],
+  [
+   "Cfa",
+   "ET",
+   643
+  ],
+  [
+   "Dfa",
+   "Dfc",
+   625
+  ],
+  [
+   "Cfa",
+   "Cfb",
+   535
   ]
  ],
  "protected": [

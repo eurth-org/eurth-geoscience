@@ -51,7 +51,9 @@ if miss: print('not on the nations raster:', miss)
 def _poly_mask(names):
     G = json.load(open('../nations.geojson')); m = np.zeros((H, W), np.uint8)
     for f_ in G['features']:
-        if f_['properties']['name'] not in names: continue
+        _nm = {f_['properties']['name'], f_['properties']['id']}
+        _nm |= {n_.replace('â', 'a') for n_ in _nm}
+        if not (_nm & names) and not ({n_.replace('-', ' ').replace('â', 'a') for n_ in names} & _nm): continue
         gm = f_['geometry']; polys = gm['coordinates'] if gm['type'] == 'MultiPolygon' else [gm['coordinates']]
         for poly in polys:
             for k_, ring in enumerate(poly):
@@ -59,6 +61,9 @@ def _poly_mask(names):
                 cv2.fillPoly(m, [px], 0 if k_ else 1, shift=3)
     return m > 0
 prot = _poly_mask(set(PLAYERS)) & land
+# the owner, 23 December 2026: the map of that day is the only valid one, so the land the earlier raster also held
+# (coasts in its 370 km zones) keeps that map's classes as well; it is no longer counted as a nation's own land
+prot |= cv2.resize(np.isin(NAT, ids).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 prot = cv2.dilate(prot.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0                    # and their borders
 tav = _poly_mask({'Tavok'}) & land
 
