@@ -4,7 +4,7 @@
 # (Red Book) and the thorium occurrences of SIM 2026-13 (heavy-mineral sands, carbonatites).
 # Totals are calibrated on the Earth: coal proved reserves 1 074 Gt (about 70% hard coal), identified uranium
 # resources 6.08 Mt U below 130 USD/kg, thorium resources about 6.4 Mt Th.
-import numpy as np, json, cv2
+import numpy as np, json, cv2, os
 exec(open('geo_model.py').read())
 from scipy import ndimage as ndi
 rng=np.random.default_rng(1402)
@@ -214,6 +214,11 @@ k=6400.0/sum(d['w'] for d in DEPT)
 for d in DEPT:
     d['t2']=d['w']*k; d['t1']=d['t2']*float(rng.uniform(0.45,0.6)); d['t3']=d['t2']*float(rng.uniform(1.4,1.8))
     d['nation']=nation(d['x'],d['y']); del d['w']
+# fifth review Y3: the uranium and thorium deposits are a record, as the oil fields are: those published on 24 December
+# 2026 are read back (coalu_record_2026.json), so a change of the climate or the geology does not redraw them from the
+# shared random stream; the national figures are summed from them
+if os.path.exists('coalu_record_2026.json'):
+    _rc=json.load(open('coalu_record_2026.json')); DEPU=_rc['U']; DEPT=_rc['TH']
 # ---------------------------------------------------------------- statistics by nation
 NS={}
 def acc(n,key,v):

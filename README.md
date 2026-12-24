@@ -1309,6 +1309,12 @@ the rules of 19 December is kept (`koppen_revision2.json`; a run from the record
 Köppen edition carries the credit line as rule 6 writes it, under the Creative Commons icons (X10); Tavok's fire and
 storm fields (Plates 20 and 9b) are locked as its temperature and rain are (`tavok_lock_derived.npz`, X11). ET under 0 °C
 in both January and July 0.39 % of ET by area.
+Fifth review of 24 December (`docs/reviews/review-2026-12-24-3.md`, Y1–Y14): Y3 and Y4 corrected (the owner, 24 December:
+those two alone). The uranium and thorium deposits (`coalu_record_2026.json`) and the mineral deposits, seafloor sulphides
+and cobalt crusts (`min_record_2026.json`) are records, as the oil fields are: those published on 24 December (Map-Archive
+3ed9902) are read back, so the climate no longer redraws them, and the national figures of SIM 2026-15 and 2026-13 are
+again the published ones (uranium 2P: Kalei 85 kt, Marchyydion 281, Suverina 129, Westland 105, Tagmatium 29, Poja 11).
+Y1, Y2 and Y5–Y14 are open.
 Still open (by number): Aw at its dryness threshold (7 % of Aw in one 0.005 band, where a larger total would make the
 cell Am), X12 (small changes of the solid-earth data with the climate), X13 (the Köppen edition is made by hand, outside
 the runner), the 80–85° N September cover (93 %, Earth's oldest ice lies there), F1 and W12 (the temperature fields of the exact pass sit at the class thresholds, on many classes

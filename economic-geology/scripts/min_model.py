@@ -1,7 +1,7 @@
 # Mineral resources of Eurth (IGS SIM 2026-13): metallogenic provinces and mineral deposits.
 # Deposit models follow the USGS descriptive deposit models; each deposit type is placed where the
 # geology of Eurth favours it (geologic units, provinces, plate setting, volcanoes, climate, sediments).
-import numpy as np, json, cv2
+import numpy as np, json, cv2, os
 exec(open('geo_model.py').read())
 from scipy import ndimage as ndi
 rng=np.random.default_rng(2026)
@@ -375,6 +375,10 @@ _nz=ndi.gaussian_filter(np.random.default_rng(1855).normal(size=(120,160)),6); _
 _nd=np.zeros((H,W),bool); _nd[1630:1750,1470:1630]=np.hypot(_u,_v)<0.9+0.35*_nz
 _nd=ndi.binary_opening(_nd,iterations=2)
 NOD|=_nd&oc&(ndi.distance_transform_edt(~(LAND|ICE))>25)
+# fifth review Y4: the deposits, the seafloor sulphides and the cobalt crusts are a record: those published on 24 December
+# 2026 are read back (min_record_2026.json), so a change of the climate or the geology does not redraw them
+if os.path.exists('min_record_2026.json'):
+    _rm=json.load(open('min_record_2026.json')); DEPS=_rm['DEPS']; SMS=_rm['SMS']; CRU=_rm['CRU']
 # ---------------------------------------------------------------- names & stats
 pcent=[(q['x'],q['y'],q['name']) for q in PN]
 def near_prov(x,y):
