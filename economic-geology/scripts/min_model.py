@@ -304,7 +304,9 @@ for q in LORE_ADD:
         if _c: _,q['x'],q['y']=min(_c)                                    # islets below the model's resolution stay as mapped
     DEPS.append(dict(q,lat=float(lat[q['y'],q['x']]),lon=float((q['x']+0.5)/W*360-180),lore=True))
 for (mx,my,mt),ch in LORE_MOD:
-    _d=[d for d in DEPS if (d['x'],d['y'],d['type'])==(mx,my,mt)]; assert len(_d)==1,(mx,my,mt)
+    _d=[d for d in DEPS if (d['x'],d['y'],d['type'])==(mx,my,mt)]
+    if len(_d)!=1 and os.path.exists('min_record_2026.json'): continue   # review Z5: the record holds them
+    assert len(_d)==1,(mx,my,mt)
     _d[0].update(ch); _d[0]['lore']=True
 # ---------------------------------------------------------------- metallogenic provinces (background)
 PROVS=['Porphyry copper belts','Greenstone gold belts','Iron-ore shields','Sediment-hosted base metals','Magmatic nickel and PGE',
@@ -333,6 +335,9 @@ for k in range(1,len(PROVS)+1):                       # drop specks
     lab,n=ndi.label(MP==k)
     if n:
         sz=ndi.sum(np.ones((H,W)),lab,range(1,n+1)); MP[np.isin(lab,1+np.where(sz<900)[0])]=0
+# review Z1: the metallogenic provinces are part of the record (min_provinces_2026.npy, those published on 24 December
+# 2026), since they follow the geology and the deposits of the run
+if os.path.exists('min_provinces_2026.npy'): MP=np.load('min_provinces_2026.npy').astype(np.uint8)
 # ---------------------------------------------------------------- marine minerals
 oc=~(LAND|ICE)&~u('LK')
 NOD=oc&OMf&(AGEf>35)&(SED<0.6)&(np.abs(lat)<38+8*n2)&(ndi.distance_transform_edt(~(LAND|ICE))*KM>1000)&(n4+0.5*n1>0.75)
@@ -378,7 +383,14 @@ NOD|=_nd&oc&(ndi.distance_transform_edt(~(LAND|ICE))>25)
 # fifth review Y4: the deposits, the seafloor sulphides and the cobalt crusts are a record: those published on 24 December
 # 2026 are read back (min_record_2026.json), so a change of the climate or the geology does not redraw them
 if os.path.exists('min_record_2026.json'):
-    _rm=json.load(open('min_record_2026.json')); DEPS=_rm['DEPS']; SMS=_rm['SMS']; CRU=_rm['CRU']
+    _rm=json.load(open('min_record_2026.json'))
+    # review Z5: the lore deposits come from this run's lore lists, so a new or changed request takes effect; the rest is
+    # the record
+    DEPS=[d for d in _rm['DEPS'] if not d.get('lore')]+[d for d in DEPS if d.get('lore')]
+    SMS=[d for d in _rm['SMS'] if not d.get('lore')]+[d for d in SMS if d.get('lore')]
+    CRU=[d for d in _rm['CRU'] if not d.get('lore')]+[d for d in CRU if d.get('lore')]
+elif not os.environ.get('IGS_NEW_RECORD'):
+    raise SystemExit('min_model: min_record_2026.json is missing (review Z4); set IGS_NEW_RECORD=1 to draw a new catalogue')
 # ---------------------------------------------------------------- names & stats
 pcent=[(q['x'],q['y'],q['name']) for q in PN]
 def near_prov(x,y):

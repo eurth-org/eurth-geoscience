@@ -219,6 +219,11 @@ for d in DEPT:
 # shared random stream; the national figures are summed from them
 if os.path.exists('coalu_record_2026.json'):
     _rc=json.load(open('coalu_record_2026.json')); DEPU=_rc['U']; DEPT=_rc['TH']
+    for d in DEPU+DEPT:
+        if not d.get('note'): d['nation']=nation(d['x'],d['y'])   # review Z6: the nation from today's borders (lore ones keep theirs)
+    if 'BASINS' in _rc: BAS=_rc['BASINS']                       # review Z2: the coal basins' figures too
+elif not os.environ.get('IGS_NEW_RECORD'):
+    raise SystemExit('coal_model: coalu_record_2026.json is missing (review Z4); set IGS_NEW_RECORD=1 to draw new deposits')
 # ---------------------------------------------------------------- statistics by nation
 NS={}
 def acc(n,key,v):
