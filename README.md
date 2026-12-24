@@ -1014,7 +1014,7 @@ km² a year).
 (vorticity, humidity, potential intensity after DeMaria and Kaplan 1994, shear; seas of 26.5 C), calibrated to 85 storms
 a year, and a 100-year synthetic record of tracks (deep-layer steering and beta drift, growth toward a share of the
 potential intensity that falls after 6 days of life, decay with shear, over land and over cool water):
-87 storms, 51 hurricanes and 11 major hurricanes a year. Basins: North Oriental Ocean basin (typhoons, 34 a year, peak September); Adlantic Ocean basin (hurricanes, 23 a year, peak September); South Oriental Ocean basin (cyclones, 15 a year, peak February); Adisi Ocean basin (cyclones, 11 a year, peak February). Maps of genesis, track
+88 storms, 47 hurricanes and 9 major hurricanes a year (synthetic record of 24 December 2026, drawn by thinning fixed candidates). Basins: Rosario Sea (North Oriental Ocean; typhoons, 32 a year, peak September); Adlantic Ocean (hurricanes, 24 a year, peak September); South Oriental Ocean (cyclones, 13 a year, peak February); Adisi Ocean (cyclones, 9 a year, peak February); Hei Sea (North Oriental Ocean; hurricanes, 5 a year, peak September). Maps of genesis, track
 density with 10 years of tracks, potential intensity, shear in the season and the strongest storm in a century; season
 bars by basin and the Saffir-Simpson scale. Outputs `ioaa_cyclone.npz`, `ioaa_cyclone.json`. Storms keep the hemisphere of their genesis and die within 4 degrees of the equator, where the Coriolis force
 vanishes: no track crosses it (Dec 2026). Lore (Dec 2026, request of Aurora): the gulf off Aurora is a shallow warm pool in summer and autumn, like the Gulf
@@ -1288,23 +1288,30 @@ line (V5), the frozen seas' anomaly is zero (V8), the tundra lift is light on me
 and July 0.4 %), and `tools/run.py` builds the atlas plates the IGS maps read before them (V12). The Köppen revision
 starts from the latest map of record: Tavok and the protected nations (by the map's own borders) keep its classes, the
 rest follows the rules (V6, V7; the owner, 24 December: always the latest maps).
-Third review of 24 December (`docs/reviews/review-2026-12-24-1.md`, W1–W15), corrected: the Köppen map of record is the
-latest published one and stays as it is (the rules of 19 December run only with `IOAA_KOPPEN_FROM_19DEC=1`, since they
-are not idempotent), the revision is the first pipeline of the atlas (`ioaa-koppen`), and the edition of this issue is
-dated 24 December (W1); `ORDER` in `tools/run.py` follows what each pipeline's scripts read and write, so every map is
-built after the files it reads (W2); the rain has no piles at floors or clips: cells outside a class's range are drawn
-toward their rank's value the farther outside they lie, Am has a soft floor at 1,060 mm, humid cells under the dryness
-threshold are spread over 1.02–1.20 of it (W3, W4; published Af 1,670 / 2,500 / 4,020 mm at 5 / 50 / 95 %, Am 1,380 /
-1,970 / 3,520, Csa 435 / 645 / 990); the SST anomaly is taken from a smooth zonal reference and is not drawn under ice all
-year (W5); the polar fade of the ocean heat starts from a wandering latitude (W6); the ITCZ is smoothed in the pressure
-model, so every plate reads one line (W7); the fire model's daily weather has its own seed for each cell and no
-machine-dependent arithmetic (W8); the synthetic cyclones are drawn by thinning a fixed set of candidates, each with
-noise of its own (W9; 86.5 storms a year); the 92 oil basins are part of the record (`oil_basins_2026.npy.gz`, W10);
-the physiographic provinces keep their numbers where they are the same (W11); the polar productivity varies along the
-parallels and has a soft floor, and the subtropical-high and monsoon terms of the rain have no step at 27° or at the
-equator (W13). Sea ice at 15 %: north September 6.3 million km², south February 3.1; ET under 0 °C in both January and
-July 0.39 %.
-Still open (by number): F1 and W12 (the temperature fields of the exact pass sit at the class thresholds, on many classes
+Third review of 24 December (`docs/reviews/review-2026-12-24-1.md`, W1–W15): the Köppen map of record is the latest
+published one and stays as it is (the rules of 19 December run only with `IOAA_KOPPEN_FROM_19DEC=1`, since they are not
+idempotent), the revision is the first pipeline of the atlas (`ioaa-koppen`) and reads the record from
+`climatology/data/cls3.npy.gz`, and this issue's edition is dated 24 December (W1); `ORDER` in `tools/run.py` follows what
+each pipeline's scripts read and write (W2); the ITCZ is smoothed in the pressure model, so every plate reads one line
+(W7); the fire weather has a seed for each cell (W8); the physiographic provinces keep their numbers (W11); the polar
+productivity varies along the parallels (W13).
+Fourth review of 24 December (`docs/reviews/review-2026-12-24-2.md`, X1–X13), corrected: the humid cells near the dryness
+threshold are spread once, by rank, over 1.05–1.35 of it, after the class loop (X1, replacing W4's formula, which piled
+10 % of humid land at 1.2); Af, Am, Aw, Csa, Csb, Csc, ET and the cold humid forest take their Earth distributions by rank,
+reached over about 40 km from their edges with other land (X7; published Af 1,670 / 2,500 / 4,020 mm at 5 / 50 / 95 %
+by area, Am 1,380 / 1,970 / 3,520, Csa 440 / 630 / 980, Aw 800 / 1,270 / 2,110, ET 110 / 270 / 710); the cyclone
+candidates are drawn by their number from a fixed ceiling of the genesis density, with the seed in the hash (X2); the
+polar sea surface varies along the parallels and the summer-ice weight is full by 82° (X3; sea ice at 15 %: north
+September 6.3 million km², south February 3.1; September 80–85° N 92.9 % covered); Plate 4a's anomaly has a band centred
+on zero (X4); the oil basins' own ids and the oil-sand and shale plays are part of the record (X5,
+`oil_plays_2026.npy.gz`); the ocean rain varies by about ±6 % along the parallels (X6); the Köppen revision's report of
+the rules of 19 December is kept (`koppen_revision2.json`; a run from the record writes `koppen_record.json`, X9); the
+Köppen edition carries the credit line as rule 6 writes it, under the Creative Commons icons (X10); Tavok's fire and
+storm fields (Plates 20 and 9b) are locked as its temperature and rain are (`tavok_lock_derived.npz`, X11). ET under 0 °C
+in both January and July 0.39 % of ET by area.
+Still open (by number): Aw at its dryness threshold (7 % of Aw in one 0.005 band, where a larger total would make the
+cell Am), X12 (small changes of the solid-earth data with the climate), X13 (the Köppen edition is made by hand, outside
+the runner), the 80–85° N September cover (93 %, Earth's oldest ice lies there), F1 and W12 (the temperature fields of the exact pass sit at the class thresholds, on many classes
 a third to three quarters of the land at one value), F5–F6, A4, N4, R8/V9 (maps that follow the rain change with it), R6
 (43 cells of the stored wettest month of Tavok's lock are older than the field), V13/W15 (minor code points), W13 (Plate 2b
 wettest month along 82° N, icebergs near the pole), the geologic-province boundary on the date line, a few straight edges whose cause is
