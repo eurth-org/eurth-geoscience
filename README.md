@@ -320,7 +320,8 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   lignite and sub-bituminous in Cenozoic basins, sub-bituminous and bituminous in the
   Mesozoic cover, bituminous and anthracite in the Paleozoic cover. Peatlands of cold
   lowlands are shown but not counted.
-- Reserves in 1P / 2P / 3P, calibrated on the Earth: 1 074 Gt proved, 70% hard coal.
+- Reserves in 1P / 2P / 3P, calibrated on the Earth: 1 074 Gt proved, 70% hard coal; with Poja's lore figure (12.5 Gt
+  proved, set on 24 December 2026 after the calibration) the world's total is 1 085 Gt.
   Lore coal basins (`LORE_COAL`: Poja, Tagmatium, Aurora with its northern Cashari
   mountains, Garindina with the Black Mountains Coalfield) are major producers.
 - Uranium deposits after the IAEA types (unconformity, sandstone roll-front,
@@ -1314,6 +1315,8 @@ those two alone). The uranium and thorium deposits (`coalu_record_2026.json`) an
 and cobalt crusts (`min_record_2026.json`) are records, as the oil fields are: those published on 24 December (Map-Archive
 3ed9902) are read back, so the climate no longer redraws them, and the national figures of SIM 2026-14b and 2026-13 are
 again the published ones (uranium 2P: Kalei 85 kt, Marchyydion 281, Suverina 129, Westland 105, Tagmatium 29, Poja 11, since 45 with its Kezanoi deposit moved into it).
+Poja's coal (24 December, the owner): the Hiraj Coalfield, the basin of the record that answers Poja's request, is scaled to
+the request's 12.5 Gt proved (1P; 2P 21.0, 3P 48.2), as first published on 18 December; the other nations are unchanged.
 Its review (`review-2026-12-24-4.md`, Z1–Z8) added: the metallogenic provinces (`min_provinces_2026.npy.gz`) and the coal
 basins' figures are part of the records too (Z1, Z2); a missing record stops the build unless `IGS_NEW_RECORD=1` (Z4);
 the mineral lore deposits come from the lore lists of the run, in the record's order, so new requests still take effect and

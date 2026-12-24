@@ -224,6 +224,17 @@ if os.path.exists('coalu_record_2026.json'):
     if 'BASINS' in _rc: BAS=_rc['BASINS']                       # review Z2: the coal basins' figures too
 elif not os.environ.get('IGS_NEW_RECORD'):
     raise SystemExit('coal_model: coalu_record_2026.json is missing (review Z4); set IGS_NEW_RECORD=1 to draw new deposits')
+# lore rule (AGENTS.md rule 4), the owner, 24 December 2026: Poja's coal is the 12.5 Gt proved (1P) of its request (as
+# first published, 18 December); the basins of the record that answer it are scaled to it, ranks and 2P/3P in proportion.
+# The other nations keep their figures, so the world's 1P is the Earth's 1,074 Gt plus Poja's difference.
+LORE_COAL_P1={'Poja':12.5}
+for _n,_t in LORE_COAL_P1.items():
+    _bs=[b for b in BAS if b.get('lore')==_n]; _s=sum(b['P1'] for b in _bs)
+    if _bs and _s>0:
+        _f=_t/_s
+        for b in _bs:
+            for k_ in ('P1','P2','P3'): b[k_]*=_f
+            b['p1']={r:v*_f for r,v in b['p1'].items()}
 # ---------------------------------------------------------------- statistics by nation
 NS={}
 def acc(n,key,v):
