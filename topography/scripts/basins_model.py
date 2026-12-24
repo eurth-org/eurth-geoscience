@@ -230,6 +230,9 @@ TOT = dict(q=float(Q[LAND].sum()), km3=float(Q[LAND].sum()*31.557e6/1e9), land=f
 print('total discharge km3/a', round(TOT['km3']))
 for o in ODS: print(o['name'], round(o['area']/1e6, 1), round(o['km3']))
 np.savez_compressed('basins.npz', basin=BASIN, qa=np.round(np.clip(QA, 0, 3e5)).astype(np.int32), regime=REGF, drain=OD, runoff=np.round(RUN).astype(np.int16), sink=SINK)
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
+import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_file
+lock_file('basins.npz', 'basins', ['runoff', 'qa', 'regime'], 'clim/')
 json.dump(dict(rivers=RIVERS, lakes=LAKES, ocean_drainage=ODS, total=TOT), open('basins.json', 'w'), ensure_ascii=False)
 for rv in sorted(RIVERS, key=lambda r: -r['q'])[:15]: print(rv['n'], rv['name'], round(rv['area']/1e6, 2), round(rv['q']), round(rv['length']), rv['regime'], rv['sea'], rv['nations'][:2])
 print(f'done {time.time()-t0:.0f} s')

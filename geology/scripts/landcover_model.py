@@ -116,6 +116,9 @@ for i, nm in enumerate(NATN, 1):
     NT.append(dict(name=nm, land=a, crop=float(ba[12]), pasture=float(ba[11]), forest=float(ba[5:9].sum()), urban=float(ba[3]),
                    pop=pop(nm), dens=(pop(nm) or 0)/a, hf=float((HF[m]*area[m]).sum()/a)))
 np.savez_compressed('landcover.npz', cover=LC, density=np.round(np.clip(DENS, 0, 30000)).astype(np.int16), footprint=np.round(HF*10).astype(np.int16), treecover=TC.astype(np.float32))
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
+import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_file
+lock_file('landcover.npz', 'landcover', ['cover', 'treecover'], 'clim/')
 json.dump(dict(classes=LCN, km2=LA, earth=EARTH, land_km2=TOT, pop=TOTPOP, nations=NT, cities=sorted(CP, key=lambda c: -c['pop'])[:30],
                hf_mean=float((HF*area)[LANDN].sum()/area[LANDN].sum()), wild=float(area[LANDN & (HF < 1)].sum())), open('landcover.json', 'w'), ensure_ascii=False)
 for n in sorted(NT, key=lambda n: -n['crop'])[:10]: print(n['name'], round(n['crop']/1e3), round(100*n['crop']/n['land']), round(100*n['forest']/n['land']), round(n['dens']))

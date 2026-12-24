@@ -161,6 +161,9 @@ for i, nm in enumerate(NATN, 1):
     tot = float(wa[1:].sum())
     if tot + la > 0: NT.append(dict(name=nm, wet=tot, lakes=la, share=float((tot + la)/area[m].sum()), dom=WTN[int(np.argmax(wa[1:]))] if tot > 0 else None))
 np.savez_compressed('lakes.npz', lake=LK, origin=LO, wetland=WT, frac=np.nan_to_num(FRAC, nan=-1).astype(np.float32), peat_c=np.round(PC).astype(np.int16))
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
+import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_file
+lock_file('lakes.npz', 'lakes', ['wetland', 'frac', 'peat_c'], 'clim/')
 json.dump(dict(lakes=LAKES, origins=ORIG, wetlands=WTN, wet_km2=WA, peat_pg=PEATC, nations=NT,
                total=dict(lakes_km2=float(area[INL].sum()), nlakes=len(LAKES), vol=float(sum(l['vol'] for l in LAKES)), land=float(area[LAND].sum()))),
           open('lakes.json', 'w'), ensure_ascii=False)

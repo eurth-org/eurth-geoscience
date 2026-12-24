@@ -71,6 +71,9 @@ for n in NT:
 TOT = dict(renew=float(VOLR.sum()), land=float(area[LANDN].sum()), set_km2=[float(area[SET == k].sum()) for k in (1, 2, 3)],
            rec_km2=[float(area[RCL == k].sum()) for k in range(5)], saline=float(area[BR & LANDN].sum()), stored=HJ['ST']['vol'])
 np.savez_compressed('gw.npz', setting=SET, rclass=RCL, recharge=np.round(REC).astype(np.int16), percap=PC, trans=TB, saline=BR & LANDN)
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
+import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_file
+lock_file('gw.npz', 'gw', ['rclass', 'recharge', 'percap'], 'clim/')
 json.dump(dict(settings=SETN, rclasses=RCN, basins=BAS, nations=NT, total=TOT), open('gw.json', 'w'), ensure_ascii=False)
 for b in BAS[:12]: print(b['n'], b['name'], round(b['area']/1e6, 2), round(b['rec']), round(b['renew']), b['nations'][:3])
 for n in sorted(NT, key=lambda n: -n['renew'])[:10]: print(n['name'], round(n['renew']), n['percap'] and round(n['percap']))

@@ -113,6 +113,9 @@ st['nations_days'] = sorted(nat, key=lambda d: -d['days'])[:12]
 st['nations_never'] = sorted([d for d in nat if d['cover_pct'] < 100], key=lambda d: d['cover_pct'])[:0]
 np.savez_compressed('ioaa_snow.npz', pjan=PJAN.astype(np.float16), pjul=PJUL.astype(np.float16), days=DAYS.astype(np.float16),
                     maxd=MAXD.astype(np.float16), perm=PERM, ela=ELAs.astype(np.float16), glac=GLAC)
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
+from tavok_lock import lock_file
+lock_file('ioaa_snow.npz', 'snow')
 json.dump(dict(stats=st), open('ioaa_snow.json', 'w'), indent=1, ensure_ascii=False)
 print({k: round(v, 2) for k, v in st.items() if isinstance(v, float)})
 for r in rng_: print(r['name'], round(r['lat']), round(r['peak']), round(r['ela']), round(r['ice_km2']), round(r['days_peak']))

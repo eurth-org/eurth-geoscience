@@ -81,6 +81,17 @@ PEAT=ndi.binary_opening(g(PEAT,2)>0.5,iterations=2)
 _l,_n=ndi.label(PEAT)
 if _n:
     _s=ndi.sum(np.ones((H,W)),_l,range(1,_n+1)); PEAT[np.isin(_l,1+np.where(_s<80)[0])]=False
+# the owner, 24 December 2026 (review C2, path B): Poja's coal basins are those first published on 18 December, the
+# Zelemkhovo Coal Basin and the Gorlenje Coalfield, whose outlines and ranks the geology of later runs no longer gives
+# (its lore circle now lies mostly on the Cenozoic fold belt). They are a record (coal_poja_2026.npz, read off the
+# published overlay of 19 December), drawn in place of the model's coal in Poja; the peat is left as the model makes it.
+if os.path.exists('coal_poja_2026.npz'):
+    _z=np.load('coal_poja_2026.npz'); _x0,_y0=int(_z['x0']),int(_z['y0']); _r=_z['rank']
+    _P=NAT==NI('Poja'); RANK[_P&(RANK>0)]=0
+    _w=RANK[_y0:_y0+_r.shape[0],_x0:_x0+_r.shape[1]]; _m=(_r>0)&_P[_y0:_y0+_r.shape[0],_x0:_x0+_r.shape[1]]; _w[_m]=_r[_m]
+    COAL=RANK>0
+elif not os.environ.get('IGS_NEW_RECORD'):
+    raise SystemExit('coal_model: coal_poja_2026.npz is missing (review C2); set IGS_NEW_RECORD=1 to draw Poja from the model')
 # ---------------------------------------------------------------- basins: names, reserves
 places=[(s['x'],s['y'],s['name'].replace('- ','-')) for s in LBL['places']]
 _known=list(LBL['places'])
@@ -225,7 +236,7 @@ if os.path.exists('coalu_record_2026.json'):
 elif not os.environ.get('IGS_NEW_RECORD'):
     raise SystemExit('coal_model: coalu_record_2026.json is missing (review Z4); set IGS_NEW_RECORD=1 to draw new deposits')
 # lore rule (AGENTS.md rule 4), the owner, 24 December 2026: Poja's coal is the 12.5 Gt proved (1P) of its request (as
-# first published, 18 December); the basins of the record that answer it are scaled to it, ranks and 2P/3P in proportion.
+# first published, 18 December, on the Zelemkhovo and Gorlenje basins); the basins of the record that answer it are scaled to it.
 # The other nations keep their figures, so the world's 1P is the Earth's 1,074 Gt plus Poja's difference.
 LORE_COAL_P1={'Poja':12.5}
 for _n,_t in LORE_COAL_P1.items():

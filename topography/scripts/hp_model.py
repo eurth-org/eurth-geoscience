@@ -105,6 +105,9 @@ TOT = dict(gross_twh=float(TWH(PG.sum())), tech_twh=float(TWH(PT.sum())), gross_
            wind_twh=float(json.load(open('clim/ioaa_windpower.json'))['stats']['twh']), solar_twh=float(json.load(open('clim/ioaa_windpower.json'))['stats']['solar_twh']),
            runoff_km3=float(BJ['total']['km3']), regimes=REGN, cf_reg=CF_REG.tolist())
 np.savez_compressed('hydropower.npz', pg=np.round(PG).astype(np.int32), dens=np.round(DENS*10).astype(np.int32), ps=PS, btech=BTW.astype(np.float32))
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
+import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_file
+lock_file('hydropower.npz', 'hydropower', ['pg', 'dens', 'ps', 'btech'], 'clim/')
 json.dump(dict(sites=SITES, basins=BT, nations=NT, total=TOT), open('hydropower.json', 'w'), ensure_ascii=False)
 print({k: (round(v, 1) if isinstance(v, float) else v) for k, v in TOT.items() if not isinstance(v, list)})
 print('density classes Mkm2', [round(v/1e6, 1) for v in TOT['dens_km2']])
