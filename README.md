@@ -1320,7 +1320,8 @@ the mineral lore deposits come from the lore lists of the run, in the record's o
 the published sheet is unchanged (Z5, Z9); the uranium and thorium deposits drawn by the model take their nation from
 today's borders (Z6), while their lore deposits and the coal basins keep the record's (Z11, Z13: a new uranium or coal
 lore request needs the record edited; Z15: the Poja request on the Kezanoi basin margin, which lay on the Baltica side of the border, was moved into Poja on
-24 December at the owner's request, to 1549, 493, on the basin's Neogene sandstones: Poja's uranium 2P is 45 kt, Baltica's 0). The sheets: minerals SIM 2026-13, coal and uranium SIM 2026-14b
+24 December at the owner's request, to 1546, 460, on the nearest Cenozoic sandstone of Poja that is clear of other deposits (about 60 grid cells west of
+the Kezanoi fields): Poja's uranium 2P is 45 kt, Baltica's 0). The sheets: minerals SIM 2026-13, coal and uranium SIM 2026-14b
 (Z3); the geothermal sheet (SIM 2026-15), which reads them, is back to its published hot-dry-rock area (Z7). Open: the
 coal basins' outlines on the overlay follow the geology of the run (Z2), the one IOCG by-product deposit is in both
 records (Z8; 84 by-product deposits, Z14), the province record and the coal-basin part fall back to drawing if
