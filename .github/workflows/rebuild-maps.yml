@@ -72,7 +72,10 @@ jobs:
         run: |
           set -o pipefail
           if [ "${{ inputs.psd }}" != "true" ]; then export EURTH_NO_SHEET_PSD=1; NOPSD=--no-ioaa-psd; fi
-          python -u tools/run.py --parallel ${{ inputs.parallel }} $NOPSD ${{ inputs.maps }} 2>&1 | tee build.log
+          python tools/run.py stage
+          (cd build && python nations_bootstrap.py) 2>&1 | tee build.log
+          python -u tools/run.py --parallel ${{ inputs.parallel }} $NOPSD ${{ inputs.maps }} 2>&1 | tee -a build.log
+          python -c "import numpy as np,os; os.chdir('build'); a=np.load('nations.npy'); b=np.load('nations_bootstrap.npy') if os.path.exists('nations_bootstrap.npy') else a; print('nations.npy equal to the bootstrap:', bool((a==b).all()), int((a!=b).sum()), 'cells differ')" 2>&1 | tee -a build.log
           python tools/export_fills.py build fills | tee -a build.log
 
       - name: Data files changed by the build
