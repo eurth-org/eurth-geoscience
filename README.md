@@ -1313,13 +1313,14 @@ Fifth review of 24 December (`docs/reviews/review-2026-12-24-3.md`, Y1–Y14): Y
 those two alone). The uranium and thorium deposits (`coalu_record_2026.json`) and the mineral deposits, seafloor sulphides
 and cobalt crusts (`min_record_2026.json`) are records, as the oil fields are: those published on 24 December (Map-Archive
 3ed9902) are read back, so the climate no longer redraws them, and the national figures of SIM 2026-14b and 2026-13 are
-again the published ones (uranium 2P: Kalei 85 kt, Marchyydion 281, Suverina 129, Westland 105, Tagmatium 29, Poja 11).
+again the published ones (uranium 2P: Kalei 85 kt, Marchyydion 281, Suverina 129, Westland 105, Tagmatium 29, Poja 11, since 45 with its Kezanoi deposit moved into it).
 Its review (`review-2026-12-24-4.md`, Z1–Z8) added: the metallogenic provinces (`min_provinces_2026.npy.gz`) and the coal
 basins' figures are part of the records too (Z1, Z2); a missing record stops the build unless `IGS_NEW_RECORD=1` (Z4);
 the mineral lore deposits come from the lore lists of the run, in the record's order, so new requests still take effect and
 the published sheet is unchanged (Z5, Z9); the uranium and thorium deposits drawn by the model take their nation from
 today's borders (Z6), while their lore deposits and the coal basins keep the record's (Z11, Z13: a new uranium or coal
-lore request needs the record edited; the Poja request at 1526, 528 lies in Baltica and is counted there, as published, Z15). The sheets: minerals SIM 2026-13, coal and uranium SIM 2026-14b
+lore request needs the record edited; Z15: the Poja request on the Kezanoi basin margin, which lay on the Baltica side of the border, was moved into Poja on
+24 December at the owner's request, to 1549, 493, on the basin's Neogene sandstones: Poja's uranium 2P is 45 kt, Baltica's 0). The sheets: minerals SIM 2026-13, coal and uranium SIM 2026-14b
 (Z3); the geothermal sheet (SIM 2026-15), which reads them, is back to its published hot-dry-rock area (Z7). Open: the
 coal basins' outlines on the overlay follow the geology of the run (Z2), the one IOCG by-product deposit is in both
 records (Z8; 84 by-product deposits, Z14), the province record and the coal-basin part fall back to drawing if

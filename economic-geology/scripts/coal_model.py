@@ -162,7 +162,7 @@ for d in M13['DEPS']:
     if d['type']=='IOC': DEPU.append(dict(x=d['x'],y=d['y'],type='IOC',cls=d['cls'],lat=d['lat'],lon=d['lon'],by=True))
 # lore uranium (requests of the community, Dec 2026)
 LORE_U=[dict(x=3600,y=558,type='CAL',cls=2,note='Sunseong, Gimyong desert valleys: calcrete uranium (Yeelirrie type)'),
-        dict(x=1528,y=528,type='SST',cls=2,note='Poja, Cenozoic sandstones on the Kezanoi basin margin: roll-front uranium'),
+        dict(x=1549,y=493,type='SST',cls=2,note='Poja, Cenozoic sandstones on the Kezanoi basin margin: roll-front uranium'),   # in Poja (24 Dec 2026; was on the Baltica side)
         dict(x=1498,y=446,type='SST',cls=1,note='Poja, Mediargic basin margin: roll-front uranium'),
         dict(x=866,y=1214,type='UNC',cls=3,note='Ionio, Proterozoic basement below the edge of its platform basin: unconformity uranium (Athabasca type)'),
         dict(x=850,y=1229,type='SST',cls=2,note='Ionio, Cenozoic sandstones of the platform basin: roll-front uranium (South Texas type)'),
