@@ -1316,11 +1316,14 @@ and cobalt crusts (`min_record_2026.json`) are records, as the oil fields are: t
 again the published ones (uranium 2P: Kalei 85 kt, Marchyydion 281, Suverina 129, Westland 105, Tagmatium 29, Poja 11).
 Its review (`review-2026-12-24-4.md`, Z1–Z8) added: the metallogenic provinces (`min_provinces_2026.npy.gz`) and the coal
 basins' figures are part of the records too (Z1, Z2); a missing record stops the build unless `IGS_NEW_RECORD=1` (Z4);
-the lore deposits come from the lore lists of the run, so new requests still take effect (Z5); the uranium and thorium
-deposits take their nation from today's borders (Z6). The sheets: minerals SIM 2026-13, coal and uranium SIM 2026-14b
+the mineral lore deposits come from the lore lists of the run, in the record's order, so new requests still take effect and
+the published sheet is unchanged (Z5, Z9); the uranium and thorium deposits drawn by the model take their nation from
+today's borders (Z6), while their lore deposits and the coal basins keep the record's (Z11, Z13: a new uranium or coal
+lore request needs the record edited; the Poja request at 1526, 528 lies in Baltica and is counted there, as published, Z15). The sheets: minerals SIM 2026-13, coal and uranium SIM 2026-14b
 (Z3); the geothermal sheet (SIM 2026-15), which reads them, is back to its published hot-dry-rock area (Z7). Open: the
 coal basins' outlines on the overlay follow the geology of the run (Z2), the one IOCG by-product deposit is in both
-records (Z8), and Y1, Y2 and Y5–Y14.
+records (Z8; 84 by-product deposits, Z14), the province record and the coal-basin part fall back to drawing if
+missing and `--check` does not list the records (Z12), and Y1, Y2 and Y5–Y14.
 Still open (by number): Aw at its dryness threshold (7 % of Aw in one 0.005 band, where a larger total would make the
 cell Am), X12 (small changes of the solid-earth data with the climate), X13 (the Köppen edition is made by hand, outside
 the runner), the 80–85° N September cover (93 %, Earth's oldest ice lies there), F1 and W12 (the temperature fields of the exact pass sit at the class thresholds, on many classes

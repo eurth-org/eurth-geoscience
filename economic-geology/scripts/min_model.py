@@ -386,9 +386,17 @@ if os.path.exists('min_record_2026.json'):
     _rm=json.load(open('min_record_2026.json'))
     # review Z5: the lore deposits come from this run's lore lists, so a new or changed request takes effect; the rest is
     # the record
-    DEPS=[d for d in _rm['DEPS'] if not d.get('lore')]+[d for d in DEPS if d.get('lore')]
-    SMS=[d for d in _rm['SMS'] if not d.get('lore')]+[d for d in SMS if d.get('lore')]
-    CRU=[d for d in _rm['CRU'] if not d.get('lore')]+[d for d in CRU if d.get('lore')]
+    # review Z9: each lore entry takes its place in the record's order (so the drawing order, and the picture, stay), new
+    # lore entries go at the end
+    def _merge(rec, run):
+        key=lambda d:(d['x'],d['y'],d.get('type'))
+        lr={key(d):d for d in run if d.get('lore')}; out=[]
+        for d in rec:
+            if d.get('lore'):
+                if key(d) in lr: out.append(lr.pop(key(d)))
+            else: out.append(d)
+        return out+list(lr.values())
+    DEPS=_merge(_rm['DEPS'],DEPS); SMS=_merge(_rm['SMS'],SMS); CRU=_merge(_rm['CRU'],CRU)
 elif not os.environ.get('IGS_NEW_RECORD'):
     raise SystemExit('min_model: min_record_2026.json is missing (review Z4); set IGS_NEW_RECORD=1 to draw a new catalogue')
 # ---------------------------------------------------------------- names & stats
