@@ -1259,8 +1259,9 @@ Third check (23 December; `ionio-third-check.md`), corrected: the gas of each na
 every run (T1, above); where the sea freezes in winter the ice left in summer holds the water near freezing, a term set
 for each hemisphere on its summer minimum (north September 5.8 million km² at 15 %, Earth 6.3; south February 2.9, Earth
 3.1; Tavok's seas left out); in Af, Am, Csa and the cold humid forest the rain keeps each cell's rank but takes the
-class's Earth distribution (Af from 1,750 mm, median 2,500; Csa median 560, mostly 350–950; taiga from 270), so no class
-gathers above a limit (T4); a tundra's summer month (July north, January south) is at least 0.5 °C (S8: ET land under
+class's Earth distribution, reached over about 40 km inside each class from its edges with other land (published: Af
+1,520 / 2,500 / 4,020 mm at 5 / 50 / 95 %, Am 1,120 / 1,970 / 3,520, Csa 420 / 610 / 1,000), so no class gathers above a
+limit (T4); a tundra's summer month (July north, January south) is at least 0.5 °C (S8: ET land under
 0 °C in both months 8.6 %, was 31 %); the wettest month changes hemisphere at the wandering thermal equator (S3); the
 ice-age cooling of the open sea follows today's current anomalies (S9); highland Dfb forest needs the humidity test too
 (S10); the ozone waves have soft limits (no flat sectors); class edges that run 60 px or more along a parallel take a
@@ -1278,6 +1279,14 @@ thermal equator is the model's ITCZ (R11, U4); Af and Am keep Köppen's driest-m
 tree cover, wetlands and peat are drawn smoothly, not as 44 km squares (R13); the remapped rain is reached over about
 60 km inside each class (U1). The protected nations are taken from the map's borders (R5), and the Köppen map of
 23 December is kept wherever the earlier raster protected it (the owner: the only valid map).
+Second review of 23 December (`docs/reviews/review-2026-12-23-2.md`, V1–V13), corrected: the rain blend counts only
+edges with other land and is bounded at the class's range (V1), Am has at least 1,060 mm (V2), the ITCZ of Plate 3a is
+smoothed and wanders by about ±1.5° (V3, U4), the sea-ice weights rise smoothly from a wandering latitude (V4: north
+September 6.3 million km², 100 % of 80–90° N covered; south February 3.1), the ice model's distance wraps at the date
+line (V5), the frozen seas' anomaly is zero (V8), the tundra lift is light on memory (V11: ET under 0 °C in both January
+and July 0.4 %), and `tools/run.py` builds the atlas plates the IGS maps read before them (V12). The Köppen revision
+starts from the latest map of record: Tavok and the protected nations (by the map's own borders) keep its classes, the
+rest follows the rules (V6, V7; the owner, 24 December: always the latest maps).
 Still open: the isotherms on class edges (F1), F5–F6, the ET step at 50° in high mountains (A4), the maximum
 magnitudes of the faults (N4), the geologic-province boundary on the date line, a few straight edges whose cause is
 not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the southern January sea ice (6.9 million km², Earth about 5.5:
