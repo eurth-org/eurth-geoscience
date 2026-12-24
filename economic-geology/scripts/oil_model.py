@@ -101,6 +101,7 @@ BAS=np.isin(lab,keep); lab=np.where(BAS,lab,0)
 # renumber them
 if os.path.exists('oil_basins_2026.npy'):
     lab=np.load('oil_basins_2026.npy').astype(np.int32); BAS=lab>0
+    keep=np.unique(lab[lab>0])          # fourth review X5: the frozen basins' own ids, not this run's fresh labelling
 else:
     np.save('oil_basins_2026.npy',lab.astype(np.int16))
 alat=np.abs(lat)
@@ -155,6 +156,11 @@ for M_ in (SANDS,SHALE):
     l_,n_=ndi.label(M_)
     if n_:
         s_=ndi.sum(np.ones((H,W)),l_,range(1,n_+1)); M_[np.isin(l_,1+np.where(s_<250)[0])]=False
+# fourth review X5: the oil-sand and shale plays are part of the record too (oil_plays_2026.npy: 1 sands, 2 shale)
+if os.path.exists('oil_plays_2026.npy'):
+    _pl=np.load('oil_plays_2026.npy'); SANDS=_pl==1; SHALE=_pl==2
+else:
+    np.save('oil_plays_2026.npy',(SANDS*1+SHALE*2).astype(np.uint8))
 # ---------------------------------------------------------------- fields
 gasp=np.clip(0.18+0.35*np.clip((SED-6)/6,0,1)+0.25*np.clip((HF-75)/40,0,1)+0.25*u('Pzs','Pzo')+0.15*deep,0,0.9)
 sour=np.clip(0.05+0.7*g(u('Mzs','Pzs')&(n1>0.0),4)+0.3*g(pv('BA')&(dConv<700),6),0,0.95)

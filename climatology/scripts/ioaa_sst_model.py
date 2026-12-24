@@ -48,10 +48,14 @@ MWS = np.array([0.15, 1.0, 1.4, 0.7, 0, 0, 0, 0, 0, 0, 0, 0])                 # 
 # September ice edge does not lie on a parallel
 _lnz = ndi.gaussian_filter(np.random.default_rng(65).standard_normal((H, W)).astype(np.float32), (H/60, W/60), mode=('nearest', 'wrap'))
 _lnz = 3.0*_lnz/max(float(_lnz.std()), 1e-6)
-_t = np.clip((np.abs(LAT) + _lnz - 65)/20, 0, 1); LATW = (_t*_t*(3 - 2*_t)).astype(np.float32)
+_t = np.clip((np.abs(LAT) + _lnz - 62)/20, 0, 1); LATW = (_t*_t*(3 - 2*_t)).astype(np.float32)   # X3: full by 82 degrees
+# fourth review X3: the polar seas had a surface the same in every column (the ice edge ran 16 degrees along 75.6 N with
+# a concentration set by latitude alone); a smooth field of about +-0.25 C, fading in from 60 degrees, breaks that
+_pn = ndi.gaussian_filter(np.random.default_rng(66).standard_normal((H, W)).astype(np.float32), (H/90, W/90), mode=('nearest', 'wrap'))
+POLN = (0.25*_pn/max(float(_pn.std()), 1e-6)*np.clip((np.abs(LAT) - 60)/10, 0, 1)).astype(np.float32)
 FROZ = np.zeros((H, W), np.float32)                                         # third check T2: winter ice (set below)
 KSA = np.zeros((H, W), np.float32)
-_tp = np.clip((np.abs(LAT) + _lnz - 76)/12, 0, 1); POLF = (_tp*_tp*(3 - 2*_tp)).astype(np.float32)   # V4, W6: smooth, from a wandering latitude
+_tp = np.clip((np.abs(LAT) + _lnz - 74)/14, 0, 1); POLF = (_tp*_tp*(3 - 2*_tp)).astype(np.float32)   # V4, W6: smooth, from a wandering latitude
 def build(OHa):
     out = np.zeros_like(MON)
     for m in range(12):
@@ -69,7 +73,7 @@ def build(OHa):
         # south; 1 in that month, 0.5 a month either side, 0.15 two months off, more after it than before, as the Earth's
         # ice lags), and most toward the pole (from 65 degrees, U2), so the minimum stays in its month and the ice lies
         # round the pole rather than on the forest coasts
-        S = S - KSA*FROZ*LATW*np.where(LAT > 0, MWN[m], MWS[m])
+        S = S - KSA*FROZ*LATW*np.where(LAT > 0, MWN[m], MWS[m]) + POLN
         S = np.where(S > 29, 29 + 1.5*np.tanh((S - 29)/1.5), S)            # the warmest seas of the Earth stay below about 30.5 C
         S = np.maximum(S, -1.8)
         out[m] = np.where(SEA, S, np.nan)

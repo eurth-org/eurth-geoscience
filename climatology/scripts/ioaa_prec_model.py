@@ -119,7 +119,8 @@ def _inner(sel):
     d = cv2.distanceTransform((sel | ~LAND).astype(np.uint8), cv2.DIST_L2, 3)
     t = np.clip((d - 0.5)/2.0, 0, 1); return t*t*(3 - 2*t)
 _BW = {c: _inner(m) for c, m in (('af', Kc == 0), ('am', Kc == 1), ('cs', Kc == 10),
-                                  ('dc', np.isin(Kc, [18, 19, 22, 23, 26, 27])))}
+                                  ('dc', np.isin(Kc, [18, 19, 22, 23, 26, 27])), ('et', Kc == 28), ('csb', Kc == 11),
+                                  ('csc', Kc == 12), ('aw', Kc == 2))}
 def koppen(P):
     Q = P.copy()
     BW = np.isin(Kc, [3, 5]); BS = np.isin(Kc, [4, 6]); B = BW | BS
@@ -155,22 +156,31 @@ def koppen(P):
         Q = Q.copy(); Q[sel] = np.exp(z); return Q
     Q = qmap(Q, Kc == 0, 1750, 2500, 4000, _BW['af'])                                 # Af: from 1,500, mostly 2,000-3,500
     Q = qmap(Q, Kc == 1, 1500, 2200, 3600, _BW['am'])
-    Q = np.where((Kc == 1) & (Q < 1150), 1060 + 90*np.exp((Q - 1150)/90), Q)   # V2, W3: a soft floor at 1,060 mm          # review V2: under about 1,000 mm no month rule can make Am                                 # Am
+    Q = np.where((Kc == 1) & (Q < 1150), 1060 + 90*np.exp((Q - 1150)/90), Q)   # V2, W3: a soft floor at 1,060 mm (no month rule can make Am under ~1,000)
     Q = qmap(Q, np.isin(Kc, [18, 19, 22, 23, 26, 27]), 270, 450, 850, _BW['dc'])      # cold humid forest: from 250 mm
-    soft = lambda Q, F: np.where(Q < F, 0.65*F + 0.35*Q, Q)
-    Q = np.where(Kc == 28, soft(Q, 120), Q)
+    # fourth review X7: the tundra, Aw, Csb and Csc take their Earth ranges by rank too, in place of a soft floor at 120 mm
+    # (27 % of ET in one 50 mm bin), the clip at 700-2,200 mm (16 % of Aw on the ceiling) and the soft cap
+    Q = qmap(Q, Kc == 28, 120, 280, 700, _BW['et'])                                 # ET
     # review G2: mediterranean rain has a soft ceiling (Earth: Csa mostly 350-800 mm, over 1,000 only on a few steep
     # coasts; Csb up to about 2,000 on west coasts); Csa runs smoothly toward 950 mm above 600 (second check S7)
     cap = lambda Q, C: Q/(1 + (Q/C)**4)**0.25
-    # third review W4: under its dryness threshold Csa is spread over 1.02-1.20 of it by rank, not set on 1.02
-    _q = qmap(Q, Kc == 10, 340, 560, 950, _BW['cs']); _r = _q/np.maximum(PTH, 1)
-    Q = np.where(Kc == 10, np.where(_r < 1.02, PTH*(1.02 + 0.18*np.clip(_r, 0, 1.02)/1.02), _q), Q)
-    Q = np.where(np.isin(Kc, [11, 12]), np.maximum(cap(Q, 2200), 1.02*PTH), Q)
-    Q = np.where(Kc == 2, np.clip(Q, 700, 2200), Q)
+    # (fourth review X1: the spread above the dryness threshold is done once, by rank, in Plate 2b's model)
+    Q = np.where(Kc == 10, np.maximum(qmap(Q, Kc == 10, 340, 560, 950, _BW['cs']), 1.02*PTH), Q)
+    Q = np.where(Kc == 11, np.maximum(qmap(Q, Kc == 11, 450, 800, 1700, _BW['csb']), 1.02*PTH), Q)
+    Q = np.where(Kc == 12, np.maximum(qmap(Q, Kc == 12, 380, 750, 1500, _BW['csc']), 1.02*PTH), Q)
+    Q = np.where(Kc == 2, np.maximum(qmap(Q, Kc == 2, 750, 1250, 2000, _BW['aw']), 1.02*PTH), Q)
     Q = np.where(Kc == 29, np.minimum(Q, 300), Q)
     return Q
 # scale toward the Earth's means (+2 % for the warmer climate), then enforce the classes; repeat
 TG, TL = 1000*1.02, 770*1.02
+# fourth review X6: over the open ocean the rain was a function of latitude for tens of degrees (edges of 1,120 px along
+# 47.5 S, 580 px along 24.5 S); the Earth's ocean rain varies along the parallels with the sea surface and the storm
+# tracks: a smooth field of about +-6 % is laid on the sea, fading out toward the coasts
+_rz = ndi.gaussian_filter(np.random.default_rng(476).standard_normal(P.shape).astype(np.float32), (P.shape[0]/90, P.shape[1]/90), mode=('nearest', 'wrap'))
+_rz = _rz/max(float(_rz.std()), 1e-6)
+from geodist import geodist
+_sea_w = np.clip(geodist(LAND, 400.0)/300.0, 0, 1)
+P = np.where(LAND, P, P*(1 + 0.06*np.clip(_rz, -2.5, 2.5)*_sea_w))
 for it in range(6):
     Pk = koppen(P)
     gl = float((Pk*area).sum()/area.sum()); ll = float((Pk*area)[LAND].sum()/area[LAND].sum())

@@ -35,3 +35,26 @@ def lock(field, key):
     out = field.copy()
     out[sl] = (cur*(1 - w) + ref*w).astype(field.dtype)
     return out
+
+
+def lock_file(path, name):
+    """Fourth review X11: the climate plates derived on Tavok (fire weather and season, Plate 20; thunderstorms, hail,
+    lightning and wind, Plate 9b) are put back inside Tavok to their values of the issue of 24 December 2026, kept in
+    tavok_lock_derived.npz (key NAME:ARRAY, on the 1000 x 2000 box); floats are blended over the narrow band, classes
+    and counts are replaced inside Tavok. Rewrites the npz in place."""
+    import os
+    if not os.path.exists('tavok_lock_derived.npz'): return
+    R = np.load('tavok_lock_derived.npz'); D = _data(); b = D['box2']
+    F = dict(np.load(path)); w = _weight((1000, 2000))
+    for k in F:
+        rk = name + ':' + k
+        if rk not in R.files or F[k].shape[-2:] != (1000, 2000): continue
+        ref = R[rk]; sl = (Ellipsis, slice(int(b[0]), int(b[1])), slice(int(b[2]), int(b[3])))
+        ww = w[:ref.shape[-2], :ref.shape[-1]]
+        cur = F[k][sl]
+        if np.issubdtype(F[k].dtype, np.floating):
+            new = (cur.astype(np.float32)*(1 - ww) + ref.astype(np.float32)*ww).astype(F[k].dtype)
+        else:
+            new = np.where(ww >= 0.999, ref, cur).astype(F[k].dtype)
+        F[k] = F[k].copy(); F[k][sl] = new
+    np.savez_compressed(path, **F)

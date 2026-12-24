@@ -46,14 +46,15 @@ for m in range(5, 10):
     w = GULF*(1.0 if 6 <= m <= 8 else 0.6)
     VPOT[m] = np.maximum(VPOT[m], 88.0*w)
     GEN[m] += GGEN*(1.0 if 6 <= m <= 8 else 0.6)*GEN_AUR/float((GGEN*area).sum())/4.2
-LAST_IDS = np.zeros(0, np.uint64)
+LAST_IDS = np.zeros(0, np.uint64); SEED = 0
+GCAP = 1.6e-6                                                    # fourth review X2: fixed ceiling of the genesis density (its largest value 1.55e-6, 24 Dec 2026)
 def _mix(x):
     x = (x ^ (x >> np.uint64(30)))*np.uint64(0xBF58476D1CE4E5B9); x = (x ^ (x >> np.uint64(27)))*np.uint64(0x94D049BB133111EB)
     return x ^ (x >> np.uint64(31))
 def hunif(ids, s, k):
     """a uniform number in (0, 1) fixed by storm, step and stream (splitmix64)"""
     with np.errstate(over='ignore'):
-        x = _mix(ids*np.uint64(0x9E3779B97F4A7C15) + np.uint64(s*1000003 + k*7919 + 1))
+        x = _mix(ids*np.uint64(0x9E3779B97F4A7C15) + np.uint64(s*1000003 + k*7919 + 1) + _mix(np.uint64(SEED + 1)))   # X2: the seed too
     return ((x >> np.uint64(11)).astype(np.float64) + 0.5)/9007199254740992.0
 def hnorm(ids, s, k):
     return np.sqrt(-2*np.log(hunif(ids, s, 2*k))) * np.cos(2*np.pi*hunif(ids, s, 2*k + 1))
@@ -64,18 +65,27 @@ def simulate(YEARS, seed):
     # third review W9: the storms are drawn by thinning a fixed set of candidate places and months (drawn by area, from a
     # generator of their own), so a small change of the genesis field adds or removes a few storms and leaves the others
     # as they were; each storm's noise comes from its candidate number, not from a stream shared by all storms
-    global LAST_IDS
-    crng = np.random.default_rng(seed + 7919)
-    gmax = float(np.percentile(GEN[GEN > 0], 99.9)) if (GEN > 0).any() else 1.0
-    atot = float(area.sum()); M = int(min(YEARS*12*atot*gmax, 6e6))
-    cm = crng.integers(0, 12, M); cy_ = np.arcsin(crng.uniform(-1, 1, M)); cy = np.clip(((np.pi/2 - cy_)/np.pi*H).astype(int), 0, H - 1)
-    cx = crng.integers(0, W, M); cu = crng.random(M); cj = crng.random((2, M)); ce = crng.beta(3.6, 2.0, M)
-    fcor = float((GEN*area[None]).sum()/max((np.minimum(GEN, gmax)*area[None]).sum(), 1e-12))   # the few cells above gmax
-    acc = np.nonzero(cu < fcor*GEN[cm, cy, cx]/gmax)[0]
+    global LAST_IDS, SEED
+    # fourth review X2: the number of candidates comes from a fixed ceiling of the genesis density (GCAP, above its
+    # largest value), not from a percentile of the field, and every candidate is drawn by its number (a hash), so a change
+    # of the field changes which candidates become storms and nothing else
+    SEED = int(seed)
+    atot = float(area.sum()); M = int(YEARS*12*atot*GCAP)
+    if M > 1.5e7: raise SystemExit('cyclone_sim: %d candidates, more than the memory allows' % M)
+    if float(GEN.max()) > GCAP: print('cyclone_sim: warning, the genesis density exceeds GCAP (%.3g > %.3g)' % (float(GEN.max()), GCAP))
+    ids = np.arange(M, dtype=np.uint64)
+    cm = np.minimum((hunif(ids, 0, 101)*12).astype(np.int64), 11)
+    cy = np.clip(((np.pi/2 - np.arcsin(2*hunif(ids, 0, 102) - 1))/np.pi*H).astype(np.int64), 0, H - 1)
+    cx = np.minimum((hunif(ids, 0, 103)*W).astype(np.int64), W - 1)
+    acc = np.nonzero(hunif(ids, 0, 104) < GEN[cm, cy, cx]/GCAP)[0]
+    del cm, cy, cx
     LAST_IDS = acc.astype(np.uint64); N = len(acc)                 # about 85 a year, plus the lore storms
-    mo = cm[acc]; py = (cy[acc] + cj[0, acc] - 0.5).astype(np.float64); px = (cx[acc] + cj[1, acc] - 0.5).astype(np.float64)
+    mo = np.minimum((hunif(LAST_IDS, 0, 101)*12).astype(np.int64), 11)
+    py = np.clip((np.pi/2 - np.arcsin(2*hunif(LAST_IDS, 0, 102) - 1))/np.pi*H, 0, H - 1e-6).astype(np.int64) + hunif(LAST_IDS, 0, 105) - 0.5
+    px = np.minimum((hunif(LAST_IDS, 0, 103)*W).astype(np.int64), W - 1) + hunif(LAST_IDS, 0, 106) - 0.5
+    from scipy.stats import beta as _beta
+    EFF = _beta.ppf(hunif(LAST_IDS, 0, 107), 3.6, 2.0)            # share of the potential intensity a storm can reach
     NU = np.zeros(N); NV = np.zeros(N)
-    EFF = ce[acc]                                                 # share of the potential intensity a storm can reach
     V = np.full(N, 17.5); alive = np.ones(N, bool); vmax = V.copy(); dt = 6*3600
     SSTs = [np.nan_to_num(s, nan=-2) for s in SST]
     TRK = []                                                     # list of (step, x, y, V, alive)

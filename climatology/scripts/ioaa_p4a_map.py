@@ -20,7 +20,7 @@ LEV_T = np.arange(-2, 33, 2)
 tc = ['#2b0a3d', '#3a3fa6', '#2e5cbf', '#3b7fd1', '#5aa0dd', '#86bfe6', '#b5dbef', '#dceff6', '#f6f2c4', '#fbe08d',
       '#fbc35c', '#f6a03e', '#ee7a2f', '#de5326', '#c6311f', '#a3171c', '#7c0b1d']
 CM_T = ListedColormap(tc); NM_T = BoundaryNorm(LEV_T, CM_T.N)
-LEV_A = np.arange(-7, 8, 1)
+LEV_A = np.arange(-7.5, 8, 1)                 # fourth review X4: a band centred on zero, so the zero line is no band edge
 CM_A = ListedColormap(LinearSegmentedColormap.from_list('a', ['#053061', '#2166ac', '#4393c3', '#92c5de', '#d1e5f0', '#f7f7f7',
                        '#fddbc7', '#f4a582', '#d6604d', '#b2182b', '#67001f'])(np.linspace(0, 1, len(LEV_A) - 1)))
 NM_A = BoundaryNorm(LEV_A, CM_A.N)

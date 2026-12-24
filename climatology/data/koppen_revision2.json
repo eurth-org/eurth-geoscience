@@ -1,11 +1,228 @@
 {
- "changed_km2": 0.0,
- "share_of_land": 0.0,
+ "changed_km2": 6696883.810584985,
+ "share_of_land": 0.05994281678214465,
  "by_rule": {
-  "specks of 15 px or fewer": 0,
-  "edges along a parallel made wavy": 0
+  "A1-A3 Cfb to Cfc": 31104,
+  "A1-A3 Cfc to Cfb": 93575,
+  "A4 ET below the tree line": 159980,
+  "A4 ET above the tree line": 472378,
+  "A9 Cs to Dsb": 3035,
+  "A9 Cs to Dsc": 0,
+  "I1 D to C": 1379634,
+  "I3 Af/Am to Cfa": 0,
+  "I3 Aw to Cwa": 363684,
+  "I4 Cs to As": 398089,
+  "I5 BSh to Aw": 952101,
+  "I5 BWh to BSh": 912823,
+  "I6/H5 Dfc to ET": 571456,
+  "I7 BWh to BWk": 590164,
+  "I7 BSh to BSk": 815032,
+  "I8 Dfa/Dfb to Dfc": 49418,
+  "specks of 15 px or fewer": 10041,
+  "edges along a parallel made wavy": 3501
  },
- "by_pair": [],
+ "by_pair": [
+  [
+   "Dfc",
+   "ET",
+   2202446
+  ],
+  [
+   "BSh",
+   "Aw/As",
+   682806
+  ],
+  [
+   "BWh",
+   "BSh",
+   657009
+  ],
+  [
+   "Dfa",
+   "Cfa",
+   631337
+  ],
+  [
+   "BSh",
+   "BSk",
+   593118
+  ],
+  [
+   "BWh",
+   "BWk",
+   422088
+  ],
+  [
+   "Aw/As",
+   "Cwa",
+   303820
+  ],
+  [
+   "Csa",
+   "Aw/As",
+   286802
+  ],
+  [
+   "Dfb",
+   "Cfb",
+   274379
+  ],
+  [
+   "Dwa",
+   "Cwa",
+   225944
+  ],
+  [
+   "Cfc",
+   "Cfb",
+   110064
+  ],
+  [
+   "Dfb",
+   "Dfc",
+   40985
+  ],
+  [
+   "Cfb",
+   "Cfc",
+   39979
+  ],
+  [
+   "ET",
+   "BSk",
+   38525
+  ],
+  [
+   "Dfb",
+   "ET",
+   29423
+  ],
+  [
+   "ET",
+   "Cwc",
+   22063
+  ],
+  [
+   "ET",
+   "BWk",
+   21722
+  ],
+  [
+   "Dfd",
+   "ET",
+   21489
+  ],
+  [
+   "ET",
+   "Cwb",
+   13733
+  ],
+  [
+   "BWk",
+   "ET",
+   13572
+  ],
+  [
+   "BSk",
+   "ET",
+   11005
+  ],
+  [
+   "BSh",
+   "ET",
+   9407
+  ],
+  [
+   "Csb",
+   "ET",
+   9317
+  ],
+  [
+   "ET",
+   "Dfc",
+   7845
+  ],
+  [
+   "Cfb",
+   "ET",
+   5781
+  ],
+  [
+   "Csc",
+   "ET",
+   3375
+  ],
+  [
+   "Dfc",
+   "Cfb",
+   2100
+  ],
+  [
+   "Dsc",
+   "ET",
+   1562
+  ],
+  [
+   "Dwb",
+   "Cwb",
+   1185
+  ],
+  [
+   "Dfb",
+   "Cfa",
+   1041
+  ],
+  [
+   "BSh",
+   "BWh",
+   1023
+  ],
+  [
+   "BWh",
+   "ET",
+   916
+  ],
+  [
+   "EF",
+   "ET",
+   898
+  ],
+  [
+   "BWh",
+   "BSk",
+   898
+  ],
+  [
+   "Dfc",
+   "Cfc",
+   826
+  ],
+  [
+   "Cwc",
+   "ET",
+   772
+  ],
+  [
+   "Cfa",
+   "Cfb",
+   700
+  ],
+  [
+   "Cfc",
+   "Dfc",
+   700
+  ],
+  [
+   "Cfa",
+   "ET",
+   646
+  ],
+  [
+   "Dfa",
+   "Dfc",
+   628
+  ]
+ ],
  "protected": [
   "Tavok",
   "Sunseong",

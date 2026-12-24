@@ -135,3 +135,7 @@ print('regions', len(regs), [(d['name'], d['nations'][:1], round(d['burned_km2']
 print('nations', [(d['name'], round(d['burned_km2']/1e3)) for d in st['nations'][:8]])
 print('places', [(p['name'], p['nation'], round(100*p['ba'], 1), round(p['d21']), p['peak']) for p in st['places'][:12]])
 print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in st.items() if not isinstance(v, list)})
+
+# fourth review X11 (AGENTS.md rule 1): Tavok's fire fields as published on 24 December 2026
+from tavok_lock import lock_file
+lock_file('ioaa_fire.npz', 'fire')

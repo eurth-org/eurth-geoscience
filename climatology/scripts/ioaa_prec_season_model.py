@@ -144,11 +144,7 @@ def dryness(PMON):
     def pth(sh): return 10*np.where(1 - sh >= 0.7, 2*_MAT, np.where(sh >= 0.7, 2*_MAT + 28, 2*_MAT + 14))
     _sh = _Ps/np.maximum(_R, 1e-6)
     PTHB = pth(_sh); PHI = np.maximum(pth(_sh - 0.01), pth(_sh + 0.01))
-    # third review W4: a humid cell under its dryness threshold is spread over 1.05-1.20 of it by rank, not set on 1.05
-    # (16 % of Csa sat there); a cell already above is left, so the loop does not move it again
-    _rr = _R/np.maximum(PHI, 1e-6)
-    _hum = np.where(_rr < 1.05, PHI*(1.05 + 0.15*np.clip(_rr, 0, 1.05)/1.05), _R)
-    _tgt = np.where(LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS, _hum,
+    _tgt = np.where(LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS, np.maximum(_R, 1.05*PHI),
             np.where(LAND & _isBS, np.clip(_R, 0.53*PTHB, 0.96*PTHB), np.where(LAND & _isBW, np.minimum(_R, np.maximum(0.47*PTHB, 1)), _R)))
     _tgt = np.where(PHI > 0, _tgt, _R)                                   # too cold for a dry climate by this rule: unchanged
     return np.where(_R > 0, _tgt/np.maximum(_R, 1e-6), 1.0)
@@ -218,6 +214,24 @@ print('Kalei basin: winter rain Dec-Mar +%.0f %% (mean), annual +%.0f mm; additi
       % (100*float((_alpha*_wgt*0.8)[_bw].mean()), float((_alpha[None]*_add).sum(0)[_bw].mean()), 100*float((_alpha < 0.99)[_bw & (_wgt > 0.05)].mean())))
 _R = PMON.sum(0)                                                       # Plate 2a's floor (15 mm a year) kept on land: the monthly
 PMON = PMON*np.where(LAND & (_R < 15), 15/np.maximum(_R, 1e-3), 1)[None]   # split had left a few cold steppe cells at 1-10 mm
+# fourth review X1 (third review W4): the loop above leaves the humid cells that were too dry on 1.05 times their dryness
+# threshold. Once, after it, the humid cells between 1.0 and 1.35 times the threshold are spread by rank (order kept) over
+# 1.05-1.35, so none sits on one value; where a Koppen rule would break, the cell keeps its rain
+def _phi(PM):
+    _R = PM.sum(0); _Ps = np.where(smask, PM, 0).sum(0)
+    def pth(sh): return 10*np.where(1 - sh >= 0.7, 2*_MAT, np.where(sh >= 0.7, 2*_MAT + 28, 2*_MAT + 14))
+    _sh = _Ps/np.maximum(_R, 1e-6); return _R, np.maximum(pth(_sh - 0.01), pth(_sh + 0.01))
+_R, _PH = _phi(PMON)
+_hum = LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS & (_PH > 0)
+_rr = _R/np.maximum(_PH, 1e-6); _sel = _hum & (_rr < 1.35)
+if _sel.sum() > 100:
+    _v = _rr[_sel] + 1e-4*ndi.gaussian_filter(np.random.default_rng(1105).standard_normal((H, W)).astype(np.float32), 6, mode='wrap')[_sel]
+    _u = (np.argsort(np.argsort(_v)) + 0.5)/_v.size
+    _new = np.zeros((H, W), np.float32); _new[_sel] = 1.05 + 0.30*_u
+    _f = np.where(_sel, _new/np.maximum(_rr, 1e-6), 1.0)
+    _ok = _kok(PMON*_f[None]) | ~_sel
+    PMON = PMON*np.where(_ok, _f, 1.0)[None]
+    print('fourth review X1: humid cells near the dryness threshold spread by rank: %d of %d' % (int((_ok & _sel).sum()), int(_sel.sum())))
 # review R12: the later scalings left a few Af and Am cells against Koppen's month rule; the driest months are moved
 # inside it, the water taken from (or given to) the wettest month, so the year's total is kept
 def _arule(PM):

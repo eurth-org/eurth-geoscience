@@ -129,5 +129,21 @@ for kind, name_old, name_new in (('map', f'EurthKoppenMap_{OLD}', f'EurthKoppenM
         reg = nn[..., :3]*(nn[..., 3:]/255.) + under*(1 - nn[..., 3:]/255.)
         comp[y0:y0 + H_, x0:x0 + W_, :3] = np.clip(reg + 0.5, 0, 255).astype(np.uint8)
         print('colophon:', repr(new))
+        # fourth review X10 (AGENTS.md rule 6): the credit line as the rule writes it, under the Creative Commons icons, in
+        # the colophon's lettering, drawn into the legend frame's layer (two lines: the column is 270 px wide)
+        fr = [l for l in p.descendants() if l.name == 'Legend frame' and l.kind == 'pixel'][0]
+        fim = fr.topil().convert('RGBA'); FA = np.array(fim); fx0, fy0 = fr.offset
+        lay = Image.fromarray(FA); d = ImageDraw.Draw(lay)
+        for k_, line in enumerate(('Map © Vogels & Ionio (Ulisse Wolf),', 'CC BY-NC-ND 4.0')):
+            d.text((1895 - fx0, 3876 + 19*k_ - fy0), line, font=ft, fill=(0, 0, 0, 255))
+        FB = np.array(lay)
+        for i, ci in enumerate(fr._record.channel_info):
+            idx = {-1: 3, 0: 0, 1: 1, 2: 2}[ci.id]
+            fr._channels[i].set_data(FB[..., idx].tobytes(), fim.size[0], fim.size[1], 8, 1); ci.length = len(fr._channels[i].data) + 2
+        reg = comp[fy0:fy0 + fim.size[1], fx0:fx0 + fim.size[0], :3].astype(np.float32)
+        a_ = (FB[..., 3:].astype(np.float32) - FA[..., 3:].astype(np.float32)).clip(0, 255)/255.0
+        chg = (FB != FA).any(-1)[..., None]
+        reg = np.where(chg, FB[..., :3]*(FB[..., 3:]/255.) + reg*(1 - FB[..., 3:]/255.), reg)
+        comp[fy0:fy0 + fim.size[1], fx0:fx0 + fim.size[0], :3] = np.clip(reg + 0.5, 0, 255).astype(np.uint8)
     save(p, comp, name_new)
     print(kind, name_new, 'changed pixels', n)

@@ -115,3 +115,7 @@ print('flash', [(d['name'], round(d['flash'], 1)) for d in st['nations_flash']])
 print('hail', [(d['name'], round(d['hail'], 2)) for d in st['nations_hail']])
 print('wind', [(d['name'], round(d['wind'], 1)) for d in st['nations_wind']])
 print('hotspots', [(h['nation'], round(h['lat']), round(h['lon']), round(h['flash'])) for h in st['hotspots']])
+
+# fourth review X11 (AGENTS.md rule 1): Tavok's severe fields as published on 24 December 2026
+from tavok_lock import lock_file
+lock_file('ioaa_severe.npz', 'severe')

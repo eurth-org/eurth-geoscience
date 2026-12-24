@@ -34,7 +34,11 @@ from classes import C, IDX as I
 # rule or a new input (the September ice) changes. Tavok and the protected nations keep it as it is.
 import os
 FROM_19DEC = os.environ.get('IOAA_KOPPEN_FROM_19DEC') == '1'
-REF = np.load('cls3.npy'); H, W = REF.shape                            # the latest map of record
+# fourth review X9: the map of record is read from the published file in data/ (cls3.npy.gz), never from the build's
+# cls3.npy, which this script writes, so a second run reports against the record, not against its own output
+import gzip as _gz, io as _io
+_rec = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', 'data', 'cls3.npy.gz')
+REF = np.load(_io.BytesIO(_gz.open(_rec).read())); H, W = REF.shape   # the latest map of record
 F0 = np.load('cls3_19122026.npy') if FROM_19DEC else REF.copy()
 land = np.load('land.npy')
 lat = (90 - (np.arange(H) + 0.5)/H*180)[:, None]*np.ones((1, W), np.float32); alat = np.abs(lat)
@@ -224,6 +228,7 @@ rep = dict(changed_km2=tot, share_of_land=tot/float(area[land].sum()), by_rule={
            by_pair=sorted([[C[a][0], C[b][0], round(float(n)*float(area[chg].mean()))] for (a, b), n in pairs.items()], key=lambda r: -r[2])[:40],
            protected=PLAYERS)
 np.save('cls3.npy', F)
-json.dump(rep, open('koppen_revision2.json', 'w'), indent=1, ensure_ascii=False)
+# fourth review X9: the report of the rules of 19 December is kept; a run from the map of record writes its own report
+json.dump(rep, open('koppen_revision2.json' if FROM_19DEC else 'koppen_record.json', 'w'), indent=1, ensure_ascii=False)
 print('changed %.2f million km2 (%.1f %% of land)' % (tot/1e6, 100*rep['share_of_land']))
 for k_, v in done.items(): print(' ', k_, round(v/1e3), 'thousand km2')
