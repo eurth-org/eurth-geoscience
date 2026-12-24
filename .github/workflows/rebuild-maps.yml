@@ -92,6 +92,44 @@ jobs:
             changed.txt
           retention-days: 14
 
+      - name: Coal PSDs (WIP branch check)
+        if: ${{ !inputs.publish }}
+        run: cd build && EURTH_NO_SHEET_PSD=0 python build_coal_psd.py
+
+      - name: Check out Map-Archive to compare (WIP branch check)
+        if: ${{ !inputs.publish }}
+        uses: actions/checkout@v4
+        with:
+          repository: eurth-org/Map-Archive
+          ref: main
+          path: map-archive-check
+
+      - name: What would change in Map-Archive (WIP branch check)
+        if: ${{ !inputs.publish }}
+        run: |
+          python tools/publish_archive.py build map-archive-check --png-only | tee archive.txt
+          cp build/Eurth_Coal_Uranium_Map_IGS.psd build/Eurth_Coal_Uranium_Overlay.psd map-archive-check/IGS/PSD/
+          mkdir -p map-archive-check/Fill && cp -r fills/* map-archive-check/Fill/
+          cd map-archive-check && git add -A IGS IOAA Fill && git diff --cached --name-only > ../archive-changed.txt
+          tar -cf ../archive-changed.tar -T ../archive-changed.txt; cd ..
+          git status --porcelain | awk '{print $2}' > repo-changed.txt; tar -cf repo-changed.tar -T repo-changed.txt
+          tar -chf build-data.tar build/clim/ioaa_snow.npz build/clim/ioaa_tornado.npz build/coal_rank.npy build/coalu.json build/peat.npy
+          wc -l archive-changed.txt repo-changed.txt
+
+      - name: Results (WIP branch check)
+        if: ${{ !inputs.publish }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: |
+            archive.txt
+            archive-changed.txt
+            archive-changed.tar
+            repo-changed.txt
+            repo-changed.tar
+            build-data.tar
+          retention-days: 7
+
       - name: Check out Map-Archive
         if: inputs.publish
         uses: actions/checkout@v4
