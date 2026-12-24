@@ -1,17 +1,11 @@
 {
- "changed_km2": 18.082420149736485,
- "share_of_land": 1.6185306907971176e-07,
+ "changed_km2": 0.0,
+ "share_of_land": 0.0,
  "by_rule": {
-  "specks of 15 px or fewer": 14,
+  "specks of 15 px or fewer": 0,
   "edges along a parallel made wavy": 0
  },
- "by_pair": [
-  [
-   "Aw/As",
-   "Cwa",
-   18
-  ]
- ],
+ "by_pair": [],
  "protected": [
   "Tavok",
   "Sunseong",

@@ -1279,7 +1279,8 @@ thermal equator is the model's ITCZ (R11, U4); Af and Am keep Köppen's driest-m
 tree cover, wetlands and peat are drawn smoothly, not as 44 km squares (R13); the remapped rain is reached over about
 60 km inside each class (U1). The protected nations are taken from the map's borders (R5), and the Köppen map of
 23 December is kept wherever the earlier raster protected it (the owner: the only valid map).
-Second review of 23 December (`docs/reviews/review-2026-12-23-2.md`, V1–V13), corrected: the rain blend counts only
+Second review of 23 December (`docs/reviews/review-2026-12-23-2.md`, V1–V13), corrected (V9, V10 and V13 were not, and are
+taken up below): the rain blend counts only
 edges with other land and is bounded at the class's range (V1), Am has at least 1,060 mm (V2), the ITCZ of Plate 3a is
 smoothed and wanders by about ±1.5° (V3, U4), the sea-ice weights rise smoothly from a wandering latitude (V4: north
 September 6.3 million km², 100 % of 80–90° N covered; south February 3.1), the ice model's distance wraps at the date
@@ -1287,8 +1288,26 @@ line (V5), the frozen seas' anomaly is zero (V8), the tundra lift is light on me
 and July 0.4 %), and `tools/run.py` builds the atlas plates the IGS maps read before them (V12). The Köppen revision
 starts from the latest map of record: Tavok and the protected nations (by the map's own borders) keep its classes, the
 rest follows the rules (V6, V7; the owner, 24 December: always the latest maps).
-Still open: the isotherms on class edges (F1), F5–F6, the ET step at 50° in high mountains (A4), the maximum
-magnitudes of the faults (N4), the geologic-province boundary on the date line, a few straight edges whose cause is
+Third review of 24 December (`docs/reviews/review-2026-12-24-1.md`, W1–W15), corrected: the Köppen map of record is the
+latest published one and stays as it is (the rules of 19 December run only with `IOAA_KOPPEN_FROM_19DEC=1`, since they
+are not idempotent), the revision is the first pipeline of the atlas (`ioaa-koppen`), and the edition of this issue is
+dated 24 December (W1); `ORDER` in `tools/run.py` follows what each pipeline's scripts read and write, so every map is
+built after the files it reads (W2); the rain has no piles at floors or clips: cells outside a class's range are drawn
+toward their rank's value the farther outside they lie, Am has a soft floor at 1,060 mm, humid cells under the dryness
+threshold are spread over 1.02–1.20 of it (W3, W4; published Af 1,670 / 2,500 / 4,020 mm at 5 / 50 / 95 %, Am 1,380 /
+1,970 / 3,520, Csa 435 / 645 / 990); the SST anomaly is taken from a smooth zonal reference and is not drawn under ice all
+year (W5); the polar fade of the ocean heat starts from a wandering latitude (W6); the ITCZ is smoothed in the pressure
+model, so every plate reads one line (W7); the fire model's daily weather has its own seed for each cell and no
+machine-dependent arithmetic (W8); the synthetic cyclones are drawn by thinning a fixed set of candidates, each with
+noise of its own (W9; 86.5 storms a year); the 92 oil basins are part of the record (`oil_basins_2026.npy.gz`, W10);
+the physiographic provinces keep their numbers where they are the same (W11); the polar productivity varies along the
+parallels and has a soft floor, and the subtropical-high and monsoon terms of the rain have no step at 27° or at the
+equator (W13). Sea ice at 15 %: north September 6.3 million km², south February 3.1; ET under 0 °C in both January and
+July 0.39 %.
+Still open (by number): F1 and W12 (the temperature fields of the exact pass sit at the class thresholds, on many classes
+a third to three quarters of the land at one value), F5–F6, A4, N4, R8/V9 (maps that follow the rain change with it), R6
+(43 cells of the stored wettest month of Tavok's lock are older than the field), V13/W15 (minor code points), W13 (Plate 2b
+wettest month along 82° N, icebergs near the pole), the geologic-province boundary on the date line, a few straight edges whose cause is
 not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the southern January sea ice (6.9 million km², Earth about 5.5:
 the air of Plate 1 at 60° S is warmest in March).
 
