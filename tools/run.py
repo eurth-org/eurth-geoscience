@@ -112,10 +112,10 @@ PIPELINES = {
                     H('layers_hp_overlay', 0.7), 'hp_extra_overlays.py', 'build_hp_psd.py'],
                    'Eurth_Hydropower_Overlay.psd', 'eurth_hydropower_overlay.png'),
     'climate': ([('clim', 'build2.py'), ('clim', 'colo.py')], None, None),
-    'ioaa-koppen': ([('clim', 'ioaa_koppen_revision2.py')], None, None),   # third review W1: the class map of record, from the latest one
-    'ioaa-plate1a': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
-    'ioaa-plate1b': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
-    'ioaa-plate1c': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
+    'ioaa-koppen': (['nations_bootstrap.py', ('clim', 'ioaa_koppen_revision2.py')], None, None),   # third review W1: the class map of record, from the latest one
+    'ioaa-plate1a': ([('clim', 'ebm_calibrate.py'), ('clim', 'ebm_eurth.py'), ('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
+    'ioaa-plate1b': ([('clim', 'ebm_calibrate.py'), ('clim', 'ebm_eurth.py'), ('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
+    'ioaa-plate1c': ([('clim', 'ebm_calibrate.py'), ('clim', 'ebm_eurth.py'), ('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate3a': ([('clim', 'ioaa_slp_model.py'), ('clim', 'ioaa_p3a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate3b': ([('clim', 'ioaa_wind_model.py'), ('clim', 'ioaa_p3b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate3c': ([('clim', 'ioaa_upper_model.py'), ('clim', 'ioaa_p3c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),

@@ -6,6 +6,8 @@ Same-model differences cancel most of the model's systematic error.
 Outputs ebm_results.json and ebm_zonal.npz in the working folder.
 """
 import numpy as np, json, sys
+import os as _os
+if _os.path.exists('ebm_results.json') and not _os.environ.get('EBM_REFIT'): raise SystemExit(0)   # kept in climatology/data; EBM_REFIT=1 makes it again
 sys.path.insert(0, '.')
 from ebm import run, gmean, P, LAT, NX
 from ebm_inputs import earth, eurth

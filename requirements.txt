@@ -6,3 +6,4 @@ opencv-python-headless>=4.8
 scikit-image>=0.21
 psd-tools>=1.9
 numba>=0.58
+global-land-mask>=1.0

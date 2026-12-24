@@ -720,6 +720,27 @@ publishes the sheets, overlays and PSDs to Map-Archive. Start it from the Action
 the repository secret `MAP_ARCHIVE_TOKEN`. Locally, `python tools/run.py --parallel 2 igs` does the same build with the
 drawing steps (layers, PSDs) of each sheet running beside the next models, each started only when there is memory.
 
+The PSDs are made by default (`psd` on); `archive_branch` names the Map-Archive branch the results are pushed to: a
+review branch (for example `rebuild-2026-12-24`) holds a rebuild until it has been reviewed, and is then merged into
+`main`. The log artifact keeps the data files the build changed in this repository (`data-changed.tar`, to be committed
+back by hand) and the fields Tavok's lock is taken from (`tavok-fields.tar`).
+
+**A build from an empty `build/` folder** (24 December 2026). Until then every build ran in a folder kept from earlier
+runs, and two of its files had never been in the repository, so a fresh build (on GitHub, or after the workspace was
+reset) stopped at once:
+- `nations.npy`, the nations raster: the Köppen revision and the climate plates read it before `oil_model.py` makes it,
+  and `oil_model.py` reads the geology, which reads the ice of the last glacial maximum (Plate 11), which reads it.
+  `nations_bootstrap.py` (first step of `ioaa-koppen`) breaks the loop: if the file is missing it makes it with
+  `oil_model.py`'s own code, on the geology run without the glacial deposits (they do not change land, ice or lakes,
+  all the raster reads); `oil_model.py` writes it again later and the workflow prints whether the two agree.
+- `ebm_fit.json`, the calibration of the energy-balance model on the Earth, and `ebm_results.json`, made from it:
+  the first calibration's file was lost with the working folder, and its script was never kept. `ebm_calibrate.py`
+  makes it again (see Plate 1a); both files are now kept in `climatology/data/`, and the steps that make them (first
+  in the pipelines of Plates 1a–1c) run only when a file is missing or with `EBM_REFIT=1`. The new calibration is not
+  the lost one, so the climate fields of this rebuild differ a little from those published before it; Tavok's
+  temperature and rain, the Köppen map of record, the oil, mineral, uranium and coal records and the settled figures
+  are held by their locks and records. The Earth model also needs the package `global-land-mask`.
+
 ## Conventions
 
 | Item | Convention |
@@ -1315,18 +1336,29 @@ those two alone). The uranium and thorium deposits (`coalu_record_2026.json`) an
 and cobalt crusts (`min_record_2026.json`) are records, as the oil fields are: those published on 24 December (Map-Archive
 3ed9902) are read back, so the climate no longer redraws them, and the national figures of SIM 2026-14b and 2026-13 are
 again the published ones (uranium 2P: Kalei 85 kt, Marchyydion 281, Suverina 129, Westland 105, Tagmatium 29, Poja 11, since 45 with its Kezanoi deposit moved into it).
-Poja's coal (24 December, the owner): the Hiraj Coalfield, the basin of the record that answers Poja's request, is scaled to
-the request's 12.5 Gt proved (1P; 2P 21.0, 3P 48.2), as first published on 18 December; the other nations are unchanged.
-Open (`review-2026-12-24-7.md`): the basin is now the densest of Eurth (1.1 Mt/km², median 0.1) and lignite, where the
-request names a Donbas / Ruhr type, hard coal (C2); Poja's entry pushes Baltica out of Table 2's 28 rows (C3); were the
-basin ever shared, the whole basin would be scaled, the neighbour's part with it (C9).
+Poja's coal (24 December, the owner; review C2, path B): Poja's coal basins are again those first published on 18
+December, the Zelemkhovo Coal Basin (about 45,100 km², mostly sub-bituminous) and the Gorlenje Coalfield (about 18,600 km²,
+mostly lignite), whose outlines the geology of later runs no longer gave (the lore circle now lies mostly on the Cenozoic
+fold belt, so the model drew only the small Hiraj Coalfield, 11,600 km²). Their outlines and ranks are a record,
+`coal_poja_2026.npz`, read off the coal overlay published on 19 December (Map-Archive 9d25ed10; the cells under the
+deposit symbols filled from their neighbours), drawn in place of the model's coal in Poja; their figures are those of 18
+December, scaled to the request's 12.5 Gt proved (1P). Density about 0.2 Mt/km². No hard coal: the request names a
+Donbas / Ruhr type, and the basins are, as on 18 December, lignite and sub-bituminous (the owner chose this path
+knowing it). Baltica's drop out of Table 2 (C3) and the symbol on the Poja–Ulfheimr border (P9) are left as they are
+(the owner). Open: were a basin ever shared, the whole basin would be scaled, the neighbour's part with it (C9).
+Tavok's derived plates (24 December, the owner; review Y11): besides Plates 20 and 9b, Tavok's land cover (cover,
+tree cover), lakes and wetlands (wetland, fraction, peat carbon), river runoff, discharge and regime, hydropower and
+groundwater (recharge class, recharge, per capita) are locked to the published issue of 24 December (Map-Archive
+3cd4db2, the data in the repository then), and its tornadoes (Plate 9a) and snow (Plate 8a) to the rebuild of 24
+December (their fields were never kept, so the issue before cannot be read back). `tavok_lock.lock_file()` now takes
+both grids, stops on a missing lock file or entry and names the arrays it locks.
 Its review (`review-2026-12-24-4.md`, Z1–Z8) added: the metallogenic provinces (`min_provinces_2026.npy.gz`) and the coal
 basins' figures are part of the records too (Z1, Z2); a missing record stops the build unless `IGS_NEW_RECORD=1` (Z4);
 the mineral lore deposits come from the lore lists of the run, in the record's order, so new requests still take effect and
 the published sheet is unchanged (Z5, Z9); the uranium and thorium deposits drawn by the model take their nation from
 today's borders (Z6), while their lore deposits and the coal basins keep the record's (Z11, Z13: a new uranium or coal
 lore request needs the record edited; Z15: the Poja request on the Kezanoi basin margin, which lay on the Baltica side of the border, was moved into Poja on
-24 December at the owner's request, to 1564, 472, on Cenozoic sandstone of Poja clear of other deposits and of the Hiraj Coalfield (about 40 grid cells
+24 December at the owner's request, to 1564, 472, on Cenozoic sandstone of Poja clear of other deposits and of the coal basins (about 40 grid cells
 from the Kezanoi Basin's centre): Poja's uranium 2P is 45 kt, Baltica's 0). The sheets: minerals SIM 2026-13, coal and uranium SIM 2026-14b
 (Z3); the geothermal sheet (SIM 2026-15), which reads them, is back to its published hot-dry-rock area (Z7). Open: the
 coal basins' outlines on the overlay follow the geology of the run (Z2), the one IOCG by-product deposit is in both

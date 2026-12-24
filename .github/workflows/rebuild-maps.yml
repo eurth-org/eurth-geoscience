@@ -4,6 +4,7 @@
 #   maps      what to build, as for tools/run.py: "all", "igs", "atlas", or map names separated by spaces
 #   parallel  drawing tails and IOAA PSDs side by side (tools/run.py --parallel); the runner has 4 CPUs and 16 GB
 #   publish   copy the new sheets, overlays and PSDs into Map-Archive and push them (main), with the fills (Fill/)
+#   archive_branch  the Map-Archive branch the results go to: a review branch first, merged into main once reviewed
 #   psd       make the PSDs too (off: only the PNGs, the overlay PSDs of the IGS sheets that the overlay PNGs come from,
 #             and the fills: tools/export_fills.py)
 # Needs the secret MAP_ARCHIVE_TOKEN: a fine-grained token with "Contents: read and write" on eurth-org/Map-Archive.
@@ -27,7 +28,11 @@ on:
       psd:
         description: 'Make the PSDs (sheets and IOAA overlays); off: PNGs only, faster, for checking'
         type: boolean
-        default: false
+        default: true
+      archive_branch:
+        description: 'Map-Archive branch to push to (a branch other than main holds a rebuild until it is reviewed)'
+        required: true
+        default: 'main'
 
 concurrency:
   group: rebuild-maps
@@ -72,9 +77,7 @@ jobs:
         run: |
           set -o pipefail
           if [ "${{ inputs.psd }}" != "true" ]; then export EURTH_NO_SHEET_PSD=1; NOPSD=--no-ioaa-psd; fi
-          python tools/run.py stage
-          (cd build && python nations_bootstrap.py) 2>&1 | tee build.log
-          python -u tools/run.py --parallel ${{ inputs.parallel }} $NOPSD ${{ inputs.maps }} 2>&1 | tee -a build.log
+          python -u tools/run.py --parallel ${{ inputs.parallel }} $NOPSD ${{ inputs.maps }} 2>&1 | tee build.log
           python -c "import numpy as np,os; os.chdir('build'); a=np.load('nations.npy'); b=np.load('nations_bootstrap.npy') if os.path.exists('nations_bootstrap.npy') else a; print('nations.npy equal to the bootstrap:', bool((a==b).all()), int((a!=b).sum()), 'cells differ')" 2>&1 | tee -a build.log
           python tools/export_fills.py build fills | tee -a build.log
 
@@ -85,6 +88,13 @@ jobs:
           echo '### Data files changed in eurth-geoscience' >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"; cat changed.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Data files changed by the build, and the climate fields of Tavok's lock
+        if: always()
+        run: |
+          git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v -E '^(build|fills|map-archive)/|\.log$|\.txt$|\.tar$' > changed-files.txt || true
+          tar -cf data-changed.tar -T changed-files.txt || true
+          tar -chf tavok-fields.tar $(ls build/clim/ioaa_snow.npz build/clim/ioaa_tornado.npz build/nations.npy build/nations_bootstrap.npy 2>/dev/null) || true
+
       - name: Log
         if: always()
         uses: actions/upload-artifact@v4
@@ -93,45 +103,9 @@ jobs:
           path: |
             build.log
             changed.txt
+            data-changed.tar
+            tavok-fields.tar
           retention-days: 14
-
-      - name: Coal PSDs (WIP branch check)
-        if: ${{ !inputs.publish }}
-        run: cd build && EURTH_NO_SHEET_PSD=0 python build_coal_psd.py
-
-      - name: Check out Map-Archive to compare (WIP branch check)
-        if: ${{ !inputs.publish }}
-        uses: actions/checkout@v4
-        with:
-          repository: eurth-org/Map-Archive
-          ref: main
-          path: map-archive-check
-
-      - name: What would change in Map-Archive (WIP branch check)
-        if: ${{ !inputs.publish }}
-        run: |
-          python tools/publish_archive.py build map-archive-check --png-only | tee archive.txt
-          cp build/Eurth_Coal_Uranium_Map_IGS.psd build/Eurth_Coal_Uranium_Overlay.psd map-archive-check/IGS/PSD/
-          mkdir -p map-archive-check/Fill && cp -r fills/* map-archive-check/Fill/
-          cd map-archive-check && git add -A IGS IOAA Fill && git diff --cached --name-only > ../archive-changed.txt
-          tar -cf ../archive-changed.tar -T ../archive-changed.txt; cd ..
-          git status --porcelain | awk '{print $2}' > repo-changed.txt; tar -cf repo-changed.tar -T repo-changed.txt
-          tar -chf build-data.tar build/clim/ioaa_snow.npz build/clim/ioaa_tornado.npz build/coal_rank.npy build/coalu.json build/peat.npy
-          wc -l archive-changed.txt repo-changed.txt
-
-      - name: Results (WIP branch check)
-        if: ${{ !inputs.publish }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: results
-          path: |
-            archive.txt
-            archive-changed.txt
-            archive-changed.tar
-            repo-changed.txt
-            repo-changed.tar
-            build-data.tar
-          retention-days: 7
 
       - name: Check out Map-Archive
         if: inputs.publish
@@ -150,7 +124,8 @@ jobs:
           cd map-archive
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B "${{ inputs.archive_branch }}"
           git add -A IGS IOAA Fill
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -q -m "Maps rebuilt by eurth-geoscience (${{ inputs.maps }}), run ${{ github.run_number }} of ${GITHUB_SHA::7}"
-          git push origin main
+          git push origin "${{ inputs.archive_branch }}"
