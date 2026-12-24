@@ -165,9 +165,12 @@ hard=ST['coal']['rank']['Bituminous']+ST['coal']['rank']['Anthracite']
 CK.text(75,yy,f"{100*hard/ST['coal']['p1']:.0f}",fontsize=7.4,va='center',ha='right',fontweight='bold')
 CK.text(88,yy,f"{ST['u']['t2']:,.0f}",fontsize=7.4,va='center',ha='right',fontweight='bold'); CK.text(100,yy,f"{ST['th']['t2']:,.0f}",fontsize=7.4,va='center',ha='right',fontweight='bold')
 CK.plot([0,100],[yy-2.2,yy-2.2],color=INK,lw=1.0)
-CK.text(0,yy-3.6,"Hard coal: bituminous and anthracite. Nations are ranked by their share of the three resources. Totals are equal to the Earth's: about\n"
-        "1 074 billion tonnes of coal proved (70% hard coal), 6.08 million tonnes of uranium and 6.4 million tonnes of thorium identified\n"
-        "below 130 USD/kg. Land claimed by no nation holds about half of the coal and of the thorium.",fontsize=5.8,color='#444',va='top',linespacing=1.3)
+# review C1, C5: the note's figures are read from the data (Poja's lore coal, set after the calibration, adds to the Earth's)
+_un=ST['nations'].get('Unattributed',{})
+_uc=100*_un.get('c1',0)/ST['coal']['p1']; _ut=100*_un.get('th2',0)/ST['th']['t2']
+CK.text(0,yy-3.6,"Hard coal: bituminous and anthracite. Nations are ranked by their share of the three resources. Calibrated on the Earth (1 074 billion\n"
+        f"tonnes of coal proved, 6.08 million tonnes of uranium and 6.4 million of thorium identified below 130 USD/kg); with the lore basins, {ST['coal']['p1']:,.0f}\n"
+        f"billion tonnes of coal proved ({100*hard/ST['coal']['p1']:.0f}% hard coal). Land claimed by no nation holds {_uc:.0f}% of the coal and {_ut:.0f}% of the thorium.",fontsize=5.8,color='#444',va='top',linespacing=1.3)
 # ---------- Table 1: largest coal basins ----------
 TB=fig.add_axes([0.405,0.035,0.345,0.275]); TB.set_xlim(0,100); TB.set_ylim(0,100); TB.axis('off')
 TB.text(0,99,"TABLE 1. LARGEST COAL BASINS",fontsize=10.5,fontweight='bold',va='top')

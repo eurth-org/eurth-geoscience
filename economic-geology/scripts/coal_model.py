@@ -229,9 +229,10 @@ elif not os.environ.get('IGS_NEW_RECORD'):
 # The other nations keep their figures, so the world's 1P is the Earth's 1,074 Gt plus Poja's difference.
 LORE_COAL_P1={'Poja':12.5}
 for _n,_t in LORE_COAL_P1.items():
-    _bs=[b for b in BAS if b.get('lore')==_n]; _s=sum(b['P1'] for b in _bs)
+    _bs=[b for b in BAS if b.get('lore')==_n]; _s=sum(b['P1']*b['nat_share'].get(_n,0) for b in _bs)   # review C4: the nation's share
     if _bs and _s>0:
         _f=_t/_s
+        if any(b['nat_share'].get(_n,0)<0.999 for b in _bs): print('coal_model: warning, a lore basin of %s is shared with another nation' % _n)
         for b in _bs:
             for k_ in ('P1','P2','P3'): b[k_]*=_f
             b['p1']={r:v*_f for r,v in b['p1'].items()}

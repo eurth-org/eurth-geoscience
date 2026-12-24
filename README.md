@@ -321,7 +321,7 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   Mesozoic cover, bituminous and anthracite in the Paleozoic cover. Peatlands of cold
   lowlands are shown but not counted.
 - Reserves in 1P / 2P / 3P, calibrated on the Earth: 1 074 Gt proved, 70% hard coal; with Poja's lore figure (12.5 Gt
-  proved, set on 24 December 2026 after the calibration) the world's total is 1 085 Gt.
+  proved, set on 24 December 2026 after the calibration) the world's total is 1 085 Gt, 69% hard coal.
   Lore coal basins (`LORE_COAL`: Poja, Tagmatium, Aurora with its northern Cashari
   mountains, Garindina with the Black Mountains Coalfield) are major producers.
 - Uranium deposits after the IAEA types (unconformity, sandstone roll-front,
