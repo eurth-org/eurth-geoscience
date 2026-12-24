@@ -17,9 +17,12 @@ static const double LFS[12] = {6.4, 5, 2.4, 0.4, -1.6, -1.6, -1.6, -1.6, -1.6, 0
 static const int MD[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
 void run(int n, const float *T, const float *Td, const float *P, const float *U, const float *lat, int years, unsigned seed,
-         float *fwi, float *dsr, float *d21, float *d38) {
-    S ^= (uint64_t)seed * 0x9E3779B97F4A7C15ULL;
+         const unsigned *cs, float *fwi, float *dsr, float *d21, float *d38) {
     for (int c = 0; c < n; c++) {
+        /* third review W8: each cell has its own stream, seeded by its place on the grid, so a change elsewhere does not
+           redraw its weather */
+        S = 88172645463325252ULL ^ ((uint64_t)(cs[c] + 1) * 0x9E3779B97F4A7C15ULL) ^ ((uint64_t)seed << 32); if (!S) S = 1;
+        for (int k = 0; k < 8; k++) rnd();
         double ffmc = 85, dmc = 6, dc = 15, tn = 0; int wetprev = 0, coldn = 0;
         double la = lat[c];
         const double *le = la >= 30 ? LEN : la >= 10 ? LE2 : la > -10 ? 0 : la > -30 ? LE3 : LE4;

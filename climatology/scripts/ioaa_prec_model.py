@@ -63,9 +63,7 @@ QcJ, _ = transport(WD['uj'], WD['vj'], n_iter=12, L=300e3); QcU, _ = transport(W
 def gauss(x, w): return np.exp(-(x/w)**2)
 # the ITCZ moves between its January and July positions through the year: the half-year around each month is used
 _ij, _iu = SLP['itcz_jan'].astype(float)[None, :], SLP['itcz_jul'].astype(float)[None, :]
-_lw = np.radians(np.linspace(-180, 180, W, endpoint=False))[None, :]                 # review V3, as in Plate 2b
-_wv = 1.0*np.sin(5*_lw + 0.7) + 0.5*np.sin(11*_lw + 2.1)
-_ij = ndi.gaussian_filter1d(_ij, 40, axis=1, mode='wrap') + _wv; _iu = ndi.gaussian_filter1d(_iu, 40, axis=1, mode='wrap') + _wv
+# (the ITCZ is smoothed and wanders in ioaa_slp_model.py, third review W7)
 def itc_half(start):
     acc = 0
     for m in range(6):
@@ -73,23 +71,28 @@ def itc_half(start):
         acc = acc + gauss(LAT - ((_ij + _iu)/2 + ph*(_ij - _iu)/2), 5.0)
     return acc/6.0*1.6
 itJ, itU = itc_half(10), itc_half(4)                                      # November-April and May-October
-hsJ = np.clip((sm(SLP['jan'].astype(float), 8) - 1013)/7.0, 0, 1.5); hsU = np.clip((sm(SLP['jul'].astype(float), 8) - 1013)/7.0, 0, 1.5)
+# third review W13: soft limits and no step at 27 degrees or at the equator, so the subtropical dry belts draw no rain
+# edges along parallels
+_sc = lambda x, c: c*np.tanh(np.maximum(x, 0)/c)
+hsJ = _sc((sm(SLP['jan'].astype(float), 8) - 1013)/7.0, 1.5); hsU = _sc((sm(SLP['jul'].astype(float), 8) - 1013)/7.0, 1.5)
 # subsidence dries the air under the subtropical highs (about 15-35 degrees); poleward of them, high pressure is the
 # equatorward flank of the westerlies and does not stop the frontal rain (Valdivia, the west coast of New Zealand)
 _wsub = np.exp(-((np.abs(LAT) - 27)/9.0)**2)
-hsJ, hsU = hsJ*np.maximum(_wsub, (np.abs(LAT) < 27)), hsU*np.maximum(_wsub, (np.abs(LAT) < 27))
-stJ = np.clip((UP['ej'].astype(float) - 0.3)/0.9, 0, 1.2); stU = np.clip((UP['eu'].astype(float) - 0.3)/0.9, 0, 1.2)
+_eq27 = 1/(1 + np.exp((np.abs(LAT) - 27)/2.0))
+hsJ, hsU = hsJ*np.maximum(_wsub, _eq27), hsU*np.maximum(_wsub, _eq27)
+stJ = _sc((UP['ej'].astype(float) - 0.3)/0.9, 1.2); stU = _sc((UP['eu'].astype(float) - 0.3)/0.9, 1.2)
 # the storm tracks of the Earth are stronger in winter (about +25 %) and lie farther from the pole (about 3 degrees):
 # the Eady index of Plate 3c, from monthly-mean thermal winds, shows little of this, so it is added here. In January
 # both hemispheres' tracks lie farther south (northern winter, southern summer), in July farther north.
-_wn = np.where(LAT > 0, 1.0, -1.0)
+_wn = np.tanh(LAT/3.0)
 _sh = int(round(3.0/(180.0/H)))
 stJ = np.roll(stJ, _sh, 0)*(1 + 0.25*_wn); stU = np.roll(stU, -_sh, 0)*(1 - 0.25*_wn)
 MON_ = WD['monsoon'].astype(float)
 warm = np.clip((SSTf - 18)/10.0, 0, 1.2)
 def source(it, hs_, st_, mon_w):
     return 420 + 1300*it*(0.4 + 0.6*warm) + 1100*st_ + 700*mon_w - 520*hs_*(1 - np.clip(it, 0, 1))
-PJ0 = source(itJ, hsJ, stJ, MON_*(LAT < 0)); PU0 = source(itU, hsU, stU, MON_*(LAT > 0))
+_sn = 0.5 + 0.5*np.tanh(LAT/2.0)
+PJ0 = source(itJ, hsJ, stJ, MON_*(1 - _sn)); PU0 = source(itU, hsU, stU, MON_*_sn)
 cc = np.clip(np.exp(0.055*(np.where(LAND, TANN, SSTf) - 15)), np.where(LAND, 0.08, 0.40), 1.6)    # Clausius-Clapeyron (the sea never dries out)
 def land(P0, Q, lift, Qc=0.0, st_=0.0):
     # windward coasts in the storm tracks get the frontal rain lifted by the coast and its hills (Earth: 1,500-3,000 mm
@@ -143,19 +146,25 @@ def koppen(P):
         u = (np.argsort(np.argsort(v)) + 0.5)/v.size
         z = np.interp(u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*q5, q5, q50, q95, 1.25*q95]))
         if bw is not None:
-            z0 = np.clip(np.log(np.maximum(Q[sel], 1)), np.log(0.7*q5), np.log(1.5*q95))   # V1: bounded at the edge
-            z = z0 + bw[sel]*(z - z0)
+            # third review W3: no clip (it piled the edge cells on the bound); a cell whose own value lies outside the
+            # class's range is drawn the more toward its rank's value the farther outside it lies
+            zr = np.log(np.maximum(Q[sel], 1)); lo_, hi_ = np.log(0.85*q5), np.log(1.25*q95)
+            out_ = np.clip(np.maximum(lo_ - zr, zr - hi_)/0.4, 0, 1)
+            w_ = np.maximum(bw[sel], out_)
+            z = zr + w_*(z - zr)
         Q = Q.copy(); Q[sel] = np.exp(z); return Q
     Q = qmap(Q, Kc == 0, 1750, 2500, 4000, _BW['af'])                                 # Af: from 1,500, mostly 2,000-3,500
     Q = qmap(Q, Kc == 1, 1500, 2200, 3600, _BW['am'])
-    Q = np.where(Kc == 1, np.maximum(Q, 1060), Q)          # review V2: under about 1,000 mm no month rule can make Am                                 # Am
+    Q = np.where((Kc == 1) & (Q < 1150), 1060 + 90*np.exp((Q - 1150)/90), Q)   # V2, W3: a soft floor at 1,060 mm          # review V2: under about 1,000 mm no month rule can make Am                                 # Am
     Q = qmap(Q, np.isin(Kc, [18, 19, 22, 23, 26, 27]), 270, 450, 850, _BW['dc'])      # cold humid forest: from 250 mm
     soft = lambda Q, F: np.where(Q < F, 0.65*F + 0.35*Q, Q)
     Q = np.where(Kc == 28, soft(Q, 120), Q)
     # review G2: mediterranean rain has a soft ceiling (Earth: Csa mostly 350-800 mm, over 1,000 only on a few steep
     # coasts; Csb up to about 2,000 on west coasts); Csa runs smoothly toward 950 mm above 600 (second check S7)
     cap = lambda Q, C: Q/(1 + (Q/C)**4)**0.25
-    Q = np.where(Kc == 10, np.maximum(qmap(Q, Kc == 10, 340, 560, 950, _BW['cs']), 1.02*PTH), Q)   # third check T4: Csa mostly 350-800
+    # third review W4: under its dryness threshold Csa is spread over 1.02-1.20 of it by rank, not set on 1.02
+    _q = qmap(Q, Kc == 10, 340, 560, 950, _BW['cs']); _r = _q/np.maximum(PTH, 1)
+    Q = np.where(Kc == 10, np.where(_r < 1.02, PTH*(1.02 + 0.18*np.clip(_r, 0, 1.02)/1.02), _q), Q)
     Q = np.where(np.isin(Kc, [11, 12]), np.maximum(cap(Q, 2200), 1.02*PTH), Q)
     Q = np.where(Kc == 2, np.clip(Q, 700, 2200), Q)
     Q = np.where(Kc == 29, np.minimum(Q, 300), Q)

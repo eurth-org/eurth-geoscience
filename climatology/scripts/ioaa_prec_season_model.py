@@ -37,11 +37,7 @@ exec(src.split('# --------------------------------------------------------------
 QJ, QU, LJ, LU = ns['QJ'], ns['QU'], ns['LJ'], ns['LU']
 SLP, UP, gauss, warm, MON_ = ns['SLP'], ns['UP'], ns['gauss'], ns['warm'], ns['MON_']
 _ij, _iu = SLP['itcz_jan'].astype(float)[None, :], SLP['itcz_jul'].astype(float)[None, :]
-# review V3: Plate 3a's ITCZ rests on one 0.18 degree row for up to 77 degrees of longitude over the oceans, which drew
-# rain edges along parallels; it is smoothed and given a gentle wandering (about +-1.5 degrees)
-_lw = np.radians(np.linspace(-180, 180, W, endpoint=False))[None, :]
-_wv = 1.0*np.sin(5*_lw + 0.7) + 0.5*np.sin(11*_lw + 2.1)
-_ij = ndi.gaussian_filter1d(_ij, 40, axis=1, mode='wrap') + _wv; _iu = ndi.gaussian_filter1d(_iu, 40, axis=1, mode='wrap') + _wv
+# (the ITCZ is smoothed and wanders in ioaa_slp_model.py, third review W7)
 hsJ, hsU, stJ, stU = ns['hsJ'], ns['hsU'], ns['stJ'], ns['stU']
 SSTf, land = ns['SSTf'], ns['land']
 QcJ, QcU, TANN = ns['QcJ'], ns['QcU'], ns['TANN']
@@ -148,7 +144,11 @@ def dryness(PMON):
     def pth(sh): return 10*np.where(1 - sh >= 0.7, 2*_MAT, np.where(sh >= 0.7, 2*_MAT + 28, 2*_MAT + 14))
     _sh = _Ps/np.maximum(_R, 1e-6)
     PTHB = pth(_sh); PHI = np.maximum(pth(_sh - 0.01), pth(_sh + 0.01))
-    _tgt = np.where(LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS, np.maximum(_R, 1.05*PHI),
+    # third review W4: a humid cell under its dryness threshold is spread over 1.05-1.20 of it by rank, not set on 1.05
+    # (16 % of Csa sat there); a cell already above is left, so the loop does not move it again
+    _rr = _R/np.maximum(PHI, 1e-6)
+    _hum = np.where(_rr < 1.05, PHI*(1.05 + 0.15*np.clip(_rr, 0, 1.05)/1.05), _R)
+    _tgt = np.where(LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS, _hum,
             np.where(LAND & _isBS, np.clip(_R, 0.53*PTHB, 0.96*PTHB), np.where(LAND & _isBW, np.minimum(_R, np.maximum(0.47*PTHB, 1)), _R)))
     _tgt = np.where(PHI > 0, _tgt, _R)                                   # too cold for a dry climate by this rule: unchanged
     return np.where(_R > 0, _tgt/np.maximum(_R, 1e-6), 1.0)

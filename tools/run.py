@@ -112,6 +112,7 @@ PIPELINES = {
                     H('layers_hp_overlay', 0.7), 'hp_extra_overlays.py', 'build_hp_psd.py'],
                    'Eurth_Hydropower_Overlay.psd', 'eurth_hydropower_overlay.png'),
     'climate': ([('clim', 'build2.py'), ('clim', 'colo.py')], None, None),
+    'ioaa-koppen': ([('clim', 'ioaa_koppen_revision2.py')], None, None),   # third review W1: the class map of record, from the latest one
     'ioaa-plate1a': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate1b': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate1c': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
@@ -149,8 +150,9 @@ PIPELINES = {
     'ioaa-plate22': ([('clim', 'ioaa_marine_model.py'), ('clim', 'ioaa_p22_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-temperature': ([('clim', 'ioaa_t_model.py'), ('clim', 'ioaa_p1a_map.py'), ('clim', 'ioaa_p1b_map.py'), ('clim', 'ioaa_p1c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
 }
-# review V12: the atlas plates the IGS maps read come first, the plates that read IGS maps last
-ORDER = ['ioaa-plate1a', 'ioaa-plate1b', 'ioaa-plate1c', 'ioaa-plate3a', 'ioaa-plate3b', 'ioaa-plate3c', 'ioaa-plate4a', 'ioaa-plate4b', 'ioaa-plate2a', 'ioaa-plate2b', 'ioaa-plate5a', 'ioaa-plate5b', 'ioaa-plate6', 'ioaa-plate7b', 'ioaa-plate8a', 'ioaa-plate9a', 'ioaa-plate9b', 'ioaa-plate10a', 'ioaa-plate10b', 'ioaa-plate13', 'ioaa-plate18', 'ioaa-plate11', 'ioaa-plate12', 'ioaa-plate14', 'ioaa-plate15', 'ioaa-plate20', 'tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage', 'geology', 'provinces', 'moho', 'gravity', 'sediment', 'minerals', 'oilgas', 'coal', 'geothermal', 'hydrogeology', 'shaking', 'faults', 'volchazard', 'groundfailure', 'physiography', 'surficial', 'glacial', 'soils', 'lithosphere', 'bathymetry', 'palaeogeography', 'groundwater', 'riverbasins', 'lakes', 'flood', 'landcover', 'multihazard', 'hydropower', 'climate', 'ioaa-plate2c', 'ioaa-plate7a', 'ioaa-plate16', 'ioaa-plate17', 'ioaa-plate19', 'ioaa-plate21', 'ioaa-plate22', 'ioaa-plate8b', 'ioaa-plate4c']
+# third review W2: the order follows what each pipeline's scripts read and write (a topological order; the nations raster
+# is fixed data, and Plates 3c and 13 take Plate 21's wind in Plate 21's own pipeline). The Köppen revision comes first.
+ORDER = ['ioaa-koppen', 'ioaa-plate1a', 'ioaa-plate1b', 'ioaa-plate1c', 'ioaa-plate3a', 'ioaa-plate3b', 'ioaa-plate3c', 'ioaa-plate4a', 'ioaa-plate4b', 'ioaa-plate2a', 'ioaa-plate2b', 'ioaa-plate5a', 'ioaa-plate5b', 'ioaa-plate6', 'ioaa-plate7b', 'ioaa-plate8a', 'ioaa-plate9a', 'ioaa-plate9b', 'ioaa-plate10a', 'ioaa-plate10b', 'ioaa-plate13', 'ioaa-plate18', 'ioaa-plate12', 'ioaa-plate14', 'ioaa-plate20', 'tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage', 'moho', 'sediment', 'shaking', 'volchazard', 'bathymetry', 'climate', 'ioaa-plate2c', 'riverbasins', 'ioaa-plate8b', 'ioaa-plate11', 'geology', 'provinces', 'gravity', 'minerals', 'oilgas', 'coal', 'geothermal', 'hydrogeology', 'faults', 'groundfailure', 'physiography', 'lithosphere', 'palaeogeography', 'groundwater', 'ioaa-plate7a', 'ioaa-plate17', 'ioaa-plate19', 'surficial', 'glacial', 'soils', 'lakes', 'flood', 'landcover', 'multihazard', 'ioaa-plate21', 'hydropower', 'ioaa-plate4c', 'ioaa-plate15', 'ioaa-plate16', 'ioaa-plate22']
 
 
 def place(src, dst):

@@ -20,9 +20,9 @@ from concurrent.futures import ThreadPoolExecutor
 from scipy import ndimage as ndi
 from ioaa_ingredients import month, H, W, lat, LAT, area, LAND, SEA, ELV, sm, TM, PM
 HERE = os.path.dirname(os.path.realpath(__file__)); SO = '/tmp/ioaa_fwi_core.so'
-subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', os.path.join(HERE, 'ioaa_fwi_core.c'), '-o', SO, '-lm'], check=True)
+subprocess.run(['gcc', '-O3', '-shared', '-fPIC', os.path.join(HERE, 'ioaa_fwi_core.c'), '-o', SO, '-lm'], check=True)
 lib = ctypes.CDLL(SO); fp = np.ctypeslib.ndpointer(np.float32, flags='C_CONTIGUOUS')
-lib.run.argtypes = [ctypes.c_int, fp, fp, fp, fp, fp, ctypes.c_int, ctypes.c_uint, fp, fp, fp, fp]
+lib.run.argtypes = [ctypes.c_int, fp, fp, fp, fp, fp, ctypes.c_int, ctypes.c_uint, np.ctypeslib.ndpointer(np.uint32, flags='C_CONTIGUOUS'), fp, fp, fp, fp]
 MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 WSPD = np.load('ioaa_wind.npz'); SJ, SU = WSPD['sj'], WSPD['su']
 SPD = np.stack([0.5*(SJ + SU) + 0.5*(SJ - SU)*np.cos(2*np.pi*m/12) for m in range(12)])
@@ -34,12 +34,13 @@ n = len(cells[0]); print('cells', n)
 g = lambda A: np.ascontiguousarray(np.nan_to_num(A[:, cells[0], cells[1]].T.astype(np.float32)))
 T_, Td_, P_, U_ = g(TM), g(np.minimum(TD, TM)), g(PM), g(SPD)
 la = np.ascontiguousarray(LAT[cells].astype(np.float32))
+CS = np.ascontiguousarray((cells[0]*W + cells[1]).astype(np.uint32))      # third review W8: a seed per cell, by its place
 fwi = np.zeros((n, 12), np.float32); dsr = np.zeros_like(fwi); d21 = np.zeros(n, np.float32); d38 = np.zeros(n, np.float32)
 YEARS = 5; parts = np.array_split(np.arange(n), 2)
 def job(k):
     ix = parts[k]; s0, s1 = ix[0], ix[-1] + 1
     o = [np.zeros((s1 - s0, 12), np.float32), np.zeros((s1 - s0, 12), np.float32), np.zeros(s1 - s0, np.float32), np.zeros(s1 - s0, np.float32)]
-    lib.run(s1 - s0, T_[s0:s1].copy(), Td_[s0:s1].copy(), P_[s0:s1].copy(), U_[s0:s1].copy(), la[s0:s1].copy(), YEARS, 1234 + k, *o)
+    lib.run(s1 - s0, T_[s0:s1].copy(), Td_[s0:s1].copy(), P_[s0:s1].copy(), U_[s0:s1].copy(), la[s0:s1].copy(), YEARS, 1234, CS[s0:s1].copy(), *o)
     return s0, s1, o
 with ThreadPoolExecutor(2) as ex:
     for s0, s1, o in ex.map(job, range(2)):

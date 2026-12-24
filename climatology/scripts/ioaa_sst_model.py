@@ -51,7 +51,7 @@ _lnz = 3.0*_lnz/max(float(_lnz.std()), 1e-6)
 _t = np.clip((np.abs(LAT) + _lnz - 65)/20, 0, 1); LATW = (_t*_t*(3 - 2*_t)).astype(np.float32)
 FROZ = np.zeros((H, W), np.float32)                                         # third check T2: winter ice (set below)
 KSA = np.zeros((H, W), np.float32)
-_tp = np.clip((np.abs(LAT) - 76)/12, 0, 1); POLF = (_tp*_tp*(3 - 2*_tp)).astype(np.float32)   # V4: smooth
+_tp = np.clip((np.abs(LAT) + _lnz - 76)/12, 0, 1); POLF = (_tp*_tp*(3 - 2*_tp)).astype(np.float32)   # V4, W6: smooth, from a wandering latitude
 def build(OHa):
     out = np.zeros_like(MON)
     for m in range(12):
@@ -127,8 +127,13 @@ print('ocean heat terms N %.2f S %.2f C; ice-covered seas: N March %.1f, N Sept 
 import warnings; warnings.filterwarnings('ignore')
 SA = np.nanmean(SST, 0); SF, SG = SST[1], SST[7]                            # annual, February, August
 zon = np.array([np.nanmean(SA[i]) if np.isfinite(SA[i]).any() else np.nan for i in range(H)])
-ANOM = SA - zon[:, None]
-ANOM = np.where(np.abs(ANOM) < 0.05, 0.0, ANOM)          # review V8: the frozen seas (anomaly 0) no longer flip sign by rounding
+# third review W5: the anomaly is taken from a smooth zonal reference (the zonal means over about 3 degrees of latitude,
+# gaps filled), so it has no step from row to row where the frozen seas begin, and no clip
+_ok = np.isfinite(zon); _z = np.interp(np.arange(H), np.nonzero(_ok)[0], zon[_ok])
+_zr = ndi.gaussian_filter1d(_z, 6, mode='nearest')
+ANOM = SA - _zr[:, None]
+# under ice all the year the surface is at freezing whatever the currents: no anomaly is drawn there (W5)
+ANOM = np.where(np.nanmax(SST, 0) <= -1.75, np.nan, ANOM)
 cw = np.cos(np.radians(LAT))
 def mean(F, m): m = m & np.isfinite(F); return float((F*cw)[m].sum()/cw[m].sum())
 area = (np.pi*6371/H)*(2*np.pi*6371/W)*cw

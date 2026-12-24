@@ -96,6 +96,13 @@ lab,nb=ndi.label(BAS,structure=np.ones((3,3)))
 sz=ndi.sum(np.ones((H,W)),lab,range(1,nb+1))
 keep=np.where(sz>=350)[0]+1
 BAS=np.isin(lab,keep); lab=np.where(BAS,lab,0)
+# third review W10: the basins are part of the record, as the fields are: the label map of the first run that writes it
+# (oil_basins_2026.npy, kept in data/) is read back, so a small change of the ice or the climate does not split, merge or
+# renumber them
+if os.path.exists('oil_basins_2026.npy'):
+    lab=np.load('oil_basins_2026.npy').astype(np.int32); BAS=lab>0
+else:
+    np.save('oil_basins_2026.npy',lab.astype(np.int16))
 alat=np.abs(lat)
 DEPTH=np.abs(np.load('bathy.npz')['depth'].astype(np.float32)) if os.path.exists('bathy.npz') else dOff*5.0
 deep=OC&(dOff>220)                                  # the zone used to make the fields (it sets their fluid and names, and so the published figures)

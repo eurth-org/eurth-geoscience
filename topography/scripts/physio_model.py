@@ -5,7 +5,7 @@
 # on one continent (the political map's seven), small ones merged into their neighbours; large
 # provinces are cut into sections; divisions group the provinces of one kind on one continent.
 # Names come from the cartographers' labels of the political map (ranges, deserts, seas).
-import numpy as np, json, re, time
+import numpy as np, json, re, time, os
 from scipy import ndimage as ndi
 from PIL import Image, ImageDraw
 t0 = time.time()
@@ -112,6 +112,26 @@ for i in ids:
 ids.sort(key=lambda i: (cents[i][0], -int(np.bincount(T[P == i]).argmax()) if False else 0, cents[i][1] // 150, cents[i][2]))
 for n_, i in enumerate(ids, 1): remap[i] = n_
 P = remap[P]; NPROV = len(ids)
+# third review W11: the provinces keep the numbers of the latest map of record where they are the same province (the
+# greatest overlap, one for one), so a small change does not renumber them and recolour the overlay; new ones fill the gaps
+if os.path.exists('physio.npz'):
+    PO = np.load('physio.npz')['province'].astype(np.int64)
+    if PO.shape == P.shape:
+        no = int(PO.max()); pair = np.bincount((P.astype(np.int64)*(no + 1) + PO).ravel(), minlength=(NPROV + 1)*(no + 1)).reshape(NPROV + 1, no + 1)
+        pair[0, :] = 0; pair[:, 0] = 0
+        order = np.dstack(np.unravel_index(np.argsort(-pair, axis=None), pair.shape))[0]
+        newid = {}; taken = set()
+        for i_, j_ in order:
+            if pair[i_, j_] <= 0: break
+            if i_ in newid or j_ in taken: continue
+            newid[int(i_)] = int(j_); taken.add(int(j_))
+        free = [k for k in range(1, NPROV + 1) if k not in taken]
+        for i_ in range(1, NPROV + 1):
+            if i_ not in newid or newid[i_] > NPROV: newid[i_] = free.pop(0)
+        rm = np.zeros(NPROV + 1, np.int32)
+        for i_, j_ in newid.items(): rm[i_] = j_
+        P = rm[P]
+        print('provinces kept their numbers:', sum(1 for i_, j_ in newid.items() if pair[i_, j_] > 0))
 print('provinces', NPROV, f'{time.time()-t0:.0f} s')
 # ---------- names ----------
 LBL = [l for l in NAMES_ if l['kind'] in ('land',) and not l['name'].startswith('▲') and not l['name'].endswith('▲')]

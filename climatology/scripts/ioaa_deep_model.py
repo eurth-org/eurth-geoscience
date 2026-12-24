@@ -141,7 +141,11 @@ icey = sm((SEA & (np.nan_to_num(TW, nan=0) <= -1.6)).astype(float), 3)
 cold = np.clip((18 - np.nan_to_num(SA, nan=18))/14.0, 0, 1)*(1 - 0.8*np.clip((np.abs(LAT) - 70)/25, 0, 1))*(1 - 0.7*icey)   # review A15: the polar night dims it gradually; the ice term does the rest
 gyre = np.clip(np.sign(LAT)*CD['psi'].astype(float)/40.0, 0, 1)*np.clip((np.abs(LAT) - 10)/8, 0, 1)*np.clip((50 - np.abs(LAT))/8, 0, 1)  # anticyclonic subtropical interior (review K2: PSI > 0 in the north)
 NPP = 60 + 180*cold + 650*upn + 260*shelf_s + 120*np.clip(front, 0, 1) - 35*gyre
-NPP = np.where(SEA, np.maximum(NPP, 30), np.nan)
+# third review W13: under perennial ice the field was a function of latitude alone (7,500 px of edge along 85.3 N); the
+# ice-edge blooms and leads vary along the parallels, so a smooth field of about +-12 % is laid on the polar seas
+_pz = sm(np.random.default_rng(85).standard_normal(NPP.shape).astype(np.float32), 12); _pz = _pz/max(float(_pz.std()), 1e-6)
+NPP = NPP*(1 + 0.12*np.clip(_pz, -2.5, 2.5)*np.clip((np.abs(LAT) - 60)/15, 0, 1))
+NPP = np.where(SEA, np.where(NPP < 45, 30 + 15*np.exp((NPP - 45)/15), NPP), np.nan)   # a soft floor at 30 (W13)
 NPP *= 140.0/float((np.nan_to_num(NPP)*cw)[SEA].sum()/cw[SEA].sum())
 catchw = np.where(SEA, (NPP/140.0)**1.6*(0.03 + 6.0*shelf_s + 3.0*np.exp(-dland/200.0))*area, 0)   # most of the catch is on shelves and near coasts (Earth: about 95 % within national zones)
 CATCH = catchw/catchw.sum()*79.7e6                                          # tonnes per cell

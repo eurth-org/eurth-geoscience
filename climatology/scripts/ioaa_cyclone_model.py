@@ -91,7 +91,8 @@ st = dict(storms_year=N/YEARS, hurricanes_year=float((vmax >= 33).sum()/YEARS), 
           cat_share=share, vmax_kmh=float(vmax.max()*3.6), basins=B,
           earth=dict(src='IBTrACS, 1991-2020 (Knapp and others, 2010)', storms=85, hurricanes=47, major=21))
 # sample tracks for the map: 10 years
-samp = np.nonzero(rng.random(N) < 10/YEARS)[0]
+import ioaa_cyclone_sim as _cs
+samp = np.nonzero(_cs.hunif(_cs.LAST_IDS, 999, 9) < 10/YEARS)[0]   # third review W9: the storms drawn, fixed by storm
 np.savez_compressed('ioaa_cyclone.npz', gen=(GA*1e6*10).astype(np.float32), tden=TDEN.astype(np.float32), hden=HDEN.astype(np.float32),
                     maxc=MAXC, basin=BAS, vpot=VPOT.max(0).astype(np.float32), shr=np.stack([SHR[7], SHR[1]]).astype(np.float16),
                     sst_warm=np.nanmax(np.nan_to_num(SST, nan=-2), 0).astype(np.float32),

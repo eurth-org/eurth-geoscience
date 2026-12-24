@@ -29,8 +29,13 @@ import json, numpy as np, cv2
 from scipy import ndimage as ndi
 from classes import C, IDX as I
 
-F0 = np.load('cls3_19122026.npy'); H, W = F0.shape                     # the map of 19 December 2026 (the input of this revision)
-REF = np.load('cls3.npy')                                               # the latest map of record (review V6)
+# third review W1 (the owner, 24 December 2026: always the latest maps): the rules act on the latest map of record,
+# climatology/data/cls3.npy.gz as published, not on the map of 19 December; on that map they change only what a new
+# rule or a new input (the September ice) changes. Tavok and the protected nations keep it as it is.
+import os
+FROM_19DEC = os.environ.get('IOAA_KOPPEN_FROM_19DEC') == '1'
+REF = np.load('cls3.npy'); H, W = REF.shape                            # the latest map of record
+F0 = np.load('cls3_19122026.npy') if FROM_19DEC else REF.copy()
 land = np.load('land.npy')
 lat = (90 - (np.arange(H) + 0.5)/H*180)[:, None]*np.ones((1, W), np.float32); alat = np.abs(lat)
 area = np.cos(np.radians(lat))*(40030/W)*(20015/H)
@@ -90,72 +95,78 @@ def change(mask, frm, to, rule):
     else:
         F[m] = I[to]; done[rule] = done.get(rule, 0) + float(area[m].sum())
 
-# ---- A1-A3: Cfb / Cfc
-cur = cv2.imread('ocean_currents.png')[..., ::-1].astype(int)
-warm = (cur[..., 0] > 200) & (cur[..., 1] < 60) & (cur[..., 2] < 60)
-warm = cv2.resize(warm.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-from geodist import geodist                                                           # km on the sphere (second check S12)
-dsea = geodist(~land, 1000.0)
-dwarm = geodist(warm, 1500.0)
-wf = np.clip(1 - dwarm/450, 0, 1)*np.clip(1 - dsea/225, 0, 1)                        # warm-current coast, 0-1
-lat_cfc = 57 - 6.0*wf - E/400 + 1.2*N1                                               # Cfc poleward of this latitude
-oceanic = np.isin(F, [I['Cfb'], I['Cfc']]) & (alat >= 46) & (E < 1500)
-change(oceanic & (alat >= lat_cfc), 'Cfb', 'Cfc', 'A1-A3 Cfb to Cfc')
-change(oceanic & (alat < lat_cfc - 0.5), 'Cfc', 'Cfb', 'A1-A3 Cfc to Cfb')
+# third review W1: the rules A and I were applied once, to the map of 19 December, and their result is the map of
+# record; they are not idempotent (applied again they move about 300,000 km2 more), so they run only when the input is
+# the map of 19 December (IOAA_KOPPEN_FROM_19DEC=1); otherwise the map of record keeps them, and only the cleaning
+# rules below act on it
+if FROM_19DEC:
+    # ---- A1-A3: Cfb / Cfc
+    cur = cv2.imread('ocean_currents.png')[..., ::-1].astype(int)
+    warm = (cur[..., 0] > 200) & (cur[..., 1] < 60) & (cur[..., 2] < 60)
+    warm = cv2.resize(warm.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+    from geodist import geodist                                                           # km on the sphere (second check S12)
+    dsea = geodist(~land, 1000.0)
+    dwarm = geodist(warm, 1500.0)
+    wf = np.clip(1 - dwarm/450, 0, 1)*np.clip(1 - dsea/225, 0, 1)                        # warm-current coast, 0-1
+    lat_cfc = 57 - 6.0*wf - E/400 + 1.2*N1                                               # Cfc poleward of this latitude
+    oceanic = np.isin(F, [I['Cfb'], I['Cfc']]) & (alat >= 46) & (E < 1500)
+    change(oceanic & (alat >= lat_cfc), 'Cfb', 'Cfc', 'A1-A3 Cfb to Cfc')
+    change(oceanic & (alat < lat_cfc - 0.5), 'Cfc', 'Cfb', 'A1-A3 Cfc to Cfb')
 
-# ---- A4: tree line falling with latitude
-zt = np.interp(alat, [0, 40, 55, 65, 75], [4000, 4000, 3000, 2000, 1000]) + 150*N2
-was_et_rule = (F == I['ET']) & (alat < 62) & (E > 2900)                                # ET made by the old height rule
-nonet = {**{c: c for c in []}}
-# below the new line: back to the class of the surrounding non-ET land
-below = was_et_rule & (E < zt - 100) & ok
-if below.any():
-    other = (F != I['ET']) & (F != I['EF']) & land & (F >= 0)
-    _, (iy, ix) = ndi.distance_transform_edt(~other, return_indices=True)
-    nb = F[iy, ix]
-    m = below; F[m] = nb[m]; done['A4 ET below the tree line'] = float(area[m].sum())
-above = (E > zt) & ok & ~np.isin(F, [I['ET'], I['EF']]) & (F >= 0)
-F[above] = I['ET']; done['A4 ET above the tree line'] = float(area[above].sum())
+    # ---- A4: tree line falling with latitude
+    zt = np.interp(alat, [0, 40, 55, 65, 75], [4000, 4000, 3000, 2000, 1000]) + 150*N2
+    was_et_rule = (F == I['ET']) & (alat < 62) & (E > 2900)                                # ET made by the old height rule
+    nonet = {**{c: c for c in []}}
+    # below the new line: back to the class of the surrounding non-ET land
+    below = was_et_rule & (E < zt - 100) & ok
+    if below.any():
+        other = (F != I['ET']) & (F != I['EF']) & land & (F >= 0)
+        _, (iy, ix) = ndi.distance_transform_edt(~other, return_indices=True)
+        nb = F[iy, ix]
+        m = below; F[m] = nb[m]; done['A4 ET below the tree line'] = float(area[m].sum())
+    above = (E > zt) & ok & ~np.isin(F, [I['ET'], I['EF']]) & (F >= 0)
+    F[above] = I['ET']; done['A4 ET above the tree line'] = float(area[above].sum())
 
-# ---- A9: mediterranean highlands
-zds = 1700 + np.clip(35 - alat, 0, 10)*85 + 120*N3
-change((alat >= 25) & (E > zds) & (E <= zds + 900), ['Csa', 'Csb'], 'Dsb', 'A9 Cs to Dsb')
-change((alat >= 25) & (E > zds + 900), ['Csa', 'Csb', 'Csc'], 'Dsc', 'A9 Cs to Dsc')
+    # ---- A9: mediterranean highlands
+    zds = 1700 + np.clip(35 - alat, 0, 10)*85 + 120*N3
+    change((alat >= 25) & (E > zds) & (E <= zds + 900), ['Csa', 'Csb'], 'Dsb', 'A9 Cs to Dsb')
+    change((alat >= 25) & (E > zds + 900), ['Csa', 'Csb', 'Csc'], 'Dsc', 'A9 Cs to Dsc')
 
-# ---- I1: D climates in the low subtropics
-lat_d = 33 - np.clip(E/1500, 0, 1)*8 + 1.0*N1
-D2C = {'Dfa': 'Cfa', 'Dfb': 'Cfb', 'Dfc': 'Cfb', 'Dfd': 'Cfb', 'Dsa': 'Csa', 'Dsb': 'Csb', 'Dsc': 'Csb', 'Dsd': 'Csb',
-       'Dwa': 'Cwa', 'Dwb': 'Cwb', 'Dwc': 'Cwb', 'Dwd': 'Cwb'}
-change((alat < lat_d) & (E < 1500), list(D2C), D2C, 'I1 D to C')
-# ---- I2-I3: tropical land too far poleward
-lat_a = 27 + 1.0*N2
-change(alat > lat_a, ['Af', 'Am'], 'Cfa', 'I3 Af/Am to Cfa')
-change(alat > lat_a, 'Aw/As', 'Cwa', 'I3 Aw to Cwa')
-# ---- I4: mediterranean climates at the equator
-change((alat < 15 + 1.0*N3) & (E < 1000), ['Csa', 'Csb'], 'Aw/As', 'I4 Cs to As')
-# ---- I5: hot deserts on the equator
-change((alat < 8 + 0.8*N1) & (E < 1000), 'BSh', 'Aw/As', 'I5 BSh to Aw')
-change((alat < 8 + 0.8*N1) & (E < 1000), 'BWh', 'BSh', 'I5 BWh to BSh')
-# ---- I6/H5: subarctic forest in the high Arctic and on coasts against summer sea ice
-ice9 = np.load('ioaa_ice.npz')['med'][8].astype(np.float32)
-if ice9.max() > 1.5: ice9 = ice9/100
-icy = cv2.resize((ice9 >= 0.5).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-icy &= ~land
-near_ice = geodist(icy, 200.0) < 30
-change((lat > 72 + 1.0*N2) | (near_ice & (lat > 60)), ['Dfc', 'Dfd'], 'ET', 'I6/H5 Dfc to ET')
-# ---- I7: hot deserts on high ground
-zk = 2000 + 150*N3
-change(E > zk, 'BWh', 'BWk', 'I7 BWh to BWk'); change(E > zk, 'BSh', 'BSk', 'I7 BSh to BSk')
-# ---- I8: warm-summer continental on high ground
-change(E > 3000 + 150*N1, ['Dfa', 'Dfb'], 'Dfc', 'I8 Dfa/Dfb to Dfc')
+    # ---- I1: D climates in the low subtropics
+    lat_d = 33 - np.clip(E/1500, 0, 1)*8 + 1.0*N1
+    D2C = {'Dfa': 'Cfa', 'Dfb': 'Cfb', 'Dfc': 'Cfb', 'Dfd': 'Cfb', 'Dsa': 'Csa', 'Dsb': 'Csb', 'Dsc': 'Csb', 'Dsd': 'Csb',
+           'Dwa': 'Cwa', 'Dwb': 'Cwb', 'Dwc': 'Cwb', 'Dwd': 'Cwb'}
+    change((alat < lat_d) & (E < 1500), list(D2C), D2C, 'I1 D to C')
+    # ---- I2-I3: tropical land too far poleward
+    lat_a = 27 + 1.0*N2
+    change(alat > lat_a, ['Af', 'Am'], 'Cfa', 'I3 Af/Am to Cfa')
+    change(alat > lat_a, 'Aw/As', 'Cwa', 'I3 Aw to Cwa')
+    # ---- I4: mediterranean climates at the equator
+    change((alat < 15 + 1.0*N3) & (E < 1000), ['Csa', 'Csb'], 'Aw/As', 'I4 Cs to As')
+    # ---- I5: hot deserts on the equator
+    change((alat < 8 + 0.8*N1) & (E < 1000), 'BSh', 'Aw/As', 'I5 BSh to Aw')
+    change((alat < 8 + 0.8*N1) & (E < 1000), 'BWh', 'BSh', 'I5 BWh to BSh')
+    # ---- I6/H5: subarctic forest in the high Arctic and on coasts against summer sea ice
+    ice9 = np.load('ioaa_ice.npz')['med'][8].astype(np.float32)
+    if ice9.max() > 1.5: ice9 = ice9/100
+    icy = cv2.resize((ice9 >= 0.5).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+    icy &= ~land
+    near_ice = geodist(icy, 200.0) < 30
+    change((lat > 72 + 1.0*N2) | (near_ice & (lat > 60)), ['Dfc', 'Dfd'], 'ET', 'I6/H5 Dfc to ET')
+    # ---- I7: hot deserts on high ground
+    zk = 2000 + 150*N3
+    change(E > zk, 'BWh', 'BWk', 'I7 BWh to BWk'); change(E > zk, 'BSh', 'BSk', 'I7 BSh to BSk')
+    # ---- I8: warm-summer continental on high ground
+    change(E > 3000 + 150*N1, ['Dfa', 'Dfb'], 'Dfc', 'I8 Dfa/Dfb to Dfc')
 
-# ---- specks of the changes take their surroundings
-chg = (F != F0) & land
-for _ in range(2):
-    lab2, k2 = ndi.label(chg, structure=np.ones((3, 3)))
-    sz = np.bincount(lab2.ravel()); small = (sz < 64); small[0] = False
-    sm = small[lab2]
-    F[sm] = F0[sm]; chg = (F != F0) & land
+    # ---- specks of the changes take their surroundings
+    chg = (F != F0) & land
+    for _ in range(2):
+        lab2, k2 = ndi.label(chg, structure=np.ones((3, 3)))
+        sz = np.bincount(lab2.ravel()); small = (sz < 64); small[0] = False
+        sm = small[lab2]
+        F[sm] = F0[sm]; chg = (F != F0) & land
+
 # second check (addendum): lone specks of 15 px or fewer against land of another zone (an island of one zone is not
 # one) take the commonest class round them, outside the protected nations; old specks of the map of 19 December too
 spk = 0

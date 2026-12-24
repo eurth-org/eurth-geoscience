@@ -69,6 +69,11 @@ def itcz(P, m):
     return yy
 
 IJ, IU = itcz(PJ, 0), itcz(PU, 6)
+# third review W7 (review V3): the argmin of the pressure rests on one row for tens of degrees over the oceans; the line
+# is smoothed and given a gentle wandering (about +-1.5 degrees) here, where it is made, so every plate reads one line
+_lw = np.radians(-180 + (np.arange(W) + 0.5)*360/W)
+_wv = 1.0*np.sin(5*_lw + 0.7) + 0.5*np.sin(11*_lw + 2.1)
+IJ = ndi.gaussian_filter1d(IJ.astype(np.float64), 40, mode='wrap') + _wv; IU = ndi.gaussian_filter1d(IU.astype(np.float64), 40, mode='wrap') + _wv
 
 # ---------------------------------------------------------------- centres of action
 import os
