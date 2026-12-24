@@ -1317,6 +1317,9 @@ and cobalt crusts (`min_record_2026.json`) are records, as the oil fields are: t
 again the published ones (uranium 2P: Kalei 85 kt, Marchyydion 281, Suverina 129, Westland 105, Tagmatium 29, Poja 11, since 45 with its Kezanoi deposit moved into it).
 Poja's coal (24 December, the owner): the Hiraj Coalfield, the basin of the record that answers Poja's request, is scaled to
 the request's 12.5 Gt proved (1P; 2P 21.0, 3P 48.2), as first published on 18 December; the other nations are unchanged.
+Open (`review-2026-12-24-7.md`): the basin is now the densest of Eurth (1.1 Mt/km², median 0.1) and lignite, where the
+request names a Donbas / Ruhr type, hard coal (C2); Poja's entry pushes Baltica out of Table 2's 28 rows (C3); were the
+basin ever shared, the whole basin would be scaled, the neighbour's part with it (C9).
 Its review (`review-2026-12-24-4.md`, Z1–Z8) added: the metallogenic provinces (`min_provinces_2026.npy.gz`) and the coal
 basins' figures are part of the records too (Z1, Z2); a missing record stops the build unless `IGS_NEW_RECORD=1` (Z4);
 the mineral lore deposits come from the lore lists of the run, in the record's order, so new requests still take effect and
