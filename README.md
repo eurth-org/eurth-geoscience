@@ -693,8 +693,8 @@ The Köppen–Geiger climate map of Eurth, with 30 classes.
 Planetary temperature: `ebm.py` (seasonal two-dimensional energy-balance model),
 `ebm_inputs.py` (Earth and Eurth geography on a 2° grid) and `ebm_eurth.py` (Eurth
 values as observed Earth values plus the model difference between the two
-geographies). Eurth's 1991–2020 global mean is about 15.3 °C, 0.9 °C warmer than
-the Earth.
+geographies). Eurth's 1991–2020 global mean is about 15.1 °C, 0.8 °C warmer than
+the Earth (15.3 °C before review H6 added the ice under the old legend box).
 
 ### Topography — `topography/`
 - `data/newmap_base.png`: physical base map (relief, sea floor, rivers) rendered
@@ -735,8 +735,11 @@ reset) stopped at once:
   all the raster reads); `oil_model.py` writes it again later and the workflow prints whether the two agree.
 - `ebm_fit.json`, the calibration of the energy-balance model on the Earth, and `ebm_results.json`, made from it:
   the first calibration's file was lost with the working folder, and its script was never kept. `ebm_calibrate.py`
-  reconstructs it from what it gave and was published: Eurth's means on the geography it was first run on, and the
-  global mean of the published Plate 1a on today's (EBM_NUMBERS). Both files are kept in `climatology/data/`; the fit is
+  reconstructs it from what the published Plate 1a shows (global mean 15.14 °C, land minus ocean, annual range over
+  land) and, with less weight, from the means it first gave and the Earth's normals. With it Plate 1a comes back as
+  published: 99.3 % of the planet in the same 5 °C class of annual mean and 98.1 % in the same class of annual range
+  (land 98.3 and 95.9 %), no cell more than one class off, the same extremes (36.7, −58.8, range 63 °C)
+  (`tools/compare_plate1a.py`). Both files are kept in `climatology/data/`; the fit is
   made again only with `EBM_REFIT=1`, the results whenever the fit, the Köppen map or the elevation bands change. The
   climate fields of this rebuild differ a little from those published before it; Tavok's temperature and rain, the
   Köppen map of record, the oil, mineral, uranium and coal records and the settled figures are held by their locks and

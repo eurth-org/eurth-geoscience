@@ -127,7 +127,7 @@ _im = np.unravel_index(np.argmin(np.where(LAND, ANN, 99)), ANN.shape)
 _where = 'summits of the high northern mountains' if _im[0] < H/2 else 'top of the southern ice sheet'
 fig.text(X1, y, f"Eurth extremes of the annual mean: {S['max_ann']:.1f} °C (warmest place) and {S['min_ann']:.1f} °C ({_where});\n"
          f"largest annual range {S['max_range']:.0f} °C, in the continental interiors of high northern latitudes.\n"
-         "Eurth is about 0.9 °C warmer than the Earth: more land in the tropics and subtropics and a smaller southern ice sheet.\n"
+         f"Eurth is about {S['ebm_glob'] - E['glob']:.1f} °C warmer than the Earth: more land in the tropics and subtropics and a smaller southern ice sheet.\n"
          "Earth: observed values (Copernicus/C3S and NOAA, 1991–2020).", fontsize=7.4, color='#444', va='top', linespacing=1.35)
 # ---------- title block ----------
 mark('table', fig)

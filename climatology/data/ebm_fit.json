@@ -1,18 +1,18 @@
 {
- "A": 208.050344899551,
- "D": 0.42980978912695605,
- "C_land": 3147594.9159697783,
- "a2": 0.05687260812323386,
- "a_snow": 0.3000000117608056,
+ "A": 214.49622764966705,
+ "D": 0.3988878786488087,
+ "C_land": 8055194.072324398,
+ "a2": 0.14153618481107016,
+ "a_snow": 0.21909936770996502,
  "earth_model": {
-  "land_range": 16.018,
-  "glob": 14.643,
-  "land": 7.656,
-  "ocean": 17.483,
-  "nh": 14.515,
-  "sh": 14.77,
-  "jan": 13.208,
-  "jul": 15.975
+  "land_range": 15.459,
+  "glob": 14.593,
+  "land": 7.387,
+  "ocean": 17.523,
+  "nh": 14.545,
+  "sh": 14.641,
+  "jan": 13.284,
+  "jul": 15.764
  },
  "earth_observed": {
   "glob": 14.38,
@@ -24,11 +24,11 @@
   "jul": 16.2
  },
  "eurth_first_geography": {
-  "glob": 15.383,
-  "land": 10.77,
-  "ocean": 16.525,
-  "nh": 16.424,
-  "sh": 14.383
+  "glob": 15.305,
+  "land": 10.767,
+  "ocean": 16.401,
+  "nh": 16.285,
+  "sh": 14.366
  },
  "eurth_first_published": {
   "glob": 15.27,
@@ -38,23 +38,21 @@
   "sh": 14.3
  },
  "eurth_now": {
-  "glob": 15.198,
-  "land": 10.488,
-  "ocean": 16.369,
-  "nh": 16.415,
-  "sh": 14.022,
-  "land_ocean": -5.882,
-  "land_range": 11.078
+  "glob": 15.14,
+  "land": 10.473,
+  "ocean": 16.274,
+  "nh": 16.283,
+  "sh": 14.037,
+  "land_ocean": -5.801,
+  "land_range": 11.098
  },
  "eurth_now_published": {
   "glob": 15.14,
-  "land_ocean": -5.9,
+  "land_ocean": -5.8,
   "land_range": 11.1
  },
- "rms_error_earth": 0.9383526261484255,
- "rms_error_eurth": 0.13173660553468497,
- "at_bounds": [
-  "a_snow"
- ],
+ "rms_error_earth": 1.0172108716643418,
+ "rms_error_eurth": 0.058456664126238414,
+ "at_bounds": [],
  "note": "ebm_calibrate.py: reconstructed on 25 December 2026 from the published means of Eurth, the first file having been lost"
 }
