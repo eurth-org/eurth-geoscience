@@ -75,6 +75,7 @@ jobs:
           df -h /
 
       - uses: actions/checkout@v4
+        timeout-minutes: 10          # a runner once hung here
 
       # before the build, so that a missing or expired token stops the run in a minute and not after hours
       - name: Check out Map-Archive
