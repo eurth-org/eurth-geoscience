@@ -14,12 +14,19 @@ def _data(base=''):
     return _D[base]
 
 
-def _weight(shape_full, base=''):
-    """Weight 1 inside Tavok, falling to 0 over about 60 km outside it, on the grid of the stored box."""
+def _weight(shape_full, base='', every=False):
+    """Weight 1 inside Tavok, falling to 0 over about 60 km outside it, on the grid of the stored box.
+
+    EVERY: on the 1000 x 2000 grid, full weight to every cell that touches Tavok (review E31). lock() keeps the older,
+    thinner mask, because the published temperature and rain were made with it."""
     D = _data(base); m = D['mask4']
     d = ndi.distance_transform_edt(~m)
     w = np.clip(1 - d/6.0, 0, 1)
     if shape_full == (2000, 4000): return w
+    if every:                                                           # greatest of the four 2000 x 4000 cells
+        b4, b2 = D['box4'], D['box2']; W4 = np.zeros((2*int(b2[1] - b2[0]) + 2, 2*int(b2[3] - b2[2]) + 2))
+        i, j = int(b4[0] - 2*b2[0]), int(b4[2] - 2*b2[2]); W4[i:i+w.shape[0], j:j+w.shape[1]] = w[:W4.shape[0]-i, :W4.shape[1]-j]
+        return W4.reshape(W4.shape[0]//2, 2, W4.shape[1]//2, 2).max((1, 3))
     return w[::2, ::2]                                                  # 1000 x 2000 grid
 
 
@@ -62,7 +69,7 @@ def lock_array(field, name, key, base='', inside=None, first=False):
     elif shp == (2000, 4000): b = D['box4']
     else: raise SystemExit('tavok_lock: %s is on a grid the lock does not know, %s' % (rk, shp))
     ref = R[rk]; sl = (Ellipsis, slice(int(b[0]), int(b[1])), slice(int(b[2]), int(b[3])))
-    w = _weight(shp, base)[:ref.shape[-2], :ref.shape[-1]]
+    w = _weight(shp, base, every=True)[:ref.shape[-2], :ref.shape[-1]]
     cur = field[sl]
     if cur.shape != ref.shape: raise SystemExit('tavok_lock: %s does not fit its field, %s and %s' % (rk, ref.shape, cur.shape))
     if inside is not None: w = np.where(inside[sl[1:]], w, 0)

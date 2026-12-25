@@ -151,9 +151,8 @@ yy=79.0-len(rows)*RS+RS*0.45; CK.plot([0,100],[yy,yy],color=INK,lw=0.5); yy-=2.2
 CK.text(0,yy,"Eurth total",fontsize=7.4,va='center',fontweight='bold')
 CK.text(86,yy,f"{ST['vol']/1e3:,.0f}",fontsize=7.4,va='center',ha='right',fontweight='bold'); CK.text(100,yy,f"{ST['nintr']}",fontsize=7.4,va='center',ha='right',fontweight='bold')
 CK.plot([0,100],[yy-2.2,yy-2.2],color=INK,lw=1.0)
-CK.text(0,yy-3.6,"Stored water: groundwater in the upper 2 km (porosity times saturated thickness), mostly old and slow to renew; the part renewed\n"
-        "by recharge within a human lifetime is far smaller (IOAA Climate Atlas, Plate 2c). Intrusion: coastal aquifers of dry and\n"
-        "Mediterranean climates where seawater is drawn inland by pumping.",fontsize=5.8,color='#444',va='top',linespacing=1.3)
+CK.text(0,yy-3.6,"Stored water: groundwater in the upper 2 km (porosity times saturated thickness), mostly old and slow to renew; the part renewed by recharge within\n"
+        "a human lifetime is far smaller (IOAA Climate Atlas, Plate 2c). Intrusion: coastal aquifers of dry and Mediterranean climates where seawater is drawn inland by pumping.",fontsize=5.8,color='#444',va='top',linespacing=1.3)
 # ---------- Table 1: major aquifer systems ----------
 TB=fig.add_axes([0.405,0.035,0.345,0.275]); TB.set_xlim(0,100); TB.set_ylim(0,100); TB.axis('off')
 TB.text(0,99,"TABLE 1. MAJOR AQUIFER SYSTEMS",fontsize=10.5,fontweight='bold',va='top')

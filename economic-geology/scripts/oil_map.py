@@ -173,9 +173,8 @@ CK.text(0,yy,"Eurth total",fontsize=7.4,va='center',fontweight='bold')
 for x,key in [(57,'p1'),(70,'p2'),(83,'p3')]: CK.text(x,yy,f"{ST['oil'][key]:,.0f}",fontsize=7.4,va='center',ha='right',fontweight='bold')
 CK.text(100,yy,f"{ST['gas']['p2']:,.0f}",fontsize=7.4,va='center',ha='right',fontweight='bold')
 CK.plot([0,100],[yy-2.2,yy-2.2],color=INK,lw=1.0)
-CK.text(0,yy-3.6,"Reported: national declarations (Eurth wiki, 2018–2026), exact values. IGS: this assessment, including offshore zones to 200 nautical miles; in red\n"
-        "differ from the reported ones by more than 60%. Totals include fields too small to show,\n"
-        "calibrated on the Earth's (about 1 730 billion barrels of oil and 188 trillion m³ of gas proved); oil plus later lore discoveries, gas from each basin's geology.",fontsize=5.8,color='#444',va='top',linespacing=1.3)
+CK.text(0,yy-3.6,"Reported: national declarations (Eurth wiki, 2018–2026), exact values. IGS: this assessment, including offshore zones to 200 nautical miles; in red differ from the reported ones\n"
+        "by more than 60%. Totals include fields too small to show, calibrated on the Earth's (about 1 730 billion barrels of oil and 188 trillion m³ of gas proved); oil plus later lore discoveries, gas from each basin's geology.",fontsize=5.8,color='#444',va='top',linespacing=1.3)
 # ---------- Table 1: largest fields ----------
 TB=fig.add_axes([0.405,0.035,0.345,0.275]); TB.set_xlim(0,100); TB.set_ylim(0,100); TB.axis('off')
 TB.text(0,99,"TABLE 1. LARGEST OIL AND GAS FIELDS",fontsize=10.5,fontweight='bold',va='top')

@@ -1025,7 +1025,7 @@ water only, so ice is full against the shore in winter); the monthly ice is publ
 Tippett and others, 2012), month by month: moisture from the rain or from warm seas, CAPE against 500 hPa with the
 elevated mixed layer of high dry plateaus upwind, 0-6 km shear from Plates 3b-3c, cloud base, poleward low-level flow and
 thunderstorm days; about 1,600 tornadoes a year (14 % EF2+). Maps: tornado days within 80 km, EF2+ days, peak month,
-ingredients in January and July. Tornado alleys: Variota Tornado Alley, Helsium Tornado Alley, Akiiryan Tornado Alley, Kíziáuke Tornado Alley, Occident Tornado Alley, Mesothalassa Tornado Alley. Outputs `ioaa_tornado.npz`, `ioaa_tornado.json`. Lore (Dec 2026, request of Verraine): on Cashari Island the subtropical jet and a moist flow from the southern sea
+ingredients in January and July. Tornado alleys: Mesothalassa, Helsium, Akiiryan, Cashari, Cashari II, Kalei Cool-Season, Kíziáuke and Sa-Ma-Khom. Outputs `ioaa_tornado.npz`, `ioaa_tornado.json`. Lore (Dec 2026, request of Verraine): on Cashari Island the subtropical jet and a moist flow from the southern sea
 extend the alley south over Verraine (Cashari Tornado Alley, about 670 thousand km², autumn peak); the rest of the planet
 is unchanged, the planet total rises to about 1,665 tornadoes a year. Lore (Dec 2026, request of Kalei): cool-season severe weather in Kalei's river basin, as in the Dixie Alley of the
 Earth (November to March): the Kalei Cool-Season Tornado Alley, about 1.2 tornado days a year, and more winter lightning, hail
@@ -1141,8 +1141,8 @@ ecoregions of Plate 6 (largest: Ralzawr savannas, 412 thousand km² a year). Out
 assessments of NREL: the surface winds of Plate 3b raised to 100 m by a power law whose exponent follows the land cover of IGS SIM 2026–30,
 with a terrain exposure term (ridges faster, valleys slower) and a soft ceiling near 13 m/s; a Weibull law of speeds (shape 1.5–3.2 by regime)
 gives the power density and, through the power curve of the IEC turbine class each site needs (a 15 MW machine at sea), the capacity factor.
-Land 6.9 m/s and sea 8.6 m/s on average; capacity factor 32 % on land, 47 % at sea. Technical potential, after excluding ice, towns,
-wetlands, protected areas, reefs, high ground and winter sea ice: 18,687 GW onshore, 487 GW fixed-bottom and 8,331 GW floating offshore
+Land 6.0 m/s and sea 8.5 m/s on average; capacity factor 31 % on land, 48 % at sea. Technical potential, after excluding ice, towns,
+wetlands, protected areas, reefs, high ground and winter sea ice: 17,497 GW onshore, 468 GW fixed-bottom and 7,430 GW floating offshore
 (depths from SIM 2026–25), 81,071 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
 column of Plate 13, now read this model (the `ioaa-plate21` pipeline draws Plates 3c and 13 again after it). Also the windiest season and a table by nation
 with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
