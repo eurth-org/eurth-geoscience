@@ -172,7 +172,7 @@ SUBS_ = [(q['x']/4, q['y']/4, q['name']) for q in FEAT['sub-continents'] + FEAT[
 lakes = []; LAKE = np.zeros((H, W), bool)
 # review E4 (25 December 2026): Lake Ahrana, published with a ratio of 1.32, stays a lake down to 1.2, so that a very small
 # change of the climate does not take a named lake off the map
-KEPT = [(801.97, 177.81)]
+KEPT = [(800, 175)]                                          # a cell of the lake, which is a ring: its centre is dry
 for i in range(1, nd + 1):
     mm = labd == i; A = float(area[mm].sum())
     if A < 2e3: continue
