@@ -140,7 +140,7 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fon
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
 NOTES = ('Equirectangular projection; sphere of radius 6 371 km. Temperatures from a seasonal energy-balance\n'
-         "model (2° grid) calibrated on the Earth, run on Eurth's geography at the 1991–2020 mean CO₂ (375 ppm);\n"
+         "model (2° grid) fitted to Eurth's normals, run on Eurth's geography at the 1991–2020 mean CO₂ (375 ppm);\n"
          'Eurth value = observed Earth + model difference. Downscaled to 10 km (land–sea contrast, 6.5 °C/km on\n'
          'the relief); seasons amplified inland and on coasts downwind of continents. Then, as in atlases built\n'
          'from station data, made consistent with the Köppen map of Eurth (smooth corrections, then cell by cell).\n'

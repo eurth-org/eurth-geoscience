@@ -83,6 +83,11 @@ REG[LAND & (BIO != 15) & ~fire] = 5
 REG[fire & surf & (BIO == 1) & (BA < 2e-3)] = 5
 REG[LAND & (BIO != 15) & (REG == 0)] = 5                                     # second check S2: a desert that burns a little has rare fires
 RN = ['', 'Savanna and grassland fires', 'Shrubland fires', 'Surface fires in forests', 'Crown fires in conifer and boreal forests', 'Rare fires']
+# fourth review X11, review D30 (AGENTS.md rule 1): Tavok's fire fields as published, before the statistics are taken
+from tavok_lock import lock_array, lock_file
+_l = lambda a, k: lock_array(a, 'fire', k)
+D21, D38, FWIm, FWIMAX = _l(D21, 'd21'), _l(D38, 'd38'), _l(FWIm, 'fwim'), _l(FWIMAX, 'fwimax')
+BA, PEAKF, REG = _l(BA, 'ba'), _l(PEAKF, 'peak'), _l(REG, 'reg'); tot = float((BA*area).sum())
 # ---------- fire regions ----------
 NAT = cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 NATN = json.load(open('../nations_oil.json'))['names']
@@ -136,6 +141,5 @@ print('nations', [(d['name'], round(d['burned_km2']/1e3)) for d in st['nations']
 print('places', [(p['name'], p['nation'], round(100*p['ba'], 1), round(p['d21']), p['peak']) for p in st['places'][:12]])
 print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in st.items() if not isinstance(v, list)})
 
-# fourth review X11 (AGENTS.md rule 1): Tavok's fire fields as published on 24 December 2026
-from tavok_lock import lock_file
-lock_file('ioaa_fire.npz', 'fire')
+# the season's packed bits and the region numbers
+lock_file('ioaa_fire.npz', 'fire', done=('d21', 'd38', 'fwim', 'fwimax', 'ba', 'peak', 'reg'))

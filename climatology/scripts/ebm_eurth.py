@@ -1,6 +1,6 @@
 """Eurth planetary temperatures from Eurth's own geography.
 
-Method: the energy-balance model (ebm.py, calibrated on the real Earth: ebm_fit.json) runs on Earth's and
+Method: the energy-balance model (ebm.py, fitted by ebm_calibrate.py: ebm_fit.json) runs on Earth's and
 Eurth's geography with identical physics. Eurth value = observed Earth value + (model Eurth - model Earth).
 Same-model differences cancel most of the model's systematic error.
 Outputs ebm_results.json and ebm_zonal.npz in the working folder. The results carry a checksum of what they were made

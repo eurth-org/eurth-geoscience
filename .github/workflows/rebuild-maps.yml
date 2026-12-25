@@ -118,6 +118,7 @@ jobs:
 
       # stopped before the job's own limit (360 minutes, GitHub's cap), so that the log and the data are still kept
       - name: Build
+        id: build
         timeout-minutes: 325
         run: |
           set -o pipefail
@@ -136,7 +137,7 @@ jobs:
       - name: What the build changed in this repository, and the fields Tavok's lock is taken from
         if: always()
         run: |
-          git status --porcelain --untracked-files=all -- '*/data' | cut -c4- > changed.txt || true
+          git status --porcelain --untracked-files=all -- '*/data/*' | cut -c4- > changed.txt || true
           { echo '### Data files changed in eurth-geoscience'; echo '```'; cat changed.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           tar -cf data-changed.tar -T changed.txt || true
           mkdir -p fields && for f in clim/ioaa_snow.npz clim/ioaa_tornado.npz clim/ioaa_t.npz clim/ioaa_t_zonal.json clim/ioaa_prec.npz \
@@ -156,9 +157,11 @@ jobs:
             fields
           retention-days: 14
 
+      # a build that failed or was cut still publishes what it made, to a review branch only (review D27)
       - name: Publish to Map-Archive
-        if: inputs.publish
+        if: ${{ !cancelled() && inputs.publish && (steps.build.outcome == 'success' || (steps.build.outcome == 'failure' && inputs.archive_branch != 'main')) }}
         run: |
+          NOTE=""; if [ "${{ steps.build.outcome }}" != success ]; then NOTE="INCOMPLETE, the build stopped: "; python tools/export_fills.py build fills || true; fi
           python tools/publish_archive.py build map-archive $( [ "${{ inputs.psd }}" != "true" ] && echo --png-only )
-          mkdir -p map-archive/Fill && cp -r fills/* map-archive/Fill/
-          tools/push_archive.sh map-archive "$BRANCH" "Maps rebuilt by eurth-geoscience ($MAPS), run ${{ github.run_number }} of ${GITHUB_SHA::7}"
+          mkdir -p map-archive/Fill fills && cp -r fills/. map-archive/Fill/
+          tools/push_archive.sh map-archive "$BRANCH" "${NOTE}Maps rebuilt by eurth-geoscience ($MAPS), run ${{ github.run_number }} of ${GITHUB_SHA::7}"

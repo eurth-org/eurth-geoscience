@@ -723,7 +723,9 @@ drawing steps (layers, PSDs) of each sheet running beside the next models, each 
 The PSDs are made by default (`psd` on); `archive_branch` names the Map-Archive branch the results are pushed to: a
 review branch (the default, `rebuild-review`) holds a rebuild until it has been reviewed, and is then merged into
 `main`; the workflow pushes to `main` only with `allow_main` ticked. The log artifact keeps the data files the build changed in this repository (`data-changed.tar`, to be committed
-back by hand) and the fields Tavok's lock is taken from (`tavok-fields.tar`).
+back by hand) and the main fields (`fields/`: temperature, rain,
+snow, tornadoes, nations, coal and the arrays of Tavok's lock). A build that stops half way still publishes what it made,
+marked INCOMPLETE, but never to `main`.
 
 **A build from an empty `build/` folder** (24 December 2026). Until then every build ran in a folder kept from earlier
 runs, and two of its files had never been in the repository, so a fresh build (on GitHub, or after the workspace was
@@ -739,7 +741,8 @@ reset) stopped at once:
   land) and, with less weight, from the means it first gave and the Earth's normals. With it Plate 1a comes back as
   published: 99.3 % of the planet in the same 5 °C class of annual mean and 98.1 % in the same class of annual range
   (land 98.3 and 95.9 %), no cell more than one class off, the same extremes (36.7, −58.8, range 63 °C)
-  (`tools/compare_plate1a.py`). Both files are kept in `climatology/data/`; the fit is
+  (`tools/compare_plate1a.py`); in its table four rounded means move by 0.1 °C (land 10.2, ocean 16.5, southern
+  hemisphere 13.9, January 14.4). It is a fit to the normals, not a model of Eurth's climate sensitivity (review D20). Both files are kept in `climatology/data/`; the fit is
   made again only with `EBM_REFIT=1`, the results whenever the fit, the Köppen map or the elevation bands change. The
   climate fields of this rebuild differ a little from those published before it; Tavok's temperature and rain, the
   Köppen map of record, the oil, mineral, uranium and coal records and the settled figures are held by their locks and
@@ -819,7 +822,7 @@ the IGS sheets they read first (land cover, bathymetry, river basins: `python to
 The `ioaa-plate21` pipeline draws Plates 3c and 13 again after its wind model, which they read.
 
 **Plate 1a, temperature: annual mean and range** (`climatology/scripts/ioaa_t_model.py`,
-`ioaa_p1a_map.py`): the seasonal energy-balance model (`ebm.py`, calibrated on the Earth)
+`ioaa_p1a_map.py`): the seasonal energy-balance model (`ebm.py`, fitted by `ebm_calibrate.py`)
 runs on Eurth's and Earth's geography at the 1991–2020 mean CO₂. Eurth = observed Earth +
 model difference, for the global mean, the land–ocean contrast and by latitude. The 2°
 monthly fields are downscaled to 10 km with the model's land–sea contrast and a lapse rate

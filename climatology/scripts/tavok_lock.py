@@ -72,12 +72,12 @@ def lock_array(field, name, key, base='', inside=None, first=False):
     return out
 
 
-def lock_file(path, name):
-    """lock_array on every array of an npz the lock has values for (Plates 9b and 20)."""
+def lock_file(path, name, done=()):
+    """lock_array on every array of an npz the lock has values for (Plates 9b and 20), but those DONE in memory before."""
     import os
     F = dict(np.load(path)); f = 'tavok_lock_derived.npz'
     if not os.path.exists(f): raise SystemExit("tavok_lock: %s is missing (Tavok's climate is locked, AGENTS.md rule 1)" % f)
-    keys = [k.split(':')[1] for k in np.load(f).files if k.startswith(name + ':')]
+    keys = [k.split(':')[1] for k in np.load(f).files if k.startswith(name + ':') and k.split(':')[1] not in done]
     if not keys: raise SystemExit('tavok_lock: no entry for ' + name)
     for k in keys: F[k] = lock_array(F[k], name, k)
     np.savez_compressed(path, **F)

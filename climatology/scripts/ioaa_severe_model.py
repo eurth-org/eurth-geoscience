@@ -61,6 +61,10 @@ A80 = np.pi*80**2/1e4
 def days(R, per): return (30.4*(1 - np.exp(-R*A80/per/30.4))).sum(0)
 FLA = FL.sum(0); HDAYS = days(HL, 3.0)*LAND; WDAYS = days(WD, 6.0)*LAND; DER = DR.sum(0)*LAND
 FPEAK = np.argmax(FL, 0).astype(np.int8)
+# fourth review X11, review D30 (AGENTS.md rule 1): Tavok's storm fields as published, before the statistics are taken
+from tavok_lock import lock_array, lock_file
+_l = lambda a, k: lock_array(a, 'severe', k)
+FLA, HDAYS, WDAYS, DER, FPEAK = _l(FLA, 'flash'), _l(HDAYS, 'hail'), _l(WDAYS, 'wind'), _l(DER, 'der'), _l(FPEAK, 'fpeak')
 # derecho corridors
 NAT = cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
 NATN = json.load(open('../nations_oil.json'))['names']
@@ -116,6 +120,5 @@ print('hail', [(d['name'], round(d['hail'], 2)) for d in st['nations_hail']])
 print('wind', [(d['name'], round(d['wind'], 1)) for d in st['nations_wind']])
 print('hotspots', [(h['nation'], round(h['lat']), round(h['lon']), round(h['flash'])) for h in st['hotspots']])
 
-# fourth review X11 (AGENTS.md rule 1): Tavok's severe fields as published on 24 December 2026
-from tavok_lock import lock_file
-lock_file('ioaa_severe.npz', 'severe')
+# the corridor numbers and the surge fields
+lock_file('ioaa_severe.npz', 'severe', done=('flash', 'hail', 'wind', 'der', 'fpeak'))

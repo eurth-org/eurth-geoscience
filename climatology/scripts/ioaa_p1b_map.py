@@ -155,7 +155,7 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fon
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Monthly temperatures from a\n"
-         "seasonal energy-balance model (2° grid) calibrated on the Earth, run on Eurth's geography\n"
+         "seasonal energy-balance model (2° grid) fitted to Eurth's normals, run on Eurth's geography\n"
          "at the 1991–2020 mean CO₂ (375 ppm), with a latitude bias correction. Downscaled to 10 km\n"
          "with the model's land–sea contrast and a lapse rate of 6.5 °C/km on the relief; the seasonal\n"
          "contrast over land grows with distance from the sea; simple ocean-current term on coasts.\n"

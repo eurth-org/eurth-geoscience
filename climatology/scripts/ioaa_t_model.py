@@ -1,6 +1,6 @@
 """Temperature fields for IOAA Plate 1 (1991-2020 normals), from the energy-balance model on the full-resolution map.
 
-1. The seasonal EBM (ebm.py, calibrated on the Earth) runs on Eurth's and Earth's geography at the 1991-2020 mean CO2.
+1. The seasonal EBM (ebm.py, fitted by ebm_calibrate.py) runs on Eurth's and Earth's geography at the 1991-2020 mean CO2.
 2. Monthly means are brought to sea level (+6.5 K/km of the 2-degree cell's mean elevation).
 3. Downscaling to 2000 x 4000: bicubic interpolation plus a land-sea term (the model's own contrast between land and
    sea at each latitude and month, applied to the full-resolution coastline), then the lapse rate (6.5 K/km) on the

@@ -17,6 +17,9 @@ observed Earth + (model Eurth - model Earth), as in ebm_eurth.py.
 3. The Earth's observed 1991-2020 normals (ebm_eurth.py's OBS) from the model on the Earth, with a small weight: the
    lost fit was made on them, but how well it met them is not known.
 A weak pull towards ebm.P holds what these figures leave free. Deterministic: the same inputs give the same file.
+Limits (review D20): the fit gives back the published normals, not a climate sensitivity. The albedo of snow comes out
+at 0.22, below that of the ground at high latitudes, so the snow feedback of this model has the wrong sign; do not use
+it to say how Eurth would answer to another forcing.
 The file is kept in climatology/data; EBM_REFIT=1 makes it again.
 """
 import numpy as np, json, sys, os
