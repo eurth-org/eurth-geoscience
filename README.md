@@ -735,7 +735,7 @@ reset) stopped at once:
   `nations_bootstrap.py` (first step of `ioaa-koppen`) breaks the loop: if the file is missing it makes it with
   `oil_model.py`'s own code, on the geology run without the glacial deposits (they do not change land, ice or lakes,
   all the raster reads); `oil_model.py` writes it again later and the workflow prints whether the two agree.
-- `ebm_fit.json`, the calibration of the energy-balance model on the Earth, and `ebm_results.json`, made from it:
+- `ebm_fit.json`, the fitted parameters of the energy-balance model, and `ebm_results.json`, made from it:
   the first calibration's file was lost with the working folder, and its script was never kept. `ebm_calibrate.py`
   reconstructs it from what the published Plate 1a shows (global mean 15.14 °C, land minus ocean, annual range over
   land) and, with less weight, from the means it first gave and the Earth's normals. With it Plate 1a comes back as
