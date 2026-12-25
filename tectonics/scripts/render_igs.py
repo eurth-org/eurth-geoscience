@@ -337,7 +337,7 @@ for r,(i,pl,typ) in enumerate(jrows):
 yb=80.5-len(jrows)*3.55+1.6; TJ.plot([0,100],[yb,yb],color=INK,lw=1.0)
 TJ.text(0,yb-1.5,"R, ridge; T, trench; F, transform fault.",fontsize=6.8,color='#444',va='top')
 
-NOTES="Equirectangular projection (Sanada, 1987); sphere of radius 6 371 km.\nShaded-relief base, coastlines, and shelf limits from the IGS global coastline\ndatabase, version 3 (Kobayashi-Ferrante and Russo, 2019).\nEuler poles from the torque of the driving forces (slab pull, ridge push, collision\nresistance) against basal drag, after Fortunato and Ueda (1975) and Morimoto (1968);\nplate speeds scaled to those forces; plates joined by continental rifts coupled. Boundary segments are classified as transform where\nrelative motion is within 35° of the boundary trend. Triple-junction notation\nafter Mancini and Morimoto (1969)."
+NOTES="Equirectangular projection (Sanada, 1987); sphere of radius 6 371 km.\nShaded-relief base, coastlines, and shelf limits from the IGS global coastline\ndatabase, version 3 (Kobayashi-Ferrante and Russo, 2019).\nEuler poles from the torque of the driving forces (slab pull, ridge push, collision\nresistance) against basal drag, after Fortunato and Ueda (1975) and Morimoto (1968);\nplate speeds scaled to those forces; plates joined by continental rifts coupled.\nBoundary segments are classified as transform where relative motion is within 35°\nof the boundary trend. Triple-junction notation after Mancini and Morimoto (1969)."
 # ---------- title block (in-world) ----------
 X0=0.77; y=0.318
 fig.text(X0,y,"TECTONIC MAP OF EURTH",fontsize=20,fontweight='bold',color=INK,va='top'); y-=0.022

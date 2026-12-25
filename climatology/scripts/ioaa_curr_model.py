@@ -123,14 +123,25 @@ PLACES = [(re.sub(r'\(.*?\)', '', d['name']).replace('*', '').strip(), d['x']*W/
          [(re.sub(r'\(.*?\)', '', d['name']).replace('*', '').strip().title() if d['name'].isupper() else re.sub(r'\(.*?\)', '', d['name']).replace('*', '').strip(),
            d['x']*W/4000, d['y']*H/2000) for d in labels['nations'] if 'RESERVED' not in d['name']]
 UPS = []
+# review E20: the areas of the published issue keep their names: each recorded point names the area it lies nearest to
+REC = None if os.environ.get('IGS_NEW_RECORD') else json.load(open('ioaa_names_2026.json'))
+KEPT = {}
+if REC:
+    _d, (_iy, _ix) = ndi.distance_transform_edt(~UPM, return_indices=True)
+    for r in REC['upwelling']:
+        k = int(upl[_iy[r['i'], r['j']], _ix[r['i'], r['j']]])
+        if dist_km(r['j'], r['i'], _ix[r['i'], r['j']], _iy[r['i'], r['j']]) > 300: print('upwelling: nothing near the recorded', r['name'])
+        elif k in KEPT: print('upwelling:', r['name'], 'is now one area with', KEPT[k])
+        else: KEPT[k] = r['name']
+    used |= {n.replace(' upwelling', '') for n in KEPT.values()}
 for k in range(1, nup + 1):
     m = (upl == k) & UPM
     length = float(m.sum()*km*0.5)
     if length < 300: continue
     ii, jj = np.nonzero(m); w = UPA[ii, jj]; c = np.argmax(w)
     i0, j0 = ii[c], jj[c]
-    nm = None
-    for n, x, y in sorted(PLACES, key=lambda t: dist_km(j0, i0, t[1], t[2])):
+    nm = KEPT[k].replace(' upwelling', '') if k in KEPT else None
+    for n, x, y in ([] if nm else sorted(PLACES, key=lambda t: dist_km(j0, i0, t[1], t[2]))):
         if n not in used and dist_km(j0, i0, x, y) < 1500: nm = n; used.add(n); break
     if nm is None: nm = sea_name(i0, j0)
     sJ, sU = float(UPJ[m].mean()), float(UPU[m].mean())
@@ -138,7 +149,8 @@ for k in range(1, nup + 1):
     UPS.append(dict(name=f"{nm} upwelling", i=int(i0), j=int(j0), lat=float(lat[i0]), lon=float(lon[j0]), max=float(w.max()),
                     mean=float(w.mean()), length_km=float(length), season=season))
 UPS.sort(key=lambda d: -d['mean']*d['length_km'])
-UPS = UPS[:12]
+_kn = set(KEPT.values()); UPS = sorted(UPS, key=lambda d: d['name'] not in _kn)[:12]     # the recorded areas come first into the table
+UPS.sort(key=lambda d: -d['mean']*d['length_km'])
 # ---------------------------------------------------------------- fronts
 SA = SD['ann'].astype(float); SAf = np.where(np.isfinite(SA), SA, np.nan)
 _, (iy, ix) = ndi.distance_transform_edt(~np.isfinite(SAf), return_indices=True); SAf = SAf[iy, ix]

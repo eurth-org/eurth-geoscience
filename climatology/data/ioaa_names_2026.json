@@ -1,0 +1,182 @@
+{
+ "note": "Names of the published issue of 24 December 2026 (Map-Archive), kept from run to run (review E20): the figures beside them are the model's. IGS_NEW_RECORD=1 names everything again.",
+ "local_winds": [
+  {
+   "name": "Antargis Katabatic (Wampanoag coast)",
+   "type": "katabatic",
+   "month": "July",
+   "i": 945,
+   "j": 918
+  },
+  {
+   "name": "Antargis Katabatic (Auriel coast)",
+   "type": "katabatic",
+   "month": "July",
+   "i": 848,
+   "j": 481
+  },
+  {
+   "name": "Casinum Bora",
+   "type": "bora",
+   "month": "January",
+   "i": 178,
+   "j": 1748
+  },
+  {
+   "name": "Verde Foehn",
+   "type": "foehn",
+   "month": "January",
+   "i": 260,
+   "j": 509
+  },
+  {
+   "name": "Ranke Foehn",
+   "type": "foehn",
+   "month": "January",
+   "i": 211,
+   "j": 1441
+  },
+  {
+   "name": "Moritzhafen Bora",
+   "type": "bora",
+   "month": "January",
+   "i": 241,
+   "j": 891
+  },
+  {
+   "name": "Typhon Foehn",
+   "type": "foehn",
+   "month": "July",
+   "i": 799,
+   "j": 706
+  },
+  {
+   "name": "Outlaw Foehn",
+   "type": "foehn",
+   "month": "July",
+   "i": 753,
+   "j": 1221
+  },
+  {
+   "name": "Ailénor Bora",
+   "type": "bora",
+   "month": "July",
+   "i": 833,
+   "j": 481
+  }
+ ],
+ "upwelling": [
+  {
+   "name": "Keelpijp upwelling",
+   "i": 346,
+   "j": 776
+  },
+  {
+   "name": "Savaya upwelling",
+   "i": 282,
+   "j": 1778
+  },
+  {
+   "name": "Sequoyah upwelling",
+   "i": 311,
+   "j": 447
+  },
+  {
+   "name": "Byzantine upwelling",
+   "i": 403,
+   "j": 1649
+  },
+  {
+   "name": "Lotus upwelling",
+   "i": 527,
+   "j": 443
+  },
+  {
+   "name": "Durven upwelling",
+   "i": 213,
+   "j": 985
+  },
+  {
+   "name": "Sunset upwelling",
+   "i": 523,
+   "j": 135
+  },
+  {
+   "name": "Sokhanistan upwelling",
+   "i": 362,
+   "j": 1716
+  },
+  {
+   "name": "Madur upwelling",
+   "i": 525,
+   "j": 811
+  },
+  {
+   "name": "Miiros upwelling",
+   "i": 367,
+   "j": 1645
+  },
+  {
+   "name": "Raga upwelling",
+   "i": 523,
+   "j": 1474
+  },
+  {
+   "name": "Paraia upwelling",
+   "i": 220,
+   "j": 1818
+  }
+ ],
+ "ecoregions": [
+  {
+   "name": "Ahrana steppe",
+   "biome": 8,
+   "x": 3246,
+   "y": 775
+  }
+ ],
+ "cyclones_2026": [
+  {
+   "name": "Nu",
+   "term": "typhoon",
+   "month": "November",
+   "vmax_kmh": 241
+  },
+  {
+   "name": "Colina",
+   "term": "cyclone",
+   "month": "February",
+   "vmax_kmh": 240
+  },
+  {
+   "name": "Inhlokodok",
+   "term": "typhoon",
+   "month": "June",
+   "vmax_kmh": 234
+  },
+  {
+   "name": "Pi",
+   "term": "typhoon",
+   "month": "November",
+   "vmax_kmh": 232
+  },
+  {
+   "name": "Lina",
+   "term": "cyclone",
+   "month": "November",
+   "vmax_kmh": 212
+  },
+  {
+   "name": "Rho",
+   "term": "typhoon",
+   "month": "November",
+   "vmax_kmh": 211
+  },
+  {
+   "name": "Pūnprông",
+   "term": "hurricane",
+   "month": "August",
+   "vmax_kmh": 200
+  }
+ ]
+}

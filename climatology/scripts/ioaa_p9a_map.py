@@ -167,7 +167,7 @@ for a in AL:
     vals = [a['name'].replace(' Tornado Alley', ''), nats, f"{a['area_km2']:,.0f}", f"{a['tornadoes']:.0f}", f"{a['sig_share']:.0f} %", f"{a['max_days']:.1f}", per]
     for x_, v in zip(cx, vals):
         fig.text(x_, y, v, fontsize=6.8, color=INK, va='center', ha='left' if x_ in (cx[0], cx[1], cx[6]) else 'right')
-    y -= 0.0095
+    y -= 0.0095*min(1, 8/len(AL))                                   # review E18: eight rows of room
 y -= 0.004
 lee = [a for a in AL if a['lee']]
 fig.text(X1, y, "Each alley takes the name of the mountain range upwind of it (the lee side, where dry air from the heights caps the warm, moist air\n"

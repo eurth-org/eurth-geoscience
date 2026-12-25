@@ -178,6 +178,7 @@ def _sub(y):
 item(_sub,"Subduction zone (main tsunami source)")
 item(lambda y:EX.plot([1,8],[y,y],color=BC,lw=0.9),"Transform boundary")
 item(lambda y:EX.plot([1,8],[y,y],color=BC,lw=1.3,ls=(0,(1.2,1.2))),"Spreading ridge or rift")
+for a_ in EX.lines+EX.patches: a_.set_clip_on(False)      # review E21: the last symbols fall just under the axes
 # ---------- Table 1: source zones ----------
 TB=fig.add_axes([0.035,0.035,0.30,0.27]); TB.set_xlim(0,100); TB.set_ylim(0,100); TB.axis('off')
 TB.text(0,99,"TABLE 1. MAIN TSUNAMI SOURCES",fontsize=10.5,fontweight='bold',va='top')

@@ -32,7 +32,7 @@
    Northwest type, as the Puget lowlands at 1,000-1,200 mm) and Csb is temperate broadleaf and mixed forest.
 """
 from ioaa_kmap import kmap
-import numpy as np, json, cv2
+import numpy as np, json, cv2, os
 from scipy import ndimage as ndi
 from geodist import geodist                      # km on the sphere (review D)
 from classes import C, IDX
@@ -249,6 +249,15 @@ for nm, c_ in cnt.items():
     if c_ > 1:
         for i, e in enumerate([e for e in ECOS if e['name'] == nm]): e['name'] = f"{nm} {['', 'II', 'III', 'IV', 'V', 'VI'][min(i, 5)]}".strip()
 ECOS.sort(key=lambda e: -e['area_km2'])
+# review E20: a region named after the nation with the most of it changed name when a border of a few cells moved; the
+# recorded ones keep theirs (if another region holds the name, the two change names)
+for r in ([] if os.environ.get('IGS_NEW_RECORD') else json.load(open('ioaa_names_2026.json'))['ecoregions']):
+    e = min((e for e in ECOS if e['biome'] == r['biome']),
+            key=lambda e: ((np.argwhere(ECO == e['id']) - (r['y']/f4, r['x']/f4))**2).sum(1).min())
+    for o in ECOS:
+        if o['name'] == r['name'] and o is not e: o['name'] = e['name']
+    if e['name'] != r['name']: print('ecoregion', e['name'], '->', r['name'], round(e['area_km2']/1e3), 'kkm2')
+    e['name'] = r['name']
 # ---------------------------------------------------------------- statistics
 landA = area[LAND].sum()
 share = {B_[b]: 100*float(area[BIO == b].sum()/landA) for b in range(1, 16)}

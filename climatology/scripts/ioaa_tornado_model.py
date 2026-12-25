@@ -112,6 +112,7 @@ from tavok_lock import lock_array
 _l = lambda a, k: lock_array(a, 'tornado', k)
 RATE, ANN, SIG = _l(RATE, 'mrate'), _l(ANN, 'rate'), _l(SIG, 'sig')
 TDAYS, SDAYS, PEAK = _l(TDAYS, 'days'), _l(SDAYS, 'sdays'), _l(PEAK, 'peak')
+CAPE[0], CAPE[6] = _l(CAPE[0], 'capej'), _l(CAPE[6], 'capeu')           # review E19
 tot = float((ANN*area/1e4)[LAND].sum()); tot_sig = float((SIG*area/1e4)[LAND].sum())
 # ------------------------------------------------------------ alleys
 NAT = cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
@@ -128,7 +129,7 @@ MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
 ALLEY = np.zeros((H, W), np.int16); alleys = []
 for i in range(1, n + 1):
     mm = lab == i; A = float(area[mm].sum())
-    if A < 150e3: continue
+    if A < 160e3: continue                                          # review E18: 150,000 let in a ninth area by 122 km2
     cy, cx = ndi.center_of_mass(mm)
     wgt = (ANN*area)[mm]; tots = float(wgt.sum()/1e4)
     # mountain range upwind (westward in the westerlies) within 2,000 km

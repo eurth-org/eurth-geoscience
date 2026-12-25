@@ -55,7 +55,9 @@ s=rep(s,"blue = deep ocean.\",fontsize=7.6,color='#444',va='bottom')\n",
         "blue = deep ocean.\",fontsize=7.6,color='#444',va='bottom')\ntag('exnote_rel')\nEX.text(0,1,\"Base: Eurth physical map — shaded relief on land, continental shelves in pale blue.\",fontsize=7.6,color='#444',va='bottom')\ntag('explanation')\n")
 s=rep(s,"# ---------- Euler pole table ----------","tag('table1')")
 s=rep(s,"# ---------- triple junction table ----------","tag('table2')")
-s=rep(s,"# ---------- title block (in-world) ----------","tag('title')\nNOTES_REL=NOTES.replace('Coastlines, ice limits, and shelf limits','Shaded-relief base, coastlines, and shelf limits')")
+# review E22: the notes of the relief sheet are read from it (they were made from the flat sheet's and said another method)
+_nr=next(l for l in open('render_igs.py').read().split('\n') if l.startswith('NOTES='))
+s=rep(s,"# ---------- title block (in-world) ----------","tag('title')\nNOTES_REL"+_nr[5:])
 s=rep(s,"fig.text(X0,y,NOTES,fontsize=6.4,color='#333',va='top',linespacing=1.3);",
         "tag('notes_flat'); fig.text(X0,y,NOTES,fontsize=6.4,color='#333',va='top',linespacing=1.3); tag('notes_rel'); fig.text(X0,y,NOTES_REL,fontsize=6.4,color='#333',va='top',linespacing=1.3); tag('title');")
 s=rep(s,"fig.add_artist(plt.Line2D([0.0,1],[0.012,0.012]","tag('footer')\nfig.add_artist(plt.Line2D([0.0,1],[0.012,0.012]")

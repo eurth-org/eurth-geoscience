@@ -170,9 +170,8 @@ CK.text(0,yy,"Eurth total",fontsize=7.4,va='center',fontweight='bold')
 CK.text(52,yy,f"{ST['inst']:,.0f}",fontsize=7.4,va='center',ha='right',fontweight='bold'); CK.text(70,yy,f"{ST['nprod']}",fontsize=7.4,va='center',ha='right',fontweight='bold')
 CK.text(86,yy,f"{ST['nfields']}",fontsize=7.4,va='center',ha='right',fontweight='bold'); CK.text(100,yy,f"{ST['pot']:,.0f}",fontsize=7.4,va='center',ha='right',fontweight='bold')
 CK.plot([0,100],[yy-2.2,yy-2.2],color=INK,lw=1.0)
-CK.text(0,yy-3.6,"Installed: electric capacity of the power plants in operation (2026). Potential: electric capacity the identified fields could sustain for\n"
-        "30 years. The installed total equals the Earth's (about 16 GW); direct uses of low-enthalpy heat (district heating, greenhouses, spas)\n"
-        "are not counted.",fontsize=5.8,color='#444',va='top',linespacing=1.3)
+CK.text(0,yy-3.6,"Installed: electric capacity of the power plants in operation (2026). Potential: electric capacity the identified fields could sustain for 30 years. The installed total\n"
+        "equals the Earth's (about 16 GW); direct uses of low-enthalpy heat (district heating, greenhouses, spas) are not counted.",fontsize=5.8,color='#444',va='top',linespacing=1.3)
 # ---------- Table 1: largest geothermal fields ----------
 TB=fig.add_axes([0.405,0.035,0.345,0.275]); TB.set_xlim(0,100); TB.set_ylim(0,100); TB.axis('off')
 TB.text(0,99,"TABLE 1. LARGEST GEOTHERMAL FIELDS",fontsize=10.5,fontweight='bold',va='top')

@@ -53,6 +53,9 @@ def upper(m, usfc, vsfc):
 
 UJ, VJ, SHJ = upper(0, WD['uj'], WD['vj'])
 UU, VU, SHU = upper(6, WD['uu'], WD['vu'])
+# review E19 (AGENTS.md rule 1): Tavok's values are those of the published issue of 24 December 2026 (tavok_lock.py)
+from tavok_lock import lock_array
+UJ, VJ = lock_array(UJ, 'upper', 'uj'), lock_array(VJ, 'upper', 'vj'); UU, VU = lock_array(UU, 'upper', 'uu'), lock_array(VU, 'upper', 'vu')
 SJ, SU = np.hypot(UJ, VJ), np.hypot(UU, VU)
 zJ, zU = UJ.mean(1), UU.mean(1)
 print('250 hPa zonal-mean u: Jan max N %.1f at %.0f, S %.1f at %.0f; Jul max N %.1f at %.0f, S %.1f at %.0f' % (

@@ -175,7 +175,7 @@ X1 = 0.045; y = 0.232
 fig.text(X1, y, "F. NAME LISTS", fontsize=10, fontweight='bold', color=INK, va='center')
 fig.text(X1+0.075, y, "used in order; a new season goes on from the last name used. From the places of the nations each basin reaches, one per letter;\nin italics, names built from the sounds of those places.", fontsize=6.0, color='#555', va='center', linespacing=1.3); y -= 0.018
 for j, b in enumerate(BB):
-    x_ = X1 + j*0.105
+    x_ = X1 + j*min(0.105, 0.42/len(BB))                             # review E21: five lists end before section G
     fig.text(x_, y, b['name'].replace(' basin', ''), fontsize=6.9, fontweight='bold', color=INK, va='center')
     fig.text(x_, y - 0.0095, f"{b['term']}s", fontsize=6.2, color='#555', va='center', fontstyle='italic')
     yy_ = y - 0.021

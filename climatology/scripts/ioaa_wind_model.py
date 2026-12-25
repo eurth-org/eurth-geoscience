@@ -76,6 +76,9 @@ kat = np.clip(slope/0.002, 0, 1.6)*sm(ICE.astype(float), 3)
 VKJ, VKU = 2.5*kat*down, 6.0*kat*down                                     # January polar summer, July polar winter
 wi = sm(ICE.astype(float), 2)
 VJ = VJ*(1 - 0.5*wi) + VKJ; VU = VU*(1 - 0.5*wi) + VKU
+# review E19 (AGENTS.md rule 1): Tavok's values are those of the published issue of 24 December 2026 (tavok_lock.py)
+from tavok_lock import lock_array
+VJ = lock_array(VJ.real, 'wind', 'uj') + 1j*lock_array(VJ.imag, 'wind', 'vj'); VU = lock_array(VU.real, 'wind', 'uu') + 1j*lock_array(VU.imag, 'wind', 'vu')
 # mean wind speed: the climatological (vector) wind plus the passing weather systems, sqrt(|V|^2 + s^2); s is the
 # transient wind of the Earth, about 2.5 m/s in the tropics and 6 m/s in the storm tracks, 45 % less over land;
 # its amplitude is set so that the mean speed over the oceans is the Earth's 7 m/s
@@ -87,7 +90,7 @@ sigJ, sigU = sig0*(1 + _hw), sig0*(1 - _hw)
 def spd(V, a, sg=None): return np.sqrt(np.abs(V)**2 + (a*(sig0 if sg is None else sg))**2)
 from scipy.optimize import brentq
 aS = brentq(lambda a: float(((spd(VJ, a, sigJ) + spd(VU, a, sigU))/2*cw)[ocean].sum()/cw[ocean].sum()) - 7.0, 0.05, 3.0)
-SJ, SU = spd(VJ, aS, sigJ), spd(VU, aS, sigU)
+SJ, SU = lock_array(spd(VJ, aS, sigJ), 'wind', 'sj'), lock_array(spd(VU, aS, sigU), 'wind', 'su')
 # ---------------------------------------------------------------- monsoons
 ang = np.degrees(np.abs(np.angle(VU/np.where(np.abs(VJ) > 0, VJ, 1))))
 aJ, aU = np.abs(VJ), np.abs(VU)
@@ -182,10 +185,23 @@ final = []
 for c in sorted(LOCAL, key=lambda c: -c['speed']):
     if any(dist_km(c['j'], c['i'], d['j'], d['i']) < 800 and d['type'] == c['type'] for d in final): continue
     final.append(c)
+# review E20: the winds of the published issue keep their names and places; speed and direction are the model's
+REC = None if os.environ.get('IGS_NEW_RECORD') else json.load(open('ioaa_names_2026.json'))
+NOTE = {'foehn': 'warm, dry downslope wind in the lee of the range, winter and spring',
+        'bora': 'cold, gusty fall wind through the mountains to the coast, winter',
+        'katabatic': 'cold downslope wind off the ice sheet, strongest in the polar night'}
+if REC:
+    final = []
+    for r in REC['local_winds']:
+        V_, S_ = (VJ, SJ) if r['month'] == 'January' else (VU, SU)
+        final.append(dict(type=r['type'], month=r['month'], i=r['i'], j=r['j'], note=NOTE[r['type']], name=r['name'],
+                          speed=float(S_[r['i'], r['j']] if r['type'] == 'katabatic' else abs(V_[r['i'], r['j']]))))
+    final.sort(key=lambda c: -c['speed'])
 TYPE = {'foehn': 'Foehn', 'bora': 'Bora', 'sirocco': 'Sirocco', 'katabatic': 'Katabatic'}
 for c in final:
     c['lat'] = float(lat[c['i']]); c['lon'] = float(lon[c['j']])
-    if c['type'] == 'katabatic':
+    if 'name' in c: pass
+    elif c['type'] == 'katabatic':
         n = None
         for nn, x, y in sorted(SEAS, key=lambda t: dist_km(c['j'], c['i'], t[1], t[2])):
             if nn not in used_names: n = nn; used_names.add(nn); break

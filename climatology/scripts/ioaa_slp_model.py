@@ -56,6 +56,9 @@ def slp(m, zon):
     return P.astype(np.float32)
 
 PJ, PU = slp(0, Z_JAN), slp(6, Z_JUL)
+# review E19 (AGENTS.md rule 1): Tavok's values are those of the published issue of 24 December 2026 (tavok_lock.py)
+from tavok_lock import lock_array
+PJ, PU = lock_array(PJ, 'slp', 'jan'), lock_array(PU, 'slp', 'jul')
 HIGH = ELV > 1500                                                         # reduction to sea level not meaningful
 
 # ---------------------------------------------------------------- ITCZ

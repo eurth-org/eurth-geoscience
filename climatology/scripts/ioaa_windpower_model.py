@@ -55,6 +55,9 @@ EXPO = 1 + 0.20*np.tanh(TPI/400)
 # about 10 % less over forest than over grass, a little more over bare ground
 V100 = np.where(LAND, S10*10.0**0.14*10.0**(-0.4*(ALPHA - 0.14)), S10*10.0**0.11)*EXPO
 V100 = np.where(V100 > 10, 10 + 3*np.tanh((V100 - 10)/3), V100)                 # Earth: annual means at hub height peak near 12-13 m/s
+# review E19 (AGENTS.md rule 1): Tavok's values are those of the published issue of 24 December 2026 (tavok_lock.py)
+from tavok_lock import lock_array
+V100 = lock_array(V100, 'windpower', 'v100')
 # Weibull shape
 k = np.full((H, W), 2.0, np.float32)
 k += np.where(~LAND, 0.3, -0.2)
@@ -71,6 +74,7 @@ g1 = np.array([gamma(1 + 1/x) for x in uk])[inv].reshape(k.shape); g3 = np.array
 C = V100/g1                                                                          # Weibull scale
 RHO = 1.225*np.exp(-np.where(LAND, ELV, 0)/8500.0)
 PD = 0.5*RHO*C**3*g3                                                                # W/m2
+PD = lock_array(PD, 'windpower', 'pd')
 # turbine classes: 0 IEC III (rated 10.5), 1 IEC II (12), 2 IEC I (13), 3 offshore (11)
 CLS = np.where(~LAND, 3, np.where(V100 >= 8.5, 2, np.where(V100 >= 7.5, 1, 0))).astype(np.int8)
 RATED = np.array([10.5, 12.0, 13.0, 11.0], np.float32)[CLS]
@@ -81,6 +85,7 @@ for v in vb:
     pw = np.where(v < 3, 0, np.where(v >= 25, 0, np.where(v >= RATED, 1.0, (v**3 - 27)/(RATED**3 - 27))))
     CF += (pdf*pw).astype(np.float32)
 CF *= 0.85*(RHO/1.225)**0.5                                                          # losses; thin air lowers the curve
+CF = lock_array(CF, 'windpower', 'cf')
 # exclusions and potential
 bio = np.load('ioaa_biome.npz')
 PROT = bio['prot'][::2, ::2] | bio['reef'][::2, ::2]

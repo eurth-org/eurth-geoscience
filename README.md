@@ -622,11 +622,11 @@ Dilley and others (2005) and the INFORM Risk Index:
 `build_hp_psd.py` in `topography/scripts`), after the World Atlas of Hydropower & Dams, the stream-reach assessment of
 Kao and others (2014) and the global potential of Hoes and others (2017):
 - Gross theoretical potential, ρ g Q Δh cell by cell along the drainage and discharge of SIM 2026–27, rivers of
-  1 m³/s or more, ice sheets left out: 19,286 TWh a year (2,200 GW), about half the Earth's
+  1 m³/s or more, ice sheets left out: 19,181 TWh a year (2,188 GW), about half the Earth's
   39 000 TWh from half its runoff. Technical potential, 40 % of the gross (the Earth's ratio) on rivers of 2 m³/s
-  or more outside ice and protected areas: 6,876 TWh a year.
+  or more outside ice and protected areas: 6,747 TWh a year.
 - The 60 largest hydropower reaches: rivers of 50 m³/s or more ranked by the power of their fall over about 80 km,
-  at least 250 km apart, installed capacity from the capacity factor of the river regime (184 GW).
+  at least 250 km apart, installed capacity from the capacity factor of the river regime (168 GW).
   Small maps: technical potential of the 40 great basins, pumped-storage terrain (relief within about 30 km),
   river regime with typical capacity factors. Tables: the 15 largest reaches, potential by nation with the
   main basin. Rebuild it after `riverbasins`. `data/hydropower.npz` and `data/hydropower.json`.
@@ -1066,9 +1066,9 @@ without a place name take a name built from the letter trigrams of the region). 
 **Plate 13, solar radiation and sunshine hours** (`ioaa_solar_model.py`, `ioaa_p13_map.py`): radiation at the top of
 the atmosphere by month (FAO-56, the orbit of the energy-balance model); relative sunshine from the monthly rain and
 temperature (warm showers leave sunny spells; dull frontal skies poleward of 30 degrees); irradiation by Angstrom and
-Prescott (land mean 1,656 kWh/m2 a year, 495-2,932); sunshine hours (land mean 2,678); photovoltaic output at the best
+Prescott (land mean 1,627 kWh/m2 a year); sunshine hours (land mean 2,603); photovoltaic output at the best
 tilt with the heat loss of the cells (PVOUT, as the Global Solar Atlas); June and December daily irradiation; solar
-potential by nation (1 % of open land at 50 MWp/km2, 15,856 TWh a year) beside the wind of Plate 21; the sunniest and
+potential by nation (1 % of open land at 50 MWp/km2, 16,956 TWh a year) beside the wind of Plate 21; the sunniest and
 dullest places. Outputs `ioaa_solar.npz`, `ioaa_solar.json`.
 
 **Plate 17, space weather and aurorae** (`ioaa_space_model.py`, `ioaa_p17_map.py`): the San is the Sun, so the NOAA
@@ -1143,7 +1143,7 @@ with a terrain exposure term (ridges faster, valleys slower) and a soft ceiling 
 gives the power density and, through the power curve of the IEC turbine class each site needs (a 15 MW machine at sea), the capacity factor.
 Land 6.9 m/s and sea 8.6 m/s on average; capacity factor 32 % on land, 47 % at sea. Technical potential, after excluding ice, towns,
 wetlands, protected areas, reefs, high ground and winter sea ice: 18,687 GW onshore, 487 GW fixed-bottom and 8,331 GW floating offshore
-(depths from SIM 2026–25), 88,715 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
+(depths from SIM 2026–25), 81,071 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
 column of Plate 13, now read this model (the `ioaa-plate21` pipeline draws Plates 3c and 13 again after it). Also the windiest season and a table by nation
 with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
 
@@ -1366,7 +1366,14 @@ potential, its density, pumped storage) and groundwater recharge are put back to
 keeps the model's discharge over its whole course. Snow (Plate 8a) and tornadoes (Plate 9a) are
 locked too: their published fields were never kept, so the lock holds those of the rebuild of 25 December 2026, which
 fall in the published classes on Tavok (checked against the fills of Map-Archive; tornado days and days of significant
-tornadoes were moved by at most a hundredth of a day at class edges to do so, and 4 pixels of 14,493 still differ). No flag turns Tavok's lock off.
+tornadoes were moved by at most a hundredth of a day at class edges to do so). No flag turns Tavok's lock off.
+Since the review of 25 December (E19) sea-level pressure (Plate 3a), the winds at 10 m (3b) and at 250 hPa (3c), the wind
+energy of Plate 21 (wind at 100 m, power density, capacity factor) and the instability and peak months of Plate 9a are
+locked the same way: fields of the rebuild of 25 December, moved the least that puts them in the classes the published
+fills show on Tavok (about a dozen pixels of Plates 9a and 21, at class edges, still differ).
+Names (E20): `climatology/data/ioaa_names_2026.json` keeps the named local winds of Plate 3b with their places, the
+upwelling areas of Plate 4b, the Ahrana steppe of Plate 6 and the named storms of 2026 of Plate 12 as published; the
+figures beside them are the model's. `IGS_NEW_RECORD=1` names them again.
 Its review (`review-2026-12-24-4.md`, Z1–Z8) added: the metallogenic provinces (`min_provinces_2026.npy.gz`) and the coal
 basins' figures are part of the records too (Z1, Z2); a missing record stops the build unless `IGS_NEW_RECORD=1` (Z4);
 the mineral lore deposits come from the lore lists of the run, in the record's order, so new requests still take effect and

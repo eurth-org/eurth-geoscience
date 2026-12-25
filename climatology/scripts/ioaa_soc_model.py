@@ -15,7 +15,7 @@ Climate" reports). The year is a model year, built from the climate of the atlas
 Tropical cyclones of 2026: one year of the synthetic model of Plates 10a-10b (seed 2026), named from the lists of
 Plate 10b. Reference period 1991-2020.
 """
-import numpy as np, json, cv2
+import numpy as np, json, cv2, os
 from scipy import ndimage as ndi
 H, W = 1000, 2000
 lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
@@ -133,6 +133,17 @@ for s in order:
         land = NATN[int(np.bincount(nn).argmax()) - 1] if len(nn) else 'unclaimed coast'
     cat = int(np.digitize(vmax[s], [33, 43, 50, 58, 70]))
     storms.append(dict(name=nm, basin=b['name'], term=b['term'], month=MONS[int(mo[s])], vmax_kmh=float(vmax[s]*3.6), cat=cat, ace=float(ace[s]), landfall=land))
+# review E20: the storms the published sheet names keep their names (same basin type and month, peak wind within 3 %); a
+# storm that held one of these names takes the other's
+for r in ([] if os.environ.get('IGS_NEW_RECORD') else json.load(open('ioaa_names_2026.json'))['cyclones_2026']):
+    c = [d for d in storms if d['term'] == r['term'] and d['month'] == r['month'] and abs(d['vmax_kmh']/r['vmax_kmh'] - 1) < 0.03]
+    if not c: print('cyclones of 2026: no storm like the recorded', r['name']); continue
+    d = min(c, key=lambda d: abs(d['vmax_kmh'] - r['vmax_kmh']))
+    if d['name'] == r['name']: continue
+    print('cyclones of 2026:', d['name'], '->', r['name'])
+    for o in storms:
+        if o['basin'] == d['basin'] and o['name'] == r['name']: o['name'] = d['name']
+    d['name'] = r['name']
 cy = {}
 for b in RJ:
     ss = [d for d in storms if d['basin'] == b['name']]
