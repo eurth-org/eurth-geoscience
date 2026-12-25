@@ -7,7 +7,7 @@
    full-resolution relief. On the southern ice sheet the relief grid is replaced by the map's elevation bands (the grid
    held it at a flat 6.1-6.6 km, which made the ice 20-40 C too cold and, through step 5, lifted all other land by +6 C).
 4. Seasonal contrast amplified inland and on coasts downwind of continents (westerly fetch, 30-70 degrees).
-5. Land and ocean means are matched to Eurth's 1991-2020 values (ebm_results.json: land 10.8, ocean 16.3 C), which
+5. Land and ocean means are matched to Eurth's 1991-2020 values (ebm_results.json), which
    come from the observed Earth plus the model difference Eurth - Earth. The land offset grows with the distance from
    the sea (e-folding 150 km): coasts and small islands follow the sea around them.
 6. Consistency with the Koppen map of Eurth (the map of record): smooth corrections of the coldest and warmest month
@@ -156,7 +156,7 @@ for it in range(40):
     TM = limits(TM0 + OFF[None])
     ann = TM.mean(0)
     ml = float((ann*cosl)[L].sum()/cosl[L].sum()); mo = float((ann*cosl)[~L].sum()/cosl[~L].sum())
-    # keep Eurth's global mean (15.27 C) and its land-ocean difference (land 10.8, ocean 16.3)
+    # keep Eurth's global mean (15.1 C) and its land-ocean difference (ebm_results.json)
     dd = (target['land'] - target['ocean']) - (ml - mo)
     dg = target['glob'] - (fl*ml + (1 - fl)*mo)
     dl, do = dg + (1 - fl)*dd, dg - fl*dd

@@ -21,9 +21,10 @@ def earth():
         b = (LAg > la0) & (LAg < la1) & (LOg > lo0) & (LOg < lo1); des[b] = land[b]
     return land, ice, elev, des
 
-def eurth(d='.'):
-    """d: folder with lv_new.npy (elevation bands), cls3.npy (Koppen classes) and classes.py."""
-    lv = np.load(f'{d}/lv_new.npy'); cl = np.load(f'{d}/cls3.npy')
+def eurth(d='.', cls='cls3.npy', h6=True):
+    """d: folder with lv_new.npy (elevation bands), cls3.npy (Koppen classes) and classes.py.
+    cls, h6: another Koppen grid, and the ice under the old legend box left out (h6=False), for ebm_calibrate.py."""
+    lv = np.load(f'{d}/lv_new.npy'); cl = np.load(f'{d}/{cls}')
     import cv2
     blk = lambda a: cv2.resize(a.astype(np.float32), (NX, NY), interpolation=cv2.INTER_AREA)
     landm = lv >= 1
@@ -35,6 +36,6 @@ def eurth(d='.'):
     idx = {k[0]: i for i, k in enumerate(KC)}
     # review H6: the land of the southern ice sheet that has no class (under the old legend box) is ice too
     _lat = (90 - (np.arange(cl.shape[0]) + 0.5)*180/cl.shape[0])[:, None]
-    ice = blk(((cl == idx['EF']) | (landm & (cl < 0) & (_lat < -60))).astype(np.float32))
+    ice = blk(((cl == idx['EF']) | (h6 & landm & (cl < 0) & (_lat < -60))).astype(np.float32))
     des = blk(np.isin(cl, [idx['BWh'], idx['BWk']]).astype(np.float32))
     return land, ice, elev, des

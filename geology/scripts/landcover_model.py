@@ -93,6 +93,9 @@ LC[LANDN & (BIO == 15)] = 14                                                    
 LC[LANDN & (BIO == 15) & ((AI < 0.2) | (E > 2500) | (TANN < -18))] = 4             # polar desert and rock
 LC[ice | (GLC & LAND)] = 2
 LC[LAKE] = 1
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are those of a published issue (tavok_lock.py)
+import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_array
+LC = lock_array(LC, 'landcover', 'cover', 'clim/')
 LCN = ['Open water', 'Perennial ice and snow', 'Developed (urban)', 'Barren land (rock, sand, desert)', 'Evergreen broadleaf forest',
        'Deciduous broadleaf forest', 'Needleleaf forest', 'Mixed and temperate broadleaf forest', 'Shrubland', 'Grassland and savanna',
        'Pasture and rangeland', 'Cultivated crops', 'Wetlands', 'Tundra']
@@ -107,6 +110,7 @@ HF = np.clip(ndi.gaussian_filter(HF.astype(np.float32), 1.0), 0, 50)*LANDN
 TREE = np.isin(LC, (5, 6, 7, 8)).astype(np.float32)
 c = 44; num = cv2.resize(TREE*area, (W//c, H//c), interpolation=cv2.INTER_AREA); den = cv2.resize(LANDN*area, (W//c, H//c), interpolation=cv2.INTER_AREA)
 TC = np.where(LANDN, cv2.resize(num/np.maximum(den, 1e-6), (W, H), interpolation=cv2.INTER_LINEAR), -1)   # review R13: smooth, not the cells' squares
+TC = lock_array(TC.astype(np.float32), 'landcover', 'treecover', 'clim/')
 # ---------- nations ----------
 NT = []
 for i, nm in enumerate(NATN, 1):
@@ -116,9 +120,6 @@ for i, nm in enumerate(NATN, 1):
     NT.append(dict(name=nm, land=a, crop=float(ba[12]), pasture=float(ba[11]), forest=float(ba[5:9].sum()), urban=float(ba[3]),
                    pop=pop(nm), dens=(pop(nm) or 0)/a, hf=float((HF[m]*area[m]).sum()/a)))
 np.savez_compressed('landcover.npz', cover=LC, density=np.round(np.clip(DENS, 0, 30000)).astype(np.int16), footprint=np.round(HF*10).astype(np.int16), treecover=TC.astype(np.float32))
-# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
-import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_file
-lock_file('landcover.npz', 'landcover', ['cover', 'treecover'], 'clim/')
 json.dump(dict(classes=LCN, km2=LA, earth=EARTH, land_km2=TOT, pop=TOTPOP, nations=NT, cities=sorted(CP, key=lambda c: -c['pop'])[:30],
                hf_mean=float((HF*area)[LANDN].sum()/area[LANDN].sum()), wild=float(area[LANDN & (HF < 1)].sum())), open('landcover.json', 'w'), ensure_ascii=False)
 for n in sorted(NT, key=lambda n: -n['crop'])[:10]: print(n['name'], round(n['crop']/1e3), round(100*n['crop']/n['land']), round(100*n['forest']/n['land']), round(n['dens']))

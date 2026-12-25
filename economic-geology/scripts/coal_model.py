@@ -71,6 +71,19 @@ RANK[COAL&u('Pzs')&(SED>5.5)]=4
 RANK[COAL&u('Mzo','Pzo')]=3                                    # coal measures folded into mountain belts
 RANK[COAL&u('Czo')]=np.where(SED[COAL&u('Czo')]>4,3,2)        # review P5: young coal folded in Cenozoic belts is mostly sub-bituminous to bituminous
 RANK=np.where(COAL,np.maximum(RANK,1),0).astype(np.uint8)
+# the owner, 24 December 2026 (review C2, path B): Poja's coal basins are those first published on 18 December, the
+# Zelemkhovo Coal Basin and the Gorlenje Coalfield, whose outlines and ranks the geology of later runs no longer gives
+# (its lore circle now lies mostly on the Cenozoic fold belt). They are a record (coal_poja_2026.npz), read off the
+# overlays published on 18 and 19 December, with the areas of the basins as published; they take the place of the
+# model's coal in Poja, before the peat, which stays clear of them (review D4)
+if os.path.exists('coal_poja_2026.npz'):
+    _z=np.load('coal_poja_2026.npz'); _x0,_y0=int(_z['x0']),int(_z['y0']); _r=_z['rank']
+    _P=(NAT==NI('Poja')); RANK[_P]=0; _sl=(slice(_y0,_y0+_r.shape[0]),slice(_x0,_x0+_r.shape[1]))
+    _m=(_r>0)&(_P&LANDF)[_sl]; _w=RANK[_sl]; _w[_m]=_r[_m]
+    if (_m.sum()<(_r>0).sum()): print('coal_model: warning, %d cells of the Poja record are not on its land today' % ((_r>0).sum()-_m.sum()))
+    COAL=RANK>0
+elif not os.environ.get('IGS_NEW_RECORD'):
+    raise SystemExit('coal_model: coal_poja_2026.npz is missing (review C2); set IGS_NEW_RECORD=1 to draw Poja from the model')
 # climate of Plates 1 and 2 (review A27, A28: the rules read the climate, not the latitude)
 _AI=cv2.resize(np.nan_to_num(np.load('clim/ioaa_prec.npz')['ai'].astype(np.float32),nan=1.0),(W,H),interpolation=cv2.INTER_LINEAR)
 _TA=cv2.resize(np.nan_to_num(np.load('clim/ioaa_t.npz')['ann'].astype(np.float32),nan=10.0),(W,H),interpolation=cv2.INTER_LINEAR)
@@ -81,17 +94,6 @@ PEAT=ndi.binary_opening(g(PEAT,2)>0.5,iterations=2)
 _l,_n=ndi.label(PEAT)
 if _n:
     _s=ndi.sum(np.ones((H,W)),_l,range(1,_n+1)); PEAT[np.isin(_l,1+np.where(_s<80)[0])]=False
-# the owner, 24 December 2026 (review C2, path B): Poja's coal basins are those first published on 18 December, the
-# Zelemkhovo Coal Basin and the Gorlenje Coalfield, whose outlines and ranks the geology of later runs no longer gives
-# (its lore circle now lies mostly on the Cenozoic fold belt). They are a record (coal_poja_2026.npz, read off the
-# published overlay of 19 December), drawn in place of the model's coal in Poja; the peat is left as the model makes it.
-if os.path.exists('coal_poja_2026.npz'):
-    _z=np.load('coal_poja_2026.npz'); _x0,_y0=int(_z['x0']),int(_z['y0']); _r=_z['rank']
-    _P=NAT==NI('Poja'); RANK[_P&(RANK>0)]=0
-    _w=RANK[_y0:_y0+_r.shape[0],_x0:_x0+_r.shape[1]]; _m=(_r>0)&_P[_y0:_y0+_r.shape[0],_x0:_x0+_r.shape[1]]; _w[_m]=_r[_m]
-    COAL=RANK>0
-elif not os.environ.get('IGS_NEW_RECORD'):
-    raise SystemExit('coal_model: coal_poja_2026.npz is missing (review C2); set IGS_NEW_RECORD=1 to draw Poja from the model')
 # ---------------------------------------------------------------- basins: names, reserves
 places=[(s['x'],s['y'],s['name'].replace('- ','-')) for s in LBL['places']]
 _known=list(LBL['places'])

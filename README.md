@@ -721,8 +721,8 @@ the repository secret `MAP_ARCHIVE_TOKEN`. Locally, `python tools/run.py --paral
 drawing steps (layers, PSDs) of each sheet running beside the next models, each started only when there is memory.
 
 The PSDs are made by default (`psd` on); `archive_branch` names the Map-Archive branch the results are pushed to: a
-review branch (for example `rebuild-2026-12-24`) holds a rebuild until it has been reviewed, and is then merged into
-`main`. The log artifact keeps the data files the build changed in this repository (`data-changed.tar`, to be committed
+review branch (the default, `rebuild-review`) holds a rebuild until it has been reviewed, and is then merged into
+`main`; the workflow pushes to `main` only with `allow_main` ticked. The log artifact keeps the data files the build changed in this repository (`data-changed.tar`, to be committed
 back by hand) and the fields Tavok's lock is taken from (`tavok-fields.tar`).
 
 **A build from an empty `build/` folder** (24 December 2026). Until then every build ran in a folder kept from earlier
@@ -735,11 +735,15 @@ reset) stopped at once:
   all the raster reads); `oil_model.py` writes it again later and the workflow prints whether the two agree.
 - `ebm_fit.json`, the calibration of the energy-balance model on the Earth, and `ebm_results.json`, made from it:
   the first calibration's file was lost with the working folder, and its script was never kept. `ebm_calibrate.py`
-  makes it again (see Plate 1a); both files are now kept in `climatology/data/`, and the steps that make them (first
-  in the pipelines of Plates 1a–1c) run only when a file is missing or with `EBM_REFIT=1`. The new calibration is not
-  the lost one, so the climate fields of this rebuild differ a little from those published before it; Tavok's
-  temperature and rain, the Köppen map of record, the oil, mineral, uranium and coal records and the settled figures
-  are held by their locks and records. The Earth model also needs the package `global-land-mask`.
+  reconstructs it from what it gave and was published: Eurth's means on the geography it was first run on, and the
+  global mean of the published Plate 1a on today's (EBM_NUMBERS). Both files are kept in `climatology/data/`; the fit is
+  made again only with `EBM_REFIT=1`, the results whenever the fit, the Köppen map or the elevation bands change. The
+  climate fields of this rebuild differ a little from those published before it; Tavok's temperature and rain, the
+  Köppen map of record, the oil, mineral, uranium and coal records and the settled figures are held by their locks and
+  records. The Earth model also needs the package `global-land-mask`.
+- the order of the maps: the geology reads the ice of Plate 11 and Plate 2c the aquifers of the hydrogeology, which came
+  later in `ORDER`; every map now comes after those it reads (review D14). A single map or a group (`igs`) still needs
+  the outputs of the maps it reads: on an empty folder build `all`.
 
 ## Conventions
 
@@ -1337,21 +1341,24 @@ and cobalt crusts (`min_record_2026.json`) are records, as the oil fields are: t
 3ed9902) are read back, so the climate no longer redraws them, and the national figures of SIM 2026-14b and 2026-13 are
 again the published ones (uranium 2P: Kalei 85 kt, Marchyydion 281, Suverina 129, Westland 105, Tagmatium 29, Poja 11, since 45 with its Kezanoi deposit moved into it).
 Poja's coal (24 December, the owner; review C2, path B): Poja's coal basins are again those first published on 18
-December, the Zelemkhovo Coal Basin (about 45,100 km², mostly sub-bituminous) and the Gorlenje Coalfield (about 18,600 km²,
-mostly lignite), whose outlines the geology of later runs no longer gave (the lore circle now lies mostly on the Cenozoic
+December, the Zelemkhovo Coal Basin (40,900 km², two thirds sub-bituminous) and the Gorlenje Coalfield (17,400 km², two
+thirds lignite), whose outlines the geology of later runs no longer gave (the lore circle now lies mostly on the Cenozoic
 fold belt, so the model drew only the small Hiraj Coalfield, 11,600 km²). Their outlines and ranks are a record,
-`coal_poja_2026.npz`, read off the coal overlay published on 19 December (Map-Archive 9d25ed10; the cells under the
-deposit symbols filled from their neighbours), drawn in place of the model's coal in Poja; their figures are those of 18
+`coal_poja_2026.npz`, read off the coal overlays published on 18 and 19 December (Map-Archive e8a1b8ee, 9d25ed10): the
+edge is the middle of the drawn outline; under the deposit symbols (108 of 891 cells) edge and rank are inferred, so that
+each basin has its published area. They take the place of the model's coal in Poja; their figures are those of 18
 December, scaled to the request's 12.5 Gt proved (1P). Density about 0.2 Mt/km². No hard coal: the request names a
 Donbas / Ruhr type, and the basins are, as on 18 December, lignite and sub-bituminous (the owner chose this path
 knowing it). Baltica's drop out of Table 2 (C3) and the symbol on the Poja–Ulfheimr border (P9) are left as they are
 (the owner). Open: were a basin ever shared, the whole basin would be scaled, the neighbour's part with it (C9).
 Tavok's derived plates (24 December, the owner; review Y11): besides Plates 20 and 9b, Tavok's land cover (cover,
-tree cover), lakes and wetlands (wetland, fraction, peat carbon), river runoff, discharge and regime, hydropower and
-groundwater (recharge class, recharge, per capita) are locked to the published issue of 24 December (Map-Archive
-3cd4db2, the data in the repository then), and its tornadoes (Plate 9a) and snow (Plate 8a) to the rebuild of 24
-December (their fields were never kept, so the issue before cannot be read back). `tavok_lock.lock_file()` now takes
-both grids, stops on a missing lock file or entry and names the arrays it locks.
+tree cover), lakes and wetlands (wetland, share, peat carbon), river runoff, discharge and regime, hydropower (gross
+potential, its density, pumped storage) and groundwater recharge are put back to the published issue of 24 December
+(Map-Archive 3cd4db2, the data in the repository then), in memory, before any statistic is taken (`lock_array()` in
+`tavok_lock.py`), so that tables and maps agree. A river that mostly drains other lands, as the one along Tavok's border,
+keeps the model's discharge over its whole course. Snow (Plate 8a) and tornadoes (Plate 9a) are **not locked yet**:
+their published fields were never kept; snow follows from Tavok's locked temperature and rain. Their values are to be
+stored from the first reviewed rebuild. No flag turns Tavok's lock off.
 Its review (`review-2026-12-24-4.md`, Z1–Z8) added: the metallogenic provinces (`min_provinces_2026.npy.gz`) and the coal
 basins' figures are part of the records too (Z1, Z2); a missing record stops the build unless `IGS_NEW_RECORD=1` (Z4);
 the mineral lore deposits come from the lore lists of the run, in the record's order, so new requests still take effect and

@@ -105,6 +105,12 @@ A80 = np.pi*80**2/1e4
 def days(R): return (30.4*(1 - np.exp(-R*A80/2.0/30.4))).sum(0)
 TDAYS = days(RATE)*LAND; SDAYS = days(RATE*SIGF)*LAND
 PEAK = np.argmax(RATE, 0).astype(np.int8)
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are those of a published issue (tavok_lock.py)
+# the published fields were never kept, so there are none to put back yet (first=True): stored from the first reviewed rebuild
+from tavok_lock import lock_array
+_l = lambda a, k: lock_array(a, 'tornado', k, first=True)
+RATE, ANN, SIG = _l(RATE, 'mrate'), _l(ANN, 'rate'), _l(SIG, 'sig')
+TDAYS, SDAYS, PEAK = _l(TDAYS, 'days'), _l(SDAYS, 'sdays'), _l(PEAK, 'peak')
 tot = float((ANN*area/1e4)[LAND].sum()); tot_sig = float((SIG*area/1e4)[LAND].sum())
 # ------------------------------------------------------------ alleys
 NAT = cv2.resize(np.load('../nations.npy').astype(np.int16), (W, H), interpolation=cv2.INTER_NEAREST)
@@ -164,9 +170,6 @@ st = dict(total=tot, sig_total=tot_sig, sig_share=100*tot_sig/tot, nh=float((ANN
 np.savez_compressed('ioaa_tornado.npz', days=TDAYS.astype(np.float32), sdays=SDAYS.astype(np.float32), rate=ANN.astype(np.float32), sig=SIG.astype(np.float32),
                     peak=PEAK, alley=ALLEY, mrate=RATE.astype(np.float16), cape=CAPE.max(0).astype(np.float32), capej=CAPE[0].astype(np.float32), capeu=CAPE[6].astype(np.float32),
                     s06j=S06[0].astype(np.float32), s06u=S06[6].astype(np.float32))
-# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
-from tavok_lock import lock_file
-lock_file('ioaa_tornado.npz', 'tornado')
 json.dump(dict(stats=st), open('ioaa_tornado.json', 'w'), indent=1, ensure_ascii=False)
 print('total %.0f, sig %.0f (%.1f %%), NH %.0f, max days %.1f' % (tot, tot_sig, st['sig_share'], st['nh'], st['max_days']))
 for a in alleys: print(a['name'], a['nations'], round(a['area_km2']/1e3), 'kkm2', round(a['tornadoes']), 'tor', round(a['sig_share']), '% sig', round(a['max_days'], 1), a['peak'], a['season'], round(a['lat']), round(a['lon']), round(a['cape']), round(a['shear']))

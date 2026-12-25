@@ -36,37 +36,48 @@ def lock(field, key):
     return out
 
 
-def lock_file(path, name, keys=None, base=''):
-    """Fourth review X11, fifth review Y11: the plates derived from the climate on Tavok are put back inside Tavok to
-    their values of a published issue of 24 December 2026, kept in tavok_lock_derived.npz (key NAME:ARRAY, on the box of
-    the array's grid: 1000 x 2000 or 2000 x 4000). X11 (fire weather and season, Plate 20; thunderstorms, hail,
-    lightning and wind, Plate 9b): the issue of Map-Archive 3ed9902. Y11 (tornadoes, Plate 9a; snow, Plate 8a; land
-    cover, lakes and wetlands, river runoff and discharge, hydropower, groundwater): the issue of Map-Archive 3cd4db2.
-    Floats are blended over the narrow band, classes and counts are replaced inside Tavok. KEYS limits the arrays (each
-    must be in the lock); BASE is the folder of the lock files ('clim/' for the IGS scripts). Rewrites the npz in place.
-    A missing lock file stops the build unless IGS_NEW_RECORD=1."""
+def lock_array(field, name, key, base='', inside=None, first=False):
+    """Tavok's part of a derived field put back to its value of a published issue (fourth review X11, fifth review Y11).
+
+    tavok_lock_derived.npz holds the values, as NAME:KEY on the box of the field's grid (1000 x 2000 or 2000 x 4000):
+    fire weather (Plate 20) and severe storms (Plate 9b) of Map-Archive 3ed9902; land cover, lakes and wetlands, runoff,
+    discharge and regime, hydropower and groundwater of 3cd4db2. Called on the field in memory, before any statistic is
+    taken from it, so that a sheet's tables agree with its map (review D10).
+    Floats are blended over the narrow band outside Tavok; integers, classes and masks are replaced inside it only.
+    INSIDE: a mask of the grid; only its cells are put back. BASE: the folder of the lock files ('clim/' for IGS scripts).
+    FIRST: the field has no published values kept yet; the call says so and changes nothing. Once they are stored, take
+    FIRST out. Anything missing otherwise stops the build: no flag turns the lock off (review D12, AGENTS.md rule 1)."""
     import os
-    if not os.path.exists(base + 'tavok_lock_derived.npz'):
-        if os.environ.get('IGS_NEW_RECORD'): return
-        raise SystemExit('tavok_lock: %stavok_lock_derived.npz is missing (Tavok\'s climate is locked, AGENTS.md rule 1)' % base)
-    R = np.load(base + 'tavok_lock_derived.npz'); D = _data(base)
-    F = dict(np.load(path))
-    for k in (keys if keys is not None else list(F)):
-        rk = name + ':' + k
-        if rk not in R.files:
-            if keys is None: continue
-            raise SystemExit('tavok_lock: %s has no entry %s' % (base + 'tavok_lock_derived.npz', rk))
-        shp = F[k].shape[-2:]
-        if shp == (1000, 2000): b = D['box2']
-        elif shp == (2000, 4000): b = D['box4']
-        else: raise SystemExit('tavok_lock: %s:%s is on a grid the lock does not know, %s' % (path, k, shp))
-        ref = R[rk]; sl = (Ellipsis, slice(int(b[0]), int(b[1])), slice(int(b[2]), int(b[3])))
-        ww = _weight(shp, base)[:ref.shape[-2], :ref.shape[-1]]
-        cur = F[k][sl]
-        if cur.shape != ref.shape: raise SystemExit('tavok_lock: %s does not fit %s:%s' % (rk, path, k))
-        if np.issubdtype(F[k].dtype, np.floating):
-            new = (cur.astype(np.float32)*(1 - ww) + ref.astype(np.float32)*ww).astype(F[k].dtype)
-        else:
-            new = np.where(ww >= 0.999, ref, cur).astype(F[k].dtype)
-        F[k] = F[k].copy(); F[k][sl] = new
+    f = base + 'tavok_lock_derived.npz'; rk = name + ':' + key
+    if not os.path.exists(f): raise SystemExit("tavok_lock: %s is missing (Tavok's climate is locked, AGENTS.md rule 1)" % f)
+    R = np.load(f); D = _data(base)
+    if rk not in R.files:
+        if first: print('tavok_lock: NOT LOCKED YET, no published values kept for', rk); return field
+        raise SystemExit('tavok_lock: %s has no entry %s' % (f, rk))
+    if first: raise SystemExit('tavok_lock: %s has values now; take first=True out of its call' % rk)
+    shp = field.shape[-2:]
+    if shp == (1000, 2000): b = D['box2']
+    elif shp == (2000, 4000): b = D['box4']
+    else: raise SystemExit('tavok_lock: %s is on a grid the lock does not know, %s' % (rk, shp))
+    ref = R[rk]; sl = (Ellipsis, slice(int(b[0]), int(b[1])), slice(int(b[2]), int(b[3])))
+    w = _weight(shp, base)[:ref.shape[-2], :ref.shape[-1]]
+    cur = field[sl]
+    if cur.shape != ref.shape: raise SystemExit('tavok_lock: %s does not fit its field, %s and %s' % (rk, ref.shape, cur.shape))
+    if inside is not None: w = np.where(inside[sl[1:]], w, 0)
+    if np.issubdtype(ref.dtype, np.floating):
+        new = np.where(w > 0, cur.astype(np.float32)*(1 - w) + ref.astype(np.float32)*w, cur)
+    else:
+        new = np.where(w >= 0.999, ref, cur)
+    out = field.copy(); out[sl] = new.astype(field.dtype)
+    return out
+
+
+def lock_file(path, name):
+    """lock_array on every array of an npz the lock has values for (Plates 9b and 20)."""
+    import os
+    F = dict(np.load(path)); f = 'tavok_lock_derived.npz'
+    if not os.path.exists(f): raise SystemExit("tavok_lock: %s is missing (Tavok's climate is locked, AGENTS.md rule 1)" % f)
+    keys = [k.split(':')[1] for k in np.load(f).files if k.startswith(name + ':')]
+    if not keys: raise SystemExit('tavok_lock: no entry for ' + name)
+    for k in keys: F[k] = lock_array(F[k], name, k)
     np.savez_compressed(path, **F)

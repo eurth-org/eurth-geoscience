@@ -141,6 +141,9 @@ sinknear = ndi.binary_dilation(SINK, iterations=30)
 WT[LANDN & flat & lowland & (SU == 3) & (AI < 0.3) & sinknear] = 6               # saline marsh, salt pan, playa
 WT[~LANDN] = 0
 WT = ndi.median_filter(WT, 3); WT[~LANDN] = 0
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are those of a published issue (tavok_lock.py)
+import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_array
+WT = lock_array(WT, 'lakes', 'wetland', 'clim/')
 WTN = ['Peatland (bog and fen)', 'Freshwater marsh and swamp', 'Floodplain wetland', 'Delta', 'Mangrove', 'Saline marsh, salt pan and playa']
 WA = [float(area[WT == k].sum()) for k in range(1, 7)]
 print('wetlands Mkm2', [round(a/1e6, 2) for a in WA], 'total', round(sum(WA)/1e6, 2))
@@ -149,9 +152,10 @@ cell = 44
 wl = ((WT > 0) | INL).astype(np.float32)*area; tl = (LAND | INL).astype(np.float32)*area
 fr = cv2.resize(cv2.resize(wl, (W//cell, H//cell), interpolation=cv2.INTER_AREA)/np.maximum(cv2.resize(tl, (W//cell, H//cell), interpolation=cv2.INTER_AREA), 1e-6), (W, H), interpolation=cv2.INTER_LINEAR)
 FRAC = np.where(LAND | INL, fr, np.nan)
+FRAC = lock_array(np.nan_to_num(FRAC, nan=-1).astype(np.float32), 'lakes', 'frac', 'clim/')
 # carbon in peatlands (soil organic carbon of SIM 2026-23 where peat lies)
 SOC = SO['soc'].astype(np.float32)
-PC = np.where(WT == 1, SOC, 0); PEATC = float((PC*area*100).sum()/1e9)
+PC = lock_array(np.where(WT == 1, SOC, 0), 'lakes', 'peat_c', 'clim/'); PEATC = float((PC*area*100).sum()/1e9)
 NT = []
 for i, nm in enumerate(NATN, 1):
     m = (NAT == i) & LANDN
@@ -161,9 +165,6 @@ for i, nm in enumerate(NATN, 1):
     tot = float(wa[1:].sum())
     if tot + la > 0: NT.append(dict(name=nm, wet=tot, lakes=la, share=float((tot + la)/area[m].sum()), dom=WTN[int(np.argmax(wa[1:]))] if tot > 0 else None))
 np.savez_compressed('lakes.npz', lake=LK, origin=LO, wetland=WT, frac=np.nan_to_num(FRAC, nan=-1).astype(np.float32), peat_c=np.round(PC).astype(np.int16))
-# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
-import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_file
-lock_file('lakes.npz', 'lakes', ['wetland', 'frac', 'peat_c'], 'clim/')
 json.dump(dict(lakes=LAKES, origins=ORIG, wetlands=WTN, wet_km2=WA, peat_pg=PEATC, nations=NT,
                total=dict(lakes_km2=float(area[INL].sum()), nlakes=len(LAKES), vol=float(sum(l['vol'] for l in LAKES)), land=float(area[LAND].sum()))),
           open('lakes.json', 'w'), ensure_ascii=False)

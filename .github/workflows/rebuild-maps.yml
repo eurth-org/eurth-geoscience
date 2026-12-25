@@ -1,12 +1,14 @@
 # Rebuild the maps of eurth-geoscience on a GitHub runner and put the results in eurth-org/Map-Archive.
 #
 # Run it by hand: Actions > "Rebuild the maps" > Run workflow. Inputs:
-#   maps      what to build, as for tools/run.py: "all", "igs", "atlas", or map names separated by spaces
-#   parallel  drawing tails and IOAA PSDs side by side (tools/run.py --parallel); the runner has 4 CPUs and 16 GB
-#   publish   copy the new sheets, overlays and PSDs into Map-Archive and push them (main), with the fills (Fill/)
-#   archive_branch  the Map-Archive branch the results go to: a review branch first, merged into main once reviewed
-#   psd       make the PSDs too (off: only the PNGs, the overlay PSDs of the IGS sheets that the overlay PNGs come from,
-#             and the fills: tools/export_fills.py)
+#   maps            what to build, as for tools/run.py: "all", "igs", "atlas", or map names separated by spaces. The runner
+#                   starts from an empty folder, so a map also needs the maps it reads: "all" is the safe choice
+#   parallel        drawing tails and IOAA PSDs side by side (tools/run.py --parallel); the runner has 4 CPUs and 16 GB
+#   psd             make the PSDs too (off: only the PNGs, the overlay PSDs of the IGS sheets that the overlay PNGs come
+#                   from, and the fills: tools/export_fills.py)
+#   publish         push the new sheets, overlays, PSDs and fills (Fill/) to Map-Archive
+#   archive_branch  the Map-Archive branch they go to: a review branch, merged into main once reviewed (AGENTS.md, rule 11)
+#   allow_main      must be ticked to push to main itself
 # Needs the secret MAP_ARCHIVE_TOKEN: a fine-grained token with "Contents: read and write" on eurth-org/Map-Archive.
 name: Rebuild the maps
 
@@ -21,34 +23,75 @@ on:
         description: 'Steps side by side'
         required: true
         default: '3'
-      publish:
-        description: 'Publish to Map-Archive'
-        type: boolean
-        default: true
       psd:
         description: 'Make the PSDs (sheets and IOAA overlays); off: PNGs only, faster, for checking'
         type: boolean
         default: true
+      publish:
+        description: 'Push the results to Map-Archive'
+        type: boolean
+        default: true
       archive_branch:
-        description: 'Map-Archive branch to push to (a branch other than main holds a rebuild until it is reviewed)'
+        description: 'Map-Archive branch to push to (a review branch, merged into main once reviewed)'
         required: true
-        default: 'main'
+        default: 'rebuild-review'
+      allow_main:
+        description: 'Allow archive_branch to be main (only after the adversarial review)'
+        type: boolean
+        default: false
 
 concurrency:
   group: rebuild-maps
   cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  MAPS: ${{ inputs.maps }}
+  PARALLEL: ${{ inputs.parallel }}
+  BRANCH: ${{ inputs.archive_branch }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
+      - name: Check the inputs
+        run: |
+          [[ "$MAPS" =~ ^[A-Za-z0-9\ -]+$ ]] || { echo "::error::maps may hold only names separated by spaces"; exit 1; }
+          [[ "$PARALLEL" =~ ^[0-9]+$ ]] || { echo "::error::parallel must be a number"; exit 1; }
+          [[ "$BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "::error::not a branch name"; exit 1; }
+          if [ "${{ inputs.publish }}" = true ] && [ "$BRANCH" = main ] && [ "${{ inputs.allow_main }}" != true ]; then
+            echo "::error::archive_branch is main: tick allow_main, once the rebuild has been reviewed"; exit 1; fi
+
       - name: Free disk space
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           df -h /
 
       - uses: actions/checkout@v4
+
+      # before the build, so that a missing or expired token stops the run in a minute and not after hours
+      - name: Check out Map-Archive
+        if: inputs.publish
+        uses: actions/checkout@v4
+        with:
+          repository: eurth-org/Map-Archive
+          ref: main
+          token: ${{ secrets.MAP_ARCHIVE_TOKEN }}
+          path: map-archive
+
+      - name: Take the branch and check that the token may push
+        if: inputs.publish
+        run: |
+          cd map-archive
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin "refs/heads/$BRANCH" > /dev/null; then
+            git fetch -q --depth 1 origin "refs/heads/$BRANCH" && git checkout -q -B "$BRANCH" FETCH_HEAD    # go on from what it holds
+          else git checkout -q -B "$BRANCH"; fi
+          git push --dry-run origin "HEAD:refs/heads/$BRANCH"
 
       - uses: actions/setup-python@v5
         with:
@@ -73,29 +116,35 @@ jobs:
       - name: Check the pipelines
         run: python tools/run.py --check
 
+      # stopped before the job's own limit (360 minutes, GitHub's cap), so that the log and the data are still kept
       - name: Build
+        timeout-minutes: 325
         run: |
           set -o pipefail
           if [ "${{ inputs.psd }}" != "true" ]; then export EURTH_NO_SHEET_PSD=1; NOPSD=--no-ioaa-psd; fi
-          python -u tools/run.py --parallel ${{ inputs.parallel }} $NOPSD ${{ inputs.maps }} 2>&1 | tee build.log
-          python -c "import numpy as np,os; os.chdir('build'); a=np.load('nations.npy'); b=np.load('nations_bootstrap.npy') if os.path.exists('nations_bootstrap.npy') else a; print('nations.npy equal to the bootstrap:', bool((a==b).all()), int((a!=b).sum()), 'cells differ')" 2>&1 | tee -a build.log
+          python -u tools/run.py --parallel "$PARALLEL" ${NOPSD:-} $MAPS 2>&1 | tee build.log
           python tools/export_fills.py build fills | tee -a build.log
+          python - <<'PY' | tee -a build.log
+          import os, numpy as np
+          a, b = 'build/nations.npy', 'build/nations_bootstrap.npy'
+          if not (os.path.exists(a) and os.path.exists(b)): print('nations.npy: not compared (not made in this build)')
+          elif os.path.getmtime(a) <= os.path.getmtime(b): print('nations.npy: not compared (oil_model.py did not run, it is the bootstrap itself)')
+          else:
+              d = int((np.load(a) != np.load(b)).sum()); print('nations.npy against the bootstrap:', 'equal' if d == 0 else f'{d} CELLS DIFFER')
+          PY
 
-      - name: Data files changed by the build
+      - name: What the build changed in this repository, and the fields Tavok's lock is taken from
         if: always()
         run: |
-          git status --short | tee changed.txt
-          echo '### Data files changed in eurth-geoscience' >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat changed.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+          git status --porcelain --untracked-files=all -- '*/data' | cut -c4- > changed.txt || true
+          { echo '### Data files changed in eurth-geoscience'; echo '```'; cat changed.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          tar -cf data-changed.tar -T changed.txt || true
+          mkdir -p fields && for f in clim/ioaa_snow.npz clim/ioaa_tornado.npz clim/ioaa_t.npz clim/ioaa_t_zonal.json clim/ioaa_prec.npz \
+            nations.npy nations_bootstrap.npy coal_rank.npy coalu.json landcover.npz lakes.npz basins.npz hydropower.npz gw.npz; do
+            [ -e "build/$f" ] && cp -L "build/$f" fields/ || true; done
+          touch build.log
 
-      - name: Data files changed by the build, and the climate fields of Tavok's lock
-        if: always()
-        run: |
-          git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v -E '^(build|fills|map-archive)/|\.log$|\.txt$|\.tar$' > changed-files.txt || true
-          tar -cf data-changed.tar -T changed-files.txt || true
-          tar -chf tavok-fields.tar $(ls build/clim/ioaa_snow.npz build/clim/ioaa_tornado.npz build/nations.npy build/nations_bootstrap.npy 2>/dev/null) || true
-
-      - name: Log
+      - name: Keep the log and the data
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -104,28 +153,12 @@ jobs:
             build.log
             changed.txt
             data-changed.tar
-            tavok-fields.tar
+            fields
           retention-days: 14
-
-      - name: Check out Map-Archive
-        if: inputs.publish
-        uses: actions/checkout@v4
-        with:
-          repository: eurth-org/Map-Archive
-          ref: main
-          token: ${{ secrets.MAP_ARCHIVE_TOKEN }}
-          path: map-archive
 
       - name: Publish to Map-Archive
         if: inputs.publish
         run: |
           python tools/publish_archive.py build map-archive $( [ "${{ inputs.psd }}" != "true" ] && echo --png-only )
           mkdir -p map-archive/Fill && cp -r fills/* map-archive/Fill/
-          cd map-archive
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -q -B "${{ inputs.archive_branch }}"
-          git add -A IGS IOAA Fill
-          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
-          git commit -q -m "Maps rebuilt by eurth-geoscience (${{ inputs.maps }}), run ${{ github.run_number }} of ${GITHUB_SHA::7}"
-          git push origin "${{ inputs.archive_branch }}"
+          tools/push_archive.sh map-archive "$BRANCH" "Maps rebuilt by eurth-geoscience ($MAPS), run ${{ github.run_number }} of ${GITHUB_SHA::7}"

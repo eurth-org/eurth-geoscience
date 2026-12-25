@@ -22,6 +22,10 @@ E = np.load('clim/ioaa_elev.npy').astype(np.float64)
 LAND = landm | ice; WAT = ~LAND
 riv = np.load('geo_rivers8.npy').reshape(H, 2, W, 2).max(axis=(1, 3)) > 0
 RZ = np.load('clim/ioaa_recharge.npz'); RUN = np.where(LAND, np.clip(up2(RZ['run']), 0, None), 0)
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are those of a published issue (tavok_lock.py)
+# the runoff before it is routed, so that the rivers carry it and the tables count it
+import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_array
+RUN = lock_array(RUN, 'basins', 'runoff', 'clim/')
 AI = up2(np.load('clim/ioaa_prec.npz')['ai'])
 SN = np.load('clim/ioaa_snow.npz'); GLAC = SN['glac'] & LAND
 GN = json.load(open('geo_names_2026.json'))['labels']
@@ -78,6 +82,11 @@ def outlets(order, rec):
         r = rec[i]
         out[i] = i if r < 0 else (out[r] if out[r] >= 0 else r)
     return out
+# Tavok's rivers keep their published discharge; a river that mostly drains other lands (as the one along the border)
+# keeps the model's along its whole course, so that it does not jump from cell to cell at the border (review D11)
+_tv = np.zeros((H, W), bool); _d = np.load('clim/tavok_lock.npz'); _b = _d['box4']; _tv[_b[0]:_b[1], _b[2]:_b[3]] = _d['mask4']
+_own = accumulate(F, REC, Q*_tv) > 0.5*QA
+QA = lock_array(QA, 'basins', 'qa', 'clim/', inside=_own)
 order = np.argsort(F.ravel(), kind='stable')
 REC2 = np.where(SINK.ravel()[np.clip(REC, 0, None)] & (REC >= 0), -1, REC)          # a cell draining into a sink is its basin's mouth
 OUT = outlets(order, REC2).reshape(H, W); OUT[SINK] = -1
@@ -188,6 +197,7 @@ REG[glac2 | (ndi.uniform_filter(glac2.astype(np.float32), 5) > 0.3)] = 1   # gla
 REG[runc < 15] = 7                                                         # intermittent
 REGN = ['Glacial', 'Nival (snowmelt)', 'Nivo-pluvial', 'Pluvial oceanic', 'Pluvial tropical', 'Pluvial Mediterranean', 'Intermittent']
 REGF = cv2.resize(REG, (W, H), interpolation=cv2.INTER_NEAREST); REGF[~LAND] = 0; REGF[ice] = 0       # ice sheets calve, they feed no rivers
+REGF = lock_array(REGF, 'basins', 'regime', 'clim/')
 # basin regime from the basin's own hydrograph
 LIQF = np.stack([cv2.resize(LIQ[m_]*(runc/np.maximum(tot, 1)), (W, H), interpolation=cv2.INTER_NEAREST) for m_ in range(12)])
 MELF = np.stack([cv2.resize(MELT[m_]*(runc/np.maximum(tot, 1)), (W, H), interpolation=cv2.INTER_NEAREST) for m_ in range(12)])
@@ -230,9 +240,6 @@ TOT = dict(q=float(Q[LAND].sum()), km3=float(Q[LAND].sum()*31.557e6/1e9), land=f
 print('total discharge km3/a', round(TOT['km3']))
 for o in ODS: print(o['name'], round(o['area']/1e6, 1), round(o['km3']))
 np.savez_compressed('basins.npz', basin=BASIN, qa=np.round(np.clip(QA, 0, 3e5)).astype(np.int32), regime=REGF, drain=OD, runoff=np.round(RUN).astype(np.int16), sink=SINK)
-# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
-import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_file
-lock_file('basins.npz', 'basins', ['runoff', 'qa', 'regime'], 'clim/')
 json.dump(dict(rivers=RIVERS, lakes=LAKES, ocean_drainage=ODS, total=TOT), open('basins.json', 'w'), ensure_ascii=False)
 for rv in sorted(RIVERS, key=lambda r: -r['q'])[:15]: print(rv['n'], rv['name'], round(rv['area']/1e6, 2), round(rv['q']), round(rv['length']), rv['regime'], rv['sea'], rv['nations'][:2])
 print(f'done {time.time()-t0:.0f} s')

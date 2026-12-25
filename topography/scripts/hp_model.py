@@ -23,14 +23,17 @@ DH = np.zeros_like(Ef); DH[ok] = np.maximum(Ef[ok] - Ef[REC[ok]], 0)
 PROT = np.load('clim/ioaa_biome.npz')['prot'][::2, ::2]
 RIVM = (q >= 1) & ~ice.ravel() & ok
 PG = np.where(RIVM, 9.81*q*DH, 0).reshape(H, W)                                     # kW, gross theoretical
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are those of a published issue (tavok_lock.py)
+PG = lock_array(PG, 'hydropower', 'pg', 'clim/', inside=_own)                       # lock_array, _own: basins_model.py, above
 TECHM = RIVM & (q >= 2) & ~PROT.ravel()
-PT = np.where(TECHM, 0.40*9.81*q*DH, 0).reshape(H, W)                               # kW, technical
+PT = np.where(TECHM, 0.40*PG.ravel(), 0).reshape(H, W)                                     # kW, technical
 TWH = lambda kw: kw*8.766/1e6
 print('gross TWh', round(TWH(PG.sum())), 'technical TWh', round(TWH(PT.sum())))
 # density of the gross potential, kW per km2 of land (smoothed over about 150 km)
 LANDN = landm & ~ice
 num = cv2.GaussianBlur(PG.astype(np.float32), (0, 0), 6); den = cv2.GaussianBlur((area*LANDN).astype(np.float32), (0, 0), 6)
 DENS = np.where(LANDN, num/np.maximum(den, 1e-3), 0)
+DENS = lock_array(DENS*10, 'hydropower', 'dens', 'clim/')/10                       # kept in tenths
 # ---------- dam sites ----------
 N8 = 8
 idx = np.arange(H*W); dn = idx.copy()
@@ -74,6 +77,7 @@ print('sites', len(SITES), [(s['river'], s['nation'], round(s['cap_gw'], 1), rou
 Es = E.astype(np.float32)
 REL = ndi.maximum_filter(Es, size=3, mode='wrap') - ndi.minimum_filter(Es, size=3, mode='wrap')
 PS = np.where(LANDN & ~PROT, np.digitize(REL, [300, 600, 1000]), 0).astype(np.int8)    # 0 none, 1 300-600, 2 600-1000, 3 1000+
+PS = lock_array(PS, 'hydropower', 'ps', 'clim/')
 print('pumped storage Mkm2', [round(float(area[PS == k].sum()/1e6), 2) for k in (1, 2, 3)])
 # ---------- basins ----------
 BT = []
@@ -105,9 +109,6 @@ TOT = dict(gross_twh=float(TWH(PG.sum())), tech_twh=float(TWH(PT.sum())), gross_
            wind_twh=float(json.load(open('clim/ioaa_windpower.json'))['stats']['twh']), solar_twh=float(json.load(open('clim/ioaa_windpower.json'))['stats']['solar_twh']),
            runoff_km3=float(BJ['total']['km3']), regimes=REGN, cf_reg=CF_REG.tolist())
 np.savez_compressed('hydropower.npz', pg=np.round(PG).astype(np.int32), dens=np.round(DENS*10).astype(np.int32), ps=PS, btech=BTW.astype(np.float32))
-# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
-import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_file
-lock_file('hydropower.npz', 'hydropower', ['pg', 'dens', 'ps', 'btech'], 'clim/')
 json.dump(dict(sites=SITES, basins=BT, nations=NT, total=TOT), open('hydropower.json', 'w'), ensure_ascii=False)
 print({k: (round(v, 1) if isinstance(v, float) else v) for k, v in TOT.items() if not isinstance(v, list)})
 print('density classes Mkm2', [round(v/1e6, 1) for v in TOT['dens_km2']])

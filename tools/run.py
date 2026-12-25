@@ -152,7 +152,9 @@ PIPELINES = {
 }
 # third review W2: the order follows what each pipeline's scripts read and write (a topological order; the nations raster
 # is fixed data, and Plates 3c and 13 take Plate 21's wind in Plate 21's own pipeline). The Köppen revision comes first.
-ORDER = ['ioaa-koppen', 'ioaa-plate1a', 'ioaa-plate1b', 'ioaa-plate1c', 'ioaa-plate3a', 'ioaa-plate3b', 'ioaa-plate3c', 'ioaa-plate4a', 'ioaa-plate4b', 'ioaa-plate2a', 'ioaa-plate2b', 'ioaa-plate5a', 'ioaa-plate5b', 'ioaa-plate6', 'ioaa-plate7b', 'ioaa-plate8a', 'ioaa-plate9a', 'ioaa-plate9b', 'ioaa-plate10a', 'ioaa-plate10b', 'ioaa-plate13', 'ioaa-plate18', 'ioaa-plate12', 'ioaa-plate14', 'ioaa-plate20', 'tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage', 'moho', 'sediment', 'shaking', 'volchazard', 'bathymetry', 'climate', 'ioaa-plate2c', 'riverbasins', 'ioaa-plate8b', 'ioaa-plate11', 'geology', 'provinces', 'gravity', 'minerals', 'oilgas', 'coal', 'geothermal', 'hydrogeology', 'faults', 'groundfailure', 'physiography', 'lithosphere', 'palaeogeography', 'groundwater', 'ioaa-plate7a', 'ioaa-plate17', 'ioaa-plate19', 'surficial', 'glacial', 'soils', 'lakes', 'flood', 'landcover', 'multihazard', 'ioaa-plate21', 'hydropower', 'ioaa-plate4c', 'ioaa-plate15', 'ioaa-plate16', 'ioaa-plate22']
+# a map comes after every map it reads (review D14: the ice of Plate 11 before the geology, the aquifers before Plate 2c), so that a
+# build from an empty folder works; nations.npy is bootstrapped, and Plates 3c and 13 are drawn again by Plate 21
+ORDER = ['ioaa-koppen', 'ioaa-plate1a', 'ioaa-plate1b', 'ioaa-plate1c', 'ioaa-plate3a', 'ioaa-plate3b', 'ioaa-plate3c', 'ioaa-plate4a', 'ioaa-plate4b', 'ioaa-plate2a', 'ioaa-plate2b', 'ioaa-plate5a', 'ioaa-plate5b', 'ioaa-plate6', 'ioaa-plate7b', 'ioaa-plate8a', 'ioaa-plate8b', 'ioaa-plate11', 'ioaa-plate9a', 'ioaa-plate9b', 'ioaa-plate10a', 'ioaa-plate10b', 'ioaa-plate13', 'ioaa-plate18', 'ioaa-plate12', 'ioaa-plate14', 'ioaa-plate20', 'tectonic', 'volcanic', 'seismic', 'tsunami', 'heatflow', 'magnetic', 'oceanage', 'shaking', 'volchazard', 'bathymetry', 'climate', 'moho', 'sediment', 'hydrogeology', 'ioaa-plate2c', 'riverbasins', 'geology', 'provinces', 'gravity', 'minerals', 'oilgas', 'coal', 'geothermal', 'faults', 'groundfailure', 'physiography', 'lithosphere', 'palaeogeography', 'groundwater', 'ioaa-plate7a', 'ioaa-plate17', 'ioaa-plate19', 'surficial', 'glacial', 'soils', 'lakes', 'flood', 'landcover', 'multihazard', 'ioaa-plate21', 'hydropower', 'ioaa-plate4c', 'ioaa-plate15', 'ioaa-plate16', 'ioaa-plate22']
 
 
 def place(src, dst):
@@ -169,6 +171,10 @@ def place(src, dst):
 
 def stage(build):
     os.makedirs(build, exist_ok=True)
+    for d in (build, os.path.join(build, 'clim')):                       # review D19: links whose source was renamed or removed
+        for f in (os.listdir(d) if os.path.isdir(d) else []):
+            q = os.path.join(d, f)
+            if os.path.islink(q) and not os.path.exists(q): os.remove(q)
     seen = {}                             # staged name -> source: the folder is flat, so a name may come from one place only
     def claim(src, dst):
         n = os.path.normpath(dst[:-3] if dst.endswith('.gz') else dst)

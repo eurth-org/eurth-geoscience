@@ -20,6 +20,9 @@ CLS = np.load('hydro_cls.npy'); SYS = np.load('hydro_sys.npy'); BR = np.load('hy
 HJ = json.load(open('hydro.json'))
 REC = cv2.resize(np.nan_to_num(np.load('clim/ioaa_recharge.npz')['rec'], nan=0).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
 REC = np.where(LANDN, np.clip(REC, 0, None), 0)
+# fifth review Y11 (the owner, 24 December 2026): Tavok's values are those of a published issue (tavok_lock.py)
+import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_array
+REC = lock_array(REC, 'gw', 'recharge', 'clim/')                                         # the recharge a person follows from it
 NAT = np.load('nations.npy'); NATN = json.load(open('nations_oil.json'))['names']
 POP = json.load(open('population_2026.json'))['population']
 import sys as _s; _s.path.insert(0, '.'); from nation_pop import pop as pop_of                                                    # review O4
@@ -34,6 +37,7 @@ for v in (1, 2, 3):
 SET = np.where(LANDN, best, 0).astype(np.int8); SET[LANDN & (SET == 0)] = 3
 RB = [0, 2, 20, 100, 300, 1e9]
 RCL = np.where(LANDN, np.digitize(REC, RB[1:-1]), -1).astype(np.int8)                       # 0 very low ... 4 very high
+RCL = lock_array(RCL, 'gw', 'rclass', 'clim/')
 SETN = ['Major groundwater basins', 'Areas of complex hydrogeological structure', 'Areas of local and shallow aquifers']
 RCN = ['very low (< 2 mm/a)', 'low (2–20)', 'medium (20–100)', 'high (100–300)', 'very high (> 300 mm/a)']
 VOLR = REC/1000*area*1e6/1e9                                                             # renewable groundwater, km3 a year per pixel
@@ -71,9 +75,6 @@ for n in NT:
 TOT = dict(renew=float(VOLR.sum()), land=float(area[LANDN].sum()), set_km2=[float(area[SET == k].sum()) for k in (1, 2, 3)],
            rec_km2=[float(area[RCL == k].sum()) for k in range(5)], saline=float(area[BR & LANDN].sum()), stored=HJ['ST']['vol'])
 np.savez_compressed('gw.npz', setting=SET, rclass=RCL, recharge=np.round(REC).astype(np.int16), percap=PC, trans=TB, saline=BR & LANDN)
-# fifth review Y11 (the owner, 24 December 2026): Tavok's values are locked to a published issue (tavok_lock.py)
-import sys as _sys; _sys.path.insert(0, 'clim'); from tavok_lock import lock_file
-lock_file('gw.npz', 'gw', ['rclass', 'recharge', 'percap'], 'clim/')
 json.dump(dict(settings=SETN, rclasses=RCN, basins=BAS, nations=NT, total=TOT), open('gw.json', 'w'), ensure_ascii=False)
 for b in BAS[:12]: print(b['n'], b['name'], round(b['area']/1e6, 2), round(b['rec']), round(b['renew']), b['nations'][:3])
 for n in sorted(NT, key=lambda n: -n['renew'])[:10]: print(n['name'], round(n['renew']), n['percap'] and round(n['percap']))
