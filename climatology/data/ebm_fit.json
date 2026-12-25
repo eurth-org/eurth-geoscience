@@ -1,17 +1,18 @@
 {
- "A": 211.38025873471213,
- "D": 0.8565549768330741,
- "C_land": 4639853.021626113,
- "a2": 0.1625558148065416,
- "a_snow": 0.4069198636030625,
+ "A": 208.050344899551,
+ "D": 0.42980978912695605,
+ "C_land": 3147594.9159697783,
+ "a2": 0.05687260812323386,
+ "a_snow": 0.3000000117608056,
  "earth_model": {
-  "glob": 14.636,
-  "land": 8.391,
-  "ocean": 17.175,
-  "nh": 14.295,
-  "sh": 14.976,
-  "jan": 13.618,
-  "jul": 15.557
+  "land_range": 16.018,
+  "glob": 14.643,
+  "land": 7.656,
+  "ocean": 17.483,
+  "nh": 14.515,
+  "sh": 14.77,
+  "jan": 13.208,
+  "jul": 15.975
  },
  "earth_observed": {
   "glob": 14.38,
@@ -22,22 +23,38 @@
   "jan": 12.4,
   "jul": 16.2
  },
- "eurth_reconstructed": {
-  "glob": 15.269,
-  "land": 10.647,
-  "ocean": 16.495,
-  "nh": 16.388,
-  "sh": 14.19
+ "eurth_first_geography": {
+  "glob": 15.383,
+  "land": 10.77,
+  "ocean": 16.525,
+  "nh": 16.424,
+  "sh": 14.383
  },
- "eurth_published": {
+ "eurth_first_published": {
   "glob": 15.27,
   "land": 10.8,
   "ocean": 16.3,
   "nh": 16.3,
   "sh": 14.3
  },
- "rms_error_earth": 0.8833209314642244,
- "rms_error_eurth": 0.12778842566525775,
- "at_bounds": [],
- "note": "ebm_calibrate.py: least squares on the published Eurth means and the Earth's 1991-2020 normals, weak prior on ebm.P; remade on 24 December 2026, the first file having been lost"
+ "eurth_now": {
+  "glob": 15.198,
+  "land": 10.488,
+  "ocean": 16.369,
+  "nh": 16.415,
+  "sh": 14.022,
+  "land_ocean": -5.882,
+  "land_range": 11.078
+ },
+ "eurth_now_published": {
+  "glob": 15.14,
+  "land_ocean": -5.9,
+  "land_range": 11.1
+ },
+ "rms_error_earth": 0.9383526261484255,
+ "rms_error_eurth": 0.13173660553468497,
+ "at_bounds": [
+  "a_snow"
+ ],
+ "note": "ebm_calibrate.py: reconstructed on 25 December 2026 from the published means of Eurth, the first file having been lost"
 }

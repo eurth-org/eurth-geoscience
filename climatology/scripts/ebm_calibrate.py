@@ -9,9 +9,11 @@ observed Earth + (model Eurth - model Earth), as in ebm_eurth.py.
 1. OLD: Eurth's means as first computed with the lost file (global 15.27, land 10.8, ocean 16.3, hemispheres 16.3 and
    14.3 C: ioaa_t_model.py, README "Model revision"). They were computed before review H6 added the ice under the old
    legend box, so they are compared with the model on that geography (the Koppen map of 19 December, without H6).
-2. NOW: the global mean of today's geography as printed on the published Plate 1a (15.1 C; with its pre-industrial 14.3
-   and 2025 15.7, all rounded, it lies between 15.13 and 15.15 C if the sensitivity ratio is 1). H6 lowers the mean by
-   0.15 C in this model, so sets 1 and 2 agree.
+2. NOW: what the published Plate 1a (Map-Archive, 24 December) shows of today's geography, which weighs most: the
+   global mean 15.14 C (printed 15.1; with its pre-industrial 14.3 and 2025 15.7, all rounded, it lies between 15.13
+   and 15.15 C if the sensitivity ratio is 1; H6 lowers the mean by 0.15 C in this model, so sets 1 and 2 agree); land
+   minus ocean, and the annual range over land, both set so that ioaa_t_model.py gives back the published plate (its
+   table, land 10.3 and ocean 16.4 C, and its two fills, compared cell by cell).
 3. The Earth's observed 1991-2020 normals (ebm_eurth.py's OBS) from the model on the Earth, with a small weight: the
    lost fit was made on them, but how well it met them is not known.
 A weak pull towards ebm.P holds what these figures leave free. Deterministic: the same inputs give the same file.
@@ -27,13 +29,16 @@ from ebm_inputs import earth, eurth
 
 OBS = dict(glob=14.38, land=9.4, ocean=16.4, nh=15.0, sh=13.8, jan=12.4, jul=16.2)   # as in ebm_eurth.py
 OLD = dict(glob=15.27, land=10.8, ocean=16.3, nh=16.3, sh=14.3)
-NOW = dict(glob=15.14)
-W_OLD, W_NOW, W_OBS = 1.0, 2.0, 0.1
+NOW = dict(glob=15.14, land_ocean=-5.8, land_range=11.1)
+W_OLD, W_OBS = 0.2, 0.05
+W_NOW = dict(glob=20.0, land_ocean=3.0, land_range=2.0)
+MON = np.cumsum([0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
 NAMES = ('A', 'a2', 'D', 'C_land', 'a_snow')
 X0 = np.array([P['A'], P['a2'], P['D'], np.log(P['C_land']), P['a_snow']])
 SCALE = np.array([10.0, 0.05, 0.2, 1.0, 0.1])              # a step of one unit of each, for the prior's weight
+START = np.array([208.05, 0.057, 0.430, 14.96, 0.29])           # near the end of a first fit from X0: saves half an hour
 PRIOR = 0.03                                               # weight of the pull towards the starting values, per unit step
-LO = np.array([150.0, 0.0, 0.05, np.log(2e6), 0.3]); HI = np.array([260.0, 0.5, 2.0, np.log(2e8), 0.8])
+LO = np.array([150.0, 0.0, 0.05, np.log(1e6), 0.2]); HI = np.array([260.0, 0.5, 2.0, np.log(2e8), 0.8])
 NHm = (LAT[:, None] > 0)*np.ones((1, NX))
 GEO = None
 
@@ -48,12 +53,19 @@ def one(job):
     if GEO is None: GEO = dict(earth=earth(), old=eurth('.', 'cls3_19122026.npy', False), now=eurth('.'))
     g, x, years = job; geo = GEO[g]; L = geo[0]
     out = run(*geo, params(x), years=years, co2=375.0); Ta = out.mean(0)
-    return dict(glob=gmean(Ta), land=gmean(Ta, L), ocean=gmean(Ta, 1 - L), nh=gmean(Ta, NHm), sh=gmean(Ta, 1 - NHm),
+    M = np.stack([out[MON[m]:MON[m + 1]].mean(0) for m in range(12)])
+    return dict(land_range=gmean(M.max(0) - M.min(0), L), glob=gmean(Ta), land=gmean(Ta, L), ocean=gmean(Ta, 1 - L), nh=gmean(Ta, NHm), sh=gmean(Ta, 1 - NHm),
                 jan=gmean(out[:31].mean(0)), jul=gmean(out[181:212].mean(0)))
 
 
+def eurth_now(E, N):
+    v = {k: OBS[k] + N[k] - E[k] for k in OLD}
+    return dict(v, land_ocean=v['land'] - v['ocean'], land_range=N['land_range'])
+
+
 def errors(E, U, N):
-    return ([W_OLD*(OBS[k] + U[k] - E[k] - OLD[k]) for k in OLD] + [W_NOW*(OBS[k] + N[k] - E[k] - NOW[k]) for k in NOW]
+    n = eurth_now(E, N)
+    return ([W_OLD*(OBS[k] + U[k] - E[k] - OLD[k]) for k in OLD] + [W_NOW[k]*(n[k] - NOW[k]) for k in NOW]
             + [W_OBS*(E[k] - OBS[k]) for k in OBS])
 
 
@@ -68,14 +80,14 @@ if __name__ == '__main__':
         xs = [x] + [x + h*(np.arange(5) == i) for i in range(5)]
         R = [vec(a, r) for a, r in zip(xs, runs(xs, 15))]
         return np.stack([(R[i + 1] - R[0])/h[i] for i in range(5)], 1)
-    sol = least_squares(resid, X0, jac=jac, bounds=(LO, HI), x_scale=SCALE, xtol=1e-5, ftol=1e-5, max_nfev=30)
+    sol = least_squares(resid, START, jac=jac, bounds=(LO, HI), x_scale=SCALE, xtol=1e-3, ftol=1e-3, max_nfev=30)
     E, U, N = runs([sol.x], 15)[0]
     fit = {k: v for k, v in params(sol.x).items() if k in NAMES}
     fit['earth_model'] = {k: round(v, 3) for k, v in E.items()}
     fit['earth_observed'] = OBS
     fit['eurth_first_geography'] = {k: round(OBS[k] + U[k] - E[k], 3) for k in OLD}
     fit['eurth_first_published'] = OLD
-    fit['eurth_now'] = {k: round(OBS[k] + N[k] - E[k], 3) for k in OLD}
+    fit['eurth_now'] = {k: round(v, 3) for k, v in eurth_now(E, N).items()}
     fit['eurth_now_published'] = NOW
     fit['rms_error_earth'] = float(np.sqrt(np.mean([(E[k] - OBS[k])**2 for k in OBS])))
     fit['rms_error_eurth'] = float(np.sqrt(np.mean([(OBS[k] + U[k] - E[k] - OLD[k])**2 for k in OLD])))
