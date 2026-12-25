@@ -251,9 +251,18 @@ for nm, c_ in cnt.items():
 ECOS.sort(key=lambda e: -e['area_km2'])
 # review E20: a region named after the nation with the most of it changed name when a border of a few cells moved; the
 # recorded ones keep theirs (if another region holds the name, the two change names)
+_bid = np.zeros(int(ECO.max()) + 1, int)
+for e in ECOS: _bid[e['id']] = e['biome']
+_taken = set()
 for r in ([] if os.environ.get('IGS_NEW_RECORD') else json.load(open('ioaa_names_2026.json'))['ecoregions']):
-    e = min((e for e in ECOS if e['biome'] == r['biome']),
-            key=lambda e: ((np.argwhere(ECO == e['id']) - (r['y']/f4, r['x']/f4))**2).sum(1).min())
+    # the region of the same biome nearest to the recorded point, within about 300 km
+    i_, j_ = int(r['y']/f4), int(r['x']/f4); c_ = max(np.cos(np.radians(90 - (i_ + 0.5)*180/ECO.shape[0])), 0.1); n_ = int(round(300/(20015/ECO.shape[0])))
+    ii = np.arange(max(i_ - n_, 0), min(i_ + n_ + 1, ECO.shape[0])); jj = np.arange(j_ - int(n_/c_), j_ + int(n_/c_) + 1)
+    S_ = ECO[np.ix_(ii, jj % ECO.shape[1])]; D_ = np.where((S_ > 0) & (_bid[np.maximum(S_, 0)] == r['biome']) & ~np.isin(S_, list(_taken)), np.hypot(ii[:, None] - i_, (jj[None] - j_)*c_), np.inf)
+    own = next((e['id'] for e in ECOS if e['name'] == r['name'] and e['biome'] == r['biome'] and e['id'] not in _taken), 0)
+    if own and np.isfinite(D_[S_ == own]).any(): _taken.add(own); continue                      # it has its name, and lies there
+    if not D_.min() <= n_: print('ecoregion: no region of its biome near the recorded', r['name']); continue
+    e = next(e for e in ECOS if e['id'] == int(S_.flat[D_.argmin()])); _taken.add(e['id'])
     for o in ECOS:
         if o['name'] == r['name'] and o is not e: o['name'] = e['name']
     if e['name'] != r['name']: print('ecoregion', e['name'], '->', r['name'], round(e['area_km2']/1e3), 'kkm2')

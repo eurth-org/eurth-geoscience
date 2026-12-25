@@ -1,5 +1,5 @@
 {
- "note": "Names of the published issue of 24 December 2026 (Map-Archive), kept from run to run (review E20): the figures beside them are the model's. IGS_NEW_RECORD=1 names everything again.",
+ "note": "Names of the published issue of 24 December 2026 (Map-Archive), kept from run to run (review E20): the figures beside them are the model's. IGS_NEW_RECORD=1 names everything again. The ecoregions: the 40 of the published list of 25 December 2026 (fifth review, after Y9), x, y a point well inside each on the 8000 x 4000 grid.",
  "local_winds": [
   {
    "name": "Antargis Katabatic (Wampanoag coast)",
@@ -129,10 +129,244 @@
  ],
  "ecoregions": [
   {
+   "name": "Antargis ice sheet",
+   "biome": 15,
+   "x": 1819,
+   "y": 3683
+  },
+  {
+   "name": "Cherkessk steppe",
+   "biome": 8,
+   "x": 6621,
+   "y": 1063
+  },
+  {
+   "name": "Paran Desert",
+   "biome": 13,
+   "x": 2423,
+   "y": 1517
+  },
+  {
+   "name": "Helsium broadleaf and mixed forests",
+   "biome": 4,
+   "x": 2193,
+   "y": 1223
+  },
+  {
+   "name": "Ralzawr savannas",
+   "biome": 7,
+   "x": 2453,
+   "y": 1791
+  },
+  {
+   "name": "Gelmir Mts. taiga",
+   "biome": 6,
+   "x": 4423,
+   "y": 509
+  },
+  {
+   "name": "Ionio desert",
+   "biome": 13,
+   "x": 1925,
+   "y": 2337
+  },
+  {
+   "name": "Eastern Yuropa desert",
+   "biome": 13,
+   "x": 5817,
+   "y": 1619
+  },
+  {
+   "name": "Tonkah moist forests",
+   "biome": 1,
+   "x": 2649,
+   "y": 1945
+  },
+  {
+   "name": "Matryaus Range taiga",
+   "biome": 6,
+   "x": 6647,
+   "y": 631
+  },
+  {
+   "name": "Southern Kalei steppe",
+   "biome": 8,
+   "x": 2391,
+   "y": 1275
+  },
+  {
+   "name": "Nova Occidentalis steppe",
+   "biome": 8,
+   "x": 2623,
+   "y": 2831
+  },
+  {
+   "name": "Ahrana broadleaf and mixed forests",
+   "biome": 4,
+   "x": 2983,
+   "y": 953
+  },
+  {
+   "name": "Qubdi savannas",
+   "biome": 7,
+   "x": 6121,
+   "y": 1581
+  },
+  {
    "name": "Ahrana steppe",
    "biome": 8,
    "x": 3246,
    "y": 775
+  },
+  {
+   "name": "Argic Range taiga",
+   "biome": 6,
+   "x": 2841,
+   "y": 497
+  },
+  {
+   "name": "Kirvina taiga",
+   "biome": 6,
+   "x": 2507,
+   "y": 3123
+  },
+  {
+   "name": "Adaptus steppe",
+   "biome": 8,
+   "x": 5815,
+   "y": 983
+  },
+  {
+   "name": "Afropa savannas",
+   "biome": 7,
+   "x": 5643,
+   "y": 1827
+  },
+  {
+   "name": "Yien moist forests",
+   "biome": 1,
+   "x": 6133,
+   "y": 1859
+  },
+  {
+   "name": "Kotowari broadleaf and mixed forests",
+   "biome": 4,
+   "x": 6987,
+   "y": 1179
+  },
+  {
+   "name": "Afropa dry forests",
+   "biome": 2,
+   "x": 5949,
+   "y": 1911
+  },
+  {
+   "name": "Verraine broadleaf and mixed forests",
+   "biome": 4,
+   "x": 1785,
+   "y": 1475
+  },
+  {
+   "name": "Eastern Gallambria savannas",
+   "biome": 7,
+   "x": 4797,
+   "y": 2391
+  },
+  {
+   "name": "Adaptus broadleaf and mixed forests",
+   "biome": 4,
+   "x": 5501,
+   "y": 1233
+  },
+  {
+   "name": "Manamana savannas",
+   "biome": 7,
+   "x": 2349,
+   "y": 2201
+  },
+  {
+   "name": "Aldace savannas",
+   "biome": 7,
+   "x": 1747,
+   "y": 2479
+  },
+  {
+   "name": "Southern Tagmatium broadleaf and mixed forests",
+   "biome": 4,
+   "x": 6193,
+   "y": 1185
+  },
+  {
+   "name": "Southern Centennia-Cardina broadleaf and mixed forests",
+   "biome": 4,
+   "x": 4659,
+   "y": 2965
+  },
+  {
+   "name": "Rutenland desert",
+   "biome": 13,
+   "x": 3839,
+   "y": 769
+  },
+  {
+   "name": "Kaseka savannas",
+   "biome": 7,
+   "x": 2553,
+   "y": 2189
+  },
+  {
+   "name": "Marcendy Mediterranean woodlands",
+   "biome": 12,
+   "x": 6111,
+   "y": 1287
+  },
+  {
+   "name": "Ealis broadleaf and mixed forests",
+   "biome": 4,
+   "x": 6409,
+   "y": 1055
+  },
+  {
+   "name": "Bamraland moist forests",
+   "biome": 1,
+   "x": 3065,
+   "y": 1477
+  },
+  {
+   "name": "Kalei savannas",
+   "biome": 7,
+   "x": 2571,
+   "y": 1419
+  },
+  {
+   "name": "Kalei Mediterranean woodlands",
+   "biome": 12,
+   "x": 2075,
+   "y": 1311
+  },
+  {
+   "name": "Verraine steppe",
+   "biome": 8,
+   "x": 1657,
+   "y": 1469
+  },
+  {
+   "name": "Northern Salvia Mediterranean woodlands",
+   "biome": 12,
+   "x": 4907,
+   "y": 2513
+  },
+  {
+   "name": "Ionio Mediterranean woodlands",
+   "biome": 12,
+   "x": 1737,
+   "y": 2289
+  },
+  {
+   "name": "Bamraland dry forests",
+   "biome": 2,
+   "x": 2941,
+   "y": 1719
   }
  ],
  "cyclones_2026": [

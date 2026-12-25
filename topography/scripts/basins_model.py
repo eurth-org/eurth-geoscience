@@ -9,7 +9,7 @@
 #    nival, nivo-pluvial, pluvial (oceanic, tropical, Mediterranean) and intermittent regimes.
 # 4. Names: those of the political map; the other rivers take, provisionally, the name of the city at
 #    their mouth (or of the nation there).
-import numpy as np, json, time, cv2, numba
+import numpy as np, json, time, cv2, numba, os
 from scipy import ndimage as ndi
 t0 = time.time()
 exec(open('render_igs_flat.py').read().split("# ---------- figure & frame")[0])
@@ -41,12 +41,20 @@ OCEAN = np.isin(lab, np.nonzero(szw > 2.0e6)[0]) & WAT
 INLAND = WAT & ~OCEAN
 il, ni = ndi.label(INLAND); LAKES = []
 SINK = OCEAN.copy()
+# fifth review Y5: a lake near its limit opened or closed with small changes of the rain, and with it a large basin
+# entered or left the list and the others moved a number: which lakes are closed is a record, as published
+LREC = None if os.environ.get('IGS_NEW_RECORD') else json.load(open('basins_record_2026.json'))['lakes']
 for k in range(1, ni + 1):
     m = il == k; a = float(area[m].sum())
     if a < 3000: continue
     ai = float(np.median(AI[ndi.binary_dilation(m, iterations=6) & LAND])) if (ndi.binary_dilation(m, iterations=6) & LAND).any() else 1
     endo = ai < 0.55 or a > 300000
-    ys, xs = np.nonzero(m); LAKES.append(dict(id=k, area=a, x=float(xs.mean()), y=float(ys.mean()), endorheic=bool(endo)))
+    ys, xs = np.nonzero(m)
+    if LREC:
+        near_ = [l for l in LREC if np.hypot(l['x'] - xs.mean(), l['y'] - ys.mean()) < 3 and abs(l['area']/a - 1) < 0.05]
+        if len(near_) != 1: raise SystemExit(f'basins_record_2026.json does not know the lake at {xs.mean():.0f}, {ys.mean():.0f} ({a:.0f} km2): the base map has changed; IGS_NEW_RECORD=1 makes a new record')
+        endo = near_[0]['endorheic']
+    LAKES.append(dict(id=k, area=a, x=float(xs.mean()), y=float(ys.mean()), endorheic=bool(endo)))
     if endo: SINK |= m
 lake_open = INLAND & ~SINK
 print('inland waters', len(LAKES), 'endorheic', sum(l['endorheic'] for l in LAKES))
@@ -69,7 +77,9 @@ for _pass in range(3):
     for l in LAKES:
         cap = l['area']*1e6*EVAP_M/31.557e6                                         # m3/s the lake can evaporate
         l['inflow'] = float(INFLOW[l['id']])
-        if l['endorheic'] and l['area'] <= 300000 and l['inflow'] > cap:
+        if LREC:
+            if l['endorheic'] and l['area'] <= 300000 and l['inflow'] > cap: print('lake', l['id'], 'is closed by the record; its inflow would open it:', round(l['inflow']), 'm3/s of', round(cap))
+        elif l['endorheic'] and l['area'] <= 300000 and l['inflow'] > cap:
             l['endorheic'] = False; opened.append(l['id'])
     if not opened: break
     for k in opened: SINK[il == k] = False
@@ -127,7 +137,6 @@ def wd(a, b): d = abs(a - b); return min(d, W - d)
 def nearest(L, x, y): return min(L, key=lambda g: wd(g['x'], x)**2 + (g['y'] - y)**2)
 CANON = []
 try:
-    import os
     src = os.environ.get('EURTH_MAP_LABELS', '')                                     # optional: geo-labels.json of the interactive map
     CANON = [dict(name=g['name'], x=g['x']/2, y=g['y']/2) for g in json.load(open(src)) if g.get('kind') == 'river'] if src and os.path.exists(src) else json.load(open('river_names_2026.json'))['rivers']
 except Exception: CANON = []
@@ -240,6 +249,7 @@ TOT = dict(q=float(Q[LAND].sum()), km3=float(Q[LAND].sum()*31.557e6/1e9), land=f
 print('total discharge km3/a', round(TOT['km3']))
 for o in ODS: print(o['name'], round(o['area']/1e6, 1), round(o['km3']))
 np.savez_compressed('basins.npz', basin=BASIN, qa=np.round(np.clip(QA, 0, 3e5)).astype(np.int32), regime=REGF, drain=OD, runoff=np.round(RUN).astype(np.int16), sink=SINK)
+if LREC is None: json.dump(dict(note='Closed and open lakes of the river basins, kept from run to run (fifth review Y5)', lakes=[dict(x=round(l['x'], 2), y=round(l['y'], 2), area=round(l['area']), endorheic=l['endorheic']) for l in LAKES]), open('basins_record_2026.json', 'w'), indent=0)
 json.dump(dict(rivers=RIVERS, lakes=LAKES, ocean_drainage=ODS, total=TOT), open('basins.json', 'w'), ensure_ascii=False)
 for rv in sorted(RIVERS, key=lambda r: -r['q'])[:15]: print(rv['n'], rv['name'], round(rv['area']/1e6, 2), round(rv['q']), round(rv['length']), rv['regime'], rv['sea'], rv['nations'][:2])
 print(f'done {time.time()-t0:.0f} s')

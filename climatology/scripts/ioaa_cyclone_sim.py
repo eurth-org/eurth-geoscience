@@ -72,14 +72,19 @@ def simulate(YEARS, seed):
     SEED = int(seed)
     atot = float(area.sum()); M = int(YEARS*12*atot*GCAP)
     if M > 1.5e7: raise SystemExit('cyclone_sim: %d candidates, more than the memory allows' % M)
-    if float(GEN.max()) > GCAP: print('cyclone_sim: warning, the genesis density exceeds GCAP (%.3g > %.3g)' % (float(GEN.max()), GCAP))
-    ids = np.arange(M, dtype=np.uint64)
-    cm = np.minimum((hunif(ids, 0, 101)*12).astype(np.int64), 11)
-    cy = np.clip(((np.pi/2 - np.arcsin(2*hunif(ids, 0, 102) - 1))/np.pi*H).astype(np.int64), 0, H - 1)
-    cx = np.minimum((hunif(ids, 0, 103)*W).astype(np.int64), W - 1)
-    acc = np.nonzero(hunif(ids, 0, 104) < GEN[cm, cy, cx]/GCAP)[0]
-    del cm, cy, cx
-    LAST_IDS = acc.astype(np.uint64); N = len(acc)                 # about 85 a year, plus the lore storms
+    # fifth review Y13: where the density passes the ceiling, the part above it is drawn from further sets of M candidates
+    # (their own numbers), so no storm is lost and the storms under the ceiling stay as they are
+    nset = int(np.ceil(float(GEN.max())/GCAP)); acc_ = []
+    if nset > 1: print('cyclone_sim: the genesis density passes GCAP (%.3g > %.3g): %d sets of candidates' % (float(GEN.max()), GCAP, nset))
+    if nset > 8: raise SystemExit('cyclone_sim: genesis density %.3g, %d times its ceiling' % (float(GEN.max()), nset))
+    for q in range(nset):
+        ids = np.arange(q*M, (q + 1)*M, dtype=np.uint64)
+        cm = np.minimum((hunif(ids, 0, 101)*12).astype(np.int64), 11)
+        cy = np.clip(((np.pi/2 - np.arcsin(2*hunif(ids, 0, 102) - 1))/np.pi*H).astype(np.int64), 0, H - 1)
+        cx = np.minimum((hunif(ids, 0, 103)*W).astype(np.int64), W - 1)
+        acc_.append(ids[hunif(ids, 0, 104) < GEN[cm, cy, cx]/GCAP - q])
+        del cm, cy, cx
+    LAST_IDS = np.concatenate(acc_); N = len(LAST_IDS)                 # about 85 a year, plus the lore storms
     mo = np.minimum((hunif(LAST_IDS, 0, 101)*12).astype(np.int64), 11)
     py = np.clip((np.pi/2 - np.arcsin(2*hunif(LAST_IDS, 0, 102) - 1))/np.pi*H, 0, H - 1e-6).astype(np.int64) + hunif(LAST_IDS, 0, 105) - 0.5
     px = np.minimum((hunif(LAST_IDS, 0, 103)*W).astype(np.int64), W - 1) + hunif(LAST_IDS, 0, 106) - 0.5

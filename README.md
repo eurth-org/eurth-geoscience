@@ -1058,7 +1058,7 @@ fixed at 85 a year: the lore storms add to them.
 **Plate 10b, tropical cyclone impacts and risk** (`ioaa_cyclone_risk_model.py`, `ioaa_p10b_map.py`): a 1,000-year
 synthetic record with the model of Plate 10a; return periods of hurricanes and major hurricanes passing within 93 km of
 the coasts (as the NOAA hurricane return periods), 100-year wind, 100-year storm surge from the factors of the SLOSH model
-(wind and shelf width) and the surge zone (195 thousand km2), accumulated cyclone energy by basin (1,199 a year), landfalls
+(wind and shelf width) and the surge zone (237 thousand km2), accumulated cyclone energy by basin (1,099 a year), landfalls
 by nation and coastal places at risk, and a name list for each basin from the places of the nations it reaches (letters
 without a place name take a name built from the letter trigrams of the region). Outputs `ioaa_cyclone_risk.npz`,
 `ioaa_cyclone_risk.json`.
@@ -1329,10 +1329,10 @@ each pipeline's scripts read and write (W2); the ITCZ is smoothed in the pressur
 (W7); the fire weather has a seed for each cell (W8); the physiographic provinces keep their numbers (W11); the polar
 productivity varies along the parallels (W13).
 Fourth review of 24 December (`docs/reviews/review-2026-12-24-2.md`, X1–X13), corrected: the humid cells near the dryness
-threshold are spread once, by rank, over 1.05–1.35 of it, after the class loop (X1, replacing W4's formula, which piled
-10 % of humid land at 1.2); Af, Am, Aw, Csa, Csb, Csc, ET and the cold humid forest take their Earth distributions by rank,
-reached over about 40 km from their edges with other land (X7; published Af 1,670 / 2,500 / 4,020 mm at 5 / 50 / 95 %
-by area, Am 1,380 / 1,970 / 3,520, Csa 440 / 630 / 980, Aw 800 / 1,270 / 2,110, ET 110 / 270 / 710); the cyclone
+threshold are spread once, by rank, after the class loop (X1: over 1.05–1.35 of it, now to twice it, see Y9; W4's formula
+had piled 10 % of humid land at 1.2); Af, Am, Aw, Csa, Csb, Csc, ET and the cold humid forest take their Earth distributions by rank,
+reached over about 40 km from their edges with other land (X7; since the fifth review Af 1,650 / 2,480 / 4,000 mm at 5 / 50 / 95 %
+by area, Am 1,380 / 1,950 / 3,510, Csa 430 / 630 / 980, Aw 810 / 1,280 / 1,990, ET 110 / 250 / 710); the cyclone
 candidates are drawn by their number from a fixed ceiling of the genesis density, with the seed in the hash (X2); the
 polar sea surface varies along the parallels and the summer-ice weight is full by 82° (X3; sea ice at 15 %: north
 September 6.3 million km², south February 3.1; September 80–85° N 92.9 % covered); Plate 4a's anomaly has a band centred
@@ -1340,8 +1340,8 @@ on zero (X4); the oil basins' own ids and the oil-sand and shale plays are part 
 `oil_plays_2026.npy.gz`); the ocean rain varies by about ±6 % along the parallels (X6); the Köppen revision's report of
 the rules of 19 December is kept (`koppen_revision2.json`; a run from the record writes `koppen_record.json`, X9); the
 Köppen edition carries the credit line as rule 6 writes it, under the Creative Commons icons (X10); Tavok's fire and
-storm fields (Plates 20 and 9b) are locked as its temperature and rain are (`tavok_lock_derived.npz`, X11). ET under 0 °C
-in both January and July 0.39 % of ET by area.
+storm fields (Plates 20 and 9b) are locked as its temperature and rain are (`tavok_lock_derived.npz`, X11). No ET cell is under 0 °C
+in both January and July (monthly normals of 25 December).
 Fifth review of 24 December (`docs/reviews/review-2026-12-24-3.md`, Y1–Y14): Y3 and Y4 corrected (the owner, 24 December:
 those two alone). The uranium and thorium deposits (`coalu_record_2026.json`) and the mineral deposits, seafloor sulphides
 and cobalt crusts (`min_record_2026.json`) are records, as the oil fields are: those published on 24 December (Map-Archive
@@ -1374,6 +1374,25 @@ fills show on Tavok (about a dozen pixels of Plates 9a and 21, at class edges, s
 Names (E20): `climatology/data/ioaa_names_2026.json` keeps the named local winds of Plate 3b with their places, the
 upwelling areas of Plate 4b, the Ahrana steppe of Plate 6 and the named storms of 2026 of Plate 12 as published; the
 figures beside them are the model's. `IGS_NEW_RECORD=1` names them again.
+Fifth review, the rest (25 December, the owner: all the Y findings). **Rain:** Aw ends at 2,250 mm and its driest month takes a
+smooth distribution by rank, half of its limit in the median (Y2, Y10: 621 Aw cells read as Af and a quarter of Aw lay
+within 2 mm of the rule; now none and 0.6 %); the dry-winter classes have one dry season and take their seasons from the
+geographic hemisphere (330 Cw cells read as Cf); the check of Plate 5a now differs from the map on 300 cells, all at the
+limit of the dry and polar classes (1,286 before). The humid cells under twice the dryness threshold are placed by rank on
+a density that falls evenly to that of the wetter cells: no shelf, no step at 1.35, and the order of equal cells comes from
+the physical guess, not from noise (Y9). **Seas:** over the open sea the air of Plate 1 is smoothed over about 2.5° and a
+field of about ±0.3 °C in basins 1,500 km across is laid on it, so the anomaly of Plate 4a has no stripes and no step at
+the date line (Y1). `geodist()` measures by bands of 40 rows and its distances step from band to band, by 100–400 km near
+the poles: the straight ice edge along 75.6° N lay on such a step; the sea surface and the ice now use `geodist_exact()`,
+on the sphere, and the ice has loose cover (1–14 %) beyond its 15 % edge (Y7). Other models still use `geodist()`; its
+steps may be some of the straight edges listed as open. **Records:** the closed and open lakes of SIM 2026–27
+(`basins_record_2026.json`), so the list of basins and its numbers stay as published while the discharges follow the rain
+(Y5); the oil record's cells that are both sand and shale are read as both (Y6); the 40 main ecoregions of Plate 6 keep
+their names where a region of their biome is still there. **Other:** the annual rain equals the sum of its months in the
+band round Tavok, and Tavok's rain is the published one on every cell that touches it (Y12; the rest of Y12 was cured
+with the locks); storms above the ceiling of the genesis density are drawn from further candidates, not lost (Y13);
+`koppen_edition.py` stops with another version of psd-tools (Y14). Side effects, all of the rain: about 4 % of the land
+changes biome, mostly steppe to broadleaf forest and tropical forest to savanna. Tavok's climate is unchanged.
 Its review (`review-2026-12-24-4.md`, Z1–Z8) added: the metallogenic provinces (`min_provinces_2026.npy.gz`) and the coal
 basins' figures are part of the records too (Z1, Z2); a missing record stops the build unless `IGS_NEW_RECORD=1` (Z4);
 the mineral lore deposits come from the lore lists of the run, in the record's order, so new requests still take effect and
@@ -1385,16 +1404,16 @@ from the Kezanoi Basin's centre): Poja's uranium 2P is 45 kt, Baltica's 0). The 
 (Z3); the geothermal sheet (SIM 2026-15), which reads them, is back to its published hot-dry-rock area (Z7). Open: the
 coal basins' outlines on the overlay follow the geology of the run (Z2), the one IOCG by-product deposit is in both
 records (Z8; 84 by-product deposits, Z14), the province record and the coal-basin part fall back to drawing if
-missing and `--check` does not list the records (Z12), and Y1, Y2 and Y5–Y14.
-Still open (by number): Aw at its dryness threshold (7 % of Aw in one 0.005 band, where a larger total would make the
-cell Am), X12 (small changes of the solid-earth data with the climate), X13 (the Köppen edition is made by hand, outside
+missing and `--check` does not list the records (Z12).
+Still open (by number): Aw at its dryness threshold (about 7 % of Aw within 5 % of it), the steps of `geodist()` between
+bands of latitude in the models that still use it, X12 (small changes of the solid-earth data with the climate), X13 (the Köppen edition is made by hand, outside
 the runner), the 80–85° N September cover (93 %, Earth's oldest ice lies there), F1 and W12 (the temperature fields of the exact pass sit at the class thresholds, on many classes
 a third to three quarters of the land at one value), F5–F6, A4, N4, R8/V9 (maps that follow the rain change with it), R6
 (43 cells of the stored wettest month of Tavok's lock are older than the field), V13/W15 (minor code points), W13 and E39 (Plate 2b
 wettest month at sea near the pole, where all months have the same rain and rounding picks one, so it changes from run to run;
 icebergs near the pole), E40 (small patches on class edges on Tavok in maps that are not locked: sea fields, volcanic ash, a few
 cells of others), E42 (the tectonic PSD: titles of the polar insets 53 pixels too high, a lighter graticule), the geologic-province boundary on the date line, a few straight edges whose cause is
-not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the southern January sea ice (6.9 million km², Earth about 5.5:
+not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the southern January sea ice (8.3 million km², Earth about 5.5:
 the air of Plate 1 at 60° S is warmest in March).
 
 Not changed: the magnetic pole of Plate 17 (a lore setting, `geomag_pole.json`, at the owner's choice); the arc

@@ -17,6 +17,10 @@ from psd_tools.constants import Tag
 from psd_tools.psd.engine_data import String as EString
 from psd_tools.psd.descriptor import String as DString
 from psd_tools.api import numpy_io
+import psd_tools
+# fifth review Y14: this script writes the pixel channels of the layers itself, which the library does not promise to keep the
+# same between versions; it was checked with this one (tools/requirements-ci.txt)
+if psd_tools.__version__ != '1.27.0': raise SystemExit('koppen_edition: made for psd-tools 1.27.0, this is ' + psd_tools.__version__)
 
 OLD, NEW, DAY = sys.argv[1], sys.argv[2], sys.argv[3]
 YEAR = sys.argv[4] if len(sys.argv) > 4 else None             # the colophon's year, if it is to change
@@ -141,7 +145,6 @@ for kind, name_old, name_new in (('map', f'EurthKoppenMap_{OLD}', f'EurthKoppenM
             idx = {-1: 3, 0: 0, 1: 1, 2: 2}[ci.id]
             fr._channels[i].set_data(FB[..., idx].tobytes(), fim.size[0], fim.size[1], 8, 1); ci.length = len(fr._channels[i].data) + 2
         reg = comp[fy0:fy0 + fim.size[1], fx0:fx0 + fim.size[0], :3].astype(np.float32)
-        a_ = (FB[..., 3:].astype(np.float32) - FA[..., 3:].astype(np.float32)).clip(0, 255)/255.0
         chg = (FB != FA).any(-1)[..., None]
         reg = np.where(chg, FB[..., :3]*(FB[..., 3:]/255.) + reg*(1 - FB[..., 3:]/255.), reg)
         comp[fy0:fy0 + fim.size[1], fx0:fx0 + fim.size[0], :3] = np.clip(reg + 0.5, 0, 255).astype(np.uint8)

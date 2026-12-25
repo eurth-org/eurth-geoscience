@@ -1,0 +1,263 @@
+{
+"note": "Closed (endorheic) and open lakes of the river basins as published on 25 December 2026 (Map-Archive db0c975, SIM 2026-27), kept from run to run (fifth review Y5): the list of the basins and its numbers follow from them and from the relief, the discharges are the model's. x, y: middle of the lake on the 4000 x 2000 grid. IGS_NEW_RECORD=1 tests the lakes again.",
+"lakes": [
+{
+"x": 1461.49,
+"y": 230.41,
+"area": 19224,
+"endorheic": false
+},
+{
+"x": 1642.54,
+"y": 268.26,
+"area": 26426,
+"endorheic": false
+},
+{
+"x": 1699.04,
+"y": 282.8,
+"area": 5949,
+"endorheic": false
+},
+{
+"x": 3339.6,
+"y": 286.41,
+"area": 7067,
+"endorheic": false
+},
+{
+"x": 1735.95,
+"y": 298.69,
+"area": 15057,
+"endorheic": true
+},
+{
+"x": 1380.66,
+"y": 322.65,
+"area": 4771,
+"endorheic": false
+},
+{
+"x": 1754.53,
+"y": 339.9,
+"area": 146970,
+"endorheic": true
+},
+{
+"x": 3442.3,
+"y": 361.08,
+"area": 5279,
+"endorheic": true
+},
+{
+"x": 1651.07,
+"y": 428.3,
+"area": 97563,
+"endorheic": true
+},
+{
+"x": 3530.41,
+"y": 476.3,
+"area": 9342,
+"endorheic": false
+},
+{
+"x": 3200.41,
+"y": 496.07,
+"area": 3240,
+"endorheic": false
+},
+{
+"x": 3265.94,
+"y": 573.14,
+"area": 48364,
+"endorheic": false
+},
+{
+"x": 3399.67,
+"y": 569.18,
+"area": 9688,
+"endorheic": false
+},
+{
+"x": 1440.12,
+"y": 597.78,
+"area": 14555,
+"endorheic": false
+},
+{
+"x": 3489.95,
+"y": 613.86,
+"area": 7080,
+"endorheic": false
+},
+{
+"x": 1361.92,
+"y": 629.95,
+"area": 45806,
+"endorheic": false
+},
+{
+"x": 1409.43,
+"y": 623.2,
+"area": 9813,
+"endorheic": false
+},
+{
+"x": 3218.09,
+"y": 651.36,
+"area": 36951,
+"endorheic": true
+},
+{
+"x": 1252.69,
+"y": 671.33,
+"area": 72665,
+"endorheic": false
+},
+{
+"x": 3155.51,
+"y": 670.22,
+"area": 26201,
+"endorheic": true
+},
+{
+"x": 1327.2,
+"y": 667.61,
+"area": 8424,
+"endorheic": true
+},
+{
+"x": 3494.96,
+"y": 674.93,
+"area": 5857,
+"endorheic": true
+},
+{
+"x": 3416.59,
+"y": 690.21,
+"area": 6731,
+"endorheic": false
+},
+{
+"x": 1323.87,
+"y": 732.95,
+"area": 359978,
+"endorheic": true
+},
+{
+"x": 1213.67,
+"y": 690.98,
+"area": 3545,
+"endorheic": false
+},
+{
+"x": 3060.51,
+"y": 695.75,
+"area": 9074,
+"endorheic": true
+},
+{
+"x": 3008.7,
+"y": 749.91,
+"area": 13420,
+"endorheic": true
+},
+{
+"x": 1294.89,
+"y": 754.53,
+"area": 4363,
+"endorheic": true
+},
+{
+"x": 1321.62,
+"y": 789.14,
+"area": 3505,
+"endorheic": true
+},
+{
+"x": 1359.18,
+"y": 841.59,
+"area": 127152,
+"endorheic": false
+},
+{
+"x": 1380.62,
+"y": 897.0,
+"area": 62866,
+"endorheic": false
+},
+{
+"x": 3636.02,
+"y": 909.35,
+"area": 4561,
+"endorheic": false
+},
+{
+"x": 1694.5,
+"y": 971.34,
+"area": 4402,
+"endorheic": false
+},
+{
+"x": 2911.27,
+"y": 982.1,
+"area": 8309,
+"endorheic": false
+},
+{
+"x": 3109.22,
+"y": 1001.64,
+"area": 5508,
+"endorheic": false
+},
+{
+"x": 871.56,
+"y": 1130.69,
+"area": 5784,
+"endorheic": false
+},
+{
+"x": 1118.91,
+"y": 1143.06,
+"area": 4588,
+"endorheic": false
+},
+{
+"x": 892.62,
+"y": 1155.68,
+"area": 8744,
+"endorheic": true
+},
+{
+"x": 961.85,
+"y": 1168.16,
+"area": 11309,
+"endorheic": true
+},
+{
+"x": 1151.86,
+"y": 1246.99,
+"area": 16404,
+"endorheic": true
+},
+{
+"x": 1257.27,
+"y": 1383.44,
+"area": 3959,
+"endorheic": false
+},
+{
+"x": 1222.49,
+"y": 1474.62,
+"area": 90853,
+"endorheic": false
+},
+{
+"x": 1056.85,
+"y": 1461.23,
+"area": 10567,
+"endorheic": false
+}
+]
+}

@@ -39,6 +39,11 @@ def edt_km(mask):                                                   # km from ea
     # width on each side
     P_ = W//4; mask = np.concatenate([mask[:, -P_:], mask, mask[:, :P_]], 1)
     return _edt_km(mask)[:, P_:P_ + W]
+# fifth review Y7: the bands of 50 rows left steps along the parallels; the distance is now measured on the sphere. Round
+# Tavok (full weight within 150 km, none beyond 400) the published one stays (AGENTS.md rule 1)
+from geodist import geodist, geodist_exact
+from tavok_lock import touches
+_WT = np.clip(1 - (geodist(touches((H, W)), 1500.0) - 150.0)/250.0, 0, 1)
 def _edt_km(mask):
     W_ = mask.shape[1]
     d = np.zeros((H, W_), np.float32)
@@ -51,10 +56,13 @@ NM = 9; ZK = norm.ppf((np.arange(NM) + 0.5)/NM); SIG = 0.5
 CONC = np.zeros((12, NM, H, W), np.float16)
 for m in range(12):
     ice = SEA & (SST[m] <= -1.75)
-    V = np.where(ice, -1.8 - edt_km(ice | LAND)/200.0, SST[m])          # km to open water only: the coast is no edge (landfast ice, Dec 2026)
+    V = np.where(ice, -1.8 - (geodist_exact(~(ice | LAND), 4000.0)*(1 - _WT) + edt_km(ice | LAND)*_WT)/200.0, SST[m])          # km to open water only: the coast is no edge (landfast ice, Dec 2026)
     for k, z in enumerate(ZK):
         v = V + z*SIG
         c = np.where(SEA & (v <= -1.75), np.clip(0.15 + 0.85*(-1.75 - v)/0.75, 0.15, 1.0), 0)
+        # fifth review Y7: loose ice beyond the 15 % edge, to nothing where the sea is 0.25 C above freezing (the
+        # concentration stepped from 0 to about 20 %); the extent, counted from 15 %, is the same
+        c = np.where(SEA & (v > -1.75) & (v < -1.5), 0.149*(-1.5 - v)/0.25, c)
         CONC[m, k] = c
 MED = CONC[:, NM//2].astype(np.float32)                              # median year
 PROB = (CONC >= 0.15).mean(1).astype(np.float32)                       # share of years with ice

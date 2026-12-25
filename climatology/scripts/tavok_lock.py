@@ -30,6 +30,14 @@ def _weight(shape_full, base='', every=False):
     return w[::2, ::2]                                                  # 1000 x 2000 grid
 
 
+def touches(shape):
+    """The cells of a 2000 x 4000 or 1000 x 2000 grid that touch Tavok."""
+    D = _data(); b = D['box4'] if tuple(shape) == (2000, 4000) else D['box2']
+    w = _weight(tuple(shape), every=True) >= 0.999; T = np.zeros(shape, bool)
+    s = T[int(b[0]):int(b[1]), int(b[2]):int(b[3])]; s[:] = w[:s.shape[0], :s.shape[1]]
+    return T
+
+
 def lock(field, key):
     """field: 2000 x 4000 or 1000 x 2000 (or n x those); key: the name in tavok_lock.npz (t_ann, t_mon, p_ann, pm_mon...)."""
     D = _data(); ref = D[key].astype(np.float32)
@@ -54,6 +62,7 @@ def lock_array(field, name, key, base='', inside=None, first=False):
     taken from it, so that a sheet's tables agree with its map (review D10).
     Floats are blended over the narrow band outside Tavok; integers, classes and masks are replaced inside it only.
     INSIDE: a mask of the grid; only its cells are put back. BASE: the folder of the lock files ('clim/' for IGS scripts).
+    The rain (Plates 2a, 2b) at the cells that touch the border: the issue of 25 December 2026 (fifth review Y12).
     FIRST: the field has no published values kept yet; the call says so and changes nothing. Once they are stored, take
     FIRST out. Anything missing otherwise stops the build: no flag turns the lock off (review D12, AGENTS.md rule 1)."""
     import os

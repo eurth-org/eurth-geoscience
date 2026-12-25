@@ -156,9 +156,9 @@ for M_ in (SANDS,SHALE):
     l_,n_=ndi.label(M_)
     if n_:
         s_=ndi.sum(np.ones((H,W)),l_,range(1,n_+1)); M_[np.isin(l_,1+np.where(s_<250)[0])]=False
-# fourth review X5: the oil-sand and shale plays are part of the record too (oil_plays_2026.npy: 1 sands, 2 shale)
+# fourth review X5: the oil-sand and shale plays are part of the record too (oil_plays_2026.npy: 1 sands, 2 shale, 3 both)
 if os.path.exists('oil_plays_2026.npy'):
-    _pl=np.load('oil_plays_2026.npy'); SANDS=_pl==1; SHALE=_pl==2
+    _pl=np.load('oil_plays_2026.npy'); SANDS=(_pl&1)>0; SHALE=(_pl&2)>0          # fifth review Y6: 3 is both (11 cells)
 else:
     np.save('oil_plays_2026.npy',(SANDS*1+SHALE*2).astype(np.uint8))
 # ---------------------------------------------------------------- fields

@@ -138,18 +138,19 @@ def koppen(P):
     # them gives the rainforest too little and Csa too much). Within Af, Am, Csa and the cold humid forest the cells now
     # keep their rank and take the class's Earth distribution (log-linear between the 5, 50 and 95 % quantiles), so the
     # class has its Earth range and its own geography, and no band gathers
-    def qmap(Q, sel, q5, q50, q95, bw=None):
+    def qmap(Q, sel, q5, q50, q95, bw=None, top=None):
+        top = top or 1.25*q95
         v = Q[sel]
         if v.size < 10: return Q
         # review R1: cells of equal rain (the 15 and 25 mm floors) were ranked by their place in the array, in rows, and
         # came out in stripes along the parallels; ties are now broken by a smooth noise field, with no direction
         v = np.log(np.maximum(v, 1)) + 0.03*_QN[sel]
         u = (np.argsort(np.argsort(v)) + 0.5)/v.size
-        z = np.interp(u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*q5, q5, q50, q95, 1.25*q95]))
+        z = np.interp(u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*q5, q5, q50, q95, top]))
         if bw is not None:
             # third review W3: no clip (it piled the edge cells on the bound); a cell whose own value lies outside the
             # class's range is drawn the more toward its rank's value the farther outside it lies
-            zr = np.log(np.maximum(Q[sel], 1)); lo_, hi_ = np.log(0.85*q5), np.log(1.25*q95)
+            zr = np.log(np.maximum(Q[sel], 1)); lo_, hi_ = np.log(0.85*q5), np.log(top)
             out_ = np.clip(np.maximum(lo_ - zr, zr - hi_)/0.4, 0, 1)
             w_ = np.maximum(bw[sel], out_)
             z = zr + w_*(z - zr)
@@ -168,7 +169,10 @@ def koppen(P):
     Q = np.where(Kc == 10, np.maximum(qmap(Q, Kc == 10, 340, 560, 950, _BW['cs']), 1.02*PTH), Q)
     Q = np.where(Kc == 11, np.maximum(qmap(Q, Kc == 11, 450, 800, 1700, _BW['csb']), 1.02*PTH), Q)
     Q = np.where(Kc == 12, np.maximum(qmap(Q, Kc == 12, 380, 750, 1500, _BW['csc']), 1.02*PTH), Q)
-    Q = np.where(Kc == 2, np.maximum(qmap(Q, Kc == 2, 750, 1250, 2000, _BW['aw']), 1.02*PTH), Q)
+    # fifth review Y2: Aw needs a month drier than 100 - P/25, which no month can be from 2,500 mm on: the class ends at
+    # 2,250 mm (a limit of 10 mm), approached softly above 2,000 by the cells near its edges
+    Q = np.where(Kc == 2, np.maximum(qmap(Q, Kc == 2, 750, 1250, 1900, _BW['aw'], top=2200), 1.02*PTH), Q)
+    Q = np.where((Kc == 2) & (Q > 2000), 2000 + 250*(1 - np.exp(-(Q - 2000)/250)), Q)
     Q = np.where(Kc == 29, np.minimum(Q, 300), Q)
     return Q
 # scale toward the Earth's means (+2 % for the warmer climate), then enforce the classes; repeat

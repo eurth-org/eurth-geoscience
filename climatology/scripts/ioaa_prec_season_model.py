@@ -71,7 +71,9 @@ _lonr = np.radians(np.linspace(-180, 180, W, endpoint=False))[None, :]
 # review R11: the thermal equator is the model's own, the mean of the January and July ITCZ of Plate 3a (smoothed along
 # the longitudes), not a set curve
 _teq = ((_ij + _iu)/2)                                                   # (smoothed above, review V3)
-NORTH = LAT > _teq
+# fifth review Y2: Koppen's dry-summer and dry-winter letters go by the geographic hemisphere, so the Cs and Cw cells take
+# their seasons from it (100 Cwb cells between the two equators read as Csb)
+NORTH = np.where(np.isin(Kc, [10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27]), LAT > 0, LAT > _teq)
 summer_peak = np.where(NORTH, 7.0, 1.0); winter_peak = np.where(NORTH, 11.5, 5.5)
 in_summer = np.where(NORTH, (peak > 3) & (peak < 9), (peak < 3) | (peak > 9))
 peak = (peak + np.where(in_summer, 0.8, -0.8)) % 12
@@ -102,6 +104,8 @@ KG = np.linspace(0, 3.0, 61)
 _qc = _teq;   # review R11: the band of two rainy seasons is centred on it too
 _qw = 10.0 + 3.0*np.sin(3*_lonr + 2.0)
 QEQ = np.clip(1 - np.abs(LAT - _qc)/_qw, 0, 1)*np.ones((1, W))
+# fifth review Y2: the dry-winter climates (Cw) have one dry season by definition; with two, 298 cells on the equator read as Cfb
+QEQ = np.where(is_cw, 0, QEQ)
 def months(k, pk):
     mm = np.arange(12)[:, None, None]
     c1 = np.cos(2*np.pi*(mm - pk[None])/12); c2 = np.cos(4*np.pi*(mm - 3.5)/12)
@@ -189,7 +193,7 @@ _oro = np.clip(np.clip(_up/600, 0, 1) + 0.5*np.clip((_E - 300)/1500, 0, 1), 0, 1
 _wgt = sm(KBASIN.astype(np.float32), 1.5)*(0.4 + 0.6*sm(_oro, 1.0))*LAND
 _add = np.zeros_like(PMON)
 for _mo in (11, 0, 1, 2): _add[_mo] = PMON[_mo]*0.8*_wgt
-def _kok(PM):
+def _kok(PM, lo=1.05):
     R_ = PM.sum(0)
     s_min = np.where(smask, PM, np.inf).min(0); s_max = np.where(smask, PM, -np.inf).max(0)
     w_min = np.where(~smask, PM, np.inf).min(0); w_max = np.where(~smask, PM, -np.inf).max(0)
@@ -202,7 +206,7 @@ def _kok(PM):
     for lim in (0.7, 0.3): ok &= ~((_isBW | _isBS) & (np.abs(sh_ - lim) < 0.015))
     ok &= ~_isBS | ((R_ >= 0.53*PT) & (R_ <= 0.96*PT))
     ok &= ~_isBW | (R_ <= 0.47*PT)
-    ok &= _isBS | _isBW | _isE | (Kc < 0) | (R_ >= 1.05*PH) | (PH <= 0)
+    ok &= _isBS | _isBW | _isE | (Kc < 0) | (R_ >= lo*PH) | (PH <= 0)
     return ok
 _alpha = np.zeros((H, W))
 for _a in np.linspace(0, 1, 21):
@@ -214,24 +218,61 @@ print('Kalei basin: winter rain Dec-Mar +%.0f %% (mean), annual +%.0f mm; additi
       % (100*float((_alpha*_wgt*0.8)[_bw].mean()), float((_alpha[None]*_add).sum(0)[_bw].mean()), 100*float((_alpha < 0.99)[_bw & (_wgt > 0.05)].mean())))
 _R = PMON.sum(0)                                                       # Plate 2a's floor (15 mm a year) kept on land: the monthly
 PMON = PMON*np.where(LAND & (_R < 15), 15/np.maximum(_R, 1e-3), 1)[None]   # split had left a few cold steppe cells at 1-10 mm
-# fourth review X1 (third review W4): the loop above leaves the humid cells that were too dry on 1.05 times their dryness
-# threshold. Once, after it, the humid cells between 1.0 and 1.35 times the threshold are spread by rank (order kept) over
-# 1.05-1.35, so none sits on one value; where a Koppen rule would break, the cell keeps its rain
+# fourth review X1, fifth review Y9: the loop above leaves the humid cells that were too dry on 1.05 times their dryness
+# threshold (a quarter of the humid land). X1 spread them evenly over 1.05-1.35, a shelf with a step at 1.35. Now the
+# humid cells under twice the threshold take, by rank, a density that falls evenly from the threshold to the one the
+# cells above have, so there is no pile, shelf or step; cells of equal value are ordered by the physical guess (before
+# any class rule), not by noise. Where a Koppen rule would break, the cell keeps its rain
 def _phi(PM):
     _R = PM.sum(0); _Ps = np.where(smask, PM, 0).sum(0)
     def pth(sh): return 10*np.where(1 - sh >= 0.7, 2*_MAT, np.where(sh >= 0.7, 2*_MAT + 28, 2*_MAT + 14))
     _sh = _Ps/np.maximum(_R, 1e-6); return _R, np.maximum(pth(_sh - 0.01), pth(_sh + 0.01))
+# fifth review Y2, Y10: the savanna's (Aw) driest month. The regime stopped at the first curve that met the rule, so a
+# quarter of Aw lay within 2 mm of it (100 - P/25, or 60 mm) and 600 cells, with two rainy seasons, never met it (Af by the
+# rules). The driest month, as a share of its limit, now takes a smooth distribution by rank (median 0.5, few cells near 1;
+# the Earth's savannas lie lower still): the order is the model's, and where the model gave the limit itself the cells
+# nearest to rainforest and monsoon come nearest to it. The whole curve is sharpened (a power of it), the year's total kept
+def savanna(PMON, lo=1.005):
+    _R = PMON.sum(0); _sel = LAND & is_aw
+    if _sel.sum() < 100: return PMON
+    from scipy.stats import beta as _beta
+    from geodist import geodist
+    _lim = np.minimum(60.0, 100 - _R/25)
+    _q = PMON.min(0)/np.maximum(_lim, 1e-3)
+    _near = np.exp(-geodist(LAND & (is_af | is_am), 1500.0)/300.0)
+    _v = np.minimum(_q, 0.9)[_sel] + 0.5*_near[_sel] + 0.1*np.clip(months(kphys, peak).min(0)*12, 0, 1)[_sel]
+    _u = (np.argsort(np.argsort(_v)) + 0.5)/_v.size
+    _tg = 0.97*_beta.ppf(_u, 1.8, 1.7)*_lim[_sel]                            # mm in the driest month
+    _p = np.maximum(PMON[:, _sel], 1e-2); _Rs = _R[_sel]; _p = _p/_p.sum(0)
+    _fl = _p.min(0) > 0.98*_p.max(0); _p[:, _fl] = months(np.ones((H, W)), peak)[:, _sel][:, _fl]    # an even year has no curve to sharpen
+    _lo = np.full(_p.shape[1], np.log(0.05)); _hi = np.full(_p.shape[1], np.log(60.0))
+    for _ in range(40):                                                    # the power that gives the driest month its value
+        _md = (_lo + _hi)/2; _pw = (_p/_p.max(0))**np.exp(_md)
+        _wet = _pw.min(0)/_pw.sum(0)*_Rs > _tg
+        _lo = np.where(_wet, _md, _lo); _hi = np.where(_wet, _hi, _md)
+    _new = PMON.copy(); _new[:, _sel] = _pw/_pw.sum(0)*_Rs
+    _ok = _kok(_new, lo) & _sel
+    PMON = np.where(_ok[None], _new, PMON)
+    _bad = _sel & (PMON.min(0) >= _lim)
+    print('fifth review Y10: driest month of Aw placed by rank on %d of %d cells; %d cells still break the rule' % (int(_ok.sum()), int(_sel.sum()), int(_bad.sum())))
+    return PMON
+PMON = savanna(PMON, 0.9)                                              # before the spread: it moves the dryness threshold (summer rain)
 _R, _PH = _phi(PMON)
 _hum = LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS & (_PH > 0)
-_rr = _R/np.maximum(_PH, 1e-6); _sel = _hum & (_rr < 1.35)
+_rr = _R/np.maximum(_PH, 1e-6); R0_, R1_ = 1.012, 2.0; _sel = _hum & (_rr < R1_)
 if _sel.sum() > 100:
-    _v = _rr[_sel] + 1e-4*ndi.gaussian_filter(np.random.default_rng(1105).standard_normal((H, W)).astype(np.float32), 6, mode='wrap')[_sel]
+    _raw = np.clip(ns['P']/np.maximum(_PH, 1), 0, 3)
+    _v = _rr[_sel] + 2e-3*_raw[_sel]
     _u = (np.argsort(np.argsort(_v)) + 0.5)/_v.size
-    _new = np.zeros((H, W), np.float32); _new[_sel] = 1.05 + 0.30*_u
+    _d1 = float((_hum & (_rr >= R1_) & (_rr < R1_ + 0.3)).sum())/0.3/_v.size       # density above, per unit, of the cells to place
+    _w = R1_ - R0_; _d0 = max(2/_w - _d1, 0)                                        # straight line of area 1 from _d0 to _d1
+    _s = (_d1 - _d0)/_w
+    _x = (-_d0 + np.sqrt(np.maximum(_d0**2 + 2*_s*_u, 0)))/_s
+    _new = np.zeros((H, W)); _new[_sel] = R0_ + np.clip(_x, 0, _w)
     _f = np.where(_sel, _new/np.maximum(_rr, 1e-6), 1.0)
-    _ok = _kok(PMON*_f[None]) | ~_sel
+    _ok = _kok(PMON*_f[None], 1.005) | ~_sel
     PMON = PMON*np.where(_ok, _f, 1.0)[None]
-    print('fourth review X1: humid cells near the dryness threshold spread by rank: %d of %d' % (int((_ok & _sel).sum()), int(_sel.sum())))
+    print('fifth review Y9: humid cells under twice the dryness threshold placed by rank: %d of %d (density %.2f to %.2f)' % (int((_ok & _sel).sum()), int(_sel.sum()), _d0, _d1))
 # review R12: the later scalings left a few Af and Am cells against Koppen's month rule; the driest months are moved
 # inside it, the water taken from (or given to) the wettest month, so the year's total is kept
 def _arule(PM):
@@ -257,15 +298,23 @@ if _sel.sum() > 10:
     _dd = cv2.distanceTransform((_sel | ~LAND).astype(np.uint8), cv2.DIST_L2, 3); _tb = np.clip((_dd - 0.5)/2.0, 0, 1); _tb = _tb*_tb*(3 - 2*_tb)   # V1
     _T = np.where(_sel, np.exp(np.log(np.maximum(_R, 1)) + _tb*(np.log(np.maximum(_T, 1)) - np.log(np.maximum(_R, 1)))), _R)   # U1
     _f = np.where(_sel, np.minimum(_T/np.maximum(_R, 1e-3), 1.0), 1.0)
-    _ok = _kok(PMON*_f[None])
+    _ok = _kok(PMON*_f[None], 1.005)
     PMON = PMON*np.where(_ok, _f, 1.0)[None]
     print('review R2: Csa brought back on %.0f %% of its cells' % (100*float((_ok & _sel & (_f < 1)).sum())/float(_sel.sum())))
-from tavok_lock import lock
+PMON = savanna(PMON)                                                   # once more: the totals have moved
+from tavok_lock import lock, lock_array, touches
 PMON = lock(PMON.astype(np.float32), 'pm_mon')                          # Tavok's rain is lore (AGENTS.md rule 1)
+# fifth review Y12: lock() blends 141 cells of 6,083 that touch Tavok's border; the rain changed by this review, so there too
+# the published months of 25 December are put back
+_TT = touches((H, W)); PMON = lock_array(PMON, 'rain', 'mon', inside=_TT)
 # the annual totals of Plate 2a follow (and its aridity index and statistics)
 ns2 = dict(ns); ns2['P'] = PMON.sum(0).astype(np.float64)
 _tail = src[src.index('# ---------------------------------------------------------------- Koppen consistency'):src.index('# scale toward')] + \
         src[src.index('# ---------------------------------------------------------------- PET (Thornthwaite)'):]
+# fifth review Y12: in the band round Tavok the annual lock and the monthly one blended two different issues (up to 92 mm
+# apart); the annual total is the locked one on every cell that touches Tavok and the sum of the months elsewhere
+_ln = "P = lock(P.astype(np.float32), 'p_ann')"; assert _tail.count(_ln) == 1
+ns2['_TT'] = _TT; ns2['lock_array'] = lock_array; _tail = _tail.replace(_ln, "P = lock_array(P, 'rain', 'ann', inside=_TT)")
 exec(_tail, ns2)
 # ---------------------------------------------------------------- indices
 R = PMON.sum(0)
