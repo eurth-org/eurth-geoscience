@@ -20,7 +20,7 @@ Sobel and Camargo (2012), month by month on the 1000 x 2000 grid:
 Tornado alleys: the connected regions with 0.8 tornado days a year or more, named after the mountain range upwind (the lee
 side) or the nation at their centre.
 """
-import numpy as np, json, cv2
+import numpy as np, json, cv2, os
 from scipy import ndimage as ndi
 H, W = 1000, 2000
 lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
@@ -159,6 +159,18 @@ seen = {}
 for a in alleys:
     seen[a['name']] = seen.get(a['name'], 0) + 1
     if seen[a['name']] > 1: a['name'] = a['name'].replace(' Tornado Alley', f" Tornado Alley {'II III IV V'.split()[seen[a['name']] - 2]}")
+# review 2026-12-25-2, F28: the regions of the published issue keep their names and order (storm_regions_2026.npz): a region
+# takes the name of the recorded one it covers most of; one that covers none is not named. IGS_NEW_RECORD=1 names them anew
+if not os.environ.get('IGS_NEW_RECORD'):
+    _R = np.load('storm_regions_2026.npz'); _keep = []
+    for k, nm in enumerate(_R['alley_names'], 1):
+        _ov = [(float(area[(lab == a['id']) & (_R['alley'] == k)].sum()), a['id'], a) for a in alleys if not any(a is b for b in _keep)]
+        _b = max(_ov, key=lambda t: t[:2]) if _ov else (0, 0, None)
+        if _b[0] <= 0: print('no region now where the recorded', nm, 'was'); continue
+        _b[2]['name'] = str(nm); _keep.append(_b[2])
+    for a in alleys:
+        if not any(a is b for b in _keep): print('not in the record, left without a name:', a['name'], round(a['area_km2']/1e3), 'thousand km2')
+    alleys = _keep
 for j, a in enumerate(alleys, 1): ALLEY[lab == a['id']] = j; a['id'] = j
 nat = []
 for i, nm in enumerate(NATN, 1):

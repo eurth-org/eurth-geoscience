@@ -16,7 +16,7 @@ Monthly ingredients of ioaa_ingredients.py (the physics of Plate 9a, on land and
   the environments of significant severe storms.
 Event days are counted within 80 km of a point, as in Plate 9a.
 """
-import numpy as np, json, cv2
+import numpy as np, json, cv2, os
 from scipy import ndimage as ndi
 from ioaa_ingredients import month, H, W, lat, lon, LAT, area, LAND, SEA, ELV, sm, kmy, kmx
 FL = np.zeros((12, H, W), np.float32); HL = np.zeros_like(FL); WD = np.zeros_like(FL); DR = np.zeros_like(FL)
@@ -90,6 +90,18 @@ seen = {}
 for c in cors:
     seen[c['name']] = seen.get(c['name'], 0) + 1
     if seen[c['name']] > 1: c['name'] = c['name'] + ' ' + ['II', 'III', 'IV', 'V', 'VI'][seen[c['name']] - 2]
+# review 2026-12-25-2, F29: the regions of the published issue keep their names and order (storm_regions_2026.npz): a region
+# takes the name of the recorded one it covers most of; one that covers none is not named. IGS_NEW_RECORD=1 names them anew
+if not os.environ.get('IGS_NEW_RECORD'):
+    _R = np.load('storm_regions_2026.npz'); _keep = []
+    for k, nm in enumerate(_R['corr_names'], 1):
+        _ov = [(float(area[(lab == a['id']) & (_R['corr'] == k)].sum()), a['id'], a) for a in cors if not any(a is b for b in _keep)]
+        _b = max(_ov, key=lambda t: t[:2]) if _ov else (0, 0, None)
+        if _b[0] <= 0: print('no region now where the recorded', nm, 'was'); continue
+        _b[2]['name'] = str(nm); _keep.append(_b[2])
+    for a in cors:
+        if not any(a is b for b in _keep): print('not in the record, left without a name:', a['name'], round(a['area_km2']/1e3), 'thousand km2')
+    cors = _keep
 for j, c in enumerate(cors, 1): CORR[lab == c['id']] = j; c['id'] = j
 nat = []
 for i, nm in enumerate(NATN, 1):

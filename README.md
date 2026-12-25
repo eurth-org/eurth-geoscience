@@ -622,11 +622,11 @@ Dilley and others (2005) and the INFORM Risk Index:
 `build_hp_psd.py` in `topography/scripts`), after the World Atlas of Hydropower & Dams, the stream-reach assessment of
 Kao and others (2014) and the global potential of Hoes and others (2017):
 - Gross theoretical potential, ρ g Q Δh cell by cell along the drainage and discharge of SIM 2026–27, rivers of
-  1 m³/s or more, ice sheets left out: 19,181 TWh a year (2,188 GW), about half the Earth's
+  1 m³/s or more, ice sheets left out: 19,696 TWh a year (2,247 GW), about half the Earth's
   39 000 TWh from half its runoff. Technical potential, 40 % of the gross (the Earth's ratio) on rivers of 2 m³/s
-  or more outside ice and protected areas: 6,747 TWh a year.
+  or more outside ice and protected areas: 6,940 TWh a year.
 - The 60 largest hydropower reaches: rivers of 50 m³/s or more ranked by the power of their fall over about 80 km,
-  at least 250 km apart, installed capacity from the capacity factor of the river regime (168 GW).
+  at least 250 km apart, installed capacity from the capacity factor of the river regime (178 GW).
   Small maps: technical potential of the 40 great basins, pumped-storage terrain (relief within about 30 km),
   river regime with typical capacity factors. Tables: the 15 largest reaches, potential by nation with the
   main basin. Rebuild it after `riverbasins`. `data/hydropower.npz` and `data/hydropower.json`.
@@ -986,8 +986,8 @@ rainfall are unchanged. Dec 2026: mangroves drawn in violet, wider, so that they
 mangroves on the sheltered southern coasts of Aurora (south of 27 N, on its warm gulf, like southern Florida), about 4,600 km².
 
 **Plate 7a, UNEP aridity index** (`ioaa_arid_model.py`, `ioaa_p7a_map.py`): AI = P / PET with PET by Thornthwaite (1948),
-the method of the UNEP World Atlas of Desertification (1992), from Plates 1 and 2a. Hyper-arid 0.5 %, arid 7.0 %,
-semi-arid 15.4 %, dry sub-humid 12.7 % of the land: drylands 35.5 % (Earth 41.3 %, Millennium Ecosystem
+the method of the UNEP World Atlas of Desertification (1992), from Plates 1 and 2a. Hyper-arid 0.4 %, arid 6.8 %,
+semi-arid 15.1 %, dry sub-humid 12.0 % of the land: drylands 34.4 % (Earth 41.3 %, Millennium Ecosystem
 Assessment 2005); cold lands and ice not classified. Desertification risk, in the manner of the IDA-NRCS (Ionian Department of Agriculture, the USDA analogue)
 vulnerability map (Eswaran and Reich 1998): a score on the drylands from aridity, rain concentrated in 8 or more dry
 months, aeolian sands (SIM 2026–8) and the belts turning arid with +2 °C (Plate 5b); 17.7 % of the land at high or very
@@ -997,7 +997,7 @@ high risk. Tables of nations. Outputs `ioaa_arid.npz`, `ioaa_arid.json`.
 amount, as on the Earth (CV = 5.06 P^-0.463: 60 % at 100 mm, 28 % at 500 mm, 15 % at 2,000 mm; higher where the rains
 fall in one season), with annual totals following a gamma distribution as for the SPI and SPEI. Map A: severe drought
 years (less than 60 % of the normal precipitation) per century, land mean 13; map B: annual water balance P − PET
-(surplus on 37 % of the land). Drought scale for roleplay bulletins in the style of the Ionian Drought Monitor (the U.S. Drought Monitor analogue) (D0–D4 by
+(surplus on 36 % of the land). Drought scale for roleplay bulletins in the style of the Ionian Drought Monitor (the U.S. Drought Monitor analogue) (D0–D4 by
 percentile and SPEI) with the share of the normal 12-month precipitation at which each level begins, by climate; tables
 of nations. Outputs `ioaa_drought.npz`, `ioaa_drought.json`.
 
@@ -1005,7 +1005,7 @@ of nations. Outputs `ioaa_drought.npz`, `ioaa_drought.json`.
 model on the 2000 x 4000 grid (temperatures of Plate 1 brought to the true relief at 6.5 C/km, precipitation of Plate 2;
 snow below +1 C with a day-to-day spread, melt 3 mm per degree-day), 5-day steps over an ensemble of 9 years that are
 colder or warmer and wetter or drier by the year-to-year spread of the place. Maps A-B: probability of snow on the
-ground (2.5 cm, 1 inch) in January and July; C: days with snow on the ground (land mean 31); D: mean maximum depth;
+ground (2.5 cm, 1 inch) in January and July; C: days with snow on the ground (land mean 37); D: mean maximum depth;
 E: climatic snow line (equilibrium line), with the land above it. Ice caps (EF of Plate 5a) are permanent snow and ice
 (12.9 % of the land, Earth about 10 %). Tables of the mountain ranges and of the nations. Outputs `ioaa_snow.npz`,
 `ioaa_snow.json`.
@@ -1013,8 +1013,8 @@ E: climatic snow line (equilibrium line), with the land above it. Ice caps (EF o
 **Plate 8b, ice** (`ioaa_ice_model.py`, `ioaa_p8b_map.py`): sea ice in March and September from the freezing seas of
 Plate 4a (concentration from 15 % at the edge to 100 % about 150 km inside; median edge and the limits of 1 year in 10 and
 9 in 10 from nine model years); extent north 15.9/6.3 and south 19.9/3.1 million km² (maximum/minimum). Antargis ice
-sheet on a south polar stereographic grid, with the plastic profile of Nye (1952): 14.7 million km², 21.2 million km³,
-54 m of sea-level equivalent, flow lines. Permafrost (continuous, discontinuous, sporadic) from the ground temperature
+sheet on a south polar stereographic grid, with the plastic profile of Nye (1952): 14.7 million km², 38.2 million km³,
+89 m of sea-level equivalent, flow lines. Permafrost (continuous, discontinuous, sporadic) from the ground temperature
 with snow insulation, and mountain glaciers. Icebergs drifting from the calving coasts with wind, gyres and eddies, with
 the frequent, occasional and extreme classes. Table of coastal places with an ice season. Outputs `ioaa_ice.npz`,
 `ioaa_ice.json`. Dec 2026: the ice no longer thins toward the coasts (the distance that sets the concentration is measured to open
@@ -1024,9 +1024,9 @@ water only, so ice is full against the shore in winter); the monthly ice is publ
 **Plate 9a, tornadoes** (`ioaa_tornado_model.py`, `ioaa_p9a_map.py`): ingredients method (Brooks and others, 2003;
 Tippett and others, 2012), month by month: moisture from the rain or from warm seas, CAPE against 500 hPa with the
 elevated mixed layer of high dry plateaus upwind, 0-6 km shear from Plates 3b-3c, cloud base, poleward low-level flow and
-thunderstorm days; about 1,755 tornadoes a year (9 % EF2+). Maps: tornado days within 80 km, EF2+ days, peak month,
+thunderstorm days; about 1,760 tornadoes a year (9 % EF2+). Maps: tornado days within 80 km, EF2+ days, peak month,
 ingredients in January and July. Tornado alleys: Mesothalassa, Helsium, Akiiryan, Cashari, Cashari II, Kalei Cool-Season, Kíziáuke and Sa-Ma-Khom. Outputs `ioaa_tornado.npz`, `ioaa_tornado.json`. Lore (Dec 2026, request of Verraine): on Cashari Island the subtropical jet and a moist flow from the southern sea
-extend the alley south over Verraine (Cashari and Cashari II alleys, 501 and 177 thousand km², autumn peak); the rest of the planet
+extend the alley south over Verraine (Cashari and Cashari II alleys, 525 and 176 thousand km², autumn peak); the rest of the planet
 is unchanged. Lore (Dec 2026, request of Kalei): cool-season severe weather in Kalei's river basin, as in the Dixie Alley of the
 Earth (November to March): the Kalei Cool-Season Tornado Alley, about 1.2 tornado days a year, and more winter lightning, hail
 and damaging gusts on Plate 9b.
@@ -1068,7 +1068,7 @@ the atmosphere by month (FAO-56, the orbit of the energy-balance model); relativ
 temperature (warm showers leave sunny spells; dull frontal skies poleward of 30 degrees); irradiation by Angstrom and
 Prescott (land mean 1,627 kWh/m2 a year); sunshine hours (land mean 2,603); photovoltaic output at the best
 tilt with the heat loss of the cells (PVOUT, as the Global Solar Atlas); June and December daily irradiation; solar
-potential by nation (1 % of open land at 50 MWp/km2, 16,956 TWh a year) beside the wind of Plate 21; the sunniest and
+potential by nation (1 % of open land at 50 MWp/km2, 16,859 TWh a year) beside the wind of Plate 21; the sunniest and
 dullest places. Outputs `ioaa_solar.npz`, `ioaa_solar.json`.
 
 **Plate 17, space weather and aurorae** (`ioaa_space_model.py`, `ioaa_p17_map.py`): the San is the Sun, so the NOAA
@@ -1128,14 +1128,14 @@ the IGS geology (aeolian sand, alluvium) and topographic lows (Ginoux and others
 raised by soil moisture, with Weibull winds from Plate 3b and haboobs from the storms of Plate 9b; emission u²(u − ut),
 944 Tg a year (scaled to the Earth's 1,700 Tg by arid land). Two-size semi-Lagrangian transport with settling and
 washout gives the dust optical depth (planet mean 0.010), the seasonal plumes and the deposition (317 Tg a year to the sea).
-Sandstorm days (WMO, visibility under 1 km) up to 96 a year; the Paran Desert emits 688 Tg. Outputs `ioaa_dust.npz`, `ioaa_dust.json`.
+Sandstorm days (WMO, visibility under 1 km) up to 96 a year; the Paran Desert emits 411 Tg. Outputs `ioaa_dust.npz`, `ioaa_dust.json`.
 
 **Plate 20, wildfires** (`ioaa_fire_model.py` with the C core `ioaa_fwi_core.c`, `ioaa_p20_map.py`): the Ionian Fire
 Weather Index (the Canadian FWI system of Van Wagner, 1987) run day by day over five years of stochastic daily weather built from the normals of
-Plates 1, 2b and 3b; days of very high or extreme danger (FWI 21.3 or more, IFFIS classes, the EFFIS analogue), land mean 72 a year. Burned area from the
+Plates 1, 2b and 3b; days of very high or extreme danger (FWI 21.3 or more, IFFIS classes, the EFFIS analogue), land mean 75 a year. Burned area from the
 daily severity rating and the fuel of the biomes of Plate 6, scaled to the Earth's 4.5 million km² by biome area:
-3.9 million km² a year (3.3 % of the land); fire regime, season and return interval; fire regions are the
-ecoregions of Plate 6 (largest: Ralzawr savannas, 478 thousand km² a year). Outputs `ioaa_fire.npz`, `ioaa_fire.json`.
+4.0 million km² a year (3.4 % of the land); fire regime, season and return interval; fire regions are the
+ecoregions of Plate 6 (largest: Ralzawr savannas, 688 thousand km² a year). Outputs `ioaa_fire.npz`, `ioaa_fire.json`.
 
 **Plate 21, wind energy** (`ioaa_windpower_model.py`, `ioaa_p21_map.py`), modelled on the Global Wind Atlas and the offshore
 assessments of NREL: the surface winds of Plate 3b raised to 100 m by a power law whose exponent follows the land cover of IGS SIM 2026–30,
@@ -1143,7 +1143,7 @@ with a terrain exposure term (ridges faster, valleys slower) and a soft ceiling 
 gives the power density and, through the power curve of the IEC turbine class each site needs (a 15 MW machine at sea), the capacity factor.
 Land 6.0 m/s and sea 8.5 m/s on average; capacity factor 31 % on land, 48 % at sea. Technical potential, after excluding ice, towns,
 wetlands, protected areas, reefs, high ground and winter sea ice: 17,497 GW onshore, 468 GW fixed-bottom and 7,430 GW floating offshore
-(depths from SIM 2026–25), 81,071 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
+(depths from SIM 2026–25), 81,369 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
 column of Plate 13, now read this model (the `ioaa-plate21` pipeline draws Plates 3c and 13 again after it). Also the windiest season and a table by nation
 with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
 
@@ -1391,14 +1391,16 @@ steps may be some of the straight edges listed as open. **Records:** the closed 
 their names where a region of their biome is still there. **Other:** the annual rain equals the sum of its months in the
 band round Tavok (on three cells of its border the map's published band is kept instead, F23), and Tavok's rain is the published one on every cell that touches it (Y12; the rest of Y12 was cured
 with the locks); storms above the ceiling of the genesis density are drawn from further candidates, not lost (Y13);
-`koppen_edition.py` stops with another version of psd-tools (Y14). Its review (`review-2026-12-25-2.md`, F1–F16) added: Plate 2a is drawn after
+`koppen_edition.py` stops with another version of psd-tools (Y14). Its review (`review-2026-12-25-2.md`, F1–F42) added: the eight
+tornado alleys of Plate 9a and the four derecho corridors of Plate 9b are a record (`storm_regions_2026.npz`, F28, F29); Plate 2a is drawn after
 the monthly model, which writes the final annual rain (F1: the sheets until now showed the rain before its last
 corrections, on 3 % of the land in another band); the cyclone basins and their name lists are a record (F2, F19: the southern one had split in two);
 the order within the ranks of Y9 opens the groups of single classes (F3); the southern ice is least in February (F4); the
 ice thickens from 15 % at its edge without a jump (F6), and `data/sea_ice` holds the ice from 15 % only (F7); on Tavok's
 seas the anomaly of Plate 4a, and on four border cells the annual rain, are those of the published maps (F8, F1). Open: the
 icebergs are drawn from one stream, so they change with the snow of Plate 8a (F9); Kaseka savannas is now part of its
-neighbour (F10). Side effects, all of the rain: about 4 % of the land
+neighbour (F10); the ranked lists of the caves (SIM 2026–21), dust deserts (Plate 19), ecoregions (Plate 6), fire regions
+(Plate 20), water masses (Plate 4c) and reaches (SIM 2026–32) follow the new rain, so some members and numbers changed (F30). Side effects, all of the rain: about 4 % of the land
 changes biome, mostly steppe to broadleaf forest and tropical forest to savanna. Tavok's climate is unchanged.
 Its review (`review-2026-12-24-4.md`, Z1–Z8) added: the metallogenic provinces (`min_provinces_2026.npy.gz`) and the coal
 basins' figures are part of the records too (Z1, Z2); a missing record stops the build unless `IGS_NEW_RECORD=1` (Z4);
