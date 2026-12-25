@@ -86,6 +86,14 @@ _ys,_xs=np.nonzero(_e); _pts=[]
 for x,y in sorted(zip(_xs.tolist(),_ys.tolist()),key=lambda t:(t[1],t[0])):
     if all((x-a)**2+(y-b)**2>=11**2 for a,b in _pts): _pts.append((x,y))
 for x,y in _pts[:3]: SPR.append(dict(x=int(x),y=int(y),type='karst',lore='Esonice'))
+# review E2 (25 December 2026): the intrusion sites and the springs are those first published, kept in
+# hydro_record_2026.json; the nation of a site follows today's borders. The draws above only make a new record.
+import os
+if os.environ.get('IGS_NEW_RECORD'): pass
+elif os.path.exists('hydro_record_2026.json'):
+    _rc=json.load(open('hydro_record_2026.json')); INTR=_rc['INTR']; SPR=_rc['SPR']
+    for q in INTR: q['nation']=nation(q['x'],q['y'])
+else: raise SystemExit('hydro_model: hydro_record_2026.json is missing; set IGS_NEW_RECORD=1 to draw the sites again')
 # ---------------------------------------------------------------- stored groundwater (upper 2 km)
 PHI={1:0.15,2:0.10,3:0.06,4:0.05,5:0.03,6:0.01,7:0.003}
 B=np.clip(SED,0.05,2.0)

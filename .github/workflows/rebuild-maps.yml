@@ -182,12 +182,27 @@ jobs:
           echo "outcome=${{ steps.build.outcome }}" >> "$GITHUB_OUTPUT"; du -sh out
 
       - name: Keep the results
+        id: keep1
+        timeout-minutes: 30
+        continue-on-error: true
         if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: maps
           path: out
           compression-level: 0
+          retention-days: 7
+
+      # an upload to GitHub once hung for an hour (review E15): a second try
+      - name: Keep the results, second try
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' && steps.keep1.outcome != 'success' }}
+        timeout-minutes: 30
+        uses: actions/upload-artifact@v4
+        with:
+          name: maps
+          path: out
+          compression-level: 0
+          overwrite: true
           retention-days: 7
 
   # apart from the build, so that a delivery that fails can be run again alone ("Re-run failed jobs")
@@ -202,7 +217,11 @@ jobs:
       - uses: actions/checkout@v4
         timeout-minutes: 10
 
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
       - uses: actions/download-artifact@v4
+        timeout-minutes: 30
         with:
           name: maps
           path: out

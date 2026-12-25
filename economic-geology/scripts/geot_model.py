@@ -163,6 +163,17 @@ for x,y in [(706,906),(716,905),(721,914),(708,919),(727,921),(698,914),(690,880
     c=[(abs(dx)+abs(dy),x+dx,y+dy) for dy in range(-7,8) for dx in range(-7,8) if LANDF[y+dy,x+dx]
        and not any((x+dx-m['x'])**2+(y+dy-m['y'])**2<4**2 for m in MANI)]
     if c: _,x_,y_=min(c); MANI.append(dict(x=x_,y=y_,type='spring',lore='Esonice'))
+# ---------------------------------------------------------------- the record
+# review E1 (25 December 2026): the fields and the manifestations are those first published, kept in
+# geot_record_2026.json; only the nation of a field that is not a lore one follows today's borders. The draws above are
+# used only to make a new record (IGS_NEW_RECORD=1).
+import os
+if os.environ.get('IGS_NEW_RECORD'): pass
+elif os.path.exists('geot_record_2026.json'):
+    _rc=json.load(open('geot_record_2026.json')); FIELDS=_rc['FIELDS']; MANI=_rc['MANI']
+    for f in FIELDS:
+        if not f['lore']: f['nation']=nation(f['x'],f['y'])
+else: raise SystemExit('geot_model: geot_record_2026.json is missing; set IGS_NEW_RECORD=1 to draw the fields again')
 # ---------------------------------------------------------------- statistics
 NS={}
 for f in FIELDS:

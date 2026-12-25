@@ -170,11 +170,14 @@ NATN = json.load(open('../nations_oil.json'))['names']
 LBL = [(q['x']/4, q['y']/4, q['name'].replace('▲', '').strip()) for q in FEAT['mountain labels']] + [(q['x']/4, q['y']/4, q['name']) for q in FEAT['sub-continents']]
 SUBS_ = [(q['x']/4, q['y']/4, q['name']) for q in FEAT['sub-continents'] + FEAT['continents']]
 lakes = []; LAKE = np.zeros((H, W), bool)
+# review E4 (25 December 2026): Lake Ahrana, published with a ratio of 1.32, stays a lake down to 1.2, so that a very small
+# change of the climate does not take a named lake off the map
+KEPT = [(801.97, 177.81)]
 for i in range(1, nd + 1):
     mm = labd == i; A = float(area[mm].sum())
     if A < 2e3: continue
     ai0 = float(np.median(AI0[mm])); ail = float(np.median(AIL[mm]))
-    if ai0 >= 0.5 or ICE[mm].any() or ail < 0.12 or ail < 1.3*ai0: continue
+    if ai0 >= 0.5 or ICE[mm].any() or ail < 0.12 or ail < (1.2 if any(mm[int(q[1]), int(q[0])] for q in KEPT) else 1.3)*ai0: continue
     # the lake rises in its basin with the glacial wetness: from the floor to the spill point
     f_ = float(np.clip((ail - 0.05)/0.35, 0.15, 1.0))
     floor_ = float(msk[mm].min()); level = floor_ + f_*float(FILL[mm].max() - floor_)
