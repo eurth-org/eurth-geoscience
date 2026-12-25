@@ -412,5 +412,161 @@
    "month": "August",
    "vmax_kmh": 200
   }
- ]
+ ],
+ "cyclone_lists": {
+  "Rosario Sea basin": {
+   "names": [
+    "Avantine",
+    "Bastio",
+    "Come",
+    "Dieudonné",
+    "Ealaky",
+    "Font",
+    "Gannir",
+    "Haron",
+    "Inhlokodok",
+    "Jashore",
+    "Kuihara",
+    "Ladion",
+    "Mahanaim",
+    "Naucratis",
+    "Oris",
+    "Pontus",
+    "Rank",
+    "Serravista",
+    "Tagdw",
+    "Vega",
+    "Wonchon"
+   ],
+   "names_made": [
+    "Ealaky",
+    "Ladion"
+   ]
+  },
+  "Adlantic Ocean basin": {
+   "names": [
+    "Aurelio",
+    "Baiyigon",
+    "Cavult",
+    "Droa",
+    "Erleinh",
+    "Gongpaung",
+    "Havenburg",
+    "Isidro",
+    "Kalayaan",
+    "Langpauya",
+    "Mākrōng",
+    "Ninh",
+    "Olis",
+    "Pūnprông",
+    "Rtor",
+    "Shelby",
+    "Tharseis",
+    "Venfax",
+    "Whareroa"
+   ],
+   "names_made": [
+    "Droa",
+    "Erleinh",
+    "Gongpaung",
+    "Olis",
+    "Rtor",
+    "Venfax"
+   ]
+  },
+  "South Oriental Ocean basin": {
+   "names": [
+    "Asimov",
+    "Betarakor",
+    "Colina",
+    "Ekepu",
+    "Foca",
+    "Givell",
+    "Hare",
+    "Izuki",
+    "Kosho",
+    "Lina",
+    "Mizuki",
+    "Nuova",
+    "Olina",
+    "Perr",
+    "Rakai",
+    "Subeta",
+    "Taranto",
+    "Vakor",
+    "Wahama"
+   ],
+   "names_made": [
+    "Betarakor",
+    "Ekepu",
+    "Izuki",
+    "Lina",
+    "Olina",
+    "Rakai",
+    "Wahama"
+   ]
+  },
+  "Adisi Ocean basin": {
+   "names": [
+    "Ambaram",
+    "Bahruda",
+    "Chatare",
+    "Deen",
+    "Eppala",
+    "Garden",
+    "Hurimoana",
+    "Ichatuk",
+    "Keppala",
+    "Manaroa",
+    "Newport",
+    "Origa",
+    "Porimoa",
+    "Rdeen",
+    "Sáranba",
+    "Tamworth",
+    "Vaal",
+    "Worth"
+   ],
+   "names_made": [
+    "Deen",
+    "Eppala",
+    "Ichatuk",
+    "Porimoa",
+    "Rdeen",
+    "Worth"
+   ]
+  },
+  "Hei Sea basin": {
+   "names": [
+    "Ashbourne",
+    "Běimén",
+    "Catalina",
+    "Duweiveigh",
+    "Ecta",
+    "Fleur",
+    "Guchi",
+    "Hasaky",
+    "Imén",
+    "Kamehama",
+    "Leen",
+    "Montelago",
+    "Ntellaget",
+    "Ohara",
+    "Paran",
+    "Rmine",
+    "Sequoya",
+    "Tristan",
+    "Verde",
+    "Weigh"
+   ],
+   "names_made": [
+    "Ecta",
+    "Guchi",
+    "Imén",
+    "Ntellaget",
+    "Rmine",
+    "Weigh"
+   ]
+  }
+ }
 }

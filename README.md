@@ -975,7 +975,7 @@ C→A 2.7 %, →B 4.9 % of the land (15.3 % in all). Outputs `ioaa_groups.npz`, 
 and others 2001) from the Köppen map (the ground colour of the political map), the relief and the IOAA normals
 (precipitation, dry months and the dryness threshold refine forests, savannas and steppe; mountains above the tree
 line are montane grasslands; flooded grasslands on seasonal lowlands along rivers; mangroves on low, wet tropical coasts
-with a sea of 20 °C or more). Largest: temperate broadleaf and mixed forests 16.8 %, tropical and subtropical grasslands, savannas and shrublands 13.4 %, rock and ice 12.8 %, temperate grasslands, savannas and shrublands 12.6 %, deserts and xeric shrublands 12.0 %.
+with a sea of 20 °C or more). Largest: temperate broadleaf and mixed forests 16.9 %, tropical and subtropical grasslands, savannas and shrublands 13.4 %, rock and ice 12.8 %, temperate grasslands, savannas and shrublands 12.6 %, deserts and xeric shrublands 12.0 %.
 About 200 ecoregions of 60,000 km² or more, named after the mountain ranges, deserts and nations they contain (labels of
 the political map, `data/map_features_2026.json`); the 40 largest are listed. Marine biomes from Plate 4: coral reef
 zones (shelves with a coldest month of 20 °C or more, away from upwelling and large rivers, `data/shelf.npy.gz` from the
@@ -1332,7 +1332,7 @@ Fourth review of 24 December (`docs/reviews/review-2026-12-24-2.md`, X1–X13), 
 threshold are spread once, by rank, after the class loop (X1: over 1.05–1.35 of it, now to twice it, see Y9; W4's formula
 had piled 10 % of humid land at 1.2); Af, Am, Aw, Csa, Csb, Csc, ET and the cold humid forest take their Earth distributions by rank,
 reached over about 40 km from their edges with other land (X7; since the fifth review Af 1,650 / 2,480 / 4,000 mm at 5 / 50 / 95 %
-by area, Am 1,380 / 1,950 / 3,510, Csa 430 / 630 / 980, Aw 810 / 1,280 / 1,990, ET 110 / 250 / 710); the cyclone
+by area, Am 1,380 / 1,950 / 3,510, Csa 420 / 630 / 980, Aw 840 / 1,280 / 1,990, ET 110 / 250 / 710); the cyclone
 candidates are drawn by their number from a fixed ceiling of the genesis density, with the seed in the hash (X2); the
 polar sea surface varies along the parallels and the summer-ice weight is full by 82° (X3; sea ice at 15 %: north
 September 6.3 million km², south February 3.1; September 80–85° N 92.9 % covered); Plate 4a's anomaly has a band centred
@@ -1389,11 +1389,11 @@ steps may be some of the straight edges listed as open. **Records:** the closed 
 (`basins_record_2026.json`), so the list of basins and its numbers stay as published while the discharges follow the rain
 (Y5); the oil record's cells that are both sand and shale are read as both (Y6); the 40 main ecoregions of Plate 6 keep
 their names where a region of their biome is still there. **Other:** the annual rain equals the sum of its months in the
-band round Tavok, and Tavok's rain is the published one on every cell that touches it (Y12; the rest of Y12 was cured
+band round Tavok (on three cells of its border the map's published band is kept instead, F23), and Tavok's rain is the published one on every cell that touches it (Y12; the rest of Y12 was cured
 with the locks); storms above the ceiling of the genesis density are drawn from further candidates, not lost (Y13);
 `koppen_edition.py` stops with another version of psd-tools (Y14). Its review (`review-2026-12-25-2.md`, F1–F16) added: Plate 2a is drawn after
 the monthly model, which writes the final annual rain (F1: the sheets until now showed the rain before its last
-corrections, on 3 % of the land in another band); the cyclone basins are a record (F2: the southern one had split in two);
+corrections, on 3 % of the land in another band); the cyclone basins and their name lists are a record (F2, F19: the southern one had split in two);
 the order within the ranks of Y9 opens the groups of single classes (F3); the southern ice is least in February (F4); the
 ice thickens from 15 % at its edge without a jump (F6), and `data/sea_ice` holds the ice from 15 % only (F7); on Tavok's
 seas the anomaly of Plate 4a, and on four border cells the annual rain, are those of the published maps (F8, F1). Open: the
@@ -1412,7 +1412,7 @@ from the Kezanoi Basin's centre): Poja's uranium 2P is 45 kt, Baltica's 0). The 
 coal basins' outlines on the overlay follow the geology of the run (Z2), the one IOCG by-product deposit is in both
 records (Z8; 84 by-product deposits, Z14), the province record and the coal-basin part fall back to drawing if
 missing and `--check` does not list the records (Z12).
-Still open (by number): Aw at its dryness threshold (about 7 % of Aw within 5 % of it), the steps of `geodist()` between
+Still open (by number): the small classes Dwa and Dwb at one distance from the dryness threshold (up to 11 % of the class in one 0.01 bin of its dryness ratio, F21), the steps of `geodist()` between
 bands of latitude in the models that still use it, X12 (small changes of the solid-earth data with the climate), X13 (the Köppen edition is made by hand, outside
 the runner), the 80–85° N September cover (93 %, Earth's oldest ice lies there), F1 and W12 (the temperature fields of the exact pass sit at the class thresholds, on many classes
 a third to three quarters of the land at one value), F5–F6, A4, N4, R8/V9 (maps that follow the rain change with it), R6

@@ -108,6 +108,7 @@ for p in PL:
                        v100=float(V100[cy, cx]*3.6), surge=float(SURGE[cy, cx]), lat=float(lat[cy])))
 places.sort(key=lambda d: d['rp1'])
 # name lists
+import os
 LET = 'ABCDEFGHIJKLMNOPRSTVW'
 used = set(); clean = lambda s_: s_.split('(')[0].strip()
 LBLP = json.load(open('../map_labels.json'))['places']
@@ -153,6 +154,12 @@ for b in BB:
             pick = make(L_); made.append(pick)
         if pick: lst.append(pick); used.add(pick)
     b['names'] = lst; b['names_made'] = [m for m in made if m]
+# review 2026-12-25-2, F19: the lists are those published (a list changed with the nations its storms reach); a basin without a
+# recorded list takes the one made here
+if not os.environ.get('IGS_NEW_RECORD'):
+    _NL = json.load(open('ioaa_names_2026.json'))['cyclone_lists']
+    for b in BB:
+        if b['name'] in _NL: b.update(_NL[b['name']])
 st = dict(years=YEARS, storms_year=N/YEARS, hurricanes_year=float((vmax >= 33).sum()/YEARS), major_year=float((vmax >= 50).sum()/YEARS),
           ace_total=float(ace_storm.sum()/YEARS), landfalls_year=float(len(lf_s)/YEARS), hur_landfalls_year=float((lf_v >= 33).sum()/YEARS),
           zone_km2=float(area[ZONE].sum()), basins=BB, nations=nat[:14], places=places[:16],
