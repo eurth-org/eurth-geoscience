@@ -56,7 +56,9 @@ NM = 9; ZK = norm.ppf((np.arange(NM) + 0.5)/NM); SIG = 0.5
 CONC = np.zeros((12, NM, H, W), np.float16)
 for m in range(12):
     ice = SEA & (SST[m] <= -1.75)
-    V = np.where(ice, -1.8 - (geodist_exact(~(ice | LAND), 4000.0)*(1 - _WT) + edt_km(ice | LAND)*_WT)/200.0, SST[m])          # km to open water only: the coast is no edge (landfast ice, Dec 2026)
+    # F6: from the edge itself (half a cell from the first ice cell) the ice thickens evenly over 80 km to the old curve
+    _d = geodist_exact(~(ice | LAND), 4000.0); _vi = np.where(_d < 80, -1.75 - 0.45*np.clip((_d - 10)/70, 0, 1), -1.8 - _d/200.0)
+    V = np.where(ice, _vi*(1 - _WT) + (-1.8 - edt_km(ice | LAND)/200.0)*_WT, SST[m])          # km to open water only: the coast is no edge (landfast ice, Dec 2026)
     for k, z in enumerate(ZK):
         v = V + z*SIG
         c = np.where(SEA & (v <= -1.75), np.clip(0.15 + 0.85*(-1.75 - v)/0.75, 0.15, 1.0), 0)
@@ -203,7 +205,7 @@ print('bergs', berg_lim, 'ports', len(ports)); print([(p['name'], p['nation'], p
 # ------------------------------------------------------------ monthly ice for other tools (climatology/data/sea_ice, Dec 2026)
 import os
 _out = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', 'data', 'sea_ice'); os.makedirs(_out, exist_ok=True)
-_pct = np.clip(np.round(MED*100), 0, 100).astype(np.uint8)
+_pct = np.where(MED >= 0.15, np.clip(np.round(MED*100), 0, 100), 0).astype(np.uint8)      # F7: ice from the 15 % edge, as its README says
 np.savez_compressed(os.path.join(_out, 'sea_ice_monthly.npz'), conc_pct=_pct, prob_pct=np.clip(np.round(PROB*100), 0, 100).astype(np.uint8),
                     icemon=ICEMON.astype(np.uint8))
 for _i, _n in enumerate(['01_jan', '02_feb', '03_mar', '04_apr', '05_may', '06_jun', '07_jul', '08_aug', '09_sep', '10_oct', '11_nov', '12_dec']):

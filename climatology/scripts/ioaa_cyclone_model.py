@@ -21,6 +21,8 @@
    3 178-208, 4 209-251, 5 252 km/h or more.
 """
 from ioaa_cyclone_sim import *
+import os
+from geodist import geodist_exact
 # ------------------------------------------------------------ synthetic tracks
 YEARS = 100
 TRK, vmax, mo, N, rng = simulate(YEARS, 10)
@@ -51,6 +53,17 @@ lab, n = ndi.label(seed)
 for j in range(H):
     a, b = lab[j, 0], lab[j, -1]
     if a and b and a != b: lab[lab == b] = a
+# review 2026-12-25-2, F2: a basin split in two when the sea temperature moved a little, and names and numbers changed. The
+# basins, with their names and numbers, are a record (cyclone_basins_2026.npz, the issue of 25 December 2026): the outline
+# follows the model, and each cell belongs to the nearest recorded basin of its hemisphere within 1,000 km. IGS_NEW_RECORD=1
+# finds the basins again
+BREC = None if os.environ.get('IGS_NEW_RECORD') else np.load('cyclone_basins_2026.npz')
+if BREC is not None:
+    lab = np.zeros((H, W), int); best_ = np.full((H, W), 1000.0)
+    for i in range(1, int(BREC['basin'].max()) + 1):
+        d_ = geodist_exact(BREC['basin'] == i, 1000.0); hem_ = (np.arange(H) < H//2)[:, None] == (BREC['hemispheres'][i - 1] == 'north')
+        t_ = seed & hem_ & (d_ < best_); lab[t_] = i; best_[t_] = d_[t_]
+    out_ = float((GA*area)[(lab == 0) & (GA > 0)].sum()); print('storms a year outside the recorded basins: %.2f' % out_)
 FEAT = json.load(open('map_features_2026.json')); OCE = [(q['x']/4, q['y']/4, q['name']) for q in FEAT['oceans']]
 SEAS = [(q['x']/2, q['y']/2, q['name']) for q in json.load(open('../map_labels.json'))['seas'] if 'Unnamed' not in q['name'] and 'Sanctuary' not in q['name']]
 MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -58,7 +71,7 @@ gy0 = np.clip(TRK[0, 1].astype(int), 0, H - 1); gx0 = TRK[0, 0].astype(int) % W
 B = []; BAS = np.zeros((H, W), np.int16)
 for i in np.unique(lab[lab > 0]):
     mm = lab == i; ng = float((GA*area)[mm].sum())
-    if ng < 2.0: continue
+    if ng < 2.0 and BREC is None: continue
     ys, xs = np.nonzero(mm & (GA > 0)); wts = (GA*area)[ys, xs]
     cy = float((ys*wts).sum()/wts.sum()); ang = np.angle(((np.exp(2j*np.pi*xs/W))*wts).sum()); cx = float((ang/(2*np.pi)*W) % W)
     hem = 'north' if cy < H/2 else 'south'
@@ -70,7 +83,7 @@ for i in np.unique(lab[lab > 0]):
     B.append(dict(lab=int(i), hemisphere=hem, ocean=oc, sea=sea, storms=ng, months=mon_n, peak=MON[int(np.argmax(mon_n))],
                   share_hur=100*float((vmax[sel] >= 33).mean()) if sel.any() else 0, share_major=100*float((vmax[sel] >= 50).mean()) if sel.any() else 0,
                   vmax=float(vmax[sel].max()*3.6) if sel.any() else 0, x=cx, y=cy, lat=float(lat[int(cy)]), lon=float(lon[int(cx) % W])))
-B.sort(key=lambda b: -b['storms'])
+B.sort(key=(lambda b: -b['storms']) if BREC is None else (lambda b: b['lab']))
 nh = [b for b in B if b['hemisphere'] == 'north']
 for b in B:
     b['term'] = 'cyclone' if b['hemisphere'] == 'south' else ('typhoon' if b is nh[0] else 'hurricane')
@@ -80,6 +93,9 @@ for b in B:
     if any(o['ocean'] == base for o in B if o is not b and o['hemisphere'] == b['hemisphere']):
         base = f"{b['sea']}"
     b['name'] = f"{base} basin"
+if BREC is not None:
+    if len(B) != len(BREC['names']): raise SystemExit('a recorded cyclone basin has no storms: IGS_NEW_RECORD=1 finds the basins again')
+    for b in B: b['name'], b['term'] = str(BREC['names'][b['lab'] - 1]), str(BREC['terms'][b['lab'] - 1])
 for j, b in enumerate(B, 1):
     BAS[lab == b['lab']] = j; b['id'] = j
 # season: months with at least a tenth of the peak

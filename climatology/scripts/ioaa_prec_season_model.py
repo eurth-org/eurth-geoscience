@@ -262,7 +262,13 @@ _hum = LAND & (Kc >= 0) & ~_isE & ~_isBW & ~_isBS & (_PH > 0)
 _rr = _R/np.maximum(_PH, 1e-6); R0_, R1_ = 1.012, 2.0; _sel = _hum & (_rr < R1_)
 if _sel.sum() > 100:
     _raw = np.clip(ns['P']/np.maximum(_PH, 1), 0, 3)
-    _v = _rr[_sel] + 2e-3*_raw[_sel]
+    # the cells the loop left on the threshold are one group, and a class whose cells hold nearly one value (Csa, Dwb) would
+    # stay together in the ranks: each cell's rank in its own class by the physical guess opens the groups over 0.15 of the
+    # threshold (review 2026-12-25-2, F3)
+    _cr = np.zeros((H, W))
+    for c_ in np.unique(Kc[_sel]):
+        q_ = _sel & (Kc == c_); _cr[q_] = (np.argsort(np.argsort(_raw[q_])) + 0.5)/q_.sum()
+    _v = (np.maximum(_rr, 1.05) + 0.15*_cr)[_sel]
     _u = (np.argsort(np.argsort(_v)) + 0.5)/_v.size
     _d1 = float((_hum & (_rr >= R1_) & (_rr < R1_ + 0.3)).sum())/0.3/_v.size       # density above, per unit, of the cells to place
     _w = R1_ - R0_; _d0 = max(2/_w - _d1, 0)                                        # straight line of area 1 from _d0 to _d1

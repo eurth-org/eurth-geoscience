@@ -975,8 +975,8 @@ C→A 2.7 %, →B 4.9 % of the land (15.3 % in all). Outputs `ioaa_groups.npz`, 
 and others 2001) from the Köppen map (the ground colour of the political map), the relief and the IOAA normals
 (precipitation, dry months and the dryness threshold refine forests, savannas and steppe; mountains above the tree
 line are montane grasslands; flooded grasslands on seasonal lowlands along rivers; mangroves on low, wet tropical coasts
-with a sea of 20 °C or more). Largest: temperate broadleaf and mixed forests 15.7 %, temperate grasslands, savannas and shrublands 13.8 %, rock and ice 12.8 %, tropical and subtropical grasslands, savannas and shrublands 12.4 %, deserts and xeric shrublands 12.0 %.
-218 ecoregions of 60,000 km² or more, named after the mountain ranges, deserts and nations they contain (labels of
+with a sea of 20 °C or more). Largest: temperate broadleaf and mixed forests 16.8 %, tropical and subtropical grasslands, savannas and shrublands 13.4 %, rock and ice 12.8 %, temperate grasslands, savannas and shrublands 12.6 %, deserts and xeric shrublands 12.0 %.
+About 200 ecoregions of 60,000 km² or more, named after the mountain ranges, deserts and nations they contain (labels of
 the political map, `data/map_features_2026.json`); the 40 largest are listed. Marine biomes from Plate 4: coral reef
 zones (shelves with a coldest month of 20 °C or more, away from upwelling and large rivers, `data/shelf.npy.gz` from the
 political map) and kelp zones on cool shelves. Lore: the UBPSSIF Underwater Marine Sanctuary and Dobbarrier Reef
@@ -1012,7 +1012,7 @@ E: climatic snow line (equilibrium line), with the land above it. Ice caps (EF o
 
 **Plate 8b, ice** (`ioaa_ice_model.py`, `ioaa_p8b_map.py`): sea ice in March and September from the freezing seas of
 Plate 4a (concentration from 15 % at the edge to 100 % about 150 km inside; median edge and the limits of 1 year in 10 and
-9 in 10 from nine model years); extent north 27.8/13.5 and south 27.9/1.8 million km² (maximum/minimum). Antargis ice
+9 in 10 from nine model years); extent north 15.9/6.3 and south 19.9/3.1 million km² (maximum/minimum). Antargis ice
 sheet on a south polar stereographic grid, with the plastic profile of Nye (1952): 14.7 million km², 21.2 million km³,
 54 m of sea-level equivalent, flow lines. Permafrost (continuous, discontinuous, sporadic) from the ground temperature
 with snow insulation, and mountain glaciers. Icebergs drifting from the calving coasts with wind, gyres and eddies, with
@@ -1047,7 +1047,7 @@ km² a year).
 (vorticity, humidity, potential intensity after DeMaria and Kaplan 1994, shear; seas of 26.5 C), calibrated to 85 storms
 a year, and a 100-year synthetic record of tracks (deep-layer steering and beta drift, growth toward a share of the
 potential intensity that falls after 6 days of life, decay with shear, over land and over cool water):
-88 storms, 47 hurricanes and 9 major hurricanes a year (synthetic record of 24 December 2026, drawn by thinning fixed candidates). Basins: Rosario Sea (North Oriental Ocean; typhoons, 32 a year, peak September); Adlantic Ocean (hurricanes, 24 a year, peak September); South Oriental Ocean (cyclones, 13 a year, peak February); Adisi Ocean (cyclones, 9 a year, peak February); Hei Sea (North Oriental Ocean; hurricanes, 5 a year, peak September). Maps of genesis, track
+88 storms, 47 hurricanes and 9 major hurricanes a year (synthetic record of 24 December 2026, drawn by thinning fixed candidates). Basins: Rosario Sea (North Oriental Ocean; typhoons, 32 a year, peak August); Adlantic Ocean (hurricanes, 24 a year, peak September); South Oriental Ocean (cyclones, 13 a year, peak February); Adisi Ocean (cyclones, 10 a year, peak February); Hei Sea (North Oriental Ocean; hurricanes, 6 a year, peak September); their names, numbers and extent are a record (`cyclone_basins_2026.npz`). Maps of genesis, track
 density with 10 years of tracks, potential intensity, shear in the season and the strongest storm in a century; season
 bars by basin and the Saffir-Simpson scale. Outputs `ioaa_cyclone.npz`, `ioaa_cyclone.json`. Storms keep the hemisphere of their genesis and die within 4 degrees of the equator, where the Coriolis force
 vanishes: no track crosses it (Dec 2026). Lore (Dec 2026, request of Aurora): the gulf off Aurora is a shallow warm pool in summer and autumn, like the Gulf
@@ -1377,12 +1377,12 @@ figures beside them are the model's. `IGS_NEW_RECORD=1` names them again.
 Fifth review, the rest (25 December, the owner: all the Y findings). **Rain:** Aw ends at 2,250 mm and its driest month takes a
 smooth distribution by rank, half of its limit in the median (Y2, Y10: 621 Aw cells read as Af and a quarter of Aw lay
 within 2 mm of the rule; now none and 0.6 %); the dry-winter classes have one dry season and take their seasons from the
-geographic hemisphere (330 Cw cells read as Cf); the check of Plate 5a now differs from the map on 300 cells, all at the
+geographic hemisphere (350 Cw cells read as Cf); the check of Plate 5a now differs from the map on 300 cells, all at the
 limit of the dry and polar classes (1,286 before). The humid cells under twice the dryness threshold are placed by rank on
 a density that falls evenly to that of the wetter cells: no shelf, no step at 1.35, and the order of equal cells comes from
 the physical guess, not from noise (Y9). **Seas:** over the open sea the air of Plate 1 is smoothed over about 2.5° and a
 field of about ±0.3 °C in basins 1,500 km across is laid on it, so the anomaly of Plate 4a has no stripes and no step at
-the date line (Y1). `geodist()` measures by bands of 40 rows and its distances step from band to band, by 100–400 km near
+the date line (Y1). `geodist()` measures by bands of 40 rows and its distances step from band to band, by up to 700 km near
 the poles: the straight ice edge along 75.6° N lay on such a step; the sea surface and the ice now use `geodist_exact()`,
 on the sphere, and the ice has loose cover (1–14 %) beyond its 15 % edge (Y7). Other models still use `geodist()`; its
 steps may be some of the straight edges listed as open. **Records:** the closed and open lakes of SIM 2026–27
@@ -1391,7 +1391,14 @@ steps may be some of the straight edges listed as open. **Records:** the closed 
 their names where a region of their biome is still there. **Other:** the annual rain equals the sum of its months in the
 band round Tavok, and Tavok's rain is the published one on every cell that touches it (Y12; the rest of Y12 was cured
 with the locks); storms above the ceiling of the genesis density are drawn from further candidates, not lost (Y13);
-`koppen_edition.py` stops with another version of psd-tools (Y14). Side effects, all of the rain: about 4 % of the land
+`koppen_edition.py` stops with another version of psd-tools (Y14). Its review (`review-2026-12-25-2.md`, F1–F16) added: Plate 2a is drawn after
+the monthly model, which writes the final annual rain (F1: the sheets until now showed the rain before its last
+corrections, on 3 % of the land in another band); the cyclone basins are a record (F2: the southern one had split in two);
+the order within the ranks of Y9 opens the groups of single classes (F3); the southern ice is least in February (F4); the
+ice thickens from 15 % at its edge without a jump (F6), and `data/sea_ice` holds the ice from 15 % only (F7); on Tavok's
+seas the anomaly of Plate 4a, and on four border cells the annual rain, are those of the published maps (F8, F1). Open: the
+icebergs are drawn from one stream, so they change with the snow of Plate 8a (F9); Kaseka savannas is now part of its
+neighbour (F10). Side effects, all of the rain: about 4 % of the land
 changes biome, mostly steppe to broadleaf forest and tropical forest to savanna. Tavok's climate is unchanged.
 Its review (`review-2026-12-24-4.md`, Z1–Z8) added: the metallogenic provinces (`min_provinces_2026.npy.gz`) and the coal
 basins' figures are part of the records too (Z1, Z2); a missing record stops the build unless `IGS_NEW_RECORD=1` (Z4);

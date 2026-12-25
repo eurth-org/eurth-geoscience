@@ -44,7 +44,7 @@ CURT = T['cur'].astype(np.float32) if 'cur' in T.files else np.zeros((H, W), np.
 # below about -3 C, twice the Earth's sea ice, with an edge on a circle of latitude
 DCOAST = geodist_exact(LAND, 1500.0)                                             # km offshore
 MWN = np.array([0, 0, 0, 0, 0, 0, 0.3, 0.7, 1.0, 1.0, 0.5, 0])              # review R3: by month, north
-MWS = np.array([0.15, 1.0, 1.4, 0.7, 0, 0, 0, 0, 0, 0, 0, 0])                 # and south (Jan small: the cycle of Plate 1 lags there)
+MWS = np.array([0.15, 1.0, 1.7, 0.7, 0, 0, 0, 0, 0, 0, 0, 0])                 # and south (Jan small: the cycle of Plate 1 lags there)
 # review V4: the weight rises smoothly over 65-85 degrees, from a latitude that wanders by about +-3 degrees, so the
 # September ice edge does not lie on a parallel
 _lnz = ndi.gaussian_filter(np.random.default_rng(65).standard_normal((H, W)).astype(np.float32), (H/60, W/60), mode=('nearest', 'wrap'))
@@ -157,6 +157,9 @@ _zr = ndi.gaussian_filter1d(_z, 6, mode='nearest')
 ANOM = SA - _zr[:, None]
 # under ice all the year the surface is at freezing whatever the currents: no anomaly is drawn there (W5)
 ANOM = np.where(np.nanmax(SST, 0) <= -1.75, np.nan, ANOM)
+# review 2026-12-25-2, F8 (rule 1): on Tavok's seas the anomaly is the published one (the zonal mean it is taken from moved)
+from tavok_lock import lock_array, touches
+ANOM = lock_array(np.nan_to_num(ANOM, nan=-99).astype(np.float32), 'sst', 'anom', inside=touches((H, W))); ANOM = np.where(ANOM < -50, np.nan, ANOM)
 cw = np.cos(np.radians(LAT))
 def mean(F, m): m = m & np.isfinite(F); return float((F*cw)[m].sum()/cw[m].sum())
 area = (np.pi*6371/H)*(2*np.pi*6371/W)*cw

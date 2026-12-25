@@ -122,7 +122,8 @@ PIPELINES = {
     'ioaa-plate4a': ([('clim', 'ioaa_sst_model.py'), ('clim', 'ioaa_p4a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate4b': ([('clim', 'ioaa_curr_model.py'), ('clim', 'ioaa_p4b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate4c': ([('clim', 'ioaa_deep_model.py'), ('clim', 'ioaa_p4c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
-    'ioaa-plate2a': ([('clim', 'ioaa_prec_model.py'), ('clim', 'ioaa_p2a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
+    # Plate 2a is drawn after the monthly model, which writes the final annual rain (review 2026-12-25-2, F1)
+    'ioaa-plate2a': ([('clim', 'ioaa_prec_model.py'), ('clim', 'ioaa_prec_season_model.py'), ('clim', 'ioaa_p2a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate2b': ([('clim', 'ioaa_prec_season_model.py'), ('clim', 'ioaa_p2b_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate2c': ([('clim', 'ioaa_recharge_model.py'), ('clim', 'ioaa_p2c_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
     'ioaa-plate5a': ([('clim', 'ioaa_koppen_model.py'), ('clim', 'ioaa_p5a_map.py'), ('clim', 'build_ioaa_psd.py')], None, None),
