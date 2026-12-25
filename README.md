@@ -725,7 +725,8 @@ review branch (the default, `rebuild-review`) holds a rebuild until it has been 
 `main`; the workflow pushes to `main` only with `allow_main` ticked. The log artifact keeps the data files the build changed in this repository (`data-changed.tar`, to be committed
 back by hand) and the main fields (`fields/`: temperature, rain,
 snow, tornadoes, nations, coal and the arrays of Tavok's lock). A build that stops half way still publishes what it made,
-marked INCOMPLETE, but never to `main`.
+marked INCOMPLETE, but never to `main`. The changed data also go to a branch of
+this repository, `rebuild-data-RUN`, to be reviewed and merged by hand (without its `rebuild/` folder).
 
 **A build from an empty `build/` folder** (24 December 2026). Until then every build ran in a folder kept from earlier
 runs, and two of its files had never been in the repository, so a fresh build (on GitHub, or after the workspace was

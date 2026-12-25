@@ -45,7 +45,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write          # only for the rebuild-data branch below
 
 env:
   MAPS: ${{ inputs.maps }}
@@ -156,6 +156,23 @@ jobs:
             data-changed.tar
             fields
           retention-days: 14
+
+      # the same on a branch of this repository, rebuild-data-RUN, to be reviewed and merged by hand (its rebuild/ folder
+      # is for the review only and is not merged)
+      - name: Push the changed data to the branch rebuild-data-RUN
+        if: always() && steps.build.outcome != 'skipped'
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b "rebuild-data-${{ github.run_number }}"
+          mkdir -p rebuild && cp build.log changed.txt rebuild/
+          for f in ioaa_snow.npz ioaa_tornado.npz ioaa_t.npz ioaa_t_zonal.json ioaa_prec.npz coal_rank.npy; do [ -e "fields/$f" ] && cp "fields/$f" rebuild/ || true; done
+          gzip -f rebuild/coal_rank.npy || true
+          find rebuild -size +95M -print -delete
+          git add -f rebuild; git add --pathspec-from-file=changed.txt || true
+          git commit -q -m "Data changed by the rebuild, run ${{ github.run_number }} (${{ steps.build.outcome }}) of ${GITHUB_SHA::7}"
+          git push -q origin HEAD
 
       # a build that failed or was cut still publishes what it made, to a review branch only (review D27)
       - name: Publish to Map-Archive
