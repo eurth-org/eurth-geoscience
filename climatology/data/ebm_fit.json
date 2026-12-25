@@ -1,0 +1,43 @@
+{
+ "A": 211.38025873471213,
+ "D": 0.8565549768330741,
+ "C_land": 4639853.021626113,
+ "a2": 0.1625558148065416,
+ "a_snow": 0.4069198636030625,
+ "earth_model": {
+  "glob": 14.636,
+  "land": 8.391,
+  "ocean": 17.175,
+  "nh": 14.295,
+  "sh": 14.976,
+  "jan": 13.618,
+  "jul": 15.557
+ },
+ "earth_observed": {
+  "glob": 14.38,
+  "land": 9.4,
+  "ocean": 16.4,
+  "nh": 15.0,
+  "sh": 13.8,
+  "jan": 12.4,
+  "jul": 16.2
+ },
+ "eurth_reconstructed": {
+  "glob": 15.269,
+  "land": 10.647,
+  "ocean": 16.495,
+  "nh": 16.388,
+  "sh": 14.19
+ },
+ "eurth_published": {
+  "glob": 15.27,
+  "land": 10.8,
+  "ocean": 16.3,
+  "nh": 16.3,
+  "sh": 14.3
+ },
+ "rms_error_earth": 0.8833209314642244,
+ "rms_error_eurth": 0.12778842566525775,
+ "at_bounds": [],
+ "note": "ebm_calibrate.py: least squares on the published Eurth means and the Earth's 1991-2020 normals, weak prior on ebm.P; remade on 24 December 2026, the first file having been lost"
+}
