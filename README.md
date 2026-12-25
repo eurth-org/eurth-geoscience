@@ -1363,9 +1363,9 @@ tree cover), lakes and wetlands (wetland, share, peat carbon), river runoff, dis
 potential, its density, pumped storage) and groundwater recharge are put back to the published issue of 24 December
 (Map-Archive 3cd4db2, the data in the repository then), in memory, before any statistic is taken (`lock_array()` in
 `tavok_lock.py`), so that tables and maps agree. A river that mostly drains other lands, as the one along Tavok's border,
-keeps the model's discharge over its whole course. Snow (Plate 8a) and tornadoes (Plate 9a) are **not locked yet**:
-their published fields were never kept; snow follows from Tavok's locked temperature and rain. Their values are to be
-stored from the first reviewed rebuild. No flag turns Tavok's lock off.
+keeps the model's discharge over its whole course. Snow (Plate 8a) and tornadoes (Plate 9a) are
+locked too: their published fields were never kept, so the lock holds those of the rebuild of 25 December 2026, which
+fall in the published classes on Tavok (checked against the fills of Map-Archive). No flag turns Tavok's lock off.
 Its review (`review-2026-12-24-4.md`, Z1–Z8) added: the metallogenic provinces (`min_provinces_2026.npy.gz`) and the coal
 basins' figures are part of the records too (Z1, Z2); a missing record stops the build unless `IGS_NEW_RECORD=1` (Z4);
 the mineral lore deposits come from the lore lists of the run, in the record's order, so new requests still take effect and

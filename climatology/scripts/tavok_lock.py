@@ -41,7 +41,7 @@ def lock_array(field, name, key, base='', inside=None, first=False):
 
     tavok_lock_derived.npz holds the values, as NAME:KEY on the box of the field's grid (1000 x 2000 or 2000 x 4000):
     fire weather (Plate 20) and severe storms (Plate 9b) of Map-Archive 3ed9902; land cover, lakes and wetlands, runoff,
-    discharge and regime, hydropower and groundwater of 3cd4db2. Called on the field in memory, before any statistic is
+    discharge and regime, hydropower and groundwater of 3cd4db2. Snow and tornadoes: the rebuild of 25 December 2026. Called on the field in memory, before any statistic is
     taken from it, so that a sheet's tables agree with its map (review D10).
     Floats are blended over the narrow band outside Tavok; integers, classes and masks are replaced inside it only.
     INSIDE: a mask of the grid; only its cells are put back. BASE: the folder of the lock files ('clim/' for IGS scripts).

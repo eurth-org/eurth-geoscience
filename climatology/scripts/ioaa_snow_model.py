@@ -69,10 +69,10 @@ Ef = np.where(LAND, ELA, 0); wgt = ndi.gaussian_filter(LAND.astype(np.float32), 
 ELAs = np.where(LAND, ndi.gaussian_filter(np.nan_to_num(Ef), 6)/np.maximum(wgt, 1e-3), np.nan).astype(np.float32)
 GLAC = LAND & (E > ELAs) & ~PERM                                     # mountain land above the snow line
 # fifth review Y11 (the owner, 24 December 2026): Tavok's values are those of a published issue (tavok_lock.py)
-# the published fields were never kept, so there are none to put back yet (first=True): the snow follows from Tavok's
-# locked temperature and rain; its values are stored from the first reviewed rebuild
+# the published fields were never kept; these are the values of the rebuild of 25 December 2026, which fall in the
+# published classes of Plate 8a on every cell of Tavok
 from tavok_lock import lock_array
-_l = lambda a, k: lock_array(a, 'snow', k, first=True)
+_l = lambda a, k: lock_array(a, 'snow', k)
 PJAN, PJUL, DAYS, MAXD = _l(PJAN, 'pjan'), _l(PJUL, 'pjul'), _l(DAYS, 'days'), _l(MAXD, 'maxd')
 PERM, GLAC, ELAs = _l(PERM, 'perm'), _l(GLAC, 'glac'), _l(ELAs, 'ela')
 # ------------------------------------------------------------ statistics

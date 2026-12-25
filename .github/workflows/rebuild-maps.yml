@@ -58,6 +58,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    outputs:
+      outcome: ${{ steps.pack.outputs.outcome }}
     steps:
       - name: Check the inputs
         run: |
@@ -77,26 +79,14 @@ jobs:
       - uses: actions/checkout@v4
         timeout-minutes: 10          # a runner once hung here
 
-      # before the build, so that a missing or expired token stops the run in a minute and not after hours
-      - name: Check out Map-Archive
+      # before the build, so that an expired token stops the run in a minute and not after hours
+      - name: Check that the token may write to Map-Archive
         if: ${{ inputs.publish && env.HAS_TOKEN == 'true' }}
-        uses: actions/checkout@v4
-        with:
-          repository: eurth-org/Map-Archive
-          ref: main
-          token: ${{ secrets.MAP_ARCHIVE_TOKEN }}
-          path: map-archive
-
-      - name: Take the branch and check that the token may push
-        if: ${{ inputs.publish && env.HAS_TOKEN == 'true' }}
+        env:
+          TOKEN: ${{ secrets.MAP_ARCHIVE_TOKEN }}
         run: |
-          cd map-archive
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git ls-remote --exit-code origin "refs/heads/$BRANCH" > /dev/null; then
-            git fetch -q --depth 1 origin "refs/heads/$BRANCH" && git checkout -q -B "$BRANCH" FETCH_HEAD    # go on from what it holds
-          else git checkout -q -B "$BRANCH"; fi
-          git push --dry-run origin "HEAD:refs/heads/$BRANCH"
+          P=$(curl -sS -H "Authorization: Bearer $TOKEN" https://api.github.com/repos/eurth-org/Map-Archive | python3 -c "import json,sys; print(json.load(sys.stdin).get('permissions',{}).get('push'))")
+          [ "$P" = True ] || { echo "::error::MAP_ARCHIVE_TOKEN cannot write to eurth-org/Map-Archive"; exit 1; }
 
       - uses: actions/setup-python@v5
         with:
@@ -179,26 +169,72 @@ jobs:
           git commit -q -m "Data changed by the rebuild, run ${{ github.run_number }} (${{ steps.build.outcome }}) of ${GITHUB_SHA::7}"
           git push -q origin HEAD
 
-      # a build that failed or was cut still publishes what it made, to a review branch only (review D27)
-      - name: Publish to Map-Archive
-        if: ${{ !cancelled() && inputs.publish && env.HAS_TOKEN == 'true' && (steps.build.outcome == 'success' || (steps.build.outcome == 'failure' && inputs.archive_branch != 'main')) }}
+      # sheets, overlays, PSDs and fills for the job below; a build that failed or was cut hands on what it made (review D27)
+      - name: Pack the results
+        if: ${{ !cancelled() && inputs.publish && steps.build.outcome != 'skipped' }}
+        id: pack
         run: |
-          NOTE=""; if [ "${{ steps.build.outcome }}" != success ]; then NOTE="INCOMPLETE, the build stopped: "; python tools/export_fills.py build fills || true; fi
-          python tools/publish_archive.py build map-archive $( [ "${{ inputs.psd }}" != "true" ] && echo --png-only )
-          mkdir -p map-archive/Fill fills && cp -r fills/. map-archive/Fill/
+          [ "${{ steps.build.outcome }}" = success ] || python tools/export_fills.py build fills || true
+          mkdir -p out/clim fills
+          find -L build -maxdepth 1 -type f \( -name '*.png' -o -name '*.psd' \) -exec cp -L -t out {} +
+          find -L build/clim -maxdepth 1 -type f \( -name '*.png' -o -name '*.psd' \) -exec cp -L -t out/clim {} +
+          cp -r fills out/fills
+          echo "outcome=${{ steps.build.outcome }}" >> "$GITHUB_OUTPUT"; du -sh out
+
+      - name: Keep the results
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: maps
+          path: out
+          compression-level: 0
+          retention-days: 7
+
+  # apart from the build, so that a delivery that fails can be run again alone ("Re-run failed jobs")
+  deliver:
+    needs: build
+    if: ${{ !cancelled() && inputs.publish && needs.build.outputs.outcome != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OUTCOME: ${{ needs.build.outputs.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 10
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: maps
+          path: out
+
+      # the branch is taken as it stands, or started from main; a build that stopped never goes to main
+      - name: Publish to Map-Archive
+        if: ${{ env.HAS_TOKEN == 'true' && (env.OUTCOME == 'success' || inputs.archive_branch != 'main') }}
+        env:
+          TOKEN: ${{ secrets.MAP_ARCHIVE_TOKEN }}
+        run: |
+          U="https://x-access-token:$TOKEN@github.com/eurth-org/Map-Archive"
+          if git ls-remote --exit-code "$U" "refs/heads/$BRANCH" > /dev/null; then git clone -q --depth 1 -b "$BRANCH" "$U" map-archive
+          else git clone -q --depth 1 "$U" map-archive; git -C map-archive checkout -q -b "$BRANCH"; fi
+          git -C map-archive config user.name "github-actions[bot]"
+          git -C map-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          NOTE=""; [ "$OUTCOME" = success ] || NOTE="INCOMPLETE, the build stopped: "
+          python tools/publish_archive.py out map-archive $( [ "${{ inputs.psd }}" != "true" ] && echo --png-only )
+          mkdir -p map-archive/Fill && cp -r out/fills/. map-archive/Fill/
           tools/push_archive.sh map-archive "$BRANCH" "${NOTE}Maps rebuilt by eurth-geoscience ($MAPS), run ${{ github.run_number }} of ${GITHUB_SHA::7}"
 
-      # without the secret: the same files in a draft release (seen only by those who may write here), to be put into
-      # Map-Archive by hand and then deleted
+      # without the secret: the same files in a draft release (seen only by those who may write here), in parts of 400 MB, to
+      # be put into Map-Archive by hand and then deleted
       - name: Leave the results in a draft release
-        if: ${{ !cancelled() && inputs.publish && env.HAS_TOKEN != 'true' && (steps.build.outcome == 'success' || steps.build.outcome == 'failure') }}
+        if: ${{ env.HAS_TOKEN != 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          [ "${{ steps.build.outcome }}" = success ] || python tools/export_fills.py build fills || true
-          mkdir -p out && find -L build build/clim -maxdepth 1 -type f \( -name '*.png' -o -name '*.psd' \) -printf '%s\t%p\n' | sort -t/ -k2 > all.txt
-          find fills -type f -printf '%s\t%p\n' >> all.txt
-          awk -F'\t' '{ if (t + $1 > 1.5e9) { n++; t = 0 } t += $1; print $2 > sprintf("part%02d.txt", n) }' all.txt
           T="rebuild-${{ github.run_number }}"
-          gh release create "$T" --draft --target "$GITHUB_SHA" --title "Rebuild ${{ github.run_number }} (${{ steps.build.outcome }})" --notes "Maps rebuilt by the workflow ($MAPS), waiting to be reviewed and put into Map-Archive. Delete afterwards."
-          for l in part*.txt; do tar -chf "out/${l%.txt}.tar" -T "$l"; gh release upload "$T" "out/${l%.txt}.tar"; rm "out/${l%.txt}.tar"; done
+          gh release view "$T" > /dev/null 2>&1 || gh release create "$T" --draft --target "$GITHUB_SHA" --title "Rebuild ${{ github.run_number }} ($OUTCOME)" --notes "Maps rebuilt by the workflow ($MAPS), waiting to be reviewed and put into Map-Archive. Delete afterwards."
+          mkdir parts && find out -type f -printf '%s\t%p\n' | LC_ALL=C sort -k2 | awk -F'\t' '{ if (t + $1 > 4e8) { n++; t = 0 } t += $1; print $2 > sprintf("parts/part%02d.txt", n) }'
+          for l in parts/*.txt; do
+            f="${l%.txt}.tar"; tar -cf "$f" -T "$l"
+            for k in 1 2 3 4 5; do timeout 600 gh release upload "$T" "$f" --clobber && break; [ $k = 5 ] && exit 1; sleep 20; done
+            echo "$f"; rm "$f"
+          done

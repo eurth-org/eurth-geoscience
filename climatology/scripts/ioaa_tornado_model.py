@@ -106,9 +106,10 @@ def days(R): return (30.4*(1 - np.exp(-R*A80/2.0/30.4))).sum(0)
 TDAYS = days(RATE)*LAND; SDAYS = days(RATE*SIGF)*LAND
 PEAK = np.argmax(RATE, 0).astype(np.int8)
 # fifth review Y11 (the owner, 24 December 2026): Tavok's values are those of a published issue (tavok_lock.py)
-# the published fields were never kept, so there are none to put back yet (first=True): stored from the first reviewed rebuild
+# the published fields were never kept; these are the values of the rebuild of 25 December 2026, which agree with the
+# published fills of Plate 9a on Tavok
 from tavok_lock import lock_array
-_l = lambda a, k: lock_array(a, 'tornado', k, first=True)
+_l = lambda a, k: lock_array(a, 'tornado', k)
 RATE, ANN, SIG = _l(RATE, 'mrate'), _l(ANN, 'rate'), _l(SIG, 'sig')
 TDAYS, SDAYS, PEAK = _l(TDAYS, 'days'), _l(SDAYS, 'sdays'), _l(PEAK, 'peak')
 tot = float((ANN*area/1e4)[LAND].sum()); tot_sig = float((SIG*area/1e4)[LAND].sum())
