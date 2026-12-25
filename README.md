@@ -975,8 +975,8 @@ C→A 2.7 %, →B 4.9 % of the land (15.3 % in all). Outputs `ioaa_groups.npz`, 
 and others 2001) from the Köppen map (the ground colour of the political map), the relief and the IOAA normals
 (precipitation, dry months and the dryness threshold refine forests, savannas and steppe; mountains above the tree
 line are montane grasslands; flooded grasslands on seasonal lowlands along rivers; mangroves on low, wet tropical coasts
-with a sea of 20 °C or more). Largest: temperate broadleaf and mixed forests 15.6 %, temperate grasslands, savannas and shrublands 13.3 %, rock and ice 12.8 %, deserts and xeric shrublands 12.8 %, tropical and subtropical grasslands, savannas and shrublands 8.9 %.
-200 ecoregions of 60,000 km² or more, named after the mountain ranges, deserts and nations they contain (labels of
+with a sea of 20 °C or more). Largest: temperate broadleaf and mixed forests 15.7 %, temperate grasslands, savannas and shrublands 13.8 %, rock and ice 12.8 %, tropical and subtropical grasslands, savannas and shrublands 12.4 %, deserts and xeric shrublands 12.0 %.
+218 ecoregions of 60,000 km² or more, named after the mountain ranges, deserts and nations they contain (labels of
 the political map, `data/map_features_2026.json`); the 40 largest are listed. Marine biomes from Plate 4: coral reef
 zones (shelves with a coldest month of 20 °C or more, away from upwelling and large rivers, `data/shelf.npy.gz` from the
 political map) and kelp zones on cool shelves. Lore: the UBPSSIF Underwater Marine Sanctuary and Dobbarrier Reef
@@ -986,8 +986,8 @@ rainfall are unchanged. Dec 2026: mangroves drawn in violet, wider, so that they
 mangroves on the sheltered southern coasts of Aurora (south of 27 N, on its warm gulf, like southern Florida), about 4,600 km².
 
 **Plate 7a, UNEP aridity index** (`ioaa_arid_model.py`, `ioaa_p7a_map.py`): AI = P / PET with PET by Thornthwaite (1948),
-the method of the UNEP World Atlas of Desertification (1992), from Plates 1 and 2a. Hyper-arid 5.4 %, arid 6.8 %,
-semi-arid 15.8 %, dry sub-humid 11.0 % of the land: drylands 39.1 % (Earth 41.3 %, Millennium Ecosystem
+the method of the UNEP World Atlas of Desertification (1992), from Plates 1 and 2a. Hyper-arid 0.5 %, arid 7.0 %,
+semi-arid 15.4 %, dry sub-humid 12.7 % of the land: drylands 35.5 % (Earth 41.3 %, Millennium Ecosystem
 Assessment 2005); cold lands and ice not classified. Desertification risk, in the manner of the IDA-NRCS (Ionian Department of Agriculture, the USDA analogue)
 vulnerability map (Eswaran and Reich 1998): a score on the drylands from aridity, rain concentrated in 8 or more dry
 months, aeolian sands (SIM 2026–8) and the belts turning arid with +2 °C (Plate 5b); 17.7 % of the land at high or very
@@ -1024,10 +1024,10 @@ water only, so ice is full against the shore in winter); the monthly ice is publ
 **Plate 9a, tornadoes** (`ioaa_tornado_model.py`, `ioaa_p9a_map.py`): ingredients method (Brooks and others, 2003;
 Tippett and others, 2012), month by month: moisture from the rain or from warm seas, CAPE against 500 hPa with the
 elevated mixed layer of high dry plateaus upwind, 0-6 km shear from Plates 3b-3c, cloud base, poleward low-level flow and
-thunderstorm days; about 1,600 tornadoes a year (14 % EF2+). Maps: tornado days within 80 km, EF2+ days, peak month,
+thunderstorm days; about 1,755 tornadoes a year (9 % EF2+). Maps: tornado days within 80 km, EF2+ days, peak month,
 ingredients in January and July. Tornado alleys: Mesothalassa, Helsium, Akiiryan, Cashari, Cashari II, Kalei Cool-Season, Kíziáuke and Sa-Ma-Khom. Outputs `ioaa_tornado.npz`, `ioaa_tornado.json`. Lore (Dec 2026, request of Verraine): on Cashari Island the subtropical jet and a moist flow from the southern sea
-extend the alley south over Verraine (Cashari Tornado Alley, about 670 thousand km², autumn peak); the rest of the planet
-is unchanged, the planet total rises to about 1,665 tornadoes a year. Lore (Dec 2026, request of Kalei): cool-season severe weather in Kalei's river basin, as in the Dixie Alley of the
+extend the alley south over Verraine (Cashari and Cashari II alleys, 501 and 177 thousand km², autumn peak); the rest of the planet
+is unchanged. Lore (Dec 2026, request of Kalei): cool-season severe weather in Kalei's river basin, as in the Dixie Alley of the
 Earth (November to March): the Kalei Cool-Season Tornado Alley, about 1.2 tornado days a year, and more winter lightning, hail
 and damaging gusts on Plate 9b.
 
@@ -1132,10 +1132,10 @@ Sandstorm days (WMO, visibility under 1 km) up to 96 a year; the Paran Desert em
 
 **Plate 20, wildfires** (`ioaa_fire_model.py` with the C core `ioaa_fwi_core.c`, `ioaa_p20_map.py`): the Ionian Fire
 Weather Index (the Canadian FWI system of Van Wagner, 1987) run day by day over five years of stochastic daily weather built from the normals of
-Plates 1, 2b and 3b; days of very high or extreme danger (FWI 21.3 or more, IFFIS classes, the EFFIS analogue), land mean 79 a year. Burned area from the
+Plates 1, 2b and 3b; days of very high or extreme danger (FWI 21.3 or more, IFFIS classes, the EFFIS analogue), land mean 72 a year. Burned area from the
 daily severity rating and the fuel of the biomes of Plate 6, scaled to the Earth's 4.5 million km² by biome area:
-3.6 million km² a year (3.1 % of the land); fire regime, season and return interval; fire regions are the
-ecoregions of Plate 6 (largest: Ralzawr savannas, 412 thousand km² a year). Outputs `ioaa_fire.npz`, `ioaa_fire.json`.
+3.9 million km² a year (3.3 % of the land); fire regime, season and return interval; fire regions are the
+ecoregions of Plate 6 (largest: Ralzawr savannas, 478 thousand km² a year). Outputs `ioaa_fire.npz`, `ioaa_fire.json`.
 
 **Plate 21, wind energy** (`ioaa_windpower_model.py`, `ioaa_p21_map.py`), modelled on the Global Wind Atlas and the offshore
 assessments of NREL: the surface winds of Plate 3b raised to 100 m by a power law whose exponent follows the land cover of IGS SIM 2026–30,
@@ -1390,8 +1390,10 @@ Still open (by number): Aw at its dryness threshold (7 % of Aw in one 0.005 band
 cell Am), X12 (small changes of the solid-earth data with the climate), X13 (the Köppen edition is made by hand, outside
 the runner), the 80–85° N September cover (93 %, Earth's oldest ice lies there), F1 and W12 (the temperature fields of the exact pass sit at the class thresholds, on many classes
 a third to three quarters of the land at one value), F5–F6, A4, N4, R8/V9 (maps that follow the rain change with it), R6
-(43 cells of the stored wettest month of Tavok's lock are older than the field), V13/W15 (minor code points), W13 (Plate 2b
-wettest month along 82° N, icebergs near the pole), the geologic-province boundary on the date line, a few straight edges whose cause is
+(43 cells of the stored wettest month of Tavok's lock are older than the field), V13/W15 (minor code points), W13 and E39 (Plate 2b
+wettest month at sea near the pole, where all months have the same rain and rounding picks one, so it changes from run to run;
+icebergs near the pole), E40 (small patches on class edges on Tavok in maps that are not locked: sea fields, volcanic ash, a few
+cells of others), E42 (the tectonic PSD: titles of the polar insets 53 pixels too high, a lighter graticule), the geologic-province boundary on the date line, a few straight edges whose cause is
 not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the southern January sea ice (6.9 million km², Earth about 5.5:
 the air of Plate 1 at 60° S is warmest in March).
 
