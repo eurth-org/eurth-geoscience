@@ -1424,10 +1424,10 @@ wettest month at sea near the pole, where all months have the same rain and roun
 icebergs near the pole),
 F23 (two cells on Tavok's border whose annual rain on Plate 2a is 40 and 50 mm off the sum of their months), E40 (small patches on class edges on Tavok in maps that are not locked: sea fields, volcanic ash, a few
 cells of others), the geologic-province boundary on the date line, the straight edges of
-Plate 11 (panel E: the Holocene warmth follows the insolation, so only latitude, and its class edge at 54.5° N is a parallel over 1,430 pixels of land;
-the glacial cooling over the southern plateau, where height is capped at 3,000 m, up to 547 pixels), of IGS 2026–18 (ash areas are ellipses along
+Plate 11 (panel E: the Holocene warmth follows the insolation, so only latitude, and its class edge at 54.5° N is a parallel over 1,616 pixels of land;
+the glacial cooling over the flat ground of the far south, where only latitude is left in its formula, up to 547 pixels), of IGS 2026–18 (ash areas are ellipses along
 the wind on a 20 km grid) and of IGS 2026–20 (three, up to 182 pixels: the majority filter has a square window); Plate 5b has none left, and those
-of Plate 19 are over the sea, along the wind; and the southern January sea ice (8.3 million km², Earth about 5.5:
+of Plate 19 follow the wind, mostly over the sea, with some on land in the Paran Desert, up to 244 pixels (F52); and the southern January sea ice (8.3 million km², Earth about 5.5:
 the air of Plate 1 at 60° S is warmest in March).
 
 Corrected on 26 December 2026, without a rebuild of the other maps: Plates 10a and 10b say the length of their records (100 years, 87 storms
