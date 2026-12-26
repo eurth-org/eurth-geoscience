@@ -228,13 +228,15 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. The San and the
          "(degree days, Plate 8a) lies below the surface, spread down to 1,200 m under it, with the plastic\n"
          "profile of Nye. Sea level from the ice: the shelf of the IGS map falls to 140 m at its edge. Biomes\n"
          "and permafrost from the glacial climate. Holocene optimum: insolation of 6,000 years ago (Bergamo,\n"
-         f"1978; +{DS['hol']['dq_65n_jun']:.0f} W/m² at 65° N in June).")
+         f"1978; +{DS['hol']['dq_65n_jun']:.0f} W/m² at 65° N in June); the summer warming is greatest inland and on dry ground\n"
+         "(Briarelli and others, 2020).")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
 for r_ in ['Tierni, J.E., and others, 2020, Glacial cooling and climate sensitivity revisited: Nature\n   Ionica, v. 584, p. 569–573.',
            'Kageyama-Rossi, M., and others, 2017, The PMIP4 contribution to CMIP6, Part 4: Geoscientific\n   Model Development of Ionio, v. 10, p. 4035–4055.',
            'Clarke-Ueda, P.U., and others, 2009, The Last Glacial Maximum: Science of Ionio, v.\n   325, p. 710–714.',
-           'Bergamo, A., 1978, Long-term variations of daily insolation and Quaternary climatic\n   changes: Ionian Journal of the Atmospheric Sciences, v. 35, p. 2362–2367.']:
+           'Bergamo, A., 1978, Long-term variations of daily insolation and Quaternary climatic\n   changes: Ionian Journal of the Atmospheric Sciences, v. 35, p. 2362–2367.',
+           'Briarelli, C.M., and others, 2020, Large-scale features and evaluation of the PMIP4-CMIP6\n   midHolocene simulations: Climate of the Past of Ionio, v. 16, p. 1847–1872.']:
     fig.text(X0, y, r_, fontsize=6.0, color='#333', va='top', linespacing=1.2); y -= 0.0095 + 0.0062*r_.count('\n')
 y -= 0.002; fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.006
 fig.text(X0, y, "Map © Vogels & Ionio (Ulisse Wolf), CC BY-NC-ND 4.0", fontsize=7.6, fontweight='bold', color=INK, va='top')

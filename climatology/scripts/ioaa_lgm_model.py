@@ -22,12 +22,14 @@ are paced alike (Milankovitch); the boundary conditions follow the PMIP4 protoco
    wetter (aridity index 1.3 times today's and 0.12 or more); the lake rises from the floor toward the spill point
    with the glacial wetness (full at an aridity index of 0.4), like Lake Bonneville and Lake Lahontan.
 6. Holocene optimum: insolation of 6,000 years ago (Berger, 1978: eccentricity 0.01868, obliquity 24.105 degrees,
-   perihelion in northern autumn) against today's; summer temperature anomaly 0.04 C per W/m2 over land and 0.015 over
-   the sea; the summer monsoons of the northern hemisphere reach farther (green deserts at 12-30 N).
+   perihelion in northern autumn) against today's; summer temperature anomaly 0.015 C per W/m2 over the sea and
+   0.04 on the mean of the land, more inland and on dry ground, less near the sea, on wet
+   ground and in the green deserts; the summer monsoons of the northern hemisphere reach farther (green deserts at 12-30 N).
 """
 import numpy as np, json, cv2, ctypes, os, subprocess
 from scipy import ndimage as ndi
 from skimage.morphology import reconstruction
+from tavok_lock import lock_array
 H, W = 1000, 2000
 lat = 90 - (np.arange(H) + 0.5)*180/H; lon = -180 + (np.arange(W) + 0.5)*360/W
 LAT = lat[:, None]*np.ones((1, W)); LON = np.ones((H, 1))*lon[None, :]
@@ -258,9 +260,19 @@ _lr = np.radians(lon)[None, :]
 _te = 4.0*np.sin(_lr + 0.8) + 2.5*np.sin(3*_lr + 2.2)                      # degrees north of the equator
 _wn = 0.5 + 0.5*np.tanh((lat[:, None] - _te)/8.0)
 sumq = _wn*dQ_jja[:, None] + (1 - _wn)*dQ_djf[:, None]
-HOL = (sumq*np.where(LAND, 0.04, 0.015)).astype(np.float32)
-HOL = ndi.gaussian_filter(HOL, 2)
+# review 2026-12-25-2, F52: with one factor for all the land the anomaly was a function of latitude alone, and its class
+# edge at 54.5 N a parallel. The summer warming grows inland, away from the sea (land share, Gaussians of 100 and 600 km), and on
+# dry ground, which cannot spend the added sunshine on evaporation (aridity index of Plate 7a), but not in
+# the green deserts, which the monsoon wets; the mean over land stays 0.04
 GREEN = LAND & (LAT >= 12) & (LAT <= 30) & (AI0 < 0.2) & (np.load('ioaa_prec.npz')['ann'] < 250)
+_m = ('nearest', 'wrap'); _ls = LAND.astype(np.float32)
+_dry = np.where(LAND & ~GREEN, np.exp(-np.clip(np.nan_to_num(AI0), 0, 5)/0.65), 0).astype(np.float32)
+_dry = ndi.gaussian_filter(_dry, (4, 4), mode=_m)/np.maximum(ndi.gaussian_filter(_ls, (4, 4), mode=_m), 1e-3)
+_in = 0.5*ndi.gaussian_filter(_ls, (5, 5), mode=_m) + 0.5*ndi.gaussian_filter(_ls, (30, 30), mode=_m)
+_x = (_in*(0.5 + _dry)).astype(np.float64)
+SENS = 0.015 + _x*(0.04 - 0.015)*float((area*LAND).sum())/float((_x*area*LAND).sum())
+HOL = (sumq*SENS).astype(np.float32)
+HOL = lock_array(HOL, 'lgm', 'hol')                                      # Tavok as published (rule 1)
 green = float(area[GREEN].sum())
 # ---------------------------------------------------------------- stats
 landA0 = float(area[LAND].sum()); landL = float(area[LGM_LAND].sum())

@@ -454,6 +454,7 @@ Entries marked † are the closest Earth analogue: the Ionian citation has no ex
 ### Plate 11. The Last Glacial Maximum, 21,000 years ago
 
 - Tierney, J.E., and others, 2020, Glacial cooling and climate sensitivity revisited: Nature, v. 584, p. 569–573.
+- Brierley, C.M., and others, 2020, Large-scale features and evaluation of the PMIP4-CMIP6 midHolocene simulations: Climate of the Past, v. 16, p. 1847–1872.
 - Kageyama, M., and others, 2017, The PMIP4 contribution to CMIP6, Part 4: Geoscientific Model Development, v. 10, p. 4035–4055.
 - Clark, P.U., and others, 2009, The Last Glacial Maximum: Science, v. 325, p. 710–714.
 - Berger, A., 1978, Long-term variations of daily insolation and Quaternary climatic changes: Journal of the Atmospheric Sciences, v. 35, p. 2362–2367.
@@ -583,6 +584,7 @@ Earth data sets named in the comparisons with the Earth:
 - Boteler, D.H., and Pirjola, R.J., 1998, The complex-image method for calculating the magnetic and electric fields produced at the surface of the Earth by the auroral electrojet: Geophysical Journal International, v. 132, p. 31–40. *(Plate 17)*
 - † Bouysse, P., coord., 2009–2014, Geological map of the world at 1:35 000 000, 3rd edition: Paris, Commission for the Geological Map of the World (CGMW) and UNESCO. *(SIM 2026–8, SIM 2026–9)*
 - Bozorgnia, Y., and others, 2014, NGA-West2 research project: Earthquake Spectra, v. 30, p. 973–987. *(SIM 2026–17a)*
+- Brierley, C.M., and others, 2020, Large-scale features and evaluation of the PMIP4-CMIP6 midHolocene simulations: Climate of the Past, v. 16, p. 1847–1872. *(Plate 11)*
 - Brooks, H.E., Doswell, C.A., and Kay, M.P., 2003, Climatological estimates of local daily tornado probability for the United States: Weather and Forecasting, v. 18, p. 626–640. *(Plate 9a)*
 - Brooks, H.E., Lee, J.W., and Craven, J.P., 2003, The spatial distribution of severe thunderstorm and tornado environments from global reanalysis data: Atmospheric Research, v. 67, p. 73–94. *(Plate 9a)*
 - Brown, J., Ferrians, O.J., Heginbottom, J.A., and Melnikov, E.S., 1997, Circum-Arctic map of permafrost and ground-ice conditions: U.S. Geological Survey Circum-Pacific Map CP-45. *(Plate 8b)*

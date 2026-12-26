@@ -1091,10 +1091,10 @@ highest UV. Outputs `ioaa_ozone.npz`, `ioaa_ozone.json`.
 **Plate 11, the Last Glacial Maximum** (`ioaa_lgm_model.py`, `ioaa_p11_map.py`): cooling of -6 C on the planet (PMIP4,
 Tierney and others 2020) with polar and land amplification; drier air with the winter storm tracks nearer the equator;
 ice sheets where the glacial snow line (degree days of Plate 8a) lies below the surface, spread over the ablation zone
-and grown by the plastic profile of Nye: Antargis Ice Sheet (17.2 million km2), Argis Ice Sheet (9.6 million km2), Burania Ice Sheet (4.2 million km2), Aurelia Ice Sheet (2.6 million km2), Occident Ice Sheet (0.8 million km2); 35.9 million km2 of ice, 62 m of sea level beyond today's ice. Sea
-level -65 m, the fixed point of the ice volume (not the Earth's -120 m), with 33.6 million km2 of exposed shelf and
+and grown by the plastic profile of Nye: Antargis Ice Sheet (17.2 million km2), Argis Ice Sheet (11.9 million km2), Burania Ice Sheet (5.1 million km2), Aurelia Ice Sheet (3.9 million km2), Occident Ice Sheet (1.1 million km2); 41.7 million km2 of ice, 126 m of sea level, 37 m beyond today's ice. Sea
+level -65 m, found as the fixed point of the ice volume (not the Earth's -120 m) and no longer in step with it (listed as open), with 33.6 million km2 of exposed shelf and
 the land bridges; glacial biomes and permafrost; pluvial lakes in the closed basins of the drylands; Holocene optimum
-(6 ka) from the insolation of Berger (1978) with the green deserts. Outputs `ioaa_lgm.npz`, `ioaa_lgm.json`.
+(6 ka) from the insolation of Berger (1978) with the green deserts, the summer warming growing inland and on dry ground (0.04 °C per W/m2 on the mean of the land; Brierley and others, 2020). Outputs `ioaa_lgm.npz`, `ioaa_lgm.json`.
 
 **Plate 12, State of the Climate in 2026** (`ioaa_soc_model.py`, `ioaa_p12_map.py`): a model year in the manner of the
 NOAA/AMS reports. Global temperature 1850-2026 from a two-box energy-balance model with an industrial history like the
@@ -1424,16 +1424,20 @@ wettest month at sea near the pole, where all months have the same rain and roun
 icebergs near the pole),
 F23 (two cells on Tavok's border whose annual rain on Plate 2a is 40 and 50 mm off the sum of their months), E40 (small patches on class edges on Tavok in maps that are not locked: sea fields, volcanic ash, a few
 cells of others), the geologic-province boundary on the date line, the straight edges of
-Plate 11 (panel E: the Holocene warmth follows the insolation, so only latitude, and its class edge at 54.5° N is a parallel over 1,616 pixels of land;
-the glacial cooling over the flat ground of the far south, where only latitude is left in its formula, up to 547 pixels), of IGS 2026–18 (ash areas are ellipses along
+Plate 11 (the glacial cooling over the flat ground of the far south, where only latitude is left in its formula, up to 547 pixels), of IGS 2026–18 (ash areas are ellipses along
 the wind on a 20 km grid) and of IGS 2026–20 (three, up to 182 pixels: the majority filter has a square window); Plate 5b has none left, and those
-of Plate 19 follow the wind, mostly over the sea, with some on land in the Paran Desert, up to 244 pixels (F52); and the southern January sea ice (8.3 million km², Earth about 5.5:
+of Plate 19 follow the wind, mostly over the sea, with some on land, up to 244 pixels (F52); and the southern January sea ice (8.3 million km², Earth about 5.5:
 the air of Plate 1 at 60° S is warmest in March).
 
 Corrected on 26 December 2026, without a rebuild of the other maps: Plates 10a and 10b say the length of their records (100 years, 87 storms
 a year; 1,000 years, 88), the label of the South Oriental Ocean basin stays on the map and the months stand over their cells (F34); the
 PSD of the tectonic map no longer shows hidden grid lines, and the titles of its polar insets and its graticule labels are in place (E42, F33):
 it differs from the sheet by 0.0001, before 0.0019.
+
+Plate 11, panel E (F52), the same day: the class edge along 54.5° N, 1,616 pixels of land in three runs, is gone (the longest run on
+land is now 192 pixels); Tavok is as published. Open: the sea level of Plate 11 (-65 m) was the fixed point of an earlier issue, with
+other ice fields; the glacial ice now holds 37 m of sea level beyond today's (126 less 89), and the sheet shows both figures. A new fixed
+point changes the exposed shelves, so also the IGS maps that read `ioaa_lgm.npz`.
 
 Not changed: the magnetic pole of Plate 17 (a lore setting, `geomag_pole.json`, at the owner's choice); the arc
 volcanoes, about 305 km from their trenches, within the Earth's 100–300 km (means 240–280).
