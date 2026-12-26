@@ -1048,7 +1048,7 @@ km² a year).
 (vorticity, humidity, potential intensity after DeMaria and Kaplan 1994, shear; seas of 26.5 C), calibrated to 85 storms
 a year, and a 100-year synthetic record of tracks (deep-layer steering and beta drift, growth toward a share of the
 potential intensity that falls after 6 days of life, decay with shear, over land and over cool water):
-88 storms, 47 hurricanes and 9 major hurricanes a year (synthetic record of 24 December 2026, drawn by thinning fixed candidates). Basins: Rosario Sea (North Oriental Ocean; typhoons, 32 a year, peak August); Adlantic Ocean (hurricanes, 24 a year, peak September); South Oriental Ocean (cyclones, 13 a year, peak February); Adisi Ocean (cyclones, 10 a year, peak February); Hei Sea (North Oriental Ocean; hurricanes, 6 a year, peak September); their names, numbers and extent are a record (`cyclone_basins_2026.npz`). Maps of genesis, track
+87 storms, 47 hurricanes and 9 major hurricanes a year (100-year synthetic record; 88 storms in the 1,000 years of Plate 10b; of 24 December 2026, drawn by thinning fixed candidates). Basins: Rosario Sea (North Oriental Ocean; typhoons, 32 a year, peak August); Adlantic Ocean (hurricanes, 24 a year, peak September); South Oriental Ocean (cyclones, 13 a year, peak February); Adisi Ocean (cyclones, 10 a year, peak February); Hei Sea (North Oriental Ocean; hurricanes, 6 a year, peak September); their names, numbers and extent are a record (`cyclone_basins_2026.npz`). Maps of genesis, track
 density with 10 years of tracks, potential intensity, shear in the season and the strongest storm in a century; season
 bars by basin and the Saffir-Simpson scale. Outputs `ioaa_cyclone.npz`, `ioaa_cyclone.json`. Storms keep the hemisphere of their genesis and die within 4 degrees of the equator, where the Coriolis force
 vanishes: no track crosses it (Dec 2026). Lore (Dec 2026, request of Aurora): the gulf off Aurora is a shallow warm pool in summer and autumn, like the Gulf
@@ -1422,11 +1422,18 @@ a third to three quarters of the land at one value), F5–F6, A4, N4, R8/V9 (map
 (43 cells of the stored wettest month of Tavok's lock are older than the field), V13/W15 (minor code points), W13 and E39 (Plate 2b
 wettest month at sea near the pole, where all months have the same rain and rounding picks one, so it changes from run to run;
 icebergs near the pole),
-F23 (two cells on Tavok's border whose annual rain on Plate 2a is 40 and 50 mm off the sum of their months), F34 (87 storms a year on Plate 10a
-from the 100-year record, 88 on Plate 10b from the 1,000-year one), E40 (small patches on class edges on Tavok in maps that are not locked: sea fields, volcanic ash, a few
-cells of others), E42 and F33 (the tectonic PSD: titles of the polar insets 53 pixels too high, a lighter graticule), the geologic-province boundary on the date line, a few straight edges whose cause is
-not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the southern January sea ice (8.3 million km², Earth about 5.5:
+F23 (two cells on Tavok's border whose annual rain on Plate 2a is 40 and 50 mm off the sum of their months), E40 (small patches on class edges on Tavok in maps that are not locked: sea fields, volcanic ash, a few
+cells of others), the geologic-province boundary on the date line, the straight edges of
+Plate 11 (panel E: the Holocene warmth follows the insolation, so only latitude, and its class edge at 54.5° N is a parallel over 1,430 pixels of land;
+the glacial cooling over the southern plateau, where height is capped at 3,000 m, up to 547 pixels), of IGS 2026–18 (ash areas are ellipses along
+the wind on a 20 km grid) and of IGS 2026–20 (three, up to 182 pixels: the majority filter has a square window); Plate 5b has none left, and those
+of Plate 19 are over the sea, along the wind; and the southern January sea ice (8.3 million km², Earth about 5.5:
 the air of Plate 1 at 60° S is warmest in March).
+
+Corrected on 26 December 2026, without a rebuild of the other maps: Plates 10a and 10b say the length of their records (100 years, 87 storms
+a year; 1,000 years, 88), the label of the South Oriental Ocean basin stays on the map and the months stand over their cells (F34); the
+PSD of the tectonic map no longer shows hidden grid lines, and the titles of its polar insets and its graticule labels are in place (E42, F33):
+it differs from the sheet by 0.0001, before 0.0019.
 
 Not changed: the magnetic pole of Plate 17 (a lore setting, `geomag_pole.json`, at the owner's choice); the arc
 volcanoes, about 305 km from their trenches, within the Earth's 100–300 km (means 240–280).

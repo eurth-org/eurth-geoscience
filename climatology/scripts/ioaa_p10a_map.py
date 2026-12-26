@@ -94,6 +94,10 @@ def leg(x, y, cols, labs, ncol, dx, fs=7.4):
         fc = np.asarray(c)/255 if not isinstance(c, str) else c
         fig.add_artist(Rectangle((xx_, yy_-0.004), 0.014, 0.008, transform=fig.transFigure, facecolor=fc, edgecolor='#555', lw=0.4))
         fig.text(xx_+0.018, yy_, t, fontsize=fs, color='#333', va='center')
+def inside(ax, t, pad=8):
+    """Move a label sideways until it lies within the map (review 2026-12-25-2, F34: the South Oriental Ocean's ran over the edge)."""
+    b = t.get_window_extent().transformed(ax.transData.inverted()); x, y = t.get_position()
+    t.set_position((x + max(0, pad - b.x0) - max(0, b.x1 - (W - pad)), y)); return t
 def basins(ax, key, labels=True):
     for b in BB:
         Bm = ndi.gaussian_filter((BAS == b['id']).astype(np.float32), 1.5)
@@ -102,9 +106,9 @@ def basins(ax, key, labels=True):
             ys, xs = np.nonzero(BAS == b['id'])
             yy_ = ys.min() - 8 if b['hemisphere'] == 'north' else ys.max() + 8
             gm = np.where(BAS == b['id'], GEN, 0); lx = float(np.unravel_index(np.argmax(ndi.uniform_filter(gm, 60)), gm.shape)[1])
-            tag(key+'labels', ax.text(lx, yy_, f"{b['name'].upper()}\n({b['term']}s)", fontsize=6.2, color='#24364a', ha='center',
+            tag(key+'labels', inside(ax, ax.text(lx, yy_, f"{b['name'].upper()}\n({b['term']}s)", fontsize=6.2, color='#24364a', ha='center',
                                       va='bottom' if b['hemisphere'] == 'north' else 'top', fontweight='bold', zorder=7, linespacing=1.1,
-                                      path_effects=[pe.withStroke(linewidth=2.0, foreground='white')]))
+                                      path_effects=[pe.withStroke(linewidth=2.0, foreground='white')])))
 # ---------- A ----------
 PANEL = 'A_'
 ax = fig.add_axes([0.030, 0.575, MW, MH])
@@ -195,7 +199,7 @@ fig.text(X1, y, "F. BASINS AND SEASONS", fontsize=10, fontweight='bold', color=I
 cx = [X1, X1+0.130, X1+0.175, X1+0.215, X1+0.255, X1+0.300, X1+0.312]
 hdr = ['Basin (local name)', 'Storms', 'Hurri-', 'Major', 'Strongest', '']
 for x_, t in zip(cx, hdr): fig.text(x_, y, t, fontsize=7.0, fontweight='bold', color=INK, va='center', ha='left' if x_ == X1 else 'right')
-fig.text(cx[6], y, "J  F  M  A  M  J  J  A  S  O  N  D", fontsize=6.4, fontweight='bold', color=INK, va='center', family='DejaVu Sans Mono')
+for m, t in enumerate('JFMAMJJASOND'): fig.text(cx[6] + m*0.01686 + 0.00625, y, t, fontsize=6.4, fontweight='bold', color=INK, va='center', ha='center')   # over its cell
 y -= 0.010
 for x_, t in zip(cx, ['', 'a year', 'canes', '(cat. 3+)', 'km/h']): fig.text(x_, y, t, fontsize=6.2, color='#555', va='center', ha='right')
 y -= 0.005; fig.add_artist(plt.Line2D([X1, X1+0.53], [y, y], transform=fig.transFigure, color=INK, lw=0.6)); y -= 0.011
@@ -211,7 +215,7 @@ for b in BB:
                                  facecolor=plt.cm.YlOrRd(0.08 + 0.85*f_) if f_ > 0.03 else 'white', edgecolor='#999', lw=0.3))
     y -= 0.0215
 y -= 0.002
-fig.text(X1, y, f"Planet: {DS['storms_year']:.0f} tropical storms a year, {DS['hurricanes_year']:.0f} reach hurricane strength and {DS['major_year']:.0f} category 3 or more\n"
+fig.text(X1, y, f"Planet, 100-year record: {DS['storms_year']:.0f} tropical storms a year, {DS['hurricanes_year']:.0f} reach hurricane strength and {DS['major_year']:.0f} category 3 or more\n"
          f"(Earth, 1991–2020: about 85, 47 and 21). The cooler subtropical seas of Eurth (Plate 4a) and the strong upper westerlies (Plate 3c)\n"
          "end most storms before 30°, so fewer reach the highest categories. Local names by analogy with the Earth: the most active northern basin\n"
          "has typhoons, the other northern basins hurricanes, the southern basins cyclones. Name lists by basin: Plate 10b.", fontsize=6.3, color='#444', va='top', linespacing=1.4)
@@ -246,9 +250,10 @@ fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=
 NOTES = ("Equirectangular projection; sphere of radius 6 371 km. Genesis potential index (Emanuele and Nolano,\n"
          "2004) from the low-level vorticity (Plate 3b), mid-level humidity (Plate 2), potential intensity of the\n"
          "sea (Plate 4a) and vertical shear (Plates 3b–3c), month by month; storms form over seas of 26.5 °C\n"
-         "and more, 5° or more from the equator; 85 a year. A 100-year synthetic record, as in Emanuel and\n"
-         "others (2006): storms move with the deep-layer flow and the beta drift, grow toward a share of the\n"
-         "potential intensity, weaken with shear, over land (Kaplan-Ito and De Maria, 1995) and over cool water.\n"
+         "and more, 5° or more from the equator: 85 a year, and about 3 more in the warm gulf off Aurora.\n"
+         "A 100-year synthetic record (Plate 10b: 1,000 years, so its means differ slightly), as in Emanuele\n"
+         "and others (2006): storms move with the deep-layer flow and the beta drift, grow toward a share of\n"
+         "the potential intensity, weaken with shear, over land (Kaplan-Ito and De Maria, 1995) and over cool water.\n"
          "Plate 10b (impacts and risk) completes the set.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
@@ -277,13 +282,14 @@ for key in ('genesis', 'tracks'):
         tag('tracks', a2.add_collection(LineCollection(segs, colors='#333333', linewidths=2.2, alpha=0.5)))
         tag('tracks', a2.add_collection(LineCollection(segs, colors=cols, linewidths=1.4)))
     else:
+        a2.set_xlim(0, W); a2.set_ylim(H, 0)
         for b in BB:
             Bm = ndi.gaussian_filter((BAS == b['id']).astype(np.float32), 1.5)
             tag('basins', a2.contour(np.arange(W)+0.5, np.arange(H)+0.5, Bm, levels=[0.5], colors='#24364a', linewidths=1.8, linestyles=[(0, (6, 2, 1, 2))]))
             ys, xs = np.nonzero(BAS == b['id']); yy_ = ys.min() - 8 if b['hemisphere'] == 'north' else ys.max() + 8
             gm = np.where(BAS == b['id'], GEN, 0); lx = float(np.unravel_index(np.argmax(ndi.uniform_filter(gm, 60)), gm.shape)[1])
-            tag('labels', a2.text(lx, yy_, f"{b['name'].upper()} ({b['term']}s)", fontsize=16, color='#24364a', ha='center',
-                                  va='bottom' if b['hemisphere'] == 'north' else 'top', fontweight='bold', path_effects=[pe.withStroke(linewidth=4, foreground='white')]))
+            tag('labels', inside(a2, a2.text(lx, yy_, f"{b['name'].upper()} ({b['term']}s)", fontsize=16, color='#24364a', ha='center',
+                                  va='bottom' if b['hemisphere'] == 'north' else 'top', fontweight='bold', path_effects=[pe.withStroke(linewidth=4, foreground='white')])))
     a2.set_xlim(0, W); a2.set_ylim(H, 0); mark('misc', f2)
     export(f2, f'layers_ioaa10a_{key}_overlay'); f2.savefig(f'ioaa_plate10a_{key}_overlay.png', dpi=200, transparent=True); plt.close(f2); gc.collect()
 # ---------- overlays of the small maps (fill only, background left clear) ----------

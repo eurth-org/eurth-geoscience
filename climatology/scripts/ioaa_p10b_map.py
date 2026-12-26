@@ -14,6 +14,7 @@ INK = '#1a1a1a'; NAVY = '#0a3566'
 halo = [pe.withStroke(linewidth=1.6, foreground='white')]
 CY = np.load('ioaa_cyclone.npz'); BAS = CY['basin']
 RK = np.load('ioaa_cyclone_risk.npz'); DS = json.load(open('ioaa_cyclone_risk.json'))['stats']; BB = DS['basins']
+DS10 = json.load(open('ioaa_cyclone.json'))['stats']                          # the 100-year record of Plate 10a (F34)
 RP1 = RK['rp1']; RP3 = RK['rp3']; V100 = RK['v100']; SURGE = RK['surge']; ZONE = RK['zone']
 from classes import C as KC
 K8 = np.load('cls3.npy')                                                  # map of record, full resolution (8000 x 4000)
@@ -216,8 +217,9 @@ fig.text(X0, y, "Prepared in cooperation with the Ionian Geological Survey", fon
 fig.text(X0, y, "2026", fontsize=7.6, color='#333', va='top'); y -= 0.010
 fig.add_artist(plt.Line2D([X0, 0.985], [y, y], transform=fig.transFigure, color=INK, lw=0.8)); y -= 0.006
 NOTES = (f"Equirectangular projection; sphere of radius 6 371 km. A {DS['years']:,}-year synthetic record with the\n"
-         f"model of Plate 10a ({DS['storms_year']:.0f} storms, {DS['hurricanes_year']:.0f} hurricanes and {DS['major_year']:.0f} major hurricanes a year). Return periods\n"
-         "as in the IOAA hurricane return periods: storms passing within 50 nautical miles of the coast.\n"
+         f"model of Plate 10a ({DS['storms_year']:.0f} storms, {DS['hurricanes_year']:.0f} hurricanes and {DS['major_year']:.0f} major hurricanes a year; its 100-year\n"
+         f"record has {DS10['storms_year']:.0f} storms). Return periods as in the IOAA hurricane return periods: storms passing\n"
+         "within 50 nautical miles of the coast.\n"
          "Storm surge after the factors of the SLOSH model: 0.0011 V² (0.4 + 0.9 s) m, V the 100-year wind\n"
          "in m/s, s the share of continental shelf within 100 km offshore. ACE: 10⁻⁴ x the squared\n"
          "6-hourly winds in knots, 35 knots or more. Landfalls: one per storm and nation.\n"

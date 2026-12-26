@@ -7,9 +7,17 @@ def tag(name):
     _seen[0]=now; _cur[0]=name
 def export(outdir,dpi):
     tag(None); os.makedirs(outdir,exist_ok=True); fig.patch.set_alpha(0)
+    # ticks and labels belong to the layer of their axis, also those made while another layer was drawn (E42)
+    for axis in [x for ax_ in fig.axes for x in (ax_.xaxis,ax_.yaxis)]:
+        home=next((n for n,L in LAYERS.items() if axis in L),None)
+        if home is None: continue
+        part=set(axis.findobj())
+        for n in LAYERS: LAYERS[n]=[a for a in LAYERS[n] if a not in part]
+        LAYERS[home].extend(part)
     allA=[a for L in LAYERS.values() for a in L if not isinstance(a,matplotlib.axes.Axes)]
+    shown={a for a in allA if a.get_visible()}      # what the sheet hides (tick grid lines, second labels) stays hidden (E42)
     for name,arts in LAYERS.items():
-        S_=set(arts)
+        S_=set(arts)&shown
         for a in allA: a.set_visible(a in S_)
         fig.savefig(f'{outdir}/{name}.png',dpi=dpi,transparent=True)
         print('layer',name,len(arts),flush=True)
