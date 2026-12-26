@@ -1418,28 +1418,31 @@ missing and `--check` does not list the records (Z12).
 **Corrected in the scripts on 26 December 2026, not yet in the published maps** (the owner: scripts only, no rebuild; tried model by model
 in a copy of the build, on the data of run 14). The sheets, the data in `data/` and the figures in this file show these changes at the next full rebuild:
 - *Distances*: `geodist()` is the great-circle distance everywhere, without the steps between bands of latitude; the banded one
-  (`geodist_banded()`) is kept only for the seas round Tavok, which stay as published.
+  (`geodist_banded()`) is kept only for the seas round Tavok, which stay as published. Near the South Pole, where the old distance to the sea was wrong by
+  up to 750 km, the ice cap changes by up to 3.8 °C in a month (F89).
 - *Temperature (F1, W12)*: the cells that the Köppen map pushes to a class threshold are placed by rank on a density that falls evenly from it.
   The largest 0.1 °C bin of a class: Csc's coldest month 90 → 13 %, Dfa's 58 → 6, Dfb's warmest 47 → 5, Csb's 63 → 14. Some small classes
-  are still gathered: Cwc's warmest month 47 % (651 cells), Dwa's coldest 24, Cfc's both 19, Dfd's warmest 18 (F68). No threshold is broken on the monthly
-  grid, the sea is unchanged (0.04 °C at most; F66) and Tavok's normals are locked on every cell that touches it.
+  are still gathered: Cwc's warmest month 47 % (651 cells), Dwa's coldest 24, Cfc's both 19, Dfd's warmest 18, Csc's fourth warmest 33 (F68). No threshold is broken on the monthly
+  grid, the sea is unchanged on it (0.04 °C at most; F66; on the 10 km grid of Plates 1a–1c some coastal sea moves by up to 1.5 °C, F88) and Tavok's normals are locked on every cell that touches it.
 - *Rain*: Dwa and Dwb no longer gather over the dryness threshold (F21: the largest 0.01 bin 7.7 → 2.5 % and 11 → 3 %; Dwc, 333 cells, 6 → 9 %); over the polar seas, where
   all months are alike, the wettest month is that of the nearest sea that has one (W13, E39); ties alone are broken by noise (V13).
 - *Sea ice*: south of 50° S the sea takes the air of half a month later, since Plate 1 lags there: 4.5 million km² in January (8.3 before, Earth
   about 5), 11.8 in December, the winter and the summer minimum unchanged. Icebergs have random numbers of their own cell (F9).
 - *Ice age (Plate 11)*: the relief under today's ice sheet is ice, not rock; the glacial ice of Antargis had come out thinner than today's. The sea
-  level is found by iteration at every run: about -95 m, with 96 m of ice beyond today's 89 (before -65 and 37); the specks of today's snow are not counted as ice sheets (F70). The polar cooling varies along the
+  level is found by iteration at every run: about -96 m, with 96 m of ice beyond today's 89 (before -65 and 37); the specks of today's snow are not counted as ice sheets (F70). The polar cooling varies along the
   parallels, and the green deserts are cooler in summer than today (F56). Tavok's cooling and Holocene anomaly are locked; its glacial ice follows the model.
 - *Straight edges*: volcanic ash falls in fans about the mean wind with soft edges (SIM 2026–18; its lowest class, 1 in 100,000 a year, covers 5.3 % of the globe, 3.3 before; F71). SIM 2026–20: the cause was not the
   square window but the box of a province, which was not enlarged when it took in a neighbour in the same pass, so that later merges cut it; now 66 provinces
   (71 before), none with a straight side. Names and numbers are a record (`physio_record_2026.npz`, F67), but seven provinces were pieces cut that way and are
   gone: East Argis Ranges, Lake Kitezh Coastal Plain II, Northeast Orient Shield, South Azania Uplands, South Burania Uplands, Southeast Alharu Coastal Plain
-  and Southwest Orient Plains; South Orient Ranges and South Orient Plains are new, and six others have another number. All 40 named geologic
+  and Southwest Orient Plains; South Orient Ranges and South Orient Plains are new, and six others have another number. Lake Kitezh Coastal Plain now holds the former South Burania Uplands too (2.6 million km²; F91). All 40 named geologic
   provinces of SIM 2026–9 keep name and number (`prov_names_2026.json`). The geologic provinces and the age of the sea floor join at the date line (61 → 9 rows, as between any two columns).
-- *Faults (N4)*: the maximum magnitude by kind of slip (Wells and Coppersmith, 1994, table 2A), a normal fault counted up to 110 km. Klimatos Thrust, a small intraplate fault of Tagmatium, is no longer drawn.
+- *Faults (N4)*: the maximum magnitude by kind of slip (Wells and Coppersmith, 1994, table 2A), a normal fault counted up to 110 km. Klimatos Thrust, a small intraplate fault of Tagmatium, is no longer drawn. Two volcanoes of
+  Kíziáuke (P1, P2 of SIM 2026–18) gain a snow cap, their threat level stays Moderate (F93).
 - *Records*: outlines and ranks of all coal basins (`coal_rank_2026.npy.gz`, Z2); by-products of the uranium record follow their deposit (Z8, Z14); coal shares
   follow a change of the borders (Z13); the neighbour of a shared lore basin keeps its coal (C9); the fit of the continents (`paleo_fit_2026.json`, SIM 2026–26);
-  `--check` lists every record, a missing one stops the build, and `IGS_NEW_RECORD=0` is not a new record (Z12).
+  `--check` lists every record, a missing one stops the build, and `IGS_NEW_RECORD=0` is not a new record (Z12). `IGS_NEW_RECORD=1` names things anew for that
+  build only: to keep the new names, the record files must be written again (F92).
 
 Not faults, or left as they are: the tree line (A4, in the Köppen rules since 22 December); the 80–85° N September ice (the Earth's oldest ice lies there);
 the annual rain of two cells on Tavok's border (F23) and the stored wettest month of its lock (R6, read by no script), since Tavok's climate is not touched; small

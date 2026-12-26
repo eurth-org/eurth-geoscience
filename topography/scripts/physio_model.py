@@ -197,6 +197,10 @@ for n_ in range(1, NPROV + 1):
     elif name in used:
         used[name] += 1; name = f"{name} {['', '', 'II', 'III', 'IV', 'V', 'VI', 'VII'][min(used[name], 7)]}"
     else: used[name] = 1
+    _nr = 2                                                                # F92: no name twice, recorded or generated
+    while n_ not in RNAME and (name in RNAME.values() or name in [q['name'] for q in PROV]):
+        name = re.sub(r' (II|III|IV|V|VI|VII)$', '', name) + ' ' + ['II', 'III', 'IV', 'V', 'VI', 'VII'][min(_nr, 7) - 2]; _nr += 1
+        if _nr > 9: break
     PROV.append(dict(n=n_, name=name, type=t, genus=GENUS[t], cont=CONTS[c - 1], region=region, group=GROUP[t],
                      area=float(area[m].sum()), x=float(lx) + 0.5, y=float(ly) + 0.5,
                      elev=float(np.median(E[m])), rel=float(np.median(REL[m]))))
