@@ -1472,7 +1472,8 @@ land is now 192 pixels); Tavok is as published. The sea level of Plate 11, then 
 Open from the review of the full rebuild (part 11): some aquifers and rivers join or part at a threshold, so a small change moves them much (Circeii Aquifer
 System 217 → 322 thousand km², Ferrefaaierhafen River 2,256 → 1,741 km; F112); a fifth of the glacial ice outside Antargis has the model's least thickness, 50 m,
 and SIM 2026–22 lists four such ice sheets that Plate 11 calls tropical ice caps (F113); 42 mineral deposits change their geologic province in `minerals.json` (F114);
-the March sea ice has a small step at the date line, 19 rows of 4,000 (F115).
+the March sea ice has a small step at the date line, 19 rows of 4,000 (F115); the label of Adramittion
+Delta on Plate 16 has moved about 2° west (F128).
 
 Not changed: the magnetic pole of Plate 17 (a lore setting, `geomag_pole.json`, at the owner's choice); the arc
 volcanoes, about 305 km from their trenches, within the Earth's 100–300 km (means 240–280).
