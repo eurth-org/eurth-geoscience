@@ -1421,8 +1421,10 @@ the runner), the 80–85° N September cover (93 %, Earth's oldest ice lies ther
 a third to three quarters of the land at one value), F5–F6, A4, N4, R8/V9 (maps that follow the rain change with it), R6
 (43 cells of the stored wettest month of Tavok's lock are older than the field), V13/W15 (minor code points), W13 and E39 (Plate 2b
 wettest month at sea near the pole, where all months have the same rain and rounding picks one, so it changes from run to run;
-icebergs near the pole), E40 (small patches on class edges on Tavok in maps that are not locked: sea fields, volcanic ash, a few
-cells of others), E42 (the tectonic PSD: titles of the polar insets 53 pixels too high, a lighter graticule), the geologic-province boundary on the date line, a few straight edges whose cause is
+icebergs near the pole),
+F23 (two cells on Tavok's border whose annual rain on Plate 2a is 40 and 50 mm off the sum of their months), F34 (87 storms a year on Plate 10a
+from the 100-year record, 88 on Plate 10b from the 1,000-year one), E40 (small patches on class edges on Tavok in maps that are not locked: sea fields, volcanic ash, a few
+cells of others), E42 and F33 (the tectonic PSD: titles of the polar insets 53 pixels too high, a lighter graticule), the geologic-province boundary on the date line, a few straight edges whose cause is
 not traced (Plates 5b, 11, 19, IGS 2026–18 and –20), and the southern January sea ice (8.3 million km², Earth about 5.5:
 the air of Plate 1 at 60° S is warmest in March).
 
