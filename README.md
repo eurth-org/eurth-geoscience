@@ -294,7 +294,8 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   and Pentian Heavy (WCS-type, Pentium). Eurth's totals are calibrated on the
   Earth's (about 1 730 billion barrels of oil and 188 trillion m³ of gas proved),
   and lore discoveries are added on top (Dec 2026: Badger's Drift, a world-class
-  mixed field of 25 Gboe 2P in Ionio's Midsomer Basin; Eurth total now about
+  mixed field of 25 Gboe 2P in Ionio's Midsomer Basin, whose fields are named after Midsomer Murders, with
+  Causton, the largest gas field of Ionio; Eurth total now about
   1 743 billion barrels and 190 trillion m³; the Bahia del Trébol Basin, with
   the largest field on the planet, assigned to Ymutz-Mizlan; every other unclaimed
   field within 370 km of a nation, on land or at sea, assigned to it, and the nations
