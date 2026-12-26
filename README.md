@@ -991,13 +991,13 @@ the method of the UNEP World Atlas of Desertification (1992), from Plates 1 and 
 semi-arid 15.1 %, dry sub-humid 12.0 % of the land: drylands 34.4 % (Earth 41.3 %, Millennium Ecosystem
 Assessment 2005); cold lands and ice not classified. Desertification risk, in the manner of the IDA-NRCS (Ionian Department of Agriculture, the USDA analogue)
 vulnerability map (Eswaran and Reich 1998): a score on the drylands from aridity, rain concentrated in 8 or more dry
-months, aeolian sands (SIM 2026–8) and the belts turning arid with +2 °C (Plate 5b); 17.7 % of the land at high or very
+months, aeolian sands (SIM 2026–8) and the belts turning arid with +2 °C (Plate 5b); 16.9 % of the land at high or very
 high risk. Tables of nations. Outputs `ioaa_arid.npz`, `ioaa_arid.json`.
 
 **Plate 7b, drought** (`ioaa_drought_model.py`, `ioaa_p7b_map.py`): the year-to-year variation of the rains from their
 amount, as on the Earth (CV = 5.06 P^-0.463: 60 % at 100 mm, 28 % at 500 mm, 15 % at 2,000 mm; higher where the rains
 fall in one season), with annual totals following a gamma distribution as for the SPI and SPEI. Map A: severe drought
-years (less than 60 % of the normal precipitation) per century, land mean 13; map B: annual water balance P − PET
+years (less than 60 % of the normal precipitation) per century, land mean 10; map B: annual water balance P − PET
 (surplus on 36 % of the land). Drought scale for roleplay bulletins in the style of the Ionian Drought Monitor (the U.S. Drought Monitor analogue) (D0–D4 by
 percentile and SPEI) with the share of the normal 12-month precipitation at which each level begins, by climate; tables
 of nations. Outputs `ioaa_drought.npz`, `ioaa_drought.json`.
@@ -1067,7 +1067,7 @@ without a place name take a name built from the letter trigrams of the region). 
 **Plate 13, solar radiation and sunshine hours** (`ioaa_solar_model.py`, `ioaa_p13_map.py`): radiation at the top of
 the atmosphere by month (FAO-56, the orbit of the energy-balance model); relative sunshine from the monthly rain and
 temperature (warm showers leave sunny spells; dull frontal skies poleward of 30 degrees); irradiation by Angstrom and
-Prescott (land mean 1,627 kWh/m2 a year); sunshine hours (land mean 2,603); photovoltaic output at the best
+Prescott (land mean 1,629 kWh/m2 a year); sunshine hours (land mean 2,605); photovoltaic output at the best
 tilt with the heat loss of the cells (PVOUT, as the Global Solar Atlas); June and December daily irradiation; solar
 potential by nation (1 % of open land at 50 MWp/km2, 16,859 TWh a year) beside the wind of Plate 21; the sunniest and
 dullest places. Outputs `ioaa_solar.npz`, `ioaa_solar.json`.
@@ -1127,9 +1127,9 @@ alluvium). Land under +1 m at mean higher high water (Plate 15) 521 thousand km�
 **Plate 19, dust and sandstorms** (`ioaa_dust_model.py`, `ioaa_p19_map.py`): erodible ground from the aridity of Plate 7a,
 the IGS geology (aeolian sand, alluvium) and topographic lows (Ginoux and others, 2001); wind erosion above a threshold
 raised by soil moisture, with Weibull winds from Plate 3b and haboobs from the storms of Plate 9b; emission u²(u − ut),
-944 Tg a year (scaled to the Earth's 1,700 Tg by arid land). Two-size semi-Lagrangian transport with settling and
-washout gives the dust optical depth (planet mean 0.010), the seasonal plumes and the deposition (317 Tg a year to the sea).
-Sandstorm days (WMO, visibility under 1 km) up to 96 a year; the Paran Desert emits 411 Tg. Outputs `ioaa_dust.npz`, `ioaa_dust.json`.
+567 Tg a year (scaled to the Earth's 1,700 Tg by arid land). Two-size semi-Lagrangian transport with settling and
+washout gives the dust optical depth (planet mean 0.010), the seasonal plumes and the deposition (143 Tg a year to the sea).
+Sandstorm days (WMO, visibility under 1 km) up to 99 a year; the Paran Desert emits 411 Tg. Outputs `ioaa_dust.npz`, `ioaa_dust.json`.
 
 **Plate 20, wildfires** (`ioaa_fire_model.py` with the C core `ioaa_fwi_core.c`, `ioaa_p20_map.py`): the Ionian Fire
 Weather Index (the Canadian FWI system of Van Wagner, 1987) run day by day over five years of stochastic daily weather built from the normals of
@@ -1143,7 +1143,7 @@ assessments of NREL: the surface winds of Plate 3b raised to 100 m by a power la
 with a terrain exposure term (ridges faster, valleys slower) and a soft ceiling near 13 m/s; a Weibull law of speeds (shape 1.5–3.2 by regime)
 gives the power density and, through the power curve of the IEC turbine class each site needs (a 15 MW machine at sea), the capacity factor.
 Land 6.0 m/s and sea 8.5 m/s on average; capacity factor 31 % on land, 48 % at sea. Technical potential, after excluding ice, towns,
-wetlands, protected areas, reefs, high ground and winter sea ice: 17,497 GW onshore, 468 GW fixed-bottom and 7,430 GW floating offshore
+wetlands, protected areas, reefs, high ground and winter sea ice: 17,564 GW onshore, 468 GW fixed-bottom and 7,921 GW floating offshore
 (depths from SIM 2026–25), 81,369 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
 column of Plate 13, now read this model (the `ioaa-plate21` pipeline draws Plates 3c and 13 again after it). Also the windiest season and a table by nation
 with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
