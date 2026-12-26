@@ -1094,7 +1094,7 @@ ice sheets where the glacial snow line (degree days of Plate 8a) lies below the 
 and grown by the plastic profile of Nye: Antargis Ice Sheet (17.2 million km2), Argis Ice Sheet (11.9 million km2), Burania Ice Sheet (5.1 million km2), Aurelia Ice Sheet (3.9 million km2), Occident Ice Sheet (1.1 million km2); 41.7 million km2 of ice, 126 m of sea level, 37 m beyond today's ice. Sea
 level -65 m, found as the fixed point of the ice volume (not the Earth's -120 m) and no longer in step with it (listed as open), with 33.6 million km2 of exposed shelf and
 the land bridges; glacial biomes and permafrost; pluvial lakes in the closed basins of the drylands; Holocene optimum
-(6 ka) from the insolation of Berger (1978) with the green deserts, the summer warming growing inland and on dry ground (0.04 °C per W/m2 on the mean of the land; Brierley and others, 2020). Outputs `ioaa_lgm.npz`, `ioaa_lgm.json`.
+(6 ka) from the insolation of Berger (1978) with the green deserts, the summer warming stronger over land (Brierley and others, 2020; 0.04 °C per W/m2 on the mean of the land) and, a choice of this model, growing inland and on dry ground; the green deserts warm by 0.8 °C, where the PMIP4 models cool under the monsoon (F56). Outputs `ioaa_lgm.npz`, `ioaa_lgm.json`.
 
 **Plate 12, State of the Climate in 2026** (`ioaa_soc_model.py`, `ioaa_p12_map.py`): a model year in the manner of the
 NOAA/AMS reports. Global temperature 1850-2026 from a two-box energy-balance model with an industrial history like the
@@ -1437,7 +1437,7 @@ it differs from the sheet by 0.0001, before 0.0019.
 Plate 11, panel E (F52), the same day: the class edge along 54.5° N, 1,616 pixels of land in three runs, is gone (the longest run on
 land is now 192 pixels); Tavok is as published. Open: the sea level of Plate 11 (-65 m) was the fixed point of an earlier issue, with
 other ice fields; the glacial ice now holds 37 m of sea level beyond today's (126 less 89), and the sheet shows both figures. A new fixed
-point changes the exposed shelves, so also the IGS maps that read `ioaa_lgm.npz`.
+point changes the exposed shelves, so also Plate 16 and the IGS maps that read `ioaa_lgm.npz`.
 
 Not changed: the magnetic pole of Plate 17 (a lore setting, `geomag_pole.json`, at the owner's choice); the arc
 volcanoes, about 305 km from their trenches, within the Earth's 100–300 km (means 240–280).

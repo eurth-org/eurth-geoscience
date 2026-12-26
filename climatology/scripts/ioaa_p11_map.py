@@ -164,7 +164,7 @@ ax = small(0.531, 'E_', imgE, "E. HOLOCENE OPTIMUM (6,000 YEARS AGO)", "summer t
 plt.rcParams['hatch.color'] = '#1f5a1f'; plt.rcParams['hatch.linewidth'] = 0.8
 tag('E_green', ax.contourf(np.arange(W)+0.5, np.arange(H)+0.5, ndi.gaussian_filter(GREEN.astype(np.float32), 1), levels=[0.5, 2], colors='none', hatches=['////'], zorder=4))
 leg(0.531, SY-0.030, HCOL, ['-1 or colder', '-1 to -0.5', '-0.5 to -0.2', '-0.2 to 0.2', '0.2 to 0.5', '0.5 to 1', 'Over 1'], 4, 0.058, fs=6.4)
-fig.text(0.531, SY-0.058, f"Hatched: green deserts ({DS['hol']['green_km2']/1e6:.1f} million km²), grassland under the stronger monsoon.", fontsize=6.2, color='#444', va='top')
+fig.text(0.531, SY-0.058, f"Hatched: green deserts ({DS['hol']['green_km2']/1e6:.1f} million km²), grassland under the stronger monsoon (its cooling is not modelled).", fontsize=6.2, color='#444', va='top')
 mark('legend', fig)
 # ---------- F. ice sheets ----------
 X1 = 0.045; y = 0.232
@@ -228,8 +228,8 @@ NOTES = ("Equirectangular projection; sphere of radius 6 371 km. The San and the
          "(degree days, Plate 8a) lies below the surface, spread down to 1,200 m under it, with the plastic\n"
          "profile of Nye. Sea level from the ice: the shelf of the IGS map falls to 140 m at its edge. Biomes\n"
          "and permafrost from the glacial climate. Holocene optimum: insolation of 6,000 years ago (Bergamo,\n"
-         f"1978; +{DS['hol']['dq_65n_jun']:.0f} W/m² at 65° N in June); the summer warming is greatest inland and on dry ground\n"
-         "(Briarelli and others, 2020).")
+         f"1978; +{DS['hol']['dq_65n_jun']:.0f} W/m² at 65° N in June); the summer warming is stronger over land (Briarelli and\n"
+         "others, 2020), and in this model it grows inland and on dry ground.")
 fig.text(X0, y, NOTES, fontsize=6.4, color='#333', va='top', linespacing=1.3); y -= 0.0083*(NOTES.count('\n')+1)+0.006
 fig.text(X0, y, "REFERENCES CITED", fontsize=6.8, fontweight='bold', color='#333', va='top'); y -= 0.0085
 for r_ in ['Tierni, J.E., and others, 2020, Glacial cooling and climate sensitivity revisited: Nature\n   Ionica, v. 584, p. 569–573.',

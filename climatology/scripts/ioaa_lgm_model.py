@@ -22,9 +22,10 @@ are paced alike (Milankovitch); the boundary conditions follow the PMIP4 protoco
    wetter (aridity index 1.3 times today's and 0.12 or more); the lake rises from the floor toward the spill point
    with the glacial wetness (full at an aridity index of 0.4), like Lake Bonneville and Lake Lahontan.
 6. Holocene optimum: insolation of 6,000 years ago (Berger, 1978: eccentricity 0.01868, obliquity 24.105 degrees,
-   perihelion in northern autumn) against today's; summer temperature anomaly 0.015 C per W/m2 over the sea and
-   0.04 on the mean of the land, more inland and on dry ground, less near the sea, on wet
-   ground and in the green deserts; the summer monsoons of the northern hemisphere reach farther (green deserts at 12-30 N).
+   perihelion in northern autumn) against today's; summer temperature anomaly 0.015 C per W/m2 over the open sea,
+   rising toward the coasts, and 0.04 on the mean of the land (stronger over land: Brierley and others, 2020); that it grows
+   inland and on dry ground is a choice of this model. The cooling of the monsoon lands (PMIP4) is not modelled: the green
+   deserts only warm less than the dry land round them; the summer monsoons of the northern hemisphere reach farther (green deserts at 12-30 N).
 """
 import numpy as np, json, cv2, ctypes, os, subprocess
 from scipy import ndimage as ndi

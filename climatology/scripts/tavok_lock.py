@@ -60,6 +60,7 @@ def lock_array(field, name, key, base='', inside=None, first=False):
     pressure, winds and wind energy: the fields of the rebuild of 25 December 2026, set into the classes that the
     published fills of 24 December show on Tavok. Called on the field in memory, before any statistic is
     taken from it, so that a sheet's tables agree with its map (review D10).
+    The Holocene summer anomaly (Plate 11, panel E): the issue of 26 December 2026.
     Floats are blended over the narrow band outside Tavok; integers, classes and masks are replaced inside it only.
     INSIDE: a mask of the grid; only its cells are put back. BASE: the folder of the lock files ('clim/' for IGS scripts).
     The rain (Plates 2a, 2b) at the cells that touch the border: the issue of 25 December 2026 (fifth review Y12).
