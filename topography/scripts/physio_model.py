@@ -119,8 +119,11 @@ for n_, i in enumerate(ids, 1): remap[i] = n_
 P = remap[P]; NPROV = len(ids)
 # third review W11: the provinces keep the numbers of the latest map of record where they are the same province (the
 # greatest overlap, one for one), so a small change does not renumber them and recolour the overlay; new ones fill the gaps
-if os.path.exists('physio.npz'):
-    PO = np.load('physio.npz')['province'].astype(np.int64)
+# F67: that map is a record (physio_record_2026.npz, the provinces published on 26 December 2026), with the names below
+RNAME = {}
+if os.environ.get('IGS_NEW_RECORD', '0') in ('', '0'):
+    if not os.path.exists('physio_record_2026.npz'): raise SystemExit('physio_model: physio_record_2026.npz is missing; set IGS_NEW_RECORD=1 to name the provinces again')
+    PO = np.load('physio_record_2026.npz')['province'].astype(np.int64); _names = np.load('physio_record_2026.npz')['names']
     if PO.shape == P.shape:
         no = int(PO.max()); pair = np.bincount((P.astype(np.int64)*(no + 1) + PO).ravel(), minlength=(NPROV + 1)*(no + 1)).reshape(NPROV + 1, no + 1)
         pair[0, :] = 0; pair[:, 0] = 0
@@ -133,6 +136,13 @@ if os.path.exists('physio.npz'):
         free = [k for k in range(1, NPROV + 1) if k not in taken]
         for i_ in range(1, NPROV + 1):
             if i_ not in newid or newid[i_] > NPROV: newid[i_] = free.pop(0)
+        # a province takes the recorded name of the province of its own kind that it covers most of, one for one
+        _types = np.load('physio_record_2026.npz')['types']; _kind = [0] + [int(np.bincount(T[P == i_], weights=area[P == i_]).argmax()) for i_ in range(1, NPROV + 1)]
+        _asz = pair.sum(0); _tk = set()
+        for i_, j_ in order:
+            if pair[i_, j_] <= 0: break
+            if newid[int(i_)] in RNAME or j_ in _tk or _types[j_] != _kind[i_] or pair[i_, j_] < 0.5*_asz[j_]: continue
+            RNAME[newid[int(i_)]] = str(_names[j_]); _tk.add(int(j_))
         rm = np.zeros(NPROV + 1, np.int32)
         for i_, j_ in newid.items(): rm[i_] = j_
         P = rm[P]
@@ -181,7 +191,10 @@ for n_ in range(1, NPROV + 1):
         cx, cy = np.median(np.nonzero(CM == c)[1]), np.median(np.nonzero(CM == c)[0])
         if s_: cy_, cx_ = np.median(np.nonzero(SM == s_)[0]), np.median(np.nonzero(SM == s_)[1]); cx, cy = cx_, cy_
         name = f"{compass((lx - cx + W/2) % W - W/2, ly - cy)} {region} {GENUS[t]}" if area[m].sum() < 4e6 else f"{region} {GENUS[t]}"
-    if name in used:
+    if n_ in RNAME: name = RNAME[n_]
+    elif name in RNAME.values(): used.setdefault(name, 1)
+    if n_ in RNAME: pass
+    elif name in used:
         used[name] += 1; name = f"{name} {['', '', 'II', 'III', 'IV', 'V', 'VI', 'VII'][min(used[name], 7)]}"
     else: used[name] = 1
     PROV.append(dict(n=n_, name=name, type=t, genus=GENUS[t], cont=CONTS[c - 1], region=region, group=GROUP[t],

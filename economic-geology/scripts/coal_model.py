@@ -270,7 +270,7 @@ if os.path.exists('coalu_record_2026.json'):
         t_=sum(sh.values()); return {n:v/t_ for n,v in sh.items()} if t_>0 else {}
     for b in BAS:
         ref=b.pop('share_ref',None)
-        if b.get('lore') or not ref: continue                   # a lore basin answers the request of its nation
+        if FRESH or b.get('lore') or not ref: continue                   # a lore basin answers the request of its nation
         now=share(b); d_={n:now.get(n,0)-ref.get(n,0) for n in set(now)|set(ref)}
         if max(abs(v) for v in d_.values())<0.005: continue
         sh={n:max(b['nat_share'].get(n,0)+d_.get(n,0),0) for n in set(b['nat_share'])|set(d_)}; t_=sum(sh.values())

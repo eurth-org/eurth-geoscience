@@ -149,9 +149,9 @@ CLOUD = {3: 5e4, 4: 3e5, 5: 2e6, 6: 1e7, 7: 3e7}                # ash at cruise 
 DAYS = {3: 1, 4: 3, 5: 6, 6: 15, 7: 40}
 G2 = 2                                                          # field grid: 2000 x 1000 (20 km)
 gh, gw = H//G2, W//G2
-def _fan(step, sd=18.0, top=36):                                 # directions about the mean wind, degrees, and their weights
+def _fan(step, sd=13.0, top=28):                                 # directions about the mean wind, degrees, and their weights
     a = np.arange(-top, top + 1, step); w = np.exp(-0.5*(a/sd)**2); return tuple(zip(a.tolist(), (w/w.sum()).tolist()))
-FAN = dict(fine=_fan(4), coarse=_fan(12))
+FAN = dict(fine=_fan(4), coarse=_fan(7))
 def ellipse(x, y, akm, u, v, aspect_k=8.0, fan='fine'):
     """window (rows, cols) and share of the eruptions whose ash reaches each cell of the 20 km grid: a downwind ellipse of area
     akm (km^2), for winds spread about the mean one, with a soft edge (review F52: one sharp ellipse for each season drew slabs
@@ -170,8 +170,8 @@ def ellipse(x, y, akm, u, v, aspect_k=8.0, fan='fine'):
     for da, wt in (FAN[fan] if sp > 0.5 else ((0, 1.0),)):
         ux, uy = np.cos(th + np.radians(da)), np.sin(th + np.radians(da))
         s_ = dx*ux + dy*uy - cx_km; t_ = -dx*uy + dy*ux
-        q = np.sqrt((s_/a)**2 + (t_/b)**2); out += wt/(1 + np.exp(np.clip((q - 1)/0.10, -40, 40)))
-    out[out < 0.004] = 0
+        q = np.sqrt((s_/a)**2 + (t_/b)**2); out += wt/(1 + np.exp(np.clip((q - 1)/0.06, -40, 40)))
+    out[out < 0.06] = 0                                                     # no thin tail far beyond the 1 cm line (review F71)
     return (slice(r0, r1), cols), out
 def addto(A, win, m, val):
     rs, cols = win; sub = A[rs][:, cols]; sub += val*m; A[rs.start:rs.stop, cols] = sub

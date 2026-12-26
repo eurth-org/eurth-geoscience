@@ -310,10 +310,12 @@ MONR, _rest, _conf, _size, _Kr = exact_pass(MONR)
 # physical value
 def open_thresholds(MONR, MONP, big, Kr, SPAN=3.0):
     h, w = MONR.shape[1:]
-    Lr = Kr >= 0; lo, hi, n = bound_tables(); idx = np.where(Lr, Kr, n)
+    # land only, as in exact_pass(): the map has a class on some coastal cells that are sea here (review F66)
+    Lr = (Kr >= 0) & (cv2.resize((np.load('lv_new.npy') >= 1).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0)
+    lo, hi, n = bound_tables(); idx = np.where(Lr, Kr, n)
     pick = dict(c=lambda S, M: S[0], h=lambda S, M: S[11])
     pick['4'] = lambda S, M: S[8]; pick['m'] = lambda S, M: M.mean(0)
-    THR = dict(c=(18, 0, -38), h=(22, 10, 0), m=(18,)); THR['4'] = (10,)
+    THR = dict(c=(18, 0, -38), h=(22, 10), m=(18,)); THR['4'] = (10,)
     g = 0.3
     def move(key, M):
         S = np.sort(M, axis=0); x = pick[key](S, M); SP = np.sort(MONP, axis=0); xp = pick[key](SP, MONP); del S, SP

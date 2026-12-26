@@ -71,6 +71,13 @@ if hole.any():
     P[hole]=P[iy,ix][hole]
 # ---- named provinces (land only, large components) ----
 TYPEN={'SH':'Shield','PL':'Platform','PO':'Paleozoic Belt','MO':'Mesozoic Belt','CO':'Cordillera','RF':'Rift','LP':'Traps','BA':'Basin'}
+# F67: the names and numbers of the 40 provinces are a record (prov_names_2026.json, those published on 26 December 2026): a
+# province takes them where it holds the recorded one's inner point; IGS_NEW_RECORD=1 names them anew
+import os
+REC=[]; MATCH={}
+if os.environ.get('IGS_NEW_RECORD','0') in ('','0'):
+    if not os.path.exists('prov_names_2026.json'): raise SystemExit('prov_model: prov_names_2026.json is missing; set IGS_NEW_RECORD=1 to name the provinces again')
+    REC=json.load(open('prov_names_2026.json'))
 w=np.cos(np.radians(lat))*(10*10)      # km2 per cell (10 km cells at the equator)
 prov=[]
 for code,tn in TYPEN.items():
@@ -81,6 +88,8 @@ for code,tn in TYPEN.items():
         if area[q]<4.0e5: break
         m=lab==q+1
         pl=np.bincount(F[m]).argmax(); dd=ndi.distance_transform_edt(m); y_,x_=np.unravel_index(dd.argmax(),dd.shape)
+        _in=[r for r in REC if r['code']==code and m[int(r['y']),int(r['x'])]]
+        if _in: MATCH[(int(x_),int(y_))]=max(_in,key=lambda r:r['area'])
         prov.append(dict(code=code,plate=NAMES[pl].replace(' Plate',''),area=float(area[q]),x=int(x_),y=int(y_),cx=float(np.mean(np.nonzero(m)[1])),cy=float(np.mean(np.nonzero(m)[0])),tn=tn))
 # qualifiers for duplicates
 from collections import defaultdict
@@ -100,14 +109,19 @@ for (pl,c),L in grp.items():
             for q in QQ:
                 dx=q['cx']-mx; dy=q['cy']-my
                 q['name']=f"{'North' if dy<0 else 'South'}-{'East' if dx>0 else 'West'}ern {pl} {q['tn']}"
-prov=sorted(prov,key=lambda q:-q['area'])[:40]
+for q in prov:
+    if (q['x'],q['y']) in MATCH: q['name']=MATCH[(q['x'],q['y'])]['name']; q['rec']=MATCH[(q['x'],q['y'])]['n']
+prov=sorted(prov,key=lambda q:(0 if 'rec' in q else 1,-q['area']))[:40]
 cnt=defaultdict(list)
 for q in prov: cnt[q['name']].append(q)
 ROM=['I','II','III','IV','V']
 for nm,QQ in cnt.items():
     if len(QQ)>1:
-        for i,q in enumerate(sorted(QQ,key=lambda q:-q['area'])): q['name']=nm+' '+ROM[i]
-for i,q in enumerate(sorted(prov,key=lambda q:(q['y']//400,q['x']))): q['n']=i+1
+        _r=any('rec' in q for q in QQ)
+        for i,q in enumerate(sorted([q for q in QQ if 'rec' not in q],key=lambda q:-q['area'])): q['name']=nm+' '+ROM[i+_r]
+_free=[k for k in range(1,len(prov)+1) if k not in {q.get('rec') for q in prov}]
+for i,q in enumerate(sorted(prov,key=lambda q:(q['y']//400,q['x']))): q['n']=q['rec'] if q.get('rec',99)<=len(prov) else (_free.pop(0) if REC else i+1)
+for q in prov: q.pop('rec',None)
 prov=sorted(prov,key=lambda q:q['n'])
 np.save('provinces.npy',P); json.dump(P_DEF,open('provinces_def.json','w')); json.dump(prov,open('provinces_named.json','w'))
 wa=np.cos(np.radians(lat)); st={}

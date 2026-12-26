@@ -1,0 +1,322 @@
+[
+{
+"n": 1,
+"code": "MO",
+"name": "Argic Mesozoic Belt",
+"x": 1165,
+"y": 309,
+"area": 621079.2886243142
+},
+{
+"n": 2,
+"code": "PL",
+"name": "West Argic Platform",
+"x": 1387,
+"y": 353,
+"area": 709060.4584182824
+},
+{
+"n": 3,
+"code": "PO",
+"name": "Argic Paleozoic Belt",
+"x": 1801,
+"y": 221,
+"area": 1193063.7742769294
+},
+{
+"n": 4,
+"code": "SH",
+"name": "Argic Shield",
+"x": 1950,
+"y": 285,
+"area": 1397325.4354232918
+},
+{
+"n": 5,
+"code": "PL",
+"name": "North Europa Platform",
+"x": 3294,
+"y": 370,
+"area": 1459352.0560703701
+},
+{
+"n": 6,
+"code": "BA",
+"name": "Tiauhain Basin",
+"x": 804,
+"y": 717,
+"area": 851284.9170541674
+},
+{
+"n": 7,
+"code": "SH",
+"name": "Tiauhain Shield",
+"x": 876,
+"y": 733,
+"area": 760742.732739117
+},
+{
+"n": 8,
+"code": "SH",
+"name": "South-Western Paran Shield",
+"x": 1013,
+"y": 769,
+"area": 867644.4450900515
+},
+{
+"n": 9,
+"code": "PL",
+"name": "North Paran Platform",
+"x": 1097,
+"y": 577,
+"area": 1180002.466924075
+},
+{
+"n": 10,
+"code": "SH",
+"name": "East Paran Shield",
+"x": 1159,
+"y": 735,
+"area": 2500035.699847959
+},
+{
+"n": 11,
+"code": "SH",
+"name": "North Paran Shield",
+"x": 1206,
+"y": 605,
+"area": 1798323.5217096081
+},
+{
+"n": 12,
+"code": "RF",
+"name": "Alharun Rift",
+"x": 1347,
+"y": 660,
+"area": 649456.6442641269
+},
+{
+"n": 13,
+"code": "PO",
+"name": "Alharun Paleozoic Belt",
+"x": 1426,
+"y": 783,
+"area": 1475222.16090525
+},
+{
+"n": 14,
+"code": "MO",
+"name": "Alharun Mesozoic Belt",
+"x": 1518,
+"y": 731,
+"area": 1182087.2800880782
+},
+{
+"n": 15,
+"code": "CO",
+"name": "West Argic Cordillera",
+"x": 1522,
+"y": 488,
+"area": 921383.9731946293
+},
+{
+"n": 16,
+"code": "PL",
+"name": "East Argic Platform",
+"x": 1567,
+"y": 420,
+"area": 1239048.3242261733
+},
+{
+"n": 17,
+"code": "CO",
+"name": "East Argic Cordillera",
+"x": 1897,
+"y": 425,
+"area": 852823.043466725
+},
+{
+"n": 18,
+"code": "BA",
+"name": "North Europa Basin",
+"x": 2865,
+"y": 508,
+"area": 969971.1825700622
+},
+{
+"n": 19,
+"code": "CO",
+"name": "North Europa Cordillera",
+"x": 2901,
+"y": 426,
+"area": 809375.4006115142
+},
+{
+"n": 20,
+"code": "CO",
+"name": "East Europa Cordillera",
+"x": 2934,
+"y": 596,
+"area": 707337.3920415766
+},
+{
+"n": 21,
+"code": "SH",
+"name": "North-Western Europa Shield",
+"x": 3090,
+"y": 716,
+"area": 1102134.0690241165
+},
+{
+"n": 22,
+"code": "PO",
+"name": "West Europa Paleozoic Belt",
+"x": 3206,
+"y": 714,
+"area": 3306495.2043885016
+},
+{
+"n": 23,
+"code": "SH",
+"name": "North Europa Shield",
+"x": 3330,
+"y": 467,
+"area": 4947984.119511369
+},
+{
+"n": 24,
+"code": "PL",
+"name": "North-Eastern Europa Platform",
+"x": 3439,
+"y": 625,
+"area": 596631.8525822876
+},
+{
+"n": 25,
+"code": "SH",
+"name": "North-Eastern Europa Shield",
+"x": 3517,
+"y": 660,
+"area": 606079.001735811
+},
+{
+"n": 26,
+"code": "PL",
+"name": "West Aurelian Platform",
+"x": 864,
+"y": 1156,
+"area": 1127605.22806397
+},
+{
+"n": 27,
+"code": "PO",
+"name": "West Paran Paleozoic Belt",
+"x": 1089,
+"y": 823,
+"area": 763834.8781196622
+},
+{
+"n": 28,
+"code": "CO",
+"name": "West Aurelian Cordillera",
+"x": 1143,
+"y": 1016,
+"area": 4639701.220880825
+},
+{
+"n": 29,
+"code": "PL",
+"name": "South Paran Platform",
+"x": 1169,
+"y": 825,
+"area": 648219.4219787503
+},
+{
+"n": 30,
+"code": "SH",
+"name": "Alharun Shield",
+"x": 1495,
+"y": 837,
+"area": 1365743.6740248455
+},
+{
+"n": 31,
+"code": "CO",
+"name": "East Aurelian Cordillera",
+"x": 1637,
+"y": 1000,
+"area": 959098.6373667684
+},
+{
+"n": 32,
+"code": "PL",
+"name": "Adlantic Platform",
+"x": 2314,
+"y": 1185,
+"area": 1026046.3033562769
+},
+{
+"n": 33,
+"code": "BA",
+"name": "South Europa Basin",
+"x": 2808,
+"y": 916,
+"area": 683256.768392939
+},
+{
+"n": 34,
+"code": "SH",
+"name": "South-Western Europa Shield I",
+"x": 3049,
+"y": 822,
+"area": 1536600.5653785798
+},
+{
+"n": 35,
+"code": "SH",
+"name": "South-Western Europa Shield II",
+"x": 3055,
+"y": 967,
+"area": 984545.5050780037
+},
+{
+"n": 36,
+"code": "PO",
+"name": "North Aurelian Paleozoic Belt",
+"x": 1023,
+"y": 1202,
+"area": 3966886.3259149157
+},
+{
+"n": 37,
+"code": "PO",
+"name": "South Aurelian Paleozoic Belt",
+"x": 1263,
+"y": 1445,
+"area": 1183101.5218155885
+},
+{
+"n": 38,
+"code": "MO",
+"name": "Adlantic Mesozoic Belt",
+"x": 2405,
+"y": 1431,
+"area": 632839.5118675575
+},
+{
+"n": 39,
+"code": "LP",
+"name": "Adlantic Traps",
+"x": 2423,
+"y": 1264,
+"area": 612692.483358478
+},
+{
+"n": 40,
+"code": "SH",
+"name": "South Adlantic Shield",
+"x": 2563,
+"y": 1364,
+"area": 831900.7579750922
+}
+]

@@ -68,6 +68,7 @@ h0 = 70e3/(917*9.81)
 PRES = np.load('ioaa_snow.npz')['perm']; PRES = cv2.resize(PRES.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 SURF0 = np.where(LAND, ELV, 0)                                # exposed shelves near sea level
 SHEET0 = PRES & LAND & (LAT < -60)                           # today's ice sheet; the ice caps of the mountains lie on the relief
+OLD = SHEET0 | ndi.binary_opening(PRES & LAND, iterations=1)  # without its specks (review F70)
 THK0 = np.where(SHEET0, np.sqrt(2*h0*geodist(~SHEET0, 4000.0)*1000), 0).astype(np.float32)
 BED = SURF0 - THK0
 pres_sle = float((area*THK0/1000).sum())*0.917/OCEAN_KM2_EURTH*1000
@@ -114,7 +115,7 @@ for _pass in range(12):
         reach = LGM_LAND & (dz < 1200)
         lab2, _ = ndi.label(reach); keep = np.unique(lab2[acc]); ICE = np.isin(lab2, keep[keep > 0]) & reach
         ICE = ndi.binary_opening(ICE, iterations=1)
-        ICE |= PRES & LAND                                        # the ice of today outlives a colder climate
+        ICE |= OLD                                                # the ice of today outlives a colder climate
         dkm = geodist(~ICE, 4000.0)
         NYE = np.sqrt(2*h0*dkm*1000)
         SURF = np.where(ICE, np.where(SHEET0, BED + np.maximum(NYE, THK0), np.maximum(BED + 50, NYE + np.minimum(BED, 0))), SURF0)
