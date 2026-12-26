@@ -301,7 +301,8 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   field within 370 km of a nation, on land or at sea, assigned to it, and the nations
   without a report calibrated to the wiki's 1P, `data/oil_wiki_1p_2026.json`; Eurth
   total about 1 987 billion barrels and 233 trillion m³; since 26 December 2026 the Paraia Basin goes on through the
-  strait between Sunseong and Ide-Jima, over 4–8 km of sediments, and Sunseong's fields Gwaseong and Gwaseong North, before on
+  strait between Sunseong and Ide-Jima, over 4–9 km of sediments (a third of the extension is in Ide-Jima's waters; its eastern
+  end is a choice, F106), and Sunseong's fields Gwaseong and Gwaseong North, before on
   the unclaimed mainland, lie there, with the same reserves); each nation, with its waters to
   200 nautical miles, is calibrated to its reported reserves.
 - `data/oil_reported_2026.json`: reported reserves and production of the nations

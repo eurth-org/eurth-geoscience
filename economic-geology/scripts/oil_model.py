@@ -250,7 +250,7 @@ for _bx,_nm in [((slice(236,300),slice(3040,3080)),'Kosscow Basin'),((slice(360,
     BASINS.append(dict(id=_kid,name=_nm,area=float((cosl[_m]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
     BI[_kid]=BASINS[-1]
 # Sunseong (26 Dec 2026, the owner): the Paraia Basin goes on eastward through the strait between Sunseong and Ide-Jima and down
-# the channel west of Sunseong, over 4-8 km of sediments in less than 220 m of water. Its fields Gwaseong and Gwaseong North,
+# the channel west of Sunseong, over 4-9 km of sediments in less than 220 m of water. Its fields Gwaseong and Gwaseong North,
 # until then on the unclaimed mainland, lie in the strait (their places are in the record, oil_record_2026.json); the island
 # itself is crystalline basement with under 1 km of cover and stays barren.
 _pid=int(lab[508,3502])
