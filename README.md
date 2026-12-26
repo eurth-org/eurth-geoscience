@@ -305,6 +305,8 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   end is a choice, F106), and Sunseong's fields Gwaseong and Gwaseong North, before on
   the unclaimed mainland, lie there, with the same reserves); each nation, with its waters to
   200 nautical miles, is calibrated to its reported reserves.
+  Open from the review of 26 December 2026: the dot of Sokwang covers the shore of the unclaimed mainland, though the field is at
+  sea (F103); Gwaseong North now lies east of Gwaseong rather than north, and keeps its name until the owner decides (F104).
 - `data/oil_reported_2026.json`: reported reserves and production of the nations
   (Eurth wiki) and the IGS targets. `data/nations.geojson`: the outlines of all
   116 nations from the interactive map (eurth-map/public/nations.geojson), used by
