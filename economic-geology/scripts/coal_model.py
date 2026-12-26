@@ -255,26 +255,27 @@ if os.path.exists('coalu_record_2026.json'):
     for d in DEPU+DEPT:
         if not d.get('note'): d['nation']=nation(d['x'],d['y'])   # review Z6: the nation from today's borders (lore ones keep theirs)
     BAS=_rc['BASINS']                                           # review Z2: the coal basins' figures too
-    # review Z13: the nations of a basin from today's borders over its recorded outline; shares within 3 % of the record are
-    # the record's own (they were taken on an outline that differs by a few cells)
+    # review Z13: the nations of a basin follow today's borders. SHARE_REF of the record holds the shares counted on the recorded
+    # outline with the borders of 26 December 2026; what the count of today adds to or takes from them moves the recorded
+    # shares by as much, so with the same borders the published figures stay
     _l,_=ndi.label(RANK>0,structure=np.ones((3,3))); _mv=[]
-    for b in BAS:
-        if b.get('lore'): continue                              # a lore basin answers the request of its nation
-        k_=_l[b['cy'],b['cx']]
-        if not k_: continue
-        m_=_l==k_; own_=[c for c in BAS if _l[c['cy'],c['cx']]==k_]
-        if len(own_)>1: continue                                # two basins on one patch (a lore coalfield kept apart): as recorded
-        sh={}
+    def share(b):
+        m_=_l==_l[b['cy'],b['cx']]; sh={}
+        if not _l[b['cy'],b['cx']]: return sh
         for r in range(1,5):
             mm=m_&(RANK==r); p_=b['p1'][RN[r]]
             if not mm.any() or p_<=0: continue
             for kk,c in zip(*np.unique(NAT[mm],return_counts=True)):
                 n_=NATN[kk-1] if kk else 'Unattributed'; sh[n_]=sh.get(n_,0)+float(c)/mm.sum()*p_
-        t_=sum(sh.values())
-        if t_<=0: continue
-        sh={n:v/t_ for n,v in sh.items()}
-        if max(abs(sh.get(n,0)-b['nat_share'].get(n,0)) for n in set(sh)|set(b['nat_share']))<0.03: continue
-        b['nat_share']=sh; n_=max(sh,key=sh.get); b['nation']=None if n_=='Unattributed' else n_; _mv.append(b['name'])
+        t_=sum(sh.values()); return {n:v/t_ for n,v in sh.items()} if t_>0 else {}
+    for b in BAS:
+        ref=b.pop('share_ref',None)
+        if b.get('lore') or not ref: continue                   # a lore basin answers the request of its nation
+        now=share(b); d_={n:now.get(n,0)-ref.get(n,0) for n in set(now)|set(ref)}
+        if max(abs(v) for v in d_.values())<0.005: continue
+        sh={n:max(b['nat_share'].get(n,0)+d_.get(n,0),0) for n in set(b['nat_share'])|set(d_)}; t_=sum(sh.values())
+        b['nat_share']={n:v/t_ for n,v in sh.items() if v>1e-6}; n_=max(b['nat_share'],key=b['nat_share'].get)
+        b['nation']=None if n_=='Unattributed' else n_; _mv.append(b['name'])
     if _mv: print('coal_model: basins with new shares from today\'s borders:',_mv)
 elif not FRESH:
     raise SystemExit('coal_model: coalu_record_2026.json is missing (review Z4); set IGS_NEW_RECORD=1 to draw new deposits')

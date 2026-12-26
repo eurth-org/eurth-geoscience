@@ -101,6 +101,13 @@ import os
 CACHE = os.environ.get('PALEO_CACHE')                                            # reuse a fit (development only)
 if CACHE and os.path.exists(CACHE):
     q = np.load(CACHE); ROT = {k: Rot.from_quat(q[k - 1]) for k in PTS}; placed = order[:]
+# 26 December 2026: the fit is a record (paleo_fit_2026.json). It is a search among many near-equal positions, so a change of
+# under 1 % of the geologic provinces turned some continents by several degrees; IGS_NEW_RECORD=1 fits them again
+if os.environ.get('IGS_NEW_RECORD', '0') in ('', '0') and len(placed) == 1:
+    if not os.path.exists('paleo_fit_2026.json'): raise SystemExit('paleo_model: paleo_fit_2026.json is missing; set IGS_NEW_RECORD=1 to fit the continents again')
+    q = json.load(open('paleo_fit_2026.json'))['quat']
+    if len(q) != len(PTS): raise SystemExit('paleo_model: %d continents today, %d in paleo_fit_2026.json; set IGS_NEW_RECORD=1 to fit them again' % (len(PTS), len(q)))
+    ROT = {k: Rot.from_quat(q[k - 1]) for k in PTS}; placed = order[:]
 fib = lambda n: np.array([[np.cos(np.arcsin(z))*np.cos(t_), np.cos(np.arcsin(z))*np.sin(t_), z] for z, t_ in zip(np.linspace(-1 + 1/n, 1 - 1/n, n), np.arange(n)*np.pi*(3 - 5**0.5))])
 POLES = fib(300)
 def cost(k, R, tree, occ, coarse=False):

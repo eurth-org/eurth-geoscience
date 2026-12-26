@@ -4,7 +4,7 @@ are paced alike (Milankovitch); the boundary conditions follow the PMIP4 protoco
 
 1. Sea level: on the Earth 120 m lower (Peltier and Fairbanks, 2006), the water locked in the ice sheets. On Eurth the
    sea level is the one that the glacial ice of section 3 holds beyond today's ice, found by iteration at every run (about
-   93 m on 26 December 2026). The continental shelf (depth under 200 m on the IGS map)
+   95 m on 26 December 2026). The continental shelf (depth under 200 m on the IGS map)
    falls from the coast to a shelf break at 140 m, so the shelf shallower than the sea-level fall becomes land. Land
    bridges: new land that joins coasts that are now apart.
 2. Cooling: global mean -6 C (Tierney and others, 2020), stronger toward the poles (polar amplification, x 1.5 at the
@@ -67,7 +67,8 @@ from geodist import geodist
 h0 = 70e3/(917*9.81)
 PRES = np.load('ioaa_snow.npz')['perm']; PRES = cv2.resize(PRES.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
 SURF0 = np.where(LAND, ELV, 0)                                # exposed shelves near sea level
-THK0 = np.where(PRES & LAND, np.sqrt(2*h0*geodist(~(PRES & LAND), 4000.0)*1000), 0).astype(np.float32)
+SHEET0 = PRES & LAND & (LAT < -60)                           # today's ice sheet; the ice caps of the mountains lie on the relief
+THK0 = np.where(SHEET0, np.sqrt(2*h0*geodist(~SHEET0, 4000.0)*1000), 0).astype(np.float32)
 BED = SURF0 - THK0
 pres_sle = float((area*THK0/1000).sum())*0.917/OCEAN_KM2_EURTH*1000
 _pvar = ndi.gaussian_filter(np.random.default_rng(1111).standard_normal((H, W)).astype(np.float32), (H/50, W/50), mode=('nearest', 'wrap'))
@@ -116,7 +117,7 @@ for _pass in range(12):
         ICE |= PRES & LAND                                        # the ice of today outlives a colder climate
         dkm = geodist(~ICE, 4000.0)
         NYE = np.sqrt(2*h0*dkm*1000)
-        SURF = np.where(ICE, np.where(PRES, BED + np.maximum(NYE, THK0), np.maximum(BED + 50, NYE + np.minimum(BED, 0))), SURF0)
+        SURF = np.where(ICE, np.where(SHEET0, BED + np.maximum(NYE, THK0), np.maximum(BED + 50, NYE + np.minimum(BED, 0))), SURF0)
         THK = np.where(ICE, np.maximum(SURF - BED, 0), 0).astype(np.float32)
     vol = float((area*THK/1000).sum()); sle_tot = vol*0.917/OCEAN_KM2_EURTH*1000
     print('sea level -%.1f m: ice %.1f m, today %.1f, more than today %.1f m' % (SEALEVEL, sle_tot, pres_sle, sle_tot - pres_sle))

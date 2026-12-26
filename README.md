@@ -1092,7 +1092,7 @@ highest UV. Outputs `ioaa_ozone.npz`, `ioaa_ozone.json`.
 Tierney and others 2020) with polar and land amplification; drier air with the winter storm tracks nearer the equator;
 ice sheets where the glacial snow line (degree days of Plate 8a) lies below the surface, spread over the ablation zone
 and grown by the plastic profile of Nye: Antargis Ice Sheet (17.2 million km2), Argis Ice Sheet (11.9 million km2), Burania Ice Sheet (5.1 million km2), Aurelia Ice Sheet (3.9 million km2), Occident Ice Sheet (1.1 million km2); 41.7 million km2 of ice, 126 m of sea level, 37 m beyond today's ice. Sea
-level -65 m, found as the fixed point of the ice volume (not the Earth's -120 m) and no longer in step with it (listed as open), with 33.6 million km2 of exposed shelf and
+level -65 m, found as the fixed point of the ice volume (not the Earth's -120 m) and no longer in step with it (corrected in the scripts, see the end of this file), with 33.6 million km2 of exposed shelf and
 the land bridges; glacial biomes and permafrost; pluvial lakes in the closed basins of the drylands; Holocene optimum
 (6 ka) from the insolation of Berger (1978) with the green deserts, the summer warming stronger over land (Brierley and others, 2020; 0.04 °C per W/m2 on the mean of the land) and, a choice of this model, growing inland and on dry ground; the green deserts warm by 0.8 °C, where the PMIP4 models cool under the monsoon (F56). Outputs `ioaa_lgm.npz`, `ioaa_lgm.json`.
 
@@ -1415,19 +1415,33 @@ from the Kezanoi Basin's centre): Poja's uranium 2P is 45 kt, Baltica's 0). The 
 coal basins' outlines on the overlay follow the geology of the run (Z2), the one IOCG by-product deposit is in both
 records (Z8; 84 by-product deposits, Z14), the province record and the coal-basin part fall back to drawing if
 missing and `--check` does not list the records (Z12).
-Still open (by number): the small classes Dwa and Dwb at one distance from the dryness threshold (up to 11 % of the class in one 0.01 bin of its dryness ratio, F21), the steps of `geodist()` between
-bands of latitude in the models that still use it, X12 (small changes of the solid-earth data with the climate), X13 (the Köppen edition is made by hand, outside
-the runner), the 80–85° N September cover (93 %, Earth's oldest ice lies there), F1 and W12 (the temperature fields of the exact pass sit at the class thresholds, on many classes
-a third to three quarters of the land at one value), F5–F6, A4, N4, R8/V9 (maps that follow the rain change with it), R6
-(43 cells of the stored wettest month of Tavok's lock are older than the field), V13/W15 (minor code points), W13 and E39 (Plate 2b
-wettest month at sea near the pole, where all months have the same rain and rounding picks one, so it changes from run to run;
-icebergs near the pole),
-F23 (two cells on Tavok's border whose annual rain on Plate 2a is 40 and 50 mm off the sum of their months), E40 (small patches on class edges on Tavok in maps that are not locked: sea fields, volcanic ash, a few
-cells of others), the geologic-province boundary on the date line, the straight edges of
-Plate 11 (the glacial cooling over the flat ground of the far south, where only latitude is left in its formula, up to 547 pixels), of IGS 2026–18 (ash areas are ellipses along
-the wind on a 20 km grid) and of IGS 2026–20 (three, up to 182 pixels: the majority filter has a square window); Plate 5b has none left, and those
-of Plate 19 follow the wind, mostly over the sea, with some on land, up to 244 pixels (F52); and the southern January sea ice (8.3 million km², Earth about 5.5:
-the air of Plate 1 at 60° S is warmest in March).
+**Corrected in the scripts on 26 December 2026, not yet in the published maps** (the owner: scripts only, no rebuild; tried model by model
+in a copy of the build, on the data of run 14). The sheets, the data in `data/` and the figures in this file show these changes at the next full rebuild:
+- *Distances*: `geodist()` is the great-circle distance everywhere, without the steps between bands of latitude; the banded one
+  (`geodist_banded()`) is kept only for the seas round Tavok, which stay as published.
+- *Temperature (F1, W12)*: the cells that the Köppen map pushes to a class threshold are placed by rank on a density that falls evenly from it.
+  The largest 0.1 °C bin of a class: Csc's coldest month 88 → 13 %, Dfb's warmest 47 → 5 %, Csb 62 → 13 %, Dwa 86 → 25 %. Every
+  threshold holds but on 12 cells (1,228 before). Tavok's normals are locked on every cell that touches it.
+- *Rain*: Dwa and Dwb no longer gather over the dryness threshold (F21: the largest 0.01 bin 7.7 → 2.6 % and 11 → 4 %); over the polar seas, where
+  all months are alike, the wettest month is that of the nearest sea that has one (W13, E39); ties alone are broken by noise (V13).
+- *Sea ice*: south of 50° S the sea takes the air of half a month later, since Plate 1 lags there: 4.5 million km² in January (8.3 before, Earth
+  about 5), 11.8 in December, the winter and the summer minimum unchanged. Icebergs have random numbers of their own cell (F9).
+- *Ice age (Plate 11)*: the relief under today's ice sheet is ice, not rock; the glacial ice of Antargis had come out thinner than today's. The sea
+  level is found by iteration at every run: about -95 m, with 96 m of ice beyond today's 89 (before -65 and 37). The polar cooling varies along the
+  parallels, and the green deserts are cooler in summer than today (F56). Tavok's cooling and Holocene anomaly are locked; its glacial ice follows the model.
+- *Straight edges*: volcanic ash falls in fans about the mean wind with soft edges (SIM 2026–18). SIM 2026–20: the cause was not the
+  square window but the box of a province, which was not enlarged when it took in a neighbour in the same pass, so that later merges cut it; now 66 provinces
+  (71 before), none with a straight side. The geologic provinces and the age of the sea floor join at the date line (61 → 9 rows, as between any two columns).
+- *Faults (N4)*: the maximum magnitude by kind of slip (Wells and Coppersmith, 1994, table 2A), a normal fault counted up to 110 km.
+- *Records*: outlines and ranks of all coal basins (`coal_rank_2026.npy.gz`, Z2); by-products of the uranium record follow their deposit (Z8, Z14); coal shares
+  follow a change of the borders (Z13); the neighbour of a shared lore basin keeps its coal (C9); the fit of the continents (`paleo_fit_2026.json`, SIM 2026–26);
+  `--check` lists every record, a missing one stops the build, and `IGS_NEW_RECORD=0` is not a new record (Z12).
+
+Not faults, or left as they are: the tree line (A4, in the Köppen rules since 22 December); the 80–85° N September ice (the Earth's oldest ice lies there);
+the annual rain of two cells on Tavok's border (F23) and the stored wettest month of its lock (R6, read by no script), since Tavok's climate is not touched; small
+patches on Tavok in maps that are not its climate (E40); maps that follow the rain, the climate or the ice (R8, V9, X12, F10); the wind-borne edges of
+Plate 19 (F52); region numbers of Plates 20 and 9b that no sheet prints (D33); the hydrogeology, which reads its springs from a record
+(D31); the Köppen edition, made by hand when the owner changes the map (X13). F5 and F6 of the check of 22 December: their text is no longer at hand.
 
 Corrected on 26 December 2026, without a rebuild of the other maps: Plates 10a and 10b say the length of their records (100 years, 87 storms
 a year; 1,000 years, 88), the label of the South Oriental Ocean basin stays on the map and the months stand over their cells (F34); the
@@ -1435,7 +1449,7 @@ PSD of the tectonic map no longer shows hidden grid lines, and the titles of its
 it differs from the sheet by 0.0001, before 0.0019.
 
 Plate 11, panel E (F52), the same day: the class edge along 54.5° N, 1,616 pixels of land in three runs, is gone (the longest run on
-land is now 192 pixels); Tavok is as published. Open: the sea level of Plate 11 (-65 m) was the fixed point of an earlier issue, with
+land is now 192 pixels); Tavok is as published. Corrected in the scripts, see above: the sea level of Plate 11 (-65 m) was the fixed point of an earlier issue, with
 other ice fields; the glacial ice now holds 37 m of sea level beyond today's (126 less 89), and the sheet shows both figures. A new fixed
 point changes the exposed shelves, so also Plate 16 and the IGS maps that read `ioaa_lgm.npz`.
 

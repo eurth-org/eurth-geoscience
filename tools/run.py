@@ -379,7 +379,7 @@ GROUPS = {'atlas': [n for n in ORDER if n.startswith('ioaa-')],
 # the records a build reads back (review Z12): a missing one is a problem, not a reason to draw again
 RECORDS = ['oil_record_2026.json', 'oil_basins_2026.npy', 'oil_plays_2026.npy', 'min_record_2026.json', 'min_provinces_2026.npy',
            'coalu_record_2026.json', 'coal_poja_2026.npz', 'coal_rank_2026.npy', 'geot_record_2026.json', 'hydro_record_2026.json',
-           'basins_record_2026.json', 'clim/ioaa_names_2026.json', 'clim/cyclone_basins_2026.npz', 'clim/storm_regions_2026.npz',
+           'basins_record_2026.json', 'paleo_fit_2026.json', 'clim/ioaa_names_2026.json', 'clim/cyclone_basins_2026.npz', 'clim/storm_regions_2026.npz',
            'clim/tavok_lock.npz', 'clim/tavok_lock_derived.npz', 'clim/cls3.npy']
 
 
