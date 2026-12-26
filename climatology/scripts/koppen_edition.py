@@ -138,7 +138,8 @@ for kind, name_old, name_new in (('map', f'EurthKoppenMap_{OLD}', f'EurthKoppenM
         fr = [l for l in p.descendants() if l.name == 'Legend frame' and l.kind == 'pixel'][0]
         fim = fr.topil().convert('RGBA'); FA = np.array(fim); fx0, fy0 = fr.offset
         lay = Image.fromarray(FA); d = ImageDraw.Draw(lay)
-        for k_, line in enumerate(('Map © Vogels & Ionio (Ulisse Wolf),', 'CC BY-NC-ND 4.0')):
+        done = (FA[3876 - fy0:3876 - fy0 + 34, 1895 - fx0:2165 - fx0, :3].max(-1) < 100).any()     # already there since the edition of 24 December: drawn twice it would be bolder
+        for k_, line in enumerate(() if done else ('Map © Vogels & Ionio (Ulisse Wolf),', 'CC BY-NC-ND 4.0')):
             d.text((1895 - fx0, 3876 + 19*k_ - fy0), line, font=ft, fill=(0, 0, 0, 255))
         FB = np.array(lay)
         for i, ci in enumerate(fr._record.channel_info):
