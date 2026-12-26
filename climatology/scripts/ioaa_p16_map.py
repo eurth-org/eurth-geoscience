@@ -173,8 +173,12 @@ for x_, t in zip(cx, ['', 'km²', 'km²', 'mm/yr', 'mm/yr']): fig.text(x_, y, t,
 y -= 0.005; fig.add_artist(plt.Line2D([X1, cx[4]], [y, y], transform=fig.transFigure, color=INK, lw=0.5)); y -= 0.009
 for d in DS['deltas'][:12]:
     nm = d['name'] + (f" ({d['nation']})" if d['nation'] else '')
-    vals = [nm[:30], f"{d['area_km2']:,.0f}", f"{d['low5_km2']:,.0f}", f"{d['subs']:.1f}", f"{d['rslr']:.1f}"]
-    for x_, v in zip(cx, vals): fig.text(x_, y, v, fontsize=6.4, color=INK, va='center', ha='left' if x_ == X1 else 'right')
+    vals = [nm, f"{d['area_km2']:,.0f}", f"{d['low5_km2']:,.0f}", f"{d['subs']:.1f}", f"{d['rslr']:.1f}"]
+    for x_, v in zip(cx, vals):
+        t_ = fig.text(x_, y, v, fontsize=6.4, color=INK, va='center', ha='left' if x_ == X1 else 'right')
+        if x_ == X1:                                                    # review F107: a long name is set smaller, not cut
+            w_ = t_.get_window_extent(fig.canvas.get_renderer()).width/fig.bbox.width
+            if w_ > 0.098: t_.set_fontsize(6.4*0.098/w_)
     y -= 0.0083
 fig.text(X1, y - 0.002, "Deltas sink as their young mud compacts (and faster where water or oil is pumped from them).", fontsize=6.0, color='#555', va='top')
 mark('table', fig)

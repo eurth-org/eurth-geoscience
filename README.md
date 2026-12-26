@@ -412,7 +412,8 @@ and Fold Database and the global Vs30 map:
   interactive map) spread 40% over its land and 60% over its cities.
 - Ashfall: every eruption from VEI 3 to the volcano's largest, with the areas under 1 and 10 cm
   and the ash-cloud extents of Earth's eruptions, carried by the 250 hPa winds of IOAA Plate 3c in
-  January and July; annual probability of 1 cm of ash; days a year with ash at cruise altitude.
+  January and July; annual probability of 1 cm of ash; days a year with ash at cruise altitude, in fans
+  about the mean wind (the lowest class covers 8.2 % of the globe and 54 % has no ash; F110).
 - Air routes: great circles between the capitals of nations of 8 million people or more, ranked
   by a gravity model; each route's days a year with ash and the volcano that threatens it most.
 - Pyroclastic-flow zones (5 to 80 km by largest VEI) and lahar paths (steepest descent from the
@@ -628,11 +629,11 @@ Dilley and others (2005) and the INFORM Risk Index:
 `build_hp_psd.py` in `topography/scripts`), after the World Atlas of Hydropower & Dams, the stream-reach assessment of
 Kao and others (2014) and the global potential of Hoes and others (2017):
 - Gross theoretical potential, ρ g Q Δh cell by cell along the drainage and discharge of SIM 2026–27, rivers of
-  1 m³/s or more, ice sheets left out: 19,696 TWh a year (2,247 GW), about half the Earth's
+  1 m³/s or more, ice sheets left out: 19,787 TWh a year (2,257 GW), about half the Earth's
   39 000 TWh from half its runoff. Technical potential, 40 % of the gross (the Earth's ratio) on rivers of 2 m³/s
-  or more outside ice and protected areas: 6,940 TWh a year.
+  or more outside ice and protected areas: 6,975 TWh a year.
 - The 60 largest hydropower reaches: rivers of 50 m³/s or more ranked by the power of their fall over about 80 km,
-  at least 250 km apart, installed capacity from the capacity factor of the river regime (178 GW).
+  at least 250 km apart, installed capacity from the capacity factor of the river regime (181 GW).
   Small maps: technical potential of the 40 great basins, pumped-storage terrain (relief within about 30 km),
   river regime with typical capacity factors. Tables: the 15 largest reaches, potential by nation with the
   main basin. Rebuild it after `riverbasins`. `data/hydropower.npz` and `data/hydropower.json`.
@@ -1018,7 +1019,7 @@ E: climatic snow line (equilibrium line), with the land above it. Ice caps (EF o
 
 **Plate 8b, ice** (`ioaa_ice_model.py`, `ioaa_p8b_map.py`): sea ice in March and September from the freezing seas of
 Plate 4a (concentration from 15 % at the edge to 100 % about 150 km inside; median edge and the limits of 1 year in 10 and
-9 in 10 from nine model years); extent north 15.9/6.3 and south 19.9/3.1 million km² (maximum/minimum). Antargis ice
+9 in 10 from nine model years); extent north 15.9/6.3 and south 18.5/3.1 million km² (maximum/minimum). Antargis ice
 sheet on a south polar stereographic grid, with the plastic profile of Nye (1952): 14.7 million km², 38.2 million km³,
 89 m of sea-level equivalent, flow lines. Permafrost (continuous, discontinuous, sporadic) from the ground temperature
 with snow insulation, and mountain glaciers. Icebergs drifting from the calving coasts with wind, gyres and eddies, with
@@ -1074,7 +1075,7 @@ the atmosphere by month (FAO-56, the orbit of the energy-balance model); relativ
 temperature (warm showers leave sunny spells; dull frontal skies poleward of 30 degrees); irradiation by Angstrom and
 Prescott (land mean 1,629 kWh/m2 a year); sunshine hours (land mean 2,605); photovoltaic output at the best
 tilt with the heat loss of the cells (PVOUT, as the Global Solar Atlas); June and December daily irradiation; solar
-potential by nation (1 % of open land at 50 MWp/km2, 16,859 TWh a year) beside the wind of Plate 21; the sunniest and
+potential by nation (1 % of open land at 50 MWp/km2, 16,760 TWh a year) beside the wind of Plate 21; the sunniest and
 dullest places. Outputs `ioaa_solar.npz`, `ioaa_solar.json`.
 
 **Plate 17, space weather and aurorae** (`ioaa_space_model.py`, `ioaa_p17_map.py`): the San is the Sun, so the NOAA
@@ -1096,8 +1097,8 @@ highest UV. Outputs `ioaa_ozone.npz`, `ioaa_ozone.json`.
 **Plate 11, the Last Glacial Maximum** (`ioaa_lgm_model.py`, `ioaa_p11_map.py`): cooling of -6 C on the planet (PMIP4,
 Tierney and others 2020) with polar and land amplification; drier air with the winter storm tracks nearer the equator;
 ice sheets where the glacial snow line (degree days of Plate 8a) lies below the surface, spread over the ablation zone
-and grown by the plastic profile of Nye: Antargis Ice Sheet (17.2 million km2), Argis Ice Sheet (11.9 million km2), Burania Ice Sheet (5.1 million km2), Aurelia Ice Sheet (3.9 million km2), Occident Ice Sheet (1.1 million km2); 41.7 million km2 of ice, 126 m of sea level, 37 m beyond today's ice. Sea
-level -65 m, found as the fixed point of the ice volume (not the Earth's -120 m) and no longer in step with it (corrected in the scripts, see the end of this file), with 33.6 million km2 of exposed shelf and
+and grown by the plastic profile of Nye: Antargis Ice Sheet (18.0 million km2), Argis Ice Sheet (12.7 million km2), Burania Ice Sheet (5.5 million km2), Aurelia Ice Sheet (4.1 million km2), Occident Ice Sheet (1.1 million km2); 44.1 million km2 of ice, 185 m of sea level, 96 m beyond today's ice. Sea
+level -96 m, the fixed point of the ice volume, found again at every run (not the Earth's -120 m), with 39.7 million km2 of exposed shelf and
 the land bridges; glacial biomes and permafrost; pluvial lakes in the closed basins of the drylands; Holocene optimum
 (6 ka) from the insolation of Berger (1978) with the green deserts, the summer warming stronger over land (Brierley and others, 2020; 0.04 °C per W/m2 on the mean of the land) and, a choice of this model, growing inland and on dry ground; the green deserts warm by 0.8 °C, where the PMIP4 models cool under the monsoon (F56). Outputs `ioaa_lgm.npz`, `ioaa_lgm.json`.
 
@@ -1124,8 +1125,8 @@ tides of the ports. Outputs `ioaa_tide.npz`, `ioaa_tide.json` (raw solution `ioa
 
 **Plate 16, sea level and coastal vulnerability** (`ioaa_sealevel_model.py`, `ioaa_p16_map.py`): relative sea-level rise
 1993–2026 as the ocean's rise (3.4 mm a year, faster over the warm gyres) minus vertical land motion (rebound from the
-melted ice of Plate 11 up to 9.4 mm a year, the peripheral bulge, and 52 compacting deltas found from the IGS rivers on
-alluvium). Land under +1 m at mean higher high water (Plate 15) 521 thousand km², low elevation coastal zone
+melted ice of Plate 11 up to 10.3 mm a year, the peripheral bulge, and 49 compacting deltas found from the IGS rivers on
+alluvium; their rates of sinking are a record, `delta_record_2026.json`). Land under +1 m at mean higher high water (Plate 15) 583 thousand km², low elevation coastal zone
 5.39 million km²; IGS coastal vulnerability index (after the USGS method) from geology, slope, sea-level rise, waves, tides and surge
 (Plate 10b). Outputs `ioaa_sealevel.npz`, `ioaa_sealevel.json`.
 
@@ -1148,8 +1149,8 @@ assessments of NREL: the surface winds of Plate 3b raised to 100 m by a power la
 with a terrain exposure term (ridges faster, valleys slower) and a soft ceiling near 13 m/s; a Weibull law of speeds (shape 1.5–3.2 by regime)
 gives the power density and, through the power curve of the IEC turbine class each site needs (a 15 MW machine at sea), the capacity factor.
 Land 6.0 m/s and sea 8.5 m/s on average; capacity factor 31 % on land, 48 % at sea. Technical potential, after excluding ice, towns,
-wetlands, protected areas, reefs, high ground and winter sea ice: 17,564 GW onshore, 468 GW fixed-bottom and 7,921 GW floating offshore
-(depths from SIM 2026–25), 81,369 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
+wetlands, protected areas, reefs, high ground and winter sea ice: 17,563 GW onshore, 469 GW fixed-bottom and 7,471 GW floating offshore
+(depths from SIM 2026–25), 81,452 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
 column of Plate 13, now read this model (the `ioaa-plate21` pipeline draws Plates 3c and 13 again after it). Also the windiest season and a table by nation
 with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
 
@@ -1162,10 +1163,10 @@ named in the texts did. The lore basins of the geologic model still read the old
 
 **Plate 22, marine habitats and coral reefs** (`ioaa_marine_model.py`, `ioaa_p22_map.py`), modelled on NOAA Coral Reef Watch,
 the UNEP-WCMC Ocean Data Viewer, the marine ecoregions of Spalding and others (2007) and the cumulative impact of Halpern and others (2008):
-reef, kelp and mangrove zones of Plate 6 (1.74, 1.59 and 0.38 million km²; living reef 15 % of the zone, 260 thousand km²),
-seagrass on the inner shelf (568 thousand km²), salt marshes and tidal flats of estuaries and tidal coasts, cold-water coral on the slopes,
+reef, kelp and mangrove zones of Plate 6 (1.18, 1.80 and 0.54 million km²; living reef 15 % of the zone, 179 thousand km²),
+seagrass on the inner shelf (765 thousand km²), salt marshes and tidal flats of estuaries and tidal coasts, cold-water coral on the slopes,
 seamounts and about 453 hydrothermal vent fields along 45,347 km of ridge (IGS SIM 2026–25), sea ice and the open ocean by productivity.
-Coral bleaching heat stress of 2026 (degree heating weeks from the anomaly of Plate 12; 42 % of the reef zone at Alert level 1 or more),
+Coral bleaching heat stress of 2026 (degree heating weeks from the anomaly of Plate 12; a mild year: 4 % of the reef zone under a warning, none at Alert level 1 or more),
 an index of coral species (up to 600), ocean productivity and human pressure on the coastal ocean. Tables: habitats by nation
 (sea to 370 km from the coast) and the great reef systems (Dobbarrier Reef from the lore; the others named provisionally after their seas).
 Outputs `ioaa_marine.npz`, `ioaa_marine.json`.
@@ -1420,8 +1421,8 @@ from the Kezanoi Basin's centre): Poja's uranium 2P is 45 kt, Baltica's 0). The 
 coal basins' outlines on the overlay follow the geology of the run (Z2), the one IOCG by-product deposit is in both
 records (Z8; 84 by-product deposits, Z14), the province record and the coal-basin part fall back to drawing if
 missing and `--check` does not list the records (Z12).
-**Corrected in the scripts on 26 December 2026, not yet in the published maps** (the owner: scripts only, no rebuild; tried model by model
-in a copy of the build, on the data of run 14). The sheets, the data in `data/` and the figures in this file show these changes at the next full rebuild:
+**Corrected on 26 December 2026** (in the scripts first, tried model by model on the data of run 14; in the published maps, the data in `data/` and
+the figures in this file since the full rebuild of the same day, run 15, reviewed in part 11):
 - *Distances*: `geodist()` is the great-circle distance everywhere, without the steps between bands of latitude; the banded one
   (`geodist_banded()`) is kept only for the seas round Tavok, which stay as published. Near the South Pole, where the old distance to the sea was wrong by
   up to 750 km, the ice cap changes by up to 3.8 °C in a month (F89).
@@ -1436,11 +1437,16 @@ in a copy of the build, on the data of run 14). The sheets, the data in `data/` 
 - *Ice age (Plate 11)*: the relief under today's ice sheet is ice, not rock; the glacial ice of Antargis had come out thinner than today's. The sea
   level is found by iteration at every run: about -96 m, with 96 m of ice beyond today's 89 (before -65 and 37); the specks of today's snow are not counted as ice sheets (F70). The polar cooling varies along the
   parallels, and the green deserts are cooler in summer than today (F56). Tavok's cooling and Holocene anomaly are locked; its glacial ice follows the model.
+  The ice age reaches the geology and the hazards too: ice came to 10 km from Tagmatika, so the capital stands on glacial deposits (Vs30 988 → 319 m/s, the
+  shaking of 2 % in 50 years 0.056 → 0.099 g, subsidence 0.6 → 11.7 mm a year), and so does Verrone (0.062 → 0.110 g; F111).
+- *Deltas (Plate 16)*: every delta keeps its published ground and rate of sinking, whatever the number of deltas found; Adramittion Delta, whose ground
+  is now mapped as glacial, stays a delta: its mud came after the ice (F107).
 - *Straight edges*: volcanic ash falls in fans about the mean wind with soft edges (SIM 2026–18; its lowest class, 1 in 100,000 a year, covers 5.3 % of the globe, 3.3 before; F71). SIM 2026–20: the cause was not the
-  square window but the box of a province, which was not enlarged when it took in a neighbour in the same pass, so that later merges cut it; now 66 provinces
-  (71 before), none with a straight side. Names and numbers are a record (`physio_record_2026.npz`, F67), but seven provinces were pieces cut that way and are
-  gone: East Argis Ranges, Lake Kitezh Coastal Plain II, Northeast Orient Shield, South Azania Uplands, South Burania Uplands, Southeast Alharu Coastal Plain
-  and Southwest Orient Plains; South Orient Ranges and South Orient Plains are new, and six others have another number. Lake Kitezh Coastal Plain now holds the former South Burania Uplands too (2.6 million km²; F91). All 40 named geologic
+  square window but the box of a province, which was not enlarged when it took in a neighbour in the same pass, so that later merges cut it; now 65 provinces
+  (71 before), none with a straight side. Names and numbers are a record (`physio_record_2026.npz`, F67), but six provinces were pieces cut that way and are
+  gone: East Argis Ranges, Lake Kitezh Coastal Plain II, Northeast Orient Shield, South Azania Uplands, South Burania Uplands and Southeast Alharu Coastal Plain.
+  None is new; seven others have another number. Southwest Orient Plains takes in Northeast Orient Shield (2.0 million km²) and Lake Kitezh Coastal Plain
+  the former South Burania Uplands and part II (2.6 million km²; F91, F108). All 40 named geologic
   provinces of SIM 2026–9 keep name and number (`prov_names_2026.json`). The geologic provinces and the age of the sea floor join at the date line (61 → 9 rows, as between any two columns).
 - *Faults (N4)*: the maximum magnitude by kind of slip (Wells and Coppersmith, 1994, table 2A), a normal fault counted up to 110 km. Klimatos Thrust, a small intraplate fault of Tagmatium, is no longer drawn. Two volcanoes of
   Kíziáuke (P1, P2 of SIM 2026–18) gain a snow cap, their threat level stays Moderate (F93).
@@ -1461,9 +1467,12 @@ PSD of the tectonic map no longer shows hidden grid lines, and the titles of its
 it differs from the sheet by 0.0001, before 0.0019.
 
 Plate 11, panel E (F52), the same day: the class edge along 54.5° N, 1,616 pixels of land in three runs, is gone (the longest run on
-land is now 192 pixels); Tavok is as published. Corrected in the scripts, see above: the sea level of Plate 11 (-65 m) was the fixed point of an earlier issue, with
-other ice fields; the glacial ice now holds 37 m of sea level beyond today's (126 less 89), and the sheet shows both figures. A new fixed
-point changes the exposed shelves, so also Plate 16 and the IGS maps that read `ioaa_lgm.npz`.
+land is now 192 pixels); Tavok is as published. The sea level of Plate 11, then -65 m, has been found again since (see above).
+
+Open from the review of the full rebuild (part 11): some aquifers and rivers join or part at a threshold, so a small change moves them much (Circeii Aquifer
+System 217 → 322 thousand km², Ferrefaaierhafen River 2,256 → 1,741 km; F112); a fifth of the glacial ice outside Antargis has the model's least thickness, 50 m,
+and SIM 2026–22 lists four such ice sheets that Plate 11 calls tropical ice caps (F113); 42 mineral deposits change their geologic province in `minerals.json` (F114);
+the March sea ice has a small step at the date line, 19 rows of 4,000 (F115).
 
 Not changed: the magnetic pole of Plate 17 (a lore setting, `geomag_pole.json`, at the owner's choice); the arc
 volcanoes, about 305 km from their trenches, within the Earth's 100–300 km (means 240–280).

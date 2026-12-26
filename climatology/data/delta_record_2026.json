@@ -1,0 +1,388 @@
+{
+ "note": "Deltas of Plate 16 as published on 26 December 2026, in the order the model found them: mouth (cell of the 4000 x 2000 grid) and rate of sinking before smoothing, mm a year. ioaa_sealevel_model.py gives a delta the rate of the recorded mouth within 12 cells of it (review F107). 'runs' (row, first column, column after the last) is the ground of a delta that now lies on ice-age deposits: its mud came after the ice.",
+ "deltas": [
+  {
+   "name": "Adramittion Delta",
+   "nation": "Tagmatium",
+   "x": 2987.0,
+   "y": 483.0,
+   "sink_mm": 5.153721,
+   "runs": [
+    [483, 2964, 2968],
+    [484, 2966, 2969],
+    [484, 2981, 2982],
+    [484, 2983, 2986],
+    [485, 2968, 2971],
+    [485, 2977, 2990],
+    [486, 2969, 2972],
+    [486, 2975, 2993],
+    [487, 2971, 2994],
+    [488, 2974, 2976],
+    [488, 2980, 2995],
+    [489, 2980, 2995],
+    [490, 2980, 2986],
+    [490, 2989, 2995],
+    [491, 2980, 2983],
+    [491, 2989, 2995],
+    [492, 2989, 2995],
+    [493, 2989, 2994],
+    [494, 2989, 2994],
+    [495, 2989, 2993],
+    [496, 2989, 2993],
+    [497, 2989, 2993],
+    [498, 2990, 2993],
+    [499, 2990, 2994],
+    [500, 2990, 2993],
+    [501, 2990, 2994],
+    [502, 2989, 2994],
+    [503, 2989, 2993],
+    [504, 2988, 2993],
+    [505, 2988, 2992],
+    [506, 2987, 2991],
+    [507, 2987, 2991],
+    [508, 2986, 2991],
+    [509, 2986, 2990],
+    [510, 2985, 2989],
+    [511, 2984, 2989],
+    [512, 2985, 2989],
+    [513, 2985, 2990]
+   ]
+  },
+  {
+   "name": "Gwaseong Delta",
+   "nation": "",
+   "x": 3520.0,
+   "y": 496.0,
+   "sink_mm": 3.470369
+  },
+  {
+   "name": "Khamseen Delta",
+   "nation": "Ide-Jima",
+   "x": 3552.0,
+   "y": 497.0,
+   "sink_mm": 4.740398
+  },
+  {
+   "name": "Savaya Delta",
+   "nation": "Sokhanistan",
+   "x": 3447.0,
+   "y": 504.0,
+   "sink_mm": 6.107545
+  },
+  {
+   "name": "Savaya Delta",
+   "nation": "Sokhanistan",
+   "x": 3429.0,
+   "y": 530.0,
+   "sink_mm": 3.108275
+  },
+  {
+   "name": "Alharu Delta",
+   "nation": "",
+   "x": 1410.0,
+   "y": 532.0,
+   "sink_mm": 7.373162
+  },
+  {
+   "name": "Wonchon Delta",
+   "nation": "Sunseong",
+   "x": 3567.0,
+   "y": 533.0,
+   "sink_mm": 7.270248
+  },
+  {
+   "name": "Lysina Delta",
+   "nation": "Ealis",
+   "x": 3129.0,
+   "y": 535.0,
+   "sink_mm": 3.221521
+  },
+  {
+   "name": "Klimatos Delta",
+   "nation": "Tagmatium",
+   "x": 3075.0,
+   "y": 535.0,
+   "sink_mm": 7.012105
+  },
+  {
+   "name": "Amphithea Delta",
+   "nation": "Ealis",
+   "x": 3203.0,
+   "y": 567.0,
+   "sink_mm": 3.923976
+  },
+  {
+   "name": "Sveaja Delta",
+   "nation": "Baltica",
+   "x": 1472.0,
+   "y": 576.0,
+   "sink_mm": 6.47812
+  },
+  {
+   "name": "Mart Delta",
+   "nation": "Great Anglia",
+   "x": 2776.0,
+   "y": 586.0,
+   "sink_mm": 3.775001
+  },
+  {
+   "name": "Dubasari Delta",
+   "nation": "Suverina",
+   "x": 2926.0,
+   "y": 632.0,
+   "sink_mm": 6.458099
+  },
+  {
+   "name": "Sequoya Delta",
+   "nation": "",
+   "x": 869.0,
+   "y": 657.0,
+   "sink_mm": 7.793169
+  },
+  {
+   "name": "Sequoya Delta",
+   "nation": "",
+   "x": 848.0,
+   "y": 665.0,
+   "sink_mm": 7.924925
+  },
+  {
+   "name": "Savienba Delta",
+   "nation": "Kalei",
+   "x": 1084.0,
+   "y": 670.0,
+   "sink_mm": 6.316476
+  },
+  {
+   "name": "Kisveta Delta",
+   "nation": "Kalei",
+   "x": 1043.0,
+   "y": 694.0,
+   "sink_mm": 3.817941
+  },
+  {
+   "name": "Beth Delta",
+   "nation": "Bashan",
+   "x": 3050.0,
+   "y": 696.0,
+   "sink_mm": 4.974553
+  },
+  {
+   "name": "Seog Delta",
+   "nation": "Kalei",
+   "x": 1006.0,
+   "y": 734.0,
+   "sink_mm": 4.389976
+  },
+  {
+   "name": "Meda Delta",
+   "nation": "Orioni",
+   "x": 3641.0,
+   "y": 755.0,
+   "sink_mm": 7.778348
+  },
+  {
+   "name": "Montéharmin Delta",
+   "nation": "",
+   "x": 957.0,
+   "y": 762.0,
+   "sink_mm": 4.496725
+  },
+  {
+   "name": "Pontus Delta",
+   "nation": "Orioni",
+   "x": 3543.0,
+   "y": 762.0,
+   "sink_mm": 5.805385
+  },
+  {
+   "name": "Terre Delta",
+   "nation": "Verraine",
+   "x": 844.0,
+   "y": 791.0,
+   "sink_mm": 5.036826
+  },
+  {
+   "name": "Movie Delta",
+   "nation": "Verraine",
+   "x": 793.0,
+   "y": 793.0,
+   "sink_mm": 3.693638
+  },
+  {
+   "name": "Azania Delta",
+   "nation": "",
+   "x": 3111.0,
+   "y": 928.0,
+   "sink_mm": 4.923708
+  },
+  {
+   "name": "Pinpi Delta",
+   "nation": "Tonkah",
+   "x": 1390.0,
+   "y": 943.0,
+   "sink_mm": 6.847075
+  },
+  {
+   "name": "Dieudonné Delta",
+   "nation": "",
+   "x": 2967.0,
+   "y": 976.0,
+   "sink_mm": 5.067997
+  },
+  {
+   "name": "Avantine Delta",
+   "nation": "Yien",
+   "x": 3125.0,
+   "y": 1011.0,
+   "sink_mm": 6.396573
+  },
+  {
+   "name": "Mesothalassa Delta",
+   "nation": "",
+   "x": 972.0,
+   "y": 1056.0,
+   "sink_mm": 5.909269
+  },
+  {
+   "name": "Shinkaigan Delta",
+   "nation": "Shinkaigan",
+   "x": 1065.0,
+   "y": 1054.0,
+   "sink_mm": 3.382611
+  },
+  {
+   "name": "Unii Delta",
+   "nation": "Aldace",
+   "x": 881.0,
+   "y": 1068.0,
+   "sink_mm": 6.649424
+  },
+  {
+   "name": "Shinkaigan Delta",
+   "nation": "Shinkaigan",
+   "x": 1035.0,
+   "y": 1072.0,
+   "sink_mm": 6.36988
+  },
+  {
+   "name": "Shinkaigan Delta",
+   "nation": "",
+   "x": 1060.0,
+   "y": 1106.0,
+   "sink_mm": 7.009664
+  },
+  {
+   "name": "Marenesia Major Delta",
+   "nation": "",
+   "x": 2340.0,
+   "y": 1134.0,
+   "sink_mm": 3.744657
+  },
+  {
+   "name": "Marenesia Major Delta",
+   "nation": "",
+   "x": 2404.0,
+   "y": 1165.0,
+   "sink_mm": 7.872496
+  },
+  {
+   "name": "Marenesia Major Delta",
+   "nation": "",
+   "x": 2432.0,
+   "y": 1174.0,
+   "sink_mm": 7.338268
+  },
+  {
+   "name": "Kawahama Delta",
+   "nation": "Aldace",
+   "x": 862.0,
+   "y": 1185.0,
+   "sink_mm": 7.515349
+  },
+  {
+   "name": "Kawahama Delta",
+   "nation": "Ionio",
+   "x": 854.0,
+   "y": 1206.0,
+   "sink_mm": 7.809725
+  },
+  {
+   "name": "Aurelia Delta",
+   "nation": "",
+   "x": 954.0,
+   "y": 1254.0,
+   "sink_mm": 6.105845
+  },
+  {
+   "name": "Rossano Delta",
+   "nation": "Ionio",
+   "x": 839.0,
+   "y": 1255.0,
+   "sink_mm": 4.855901
+  },
+  {
+   "name": "Hooghewaerdt Delta",
+   "nation": "",
+   "x": 1015.0,
+   "y": 1274.0,
+   "sink_mm": 3.289827
+  },
+  {
+   "name": "Kahratar Delta",
+   "nation": "Cruciastâda",
+   "x": 1219.0,
+   "y": 1287.0,
+   "sink_mm": 6.492967
+  },
+  {
+   "name": "Treipoduri Delta",
+   "nation": "Nova Occidentalis",
+   "x": 1218.0,
+   "y": 1312.0,
+   "sink_mm": 6.15796
+  },
+  {
+   "name": "Treipoduri Delta",
+   "nation": "Nova Occidentalis",
+   "x": 1223.0,
+   "y": 1333.0,
+   "sink_mm": 6.245184
+  },
+  {
+   "name": "Thirenz Delta",
+   "nation": "Zuydland",
+   "x": 1074.0,
+   "y": 1338.0,
+   "sink_mm": 3.033086
+  },
+  {
+   "name": "Sinora Delta",
+   "nation": "Kirvina",
+   "x": 1130.0,
+   "y": 1443.0,
+   "sink_mm": 7.728415
+  },
+  {
+   "name": "Pacheta Delta",
+   "nation": "Kíziáuke",
+   "x": 1330.0,
+   "y": 1466.0,
+   "sink_mm": 4.935256
+  },
+  {
+   "name": "Aurelia Delta",
+   "nation": "",
+   "x": 1322.0,
+   "y": 1501.0,
+   "sink_mm": 3.351261
+  },
+  {
+   "name": "Aurelia Delta",
+   "nation": "",
+   "x": 1339.0,
+   "y": 1532.0,
+   "sink_mm": 7.946015
+  }
+ ]
+}

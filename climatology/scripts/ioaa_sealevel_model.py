@@ -38,6 +38,13 @@ VLM = (GIA + BULGE).astype(np.float32)                                  # mm a y
 GU = cv2.resize(np.load('../geounits.npy'), (W, H), interpolation=cv2.INTER_NEAREST)
 UDEF = json.load(open('../geounits.json')); code = [u[0] for u in UDEF]
 QA = GU == code.index('Qa') + 1
+REC = json.load(open('delta_record_2026.json'))['deltas']               # review F107: the published deltas and their rates of sinking
+KEPT = []                                                               # a published delta on ice-age deposits keeps its ground, whole
+for r_ in REC:
+    if 'runs' in r_:
+        k_ = np.zeros((H, W), bool); KEPT.append((k_, r_))
+        for y_, a_, b_ in r_['runs']: k_[y_, a_:b_] = True
+        QA |= k_
 RIV8 = np.load('../geo_rivers8.npy')
 RIV = RIV8.reshape(H, 2, W, 2).any(axis=(1, 3))
 dsea = geodist(~(LAND), 4000.0)
@@ -56,16 +63,25 @@ for i in range(1, n + 1):
     lb, nb = ndi.label(reg); keep = np.unique(lb[ys, xs]); keep = keep[keep > 0]
     if len(keep) == 0:
         keep = [np.argmax(np.bincount(lb[win].ravel())[1:]) + 1] if nb else []
-    reg = np.isin(lb, keep) & (DELTA == 0)
+    reg = np.isin(lb, keep); rec = None
+    for k_, r_ in KEPT:
+        if (reg & k_).any(): reg |= k_; rec = r_
+    reg &= DELTA == 0
     A = float(area[reg].sum())
     if A < 4000: continue
     d2 = (plx - cx)**2 + (ply - cy)**2; k = int(np.argmin(d2))
     nn = NAT[reg].ravel(); nn = nn[nn > 0]; nat = NATN[int(np.bincount(nn).argmax()) - 1] if len(nn) else ''
     FEAT = json.load(open('map_features_2026.json')); SUBS_ = [(q['x']/2, q['y']/2, q['name']) for q in FEAT['sub-continents'] + FEAT['continents']]
     nm = PL[k]['name'] if d2[k] < 80**2 else (nat or min(SUBS_, key=lambda q: (q[0] - cx)**2 + (q[1] - cy)**2)[2])
-    deltas.append(dict(name=f"{nm} Delta", nation=nat, area_km2=A, x=float(cx), y=float(cy), lat=float(lat[cy]), lon=float(lon[cx]), id=len(deltas) + 1))
+    deltas.append(dict(name=f"{nm} Delta", nation=nat, area_km2=A, x=float(cx), y=float(cy), lat=float(lat[cy]), lon=float(lon[cx]), id=len(deltas) + 1, rec=rec))
     DELTA[reg & (DELTA == 0)] = len(deltas)
-SUBS = np.where(DELTA > 0, -(3 + 5*rng.random(len(deltas) + 1)[DELTA]), 0).astype(np.float32)
+sink = [0.0]
+for d in deltas:                                                        # the published rate; a new delta draws its own, from its place alone
+    q_ = d['rec'] or min(REC, key=lambda r_: (r_['x'] - d['x'])**2 + (r_['y'] - d['y'])**2)
+    sink.append(q_['sink_mm'] if d.pop('rec') or np.hypot(q_['x'] - d['x'], q_['y'] - d['y']) <= 12
+                else 3 + 5*np.random.default_rng([16, int(d['y'])//25, int(d['x'])//25]).random())
+rng.random(50)                                                          # keeps the ocean's pattern below as published (49 deltas were drawn before it)
+SUBS = np.where(DELTA > 0, -np.array(sink)[DELTA], 0).astype(np.float32)
 SUBS = ndi.gaussian_filter(SUBS, 2)
 # ---------------------------------------------------------------- sea-level rise
 CU = np.load('ioaa_curr.npz')
