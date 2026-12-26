@@ -57,7 +57,7 @@ for j in range(H):
 # basins, with their names and numbers, are a record (cyclone_basins_2026.npz, the issue of 25 December 2026): the outline
 # follows the model, and each cell belongs to the nearest recorded basin of its hemisphere within 1,000 km. IGS_NEW_RECORD=1
 # finds the basins again
-BREC = None if os.environ.get('IGS_NEW_RECORD') else np.load('cyclone_basins_2026.npz')
+BREC = None if (os.environ.get('IGS_NEW_RECORD','0') not in ('','0')) else np.load('cyclone_basins_2026.npz')
 if BREC is not None:
     lab = np.zeros((H, W), int); best_ = np.full((H, W), 1000.0)
     for i in range(1, int(BREC['basin'].max()) + 1):

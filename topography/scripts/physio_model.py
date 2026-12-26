@@ -91,7 +91,12 @@ for it in range(40):
         ring = ndi.binary_dilation(m, iterations=1) & ~m & (win > 0)
         if not ring.any(): continue
         nb = np.bincount(win[ring], minlength=i + 1); nb[i] = 0
-        win[m] = int(np.argmax(nb))
+        k_ = int(np.argmax(nb)); win[m] = k_
+        # review F52: the province that takes the cells grows, so its box grows too; with the old box a province merged later in
+        # the same pass was cut along the box's sides (edges of up to 182 pixels on a parallel)
+        a_ = sl[k_ - 1]
+        sl[k_ - 1] = (slice(min(a_[0].start, ys.start), max(a_[0].stop, ys.stop)), slice(min(a_[1].start, xs.start), max(a_[1].stop, xs.stop)))
+        sl[i - 1] = None
 # islands and other small provinces with no land neighbour join the nearest province of their continent
 A = areas(P)
 for _ in range(3):
@@ -131,7 +136,7 @@ if os.path.exists('physio.npz'):
         rm = np.zeros(NPROV + 1, np.int32)
         for i_, j_ in newid.items(): rm[i_] = j_
         P = rm[P]
-        print('provinces kept their numbers:', sum(1 for i_, j_ in newid.items() if pair[i_, j_] > 0))
+        print('provinces kept their numbers:', sum(1 for i_, j_ in newid.items() if j_ <= no and pair[i_, j_] > 0))
 print('provinces', NPROV, f'{time.time()-t0:.0f} s')
 # ---------- names ----------
 LBL = [l for l in NAMES_ if l['kind'] in ('land',) and not l['name'].startswith('▲') and not l['name'].endswith('▲')]

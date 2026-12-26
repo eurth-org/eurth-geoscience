@@ -186,7 +186,7 @@ for c in sorted(LOCAL, key=lambda c: -c['speed']):
     if any(dist_km(c['j'], c['i'], d['j'], d['i']) < 800 and d['type'] == c['type'] for d in final): continue
     final.append(c)
 # review E20: the winds of the published issue keep their names and places; speed and direction are the model's
-REC = None if os.environ.get('IGS_NEW_RECORD') else json.load(open('ioaa_names_2026.json'))
+REC = None if (os.environ.get('IGS_NEW_RECORD','0') not in ('','0')) else json.load(open('ioaa_names_2026.json'))
 NOTE = {'foehn': 'warm, dry downslope wind in the lee of the range, winter and spring',
         'bora': 'cold, gusty fall wind through the mountains to the coast, winter',
         'katabatic': 'cold downslope wind off the ice sheet, strongest in the polar night'}

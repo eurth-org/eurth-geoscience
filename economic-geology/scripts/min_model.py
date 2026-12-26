@@ -338,6 +338,8 @@ for k in range(1,len(PROVS)+1):                       # drop specks
 # review Z1: the metallogenic provinces are part of the record (min_provinces_2026.npy, those published on 24 December
 # 2026), since they follow the geology and the deposits of the run
 if os.path.exists('min_provinces_2026.npy'): MP=np.load('min_provinces_2026.npy').astype(np.uint8)
+elif os.environ.get('IGS_NEW_RECORD','0') in ('','0'):
+    raise SystemExit('min_model: min_provinces_2026.npy is missing (review Z12); set IGS_NEW_RECORD=1 to draw new provinces')
 # ---------------------------------------------------------------- marine minerals
 oc=~(LAND|ICE)&~u('LK')
 NOD=oc&OMf&(AGEf>35)&(SED<0.6)&(np.abs(lat)<38+8*n2)&(ndi.distance_transform_edt(~(LAND|ICE))*KM>1000)&(n4+0.5*n1>0.75)
@@ -397,7 +399,7 @@ if os.path.exists('min_record_2026.json'):
             else: out.append(d)
         return out+list(lr.values())
     DEPS=_merge(_rm['DEPS'],DEPS); SMS=_merge(_rm['SMS'],SMS); CRU=_merge(_rm['CRU'],CRU)
-elif not os.environ.get('IGS_NEW_RECORD'):
+elif os.environ.get('IGS_NEW_RECORD','0') in ('','0'):
     raise SystemExit('min_model: min_record_2026.json is missing (review Z4); set IGS_NEW_RECORD=1 to draw a new catalogue')
 # ---------------------------------------------------------------- names & stats
 pcent=[(q['x'],q['y'],q['name']) for q in PN]

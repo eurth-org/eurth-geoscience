@@ -102,6 +102,7 @@ BAS=np.isin(lab,keep); lab=np.where(BAS,lab,0)
 if os.path.exists('oil_basins_2026.npy'):
     lab=np.load('oil_basins_2026.npy').astype(np.int32); BAS=lab>0
     keep=np.unique(lab[lab>0])          # fourth review X5: the frozen basins' own ids, not this run's fresh labelling
+elif os.environ.get('IGS_NEW_RECORD','0') in ('','0'): raise SystemExit('oil_model: oil_basins_2026.npy is missing (review Z12); set IGS_NEW_RECORD=1 to draw new basins')
 else:
     np.save('oil_basins_2026.npy',lab.astype(np.int16))
 alat=np.abs(lat)
@@ -159,6 +160,7 @@ for M_ in (SANDS,SHALE):
 # fourth review X5: the oil-sand and shale plays are part of the record too (oil_plays_2026.npy: 1 sands, 2 shale, 3 both)
 if os.path.exists('oil_plays_2026.npy'):
     _pl=np.load('oil_plays_2026.npy'); SANDS=(_pl&1)>0; SHALE=(_pl&2)>0          # fifth review Y6: 3 is both (11 cells)
+elif os.environ.get('IGS_NEW_RECORD','0') in ('','0'): raise SystemExit('oil_model: oil_plays_2026.npy is missing (review Z12); set IGS_NEW_RECORD=1 to draw new plays')
 else:
     np.save('oil_plays_2026.npy',(SANDS*1+SHALE*2).astype(np.uint8))
 # ---------------------------------------------------------------- fields
@@ -634,6 +636,7 @@ if os.path.exists('oil_record_2026.json'):
         f['deep']=bool(DEEPW[f['y'],f['x']]); f['depth_m']=float(DEPTH[f['y'],f['x']]) if f['off'] else 0.0
     FIELDS=_rec; BEN=_R['BEN']
     print('record kept:', len(FIELDS), 'fields; deep water', sum(f['deep'] for f in FIELDS))
+elif os.environ.get('IGS_NEW_RECORD','0') in ('','0'): raise SystemExit('oil_model: oil_record_2026.json is missing (review Z12); set IGS_NEW_RECORD=1 to draw new fields')
 # ---------------------------------------------------------------- totals
 tot=lambda key,fl: sum(f[key] for f in FIELDS if fl(f))
 oil=lambda k: sum(f[k]*(f['oil2']/max(f['p2'],1e-9)) for f in FIELDS)/SHOWN/1000     # Gbbl

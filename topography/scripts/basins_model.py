@@ -43,7 +43,7 @@ il, ni = ndi.label(INLAND); LAKES = []
 SINK = OCEAN.copy()
 # fifth review Y5: a lake near its limit opened or closed with small changes of the rain, and with it a large basin
 # entered or left the list and the others moved a number: which lakes are closed is a record, as published
-LREC = None if os.environ.get('IGS_NEW_RECORD') else json.load(open('basins_record_2026.json'))['lakes']
+LREC = None if (os.environ.get('IGS_NEW_RECORD','0') not in ('','0')) else json.load(open('basins_record_2026.json'))['lakes']
 for k in range(1, ni + 1):
     m = il == k; a = float(area[m].sum())
     if a < 3000: continue

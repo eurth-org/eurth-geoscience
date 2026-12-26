@@ -92,7 +92,7 @@ for c in cors:
     if seen[c['name']] > 1: c['name'] = c['name'] + ' ' + ['II', 'III', 'IV', 'V', 'VI'][seen[c['name']] - 2]
 # review 2026-12-25-2, F29: the regions of the published issue keep their names and order (storm_regions_2026.npz): a region
 # takes the name of the recorded one it covers most of; one that covers none is not named. IGS_NEW_RECORD=1 names them anew
-if not os.environ.get('IGS_NEW_RECORD'):
+if not (os.environ.get('IGS_NEW_RECORD','0') not in ('','0')):
     _R = np.load('storm_regions_2026.npz'); _keep = []
     for k, nm in enumerate(_R['corr_names'], 1):
         _ov = [(float(area[(lab == a['id']) & (_R['corr'] == k)].sum()), a['id'], a) for a in cors if not any(a is b for b in _keep)]

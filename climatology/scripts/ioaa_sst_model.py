@@ -28,11 +28,11 @@ ARROWS, _masks, red, blue, _V = chart(_WD, LAND, H, W)
 redraw(ARROWS, _masks, H, W)
 print('chart arrows reversed by the gyres:', [(round(a['lat']), round(a['lon']), a['chart_kind'], '->', a['kind']) for a in ARROWS if a['flipped']])
 km = 180.0/H*111.2                                                          # km per pixel (north-south)
-from geodist import geodist, geodist_exact                                   # Y7: no steps between bands of latitude
+from geodist import geodist_banded, geodist_exact                            # Y7: no steps between bands of latitude
 dR = geodist_exact(red, 1500.0); dB = geodist_exact(blue, 1500.0)                       # km on the sphere (review D)
 WARM = np.exp(-(dR/300.0)**2); COLD = np.exp(-(dB/300.0)**2)
 WARM = np.where(SEA, WARM, 0); COLD = np.where(SEA, COLD, 0)
-_W0 = np.where(SEA, np.exp(-(geodist(red, 1500.0)/300.0)**2), 0), np.where(SEA, np.exp(-(geodist(blue, 1500.0)/300.0)**2), 0), geodist(LAND, 1500.0)   # as published, for Tavok's seas (below)
+_W0 = np.where(SEA, np.exp(-(geodist_banded(red, 1500.0)/300.0)**2), 0), np.where(SEA, np.exp(-(geodist_banded(blue, 1500.0)/300.0)**2), 0), geodist_banded(LAND, 1500.0)   # as published, for Tavok's seas (below)
 # ---------------------------------------------------------------- SST
 ann = MON.mean(0)
 summer_n = np.array([0, 0, 0, 0.5, 1, 1, 1, 1, 0.5, 0, 0, 0], float)       # weight of the northern summer by month
@@ -60,6 +60,11 @@ def _sea_smooth(F, s=7.0):
 AIR0 = [(MON[m] - CURT).astype(np.float32) for m in range(12)]             # as it is (Tavok's seas, below)
 _opw = np.clip((DCOAST - 50)/250, 0, 1).astype(np.float32)                 # the coastal seas, under the air of the land, keep their own
 AIRS = [a + _opw*(_sea_smooth(a) - a) for a in AIR0]
+# the air of Plate 1 over the southern polar seas is warmest in March and coldest in September, a month after the Earth's
+# (the energy balance has a deep mixed layer and no melting ice there): the ice still covered 8.3 million km2 in January
+# against about 5 on the Earth. South of 50 degrees (in full from 58) the sea takes the air of ADV months later
+ADV = 0.5; _adv = (ADV*np.clip((-LAT - 50)/8.0, 0, 1)).astype(np.float32)
+AIRS = [AIRS[m]*(1 - _adv) + AIRS[(m + 1) % 12]*_adv for m in range(12)]
 # and the surface of an ocean is not the same all along a parallel: a smooth field of about +-0.3 C in basins some 1,500 km
 # across, on the open sea (from 300 km offshore)
 _on = ndi.gaussian_filter(np.random.default_rng(67).standard_normal((H, W)).astype(np.float32), (H/50, W/50), mode=('nearest', 'wrap'))
@@ -78,7 +83,7 @@ def build(OHa, AIR=None, own=True):
     for m in range(12):
         delta = 0.6 + 0.8*np.clip((ann - MON[m])/5.0, 0, 1.5)
         su = np.where(LAT > 0, summer_n[m], 1 - summer_n[m])
-        cold_m = np.clip((2 - MON[m])/12, 0, 1)                             # the cold half of the year at high latitudes
+        cold_m = np.clip((2 - (MON[m]*(1 - _adv) + MON[(m + 1) % 12]*_adv if own else MON[m]))/12, 0, 1)                             # the cold half of the year at high latitudes
         # fourth check U2: the stored ocean heat fades toward the poles (the central polar seas are the most ice-covered
         # on the Earth, not open water far from the coasts)
         OH = OHa*cold_m*(0.35 + 0.65*(1 - np.exp(-DCOAST/500.0)))*(1 - 0.7*POLF) + 3.0*WARM*cold_m
@@ -118,7 +123,7 @@ FROZ[:] = ndi.gaussian_filter((SEA & (np.where(LAT > 0, SST[2], SST[8]) <= -1.75
 _TD = np.load('tavok_lock.npz'); _tb = _TD['box4']; _TM = np.zeros((2000, 4000), bool)
 _TM[int(_tb[0]):int(_tb[1]), int(_tb[2]):int(_tb[3])] = _TD['mask4'][:int(_tb[1]) - int(_tb[0]), :int(_tb[3]) - int(_tb[2])]
 _TM = cv2.resize(_TM.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-_WT = np.clip(1 - (geodist(_TM, 1500.0) - 150.0)/250.0, 0, 1).astype(np.float32)   # 1 within 150 km of Tavok, 0 beyond 400
+_WT = np.clip(1 - (geodist_banded(_TM, 1500.0) - 150.0)/250.0, 0, 1).astype(np.float32)   # 1 within 150 km of Tavok, 0 beyond 400
 FROZ *= 1 - _WT
 def nh_sept(S): return float(_cwa[SEA & (LAT > 0) & (S[8] <= -1.75)].sum()/1e6)
 def sh_feb(S): return float(_cwa[SEA & (LAT < 0) & (S[1] <= -1.75)].sum()/1e6)

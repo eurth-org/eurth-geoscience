@@ -149,21 +149,30 @@ CLOUD = {3: 5e4, 4: 3e5, 5: 2e6, 6: 1e7, 7: 3e7}                # ash at cruise 
 DAYS = {3: 1, 4: 3, 5: 6, 6: 15, 7: 40}
 G2 = 2                                                          # field grid: 2000 x 1000 (20 km)
 gh, gw = H//G2, W//G2
-def ellipse(x, y, akm, u, v, aspect_k=8.0):
-    """window (rows, cols) and membership of the 20 km grid in a downwind ellipse of area akm (km^2)"""
+def _fan(step, sd=18.0, top=36):                                 # directions about the mean wind, degrees, and their weights
+    a = np.arange(-top, top + 1, step); w = np.exp(-0.5*(a/sd)**2); return tuple(zip(a.tolist(), (w/w.sum()).tolist()))
+FAN = dict(fine=_fan(4), coarse=_fan(12))
+def ellipse(x, y, akm, u, v, aspect_k=8.0, fan='fine'):
+    """window (rows, cols) and share of the eruptions whose ash reaches each cell of the 20 km grid: a downwind ellipse of area
+    akm (km^2), for winds spread about the mean one, with a soft edge (review F52: one sharp ellipse for each season drew slabs
+    with edges along the parallels, the wind being nearly zonal)"""
     sp = np.hypot(u, v); asp = float(np.clip(1 + sp/aspect_k, 1, 7))
     a = np.sqrt(akm*asp/np.pi); b = akm/(np.pi*a)
     th = np.arctan2(-v, u) if sp > 0.5 else 0.0                # map y grows southwards
     cx_km = 0.6*a if sp > 0.5 else 0.0
     cl = max(np.cos(np.radians(90 - y/H*180)), 0.05)
-    R = (a + cx_km)/KM/G2 + 2
+    R = 1.35*(a + cx_km)/KM/G2 + 2
     r0, r1 = max(int(y/G2 - R), 0), min(int(y/G2 + R) + 1, gh)
     cr = min(int(R/cl) + 1, gw//2); c0 = int(x/G2) - cr; cols = np.arange(c0, int(x/G2) + cr + 1) % gw
     X = (cols + 0.5)*G2; Y = (np.arange(r0, r1) + 0.5)*G2
     dx = (((X[None, :] - x + W/2) % W - W/2)*KM*cl); dy = (Y[:, None] - y)*KM*np.ones_like(dx)
-    ux, uy = np.cos(th), np.sin(th)
-    s_ = dx*ux + dy*uy - cx_km; t_ = -dx*uy + dy*ux
-    return (slice(r0, r1), cols), (s_/a)**2 + (t_/b)**2 <= 1
+    out = np.zeros(np.broadcast_shapes(dx.shape, dy.shape))
+    for da, wt in (FAN[fan] if sp > 0.5 else ((0, 1.0),)):
+        ux, uy = np.cos(th + np.radians(da)), np.sin(th + np.radians(da))
+        s_ = dx*ux + dy*uy - cx_km; t_ = -dx*uy + dy*ux
+        q = np.sqrt((s_/a)**2 + (t_/b)**2); out += wt/(1 + np.exp(np.clip((q - 1)/0.10, -40, 40)))
+    out[out < 0.004] = 0
+    return (slice(r0, r1), cols), out
 def addto(A, win, m, val):
     rs, cols = win; sub = A[rs][:, cols]; sub += val*m; A[rs.start:rs.stop, cols] = sub
 ASH = np.zeros((gh, gw)); ALOFT = np.zeros((gh, gw))
@@ -175,7 +184,7 @@ for v in VOL:
             u, vv = wind_at(v['x'], v['y'], season) if season != 'calm' else (0.0, 0.0)
             if v['land'] or k >= 4:
                 win, m = ellipse(v['x'], v['y'], AREA1[k], u, vv); addto(ASH, win, m, w_*pk)
-            win, m = ellipse(v['x'], v['y'], CLOUD[k], u, vv, 6.0); addto(ALOFT, win, m, w_*pk*DAYS[k])
+            win, m = ellipse(v['x'], v['y'], CLOUD[k], u, vv, 6.0, 'coarse'); addto(ALOFT, win, m, w_*pk*DAYS[k])
 ASH = np.minimum(ASH, 0.5); print('ash fields', f'{time.time()-t0:.0f} s', 'max p %.4f, max days %.2f' % (ASH.max(), ALOFT.max()))
 for r in ROUTES:
     p = r['pts']; j = (p[:, 0]/G2).astype(int) % gw; i = np.clip((p[:, 1]/G2).astype(int), 0, gh - 1)

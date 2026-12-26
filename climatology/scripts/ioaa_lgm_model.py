@@ -3,8 +3,8 @@ optimum (about 6,000 years ago) for comparison. The San and the orbit are those 
 are paced alike (Milankovitch); the boundary conditions follow the PMIP4 protocol (Kageyama and others, 2017).
 
 1. Sea level: on the Earth 120 m lower (Peltier and Fairbanks, 2006), the water locked in the ice sheets. On Eurth the
-   sea level is the one that the glacial ice of section 3 holds (beyond today's ice): 65 m (found by iteration; with 120 m
-   the ice would hold only 82 m, with 65 m it holds 62 m). The continental shelf (depth under 200 m on the IGS map)
+   sea level is the one that the glacial ice of section 3 holds beyond today's ice, found by iteration at every run (about
+   93 m on 26 December 2026). The continental shelf (depth under 200 m on the IGS map)
    falls from the coast to a shelf break at 140 m, so the shelf shallower than the sea-level fall becomes land. Land
    bridges: new land that joins coasts that are now apart.
 2. Cooling: global mean -6 C (Tierney and others, 2020), stronger toward the poles (polar amplification, x 1.5 at the
@@ -13,7 +13,7 @@ are paced alike (Milankovitch); the boundary conditions follow the PMIP4 protoco
    temperature (potential evapotranspiration as T^1.5, after Thornthwaite).
 3. Ice sheets: where the glacial equilibrium line (the degree-day balance of Plate 8a under the glacial climate) lies
    below the surface, spread over the ablation zone below it (up to 1,200 m under the line) and grown by the plastic
-   profile of Nye (basal stress 70 kPa); three passes let the ice surface rise into the colder air. Sea-level
+   profile of Nye (basal stress 70 kPa) on the bed, which under today's ice lies the ice's thickness below the relief; three passes let the ice surface rise into the colder air. Sea-level
    equivalent: the ice beyond the present ice, x 0.917 / Eurth's ocean area (about 393 million km2).
 4. Glacial biomes from the glacial climate: polar desert and tundra, steppe-tundra (the cold, dry grassland of the
    ice-age mammoths), taiga, temperate forest, steppe, desert, savanna and rainforest. Permafrost: mean annual
@@ -24,8 +24,8 @@ are paced alike (Milankovitch); the boundary conditions follow the PMIP4 protoco
 6. Holocene optimum: insolation of 6,000 years ago (Berger, 1978: eccentricity 0.01868, obliquity 24.105 degrees,
    perihelion in northern autumn) against today's; summer temperature anomaly 0.015 C per W/m2 over the open sea,
    rising toward the coasts, and 0.04 on the mean of the land (stronger over land: Brierley and others, 2020); that it grows
-   inland and on dry ground is a choice of this model. The cooling of the monsoon lands (PMIP4) is not modelled: the green
-   deserts only warm less than the dry land round them; the summer monsoons of the northern hemisphere reach farther (green deserts at 12-30 N).
+   inland and on dry ground is a choice of this model. The green deserts, under the stronger monsoon,
+   are about 0.3 C cooler than today (the models of PMIP4 cool there); the summer monsoons of the northern hemisphere reach farther (green deserts at 12-30 N).
 """
 import numpy as np, json, cv2, ctypes, os, subprocess
 from scipy import ndimage as ndi
@@ -41,41 +41,15 @@ LAND = cv2.resize(L8.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) 
 OCEAN_KM2_EURTH = float(area[~LAND].sum())                  # km2: Eurth's own ocean (second check S12; was the Earth's 361.8 million)
 # ---------------------------------------------------------------- 1. sea level (8000 x 4000)
 import sys
-SEALEVEL = float(os.environ.get('IOAA_LGM_SL', 65))          # the fixed point: the ice of section 3 holds about this much water
 SH8 = np.load('shelf.npy') & ~L8
 d1 = ndi.distance_transform_edt(~L8)                       # to the coast
 d2 = ndi.distance_transform_edt(L8 | SH8)                   # to the shelf edge (open sea beyond the shelf)
 DEP8 = np.where(SH8, 140*d1/np.maximum(d1 + d2, 1), 9999)
-EXP8 = SH8 & (DEP8 < SEALEVEL)
-LG8 = L8 | EXP8
-LGM_LAND = cv2.resize(LG8.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-EXPO = LGM_LAND & ~LAND
-# ---------------------------------------------------------------- 2. glacial climate
 TM = np.load('ioaa_t.npz')['mon'].astype(np.float32); PM = np.load('ioaa_prec_mon.npz')['mon'].astype(np.float32)
 ELV = cv2.resize(np.load('ioaa_elev.npy').astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
-# review A16: the land-sea contrast of the cooling is spread over about 500 km (continental interiors cool most), so the
-# band edges of the cooling map are not parallels and coastlines
-_landsm = ndi.gaussian_filter(LGM_LAND.astype(np.float32), (5, 5), mode=('nearest', 'wrap'))
-# second check S9: continental interiors far from the sea and high ground cool more, so the pattern varies along the
-# parallels inland too (land share over about 1,500 km, the relief)
-_landwide = ndi.gaussian_filter(LGM_LAND.astype(np.float32), (15, 15), mode=('nearest', 'wrap'))
-pat = -(1 + 3.5*(np.abs(LAT)/90)**2)*(0.7 + 0.3*_landsm + 0.35*_landwide)*(1 + 0.15*np.clip(ELV/2000.0, 0, 1.5))
-# third check S9: over the open sea too the cooling is not a function of latitude alone. The glacial seas cooled most
-# where warm currents now carry heat poleward (the polar front moved equatorward; CLIMAP, MARGO 2009) and least in the
-# subtropical gyres: today's SST anomaly from the zonal mean (Plate 4a) sets a sea factor of 0.75 to 1.25
 _an = np.nan_to_num(np.load('ioaa_sst.npz')['anom'].astype(np.float32))
 _an = cv2.resize(_an, (W, H), interpolation=cv2.INTER_LINEAR)
 _an = ndi.gaussian_filter(_an, (3, 3), mode=('nearest', 'wrap'))
-pat = pat*np.where(LGM_LAND, 1.0, 1 + 0.25*np.clip(_an/4.0, -1, 1)*(1 - _landsm))
-s = -6.0/float((pat*area).sum()/area.sum()); DT = (s*pat).astype(np.float32)
-win_n = np.array([1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1], bool)
-TL = TM + DT[None]
-PL_ = np.zeros_like(PM)
-for m in range(12):
-    winter = np.where(LAT >= 0, win_n[m], ~win_n[m])
-    track = 1 + 0.8*np.exp(-((np.abs(LAT) - 34)/7)**2)*winter
-    PL_[m] = np.maximum(PM[m], 0)*np.exp(0.065*np.minimum(DT, 0))*track      # review L6: about 6.5 % less rain per degree of cooling, no flat floor
-# ---------------------------------------------------------------- 3. ice sheets
 SO = '/tmp/ioaa_snow_core.so'
 subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', os.path.join(os.path.dirname(os.path.realpath(__file__)), 'ioaa_snow_core.c'), '-o', SO, '-lm'], check=True)
 lib = ctypes.CDLL(SO); fp = np.ctypeslib.ndpointer(np.float32, flags='C_CONTIGUOUS')
@@ -86,33 +60,70 @@ def ela_dz(T, P, mask):
     Tc = np.ascontiguousarray(T.reshape(12, -1)[:, idx].T); Pc = np.ascontiguousarray(P.reshape(12, -1)[:, idx].T)
     dz = np.zeros(len(idx), np.float32); lib.ela(len(idx), Tc, Pc, SD.ravel()[idx].copy(), 3.0, 0.0065, 0.10, dz)
     out = np.full(H*W, 9e3, np.float32); out[idx] = dz; return out.reshape(H, W)
-def edt_km(mask):
-    d = np.zeros((H, W), np.float32)
-    for j0 in range(0, H, 50):
-        j1 = min(j0 + 50, H); jm = (j0 + j1)//2; sl = slice(max(j0 - 120, 0), min(j1 + 120, H))
-        dd = ndi.distance_transform_edt(mask[sl], sampling=(kmy, max(kmx[jm, 0], 2.0)))
-        d[j0:j1] = dd[j0 - sl.start:j0 - sl.start + (j1 - j0)]
-    return d
-BED = np.where(LAND, ELV, 0)                                  # exposed shelves near sea level
-SURF = BED.copy(); THK = np.zeros((H, W), np.float32)
+# F61 (26 December 2026): the bed. The relief is the surface of today's ice (Plate 8b, review H7), so under it the bed lies the
+# thickness of the plastic profile below; it was taken for rock, and the glacial ice of Antargis came out thinner than today's.
+# Today's ice is measured here in the same way as the glacial ice, on the same grid
+from geodist import geodist
 h0 = 70e3/(917*9.81)
-for it in range(3):
-    dz = ela_dz(TL, PL_, LGM_LAND)                           # height offset from the ice surface to the line
-    dz = dz - (SURF - BED)                                    # (temperatures follow the surface: higher ice, colder)
-    acc = LGM_LAND & (dz < 0)
-    lab, n = ndi.label(acc); sz = ndi.sum(area, lab, range(1, n + 1))
-    acc = np.isin(lab, np.nonzero(sz >= 3e4)[0] + 1)
-    reach = LGM_LAND & (dz < 1200)
-    lab2, _ = ndi.label(reach); keep = np.unique(lab2[acc]); ICE = np.isin(lab2, keep[keep > 0]) & reach
-    ICE = ndi.binary_opening(ICE, iterations=1)
-    dkm = edt_km(ICE)
-    NYE = np.sqrt(2*h0*dkm*1000)
-    SURF = np.where(ICE, np.maximum(BED + 50, NYE + np.minimum(BED, 0)), BED)
-    THK = np.where(ICE, np.maximum(SURF - BED, 0), 0).astype(np.float32)
-# present ice (Plate 8b): the Antargis sheet and the ice caps
 PRES = np.load('ioaa_snow.npz')['perm']; PRES = cv2.resize(PRES.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
-pres_sle = json.load(open('ioaa_ice.json'))['stats']['sheet_sle_m']
-vol = float((area*THK/1000).sum()); sle_tot = vol*0.917/OCEAN_KM2_EURTH*1000
+SURF0 = np.where(LAND, ELV, 0)                                # exposed shelves near sea level
+THK0 = np.where(PRES & LAND, np.sqrt(2*h0*geodist(~(PRES & LAND), 4000.0)*1000), 0).astype(np.float32)
+BED = SURF0 - THK0
+pres_sle = float((area*THK0/1000).sum())*0.917/OCEAN_KM2_EURTH*1000
+_pvar = ndi.gaussian_filter(np.random.default_rng(1111).standard_normal((H, W)).astype(np.float32), (H/50, W/50), mode=('nearest', 'wrap'))
+_pvar = np.clip(_pvar/_pvar.std(), -2, 2)*np.clip((np.abs(LAT) - 55)/10, 0, 1)
+# the sea level is the fixed point: the ice beyond today's holds the water that the sea has lost
+SEALEVEL = float(os.environ.get('IOAA_LGM_SL', 75))
+for _pass in range(12):
+    EXP8 = SH8 & (DEP8 < SEALEVEL)
+    LG8 = L8 | EXP8
+    LGM_LAND = cv2.resize(LG8.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+    EXPO = LGM_LAND & ~LAND
+    # ---------------------------------------------------------------- 2. glacial climate
+    # review A16: the land-sea contrast of the cooling is spread over about 500 km (continental interiors cool most), so the
+    # band edges of the cooling map are not parallels and coastlines
+    _landsm = ndi.gaussian_filter(LGM_LAND.astype(np.float32), (5, 5), mode=('nearest', 'wrap'))
+    # second check S9: continental interiors far from the sea and high ground cool more, so the pattern varies along the
+    # parallels inland too (land share over about 1,500 km, the relief)
+    _landwide = ndi.gaussian_filter(LGM_LAND.astype(np.float32), (15, 15), mode=('nearest', 'wrap'))
+    pat = -(1 + 3.5*(np.abs(LAT)/90)**2)*(0.7 + 0.3*_landsm + 0.35*_landwide)*(1 + 0.15*np.clip(ELV/2000.0, 0, 1.5))
+    # third check S9: over the open sea too the cooling is not a function of latitude alone. The glacial seas cooled most
+    # where warm currents now carry heat poleward (the polar front moved equatorward; CLIMAP, MARGO 2009) and least in the
+    # subtropical gyres: today's SST anomaly from the zonal mean (Plate 4a) sets a sea factor of 0.75 to 1.25
+    # F52: on flat ground far from the sea only the latitude was left (547 pixels of a class edge on one parallel, 79 S): the
+        # cooling of the polar lands varies by about 5 % over some 1,500 km, as the thickness and the winds of the ice made it do
+    pat = pat*(1 + 0.05*_pvar)
+    pat = pat*np.where(LGM_LAND, 1.0, 1 + 0.25*np.clip(_an/4.0, -1, 1)*(1 - _landsm))
+    s = -6.0/float((pat*area).sum()/area.sum()); DT = lock_array((s*pat).astype(np.float32), 'lgm', 'dt')                    # Tavok as published (rule 1)
+    win_n = np.array([1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1], bool)
+    TL = TM + DT[None]
+    PL_ = np.zeros_like(PM)
+    for m in range(12):
+        winter = np.where(LAT >= 0, win_n[m], ~win_n[m])
+        track = 1 + 0.8*np.exp(-((np.abs(LAT) - 34)/7)**2)*winter
+        PL_[m] = np.maximum(PM[m], 0)*np.exp(0.065*np.minimum(DT, 0))*track      # review L6: about 6.5 % less rain per degree of cooling, no flat floor
+    # ---------------------------------------------------------------- 3. ice sheets
+    SURF = SURF0.copy(); THK = np.zeros((H, W), np.float32)
+    for it in range(3):
+        dz = ela_dz(TL, PL_, LGM_LAND)                           # height offset from the ice surface to the line
+        dz = dz - (SURF - SURF0)                                  # (temperatures follow the surface: higher ice, colder)
+        acc = LGM_LAND & (dz < 0)
+        lab, n = ndi.label(acc); sz = ndi.sum(area, lab, range(1, n + 1))
+        acc = np.isin(lab, np.nonzero(sz >= 3e4)[0] + 1)
+        reach = LGM_LAND & (dz < 1200)
+        lab2, _ = ndi.label(reach); keep = np.unique(lab2[acc]); ICE = np.isin(lab2, keep[keep > 0]) & reach
+        ICE = ndi.binary_opening(ICE, iterations=1)
+        ICE |= PRES & LAND                                        # the ice of today outlives a colder climate
+        dkm = geodist(~ICE, 4000.0)
+        NYE = np.sqrt(2*h0*dkm*1000)
+        SURF = np.where(ICE, np.where(PRES, BED + np.maximum(NYE, THK0), np.maximum(BED + 50, NYE + np.minimum(BED, 0))), SURF0)
+        THK = np.where(ICE, np.maximum(SURF - BED, 0), 0).astype(np.float32)
+    vol = float((area*THK/1000).sum()); sle_tot = vol*0.917/OCEAN_KM2_EURTH*1000
+    print('sea level -%.1f m: ice %.1f m, today %.1f, more than today %.1f m' % (SEALEVEL, sle_tot, pres_sle, sle_tot - pres_sle))
+    if 'IOAA_LGM_SL' in os.environ or abs(sle_tot - pres_sle - SEALEVEL) < 0.7: break
+    if _pass < 11: SEALEVEL += 0.85*(sle_tot - pres_sle - SEALEVEL)
+assert abs(sle_tot - pres_sle - SEALEVEL) < 2 or 'IOAA_LGM_SL' in os.environ, 'the sea level of the ice age did not settle'
+_p8b = json.load(open('ioaa_ice.json'))['stats']['sheet_sle_m']             # today's ice as Plate 8b gives it
 # ice sheets by region
 FEAT = json.load(open('map_features_2026.json'))
 REG = [(q['x']/4, q['y']/4, q['name']) for q in FEAT['sub-continents'] + FEAT['continents']]
@@ -273,13 +284,17 @@ _in = 0.5*ndi.gaussian_filter(_ls, (5, 5), mode=_m) + 0.5*ndi.gaussian_filter(_l
 _x = (_in*(0.5 + _dry)).astype(np.float64)
 SENS = 0.015 + _x*(0.04 - 0.015)*float((area*LAND).sum())/float((_x*area*LAND).sum())
 HOL = (sumq*SENS).astype(np.float32)
+# F56: under the stronger monsoon the green deserts were cooler in summer than today (clouds, and the sunshine spent on
+# evaporation; PMIP4, Brierley and others, 2020): there the anomaly goes to about -0.3 C, a choice of this model
+_gr = np.clip(1.3*ndi.gaussian_filter(GREEN.astype(np.float32), (4, 4), mode=_m), 0, 1)
+HOL = (HOL*(1 - _gr) - 0.3*_gr).astype(np.float32)
 HOL = lock_array(HOL, 'lgm', 'hol')                                      # Tavok as published (rule 1)
 green = float(area[GREEN].sum())
 # ---------------------------------------------------------------- stats
 landA0 = float(area[LAND].sum()); landL = float(area[LGM_LAND].sum())
-st = dict(sea_level=-SEALEVEL, dt_global=float((DT*area).sum()/area.sum()), dt_land=float((DT*area)[LGM_LAND].sum()/landL), scale=s,
+st = dict(sea_level=-float(round(SEALEVEL)), dt_global=float((DT*area).sum()/area.sum()), dt_land=float((DT*area)[LGM_LAND].sum()/landL), scale=s,
           exposed_km2=float(area[EXPO].sum()), land_now=landA0, land_lgm=landL,
-          ice_km2=float(area[ICE].sum()), ice_vol=vol, sle_total=sle_tot, sle_present=pres_sle, sle_excess=sle_tot - pres_sle,
+          ice_km2=float(area[ICE].sum()), ice_vol=vol, sle_total=_p8b + sle_tot - pres_sle, sle_present=_p8b, sle_excess=sle_tot - pres_sle,
           sheets=sheets, lakes=lakes[:12], lakes_km2=float(area[LAKE].sum()), bridges=bridges,
           biomes={BNAME[k]: [float(area[B0 == k].sum()), float(area[BIO == k].sum())] for k in range(1, 10)},
           permafrost=pfa, permafrost_total=sum(pfa.values()), permafrost_now=pf_now,

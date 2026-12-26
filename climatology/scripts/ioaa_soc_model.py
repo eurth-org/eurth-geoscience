@@ -135,7 +135,7 @@ for s in order:
     storms.append(dict(name=nm, basin=b['name'], term=b['term'], month=MONS[int(mo[s])], vmax_kmh=float(vmax[s]*3.6), cat=cat, ace=float(ace[s]), landfall=land))
 # review E20: the storms the published sheet names keep their names (same basin type and month, peak wind within 3 %); a
 # storm that held one of these names takes the other's
-for r in ([] if os.environ.get('IGS_NEW_RECORD') else json.load(open('ioaa_names_2026.json'))['cyclones_2026']):
+for r in ([] if (os.environ.get('IGS_NEW_RECORD','0') not in ('','0')) else json.load(open('ioaa_names_2026.json'))['cyclones_2026']):
     c = [d for d in storms if d['term'] == r['term'] and d['month'] == r['month'] and abs(d['vmax_kmh']/r['vmax_kmh'] - 1) < 0.03]
     if not c: print('cyclones of 2026: no storm like the recorded', r['name']); continue
     d = min(c, key=lambda d: abs(d['vmax_kmh'] - r['vmax_kmh']))

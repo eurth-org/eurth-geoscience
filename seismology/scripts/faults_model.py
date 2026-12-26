@@ -111,7 +111,13 @@ for k in pick:
     t_ = np.array([np.cos(ang)/cl, np.sin(ang)]); t_ /= np.hypot(*t_)
     nr = np.tile([[-t_[1]/(KM*cl), t_[0]/KM]], (n, 1))
     add_trace(p, nr, 0, ['reverse', 'strike-slip', 'normal'][rng.integers(3)], float(10**rng.uniform(-2.3, -1.0)), 'intraplate')
-# attributes: length, maximum magnitude (Wells and Coppersmith, 1994, all kinds), latest movement
+# attributes: length, maximum magnitude (Wells and Coppersmith, 1994, table 2A, by kind of slip), latest movement
+# review of 22 December N4: one relation served every kind; a long normal fault breaks in segments (the longest known
+# ruptures are about 100 km), so its length counts up to 110 km (about M 7.6)
+WC = {'strike-slip': (5.16, 1.12), 'reverse': (5.00, 1.22), 'normal': (4.86, 1.32)}
+def max_mag(f):
+    a, b = WC[f['kind']]; L = min(f['L'], 110.0) if f['kind'] == 'normal' else f['L']
+    return float(min(a + b*np.log10(max(L, 10)), 8.3))
 EVQ = np.load('quakes.npy')
 def length_km(p):
     lat = 90 - p[:, 1]/H*180; cl = np.cos(np.radians(lat))
@@ -120,7 +126,7 @@ def length_km(p):
 AGES = ['Historical (< 150 years)', 'Latest Quaternary (< 15 ka)', 'Late Quaternary (< 130 ka)',
         'Middle and late Quaternary (< 750 ka)', 'Quaternary (< 1.6 Ma)']
 for f in FAULTS:
-    f['L'] = length_km(f['pts']); f['M'] = float(min(5.08 + 1.16*np.log10(max(f['L'], 10)), 8.3))
+    f['L'] = length_km(f['pts']); f['M'] = max_mag(f)
     near = np.hypot((EVQ[:, 0] - f['pts'][:, 0].mean() + W/2) % W - W/2, EVQ[:, 1] - f['pts'][:, 1].mean())
     big = ((near < 0.6*f['L']/KM) & (EVQ[:, 3] >= 6.5) & (EVQ[:, 2] < 40)).any()
     s = f['slip']; rng = _rng_at(f['pts'][0, 0] % W, f['pts'][0, 1], 11)

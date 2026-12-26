@@ -21,6 +21,7 @@ def nation(x,y):
     k=NAT[y,x]; return NATN[k-1] if k else None
 NI=lambda n:NATN.index(n)+1
 M13=json.load(open('minerals.json'))
+FRESH=os.environ.get('IGS_NEW_RECORD','0') not in ('','0')       # review Z12: IGS_NEW_RECORD=0 is not a new record
 # ---------------------------------------------------------------- coal-bearing basins
 # Coal formed in swamps of the past: Paleozoic platform cover (Carboniferous-Permian coal measures), Mesozoic cover and
 # Cenozoic foreland and rift basins, where the cover is thick enough to have buried and kept the seams but not so deep
@@ -82,8 +83,13 @@ if os.path.exists('coal_poja_2026.npz'):
     _m=(_r>0)&(_P&LANDF)[_sl]; _w=RANK[_sl]; _w[_m]=_r[_m]
     if (_m.sum()<(_r>0).sum()): print('coal_model: warning, %d cells of the Poja record are not on its land today' % ((_r>0).sum()-_m.sum()))
     COAL=RANK>0
-elif not os.environ.get('IGS_NEW_RECORD'):
+elif not FRESH:
     raise SystemExit('coal_model: coal_poja_2026.npz is missing (review C2); set IGS_NEW_RECORD=1 to draw Poja from the model')
+# review Z2: the outlines and ranks of all the basins are a record as their figures are (coal_rank_2026.npy, those published
+# on 26 December 2026, Poja's among them), so the overlay does not follow small changes of the geology
+if not FRESH:
+    if not os.path.exists('coal_rank_2026.npy'): raise SystemExit('coal_model: coal_rank_2026.npy is missing (review Z2); set IGS_NEW_RECORD=1 to draw the basins from the model')
+    RANK=np.load('coal_rank_2026.npy').astype(np.uint8); COAL=RANK>0
 # climate of Plates 1 and 2 (review A27, A28: the rules read the climate, not the latitude)
 _AI=cv2.resize(np.nan_to_num(np.load('clim/ioaa_prec.npz')['ai'].astype(np.float32),nan=1.0),(W,H),interpolation=cv2.INTER_LINEAR)
 _TA=cv2.resize(np.nan_to_num(np.load('clim/ioaa_t.npz')['ann'].astype(np.float32),nan=10.0),(W,H),interpolation=cv2.INTER_LINEAR)
@@ -232,10 +238,45 @@ for d in DEPT:
 # shared random stream; the national figures are summed from them
 if os.path.exists('coalu_record_2026.json'):
     _rc=json.load(open('coalu_record_2026.json')); DEPU=_rc['U']; DEPT=_rc['TH']
+    # review Z8, Z14: a by-product stands where its deposit of the mineral catalogue (SIM 2026-13) stands. If that deposit is no
+    # longer there (a lore request moved or taken back) the copy goes with it, and a lore deposit without a copy gets one, with
+    # the tonnage of the copy that lost its source, else the median of its type and class in the record
+    _med=lambda D,t,c: sorted([d for d in D if d['type']==t and d['cls']==c] or [d for d in D if d['type']==t],key=lambda d:d['t2'])
+    def _byprod(D,src,t):
+        at={(q['x'],q['y']):q for q in M13['DEPS'] if q['type']==src}
+        lost=[d for d in D if d.get('by') and d['type']==t and (d['x'],d['y']) not in at]
+        have={(d['x'],d['y']) for d in D if d.get('by') and d['type']==t}
+        new=[q for k_,q in at.items() if q.get('lore') and k_ not in have and (src!='HMS' or q['cls']>=2 or dPt[q['y'],q['x']]<60)]
+        ref=lambda q: next((d for d in lost if d['cls']==q['cls']),None) or (lambda s: s[len(s)//2])(_med(D,t,q['cls']))
+        add=[dict(ref(q),x=q['x'],y=q['y'],cls=q['cls'],lat=q['lat'],lon=q['lon'],by=True) for q in new]
+        if lost or add: print('coal_model: by-products of',src,'without their deposit:',len(lost),'; new:',len(add))
+        return [d for d in D if d not in lost]+add
+    DEPU=_byprod(DEPU,'IOC','IOC'); DEPT=_byprod(_byprod(DEPT,'HMS','PLC'),'CRB','CRB')
     for d in DEPU+DEPT:
         if not d.get('note'): d['nation']=nation(d['x'],d['y'])   # review Z6: the nation from today's borders (lore ones keep theirs)
-    if 'BASINS' in _rc: BAS=_rc['BASINS']                       # review Z2: the coal basins' figures too
-elif not os.environ.get('IGS_NEW_RECORD'):
+    BAS=_rc['BASINS']                                           # review Z2: the coal basins' figures too
+    # review Z13: the nations of a basin from today's borders over its recorded outline; shares within 3 % of the record are
+    # the record's own (they were taken on an outline that differs by a few cells)
+    _l,_=ndi.label(RANK>0,structure=np.ones((3,3))); _mv=[]
+    for b in BAS:
+        if b.get('lore'): continue                              # a lore basin answers the request of its nation
+        k_=_l[b['cy'],b['cx']]
+        if not k_: continue
+        m_=_l==k_; own_=[c for c in BAS if _l[c['cy'],c['cx']]==k_]
+        if len(own_)>1: continue                                # two basins on one patch (a lore coalfield kept apart): as recorded
+        sh={}
+        for r in range(1,5):
+            mm=m_&(RANK==r); p_=b['p1'][RN[r]]
+            if not mm.any() or p_<=0: continue
+            for kk,c in zip(*np.unique(NAT[mm],return_counts=True)):
+                n_=NATN[kk-1] if kk else 'Unattributed'; sh[n_]=sh.get(n_,0)+float(c)/mm.sum()*p_
+        t_=sum(sh.values())
+        if t_<=0: continue
+        sh={n:v/t_ for n,v in sh.items()}
+        if max(abs(sh.get(n,0)-b['nat_share'].get(n,0)) for n in set(sh)|set(b['nat_share']))<0.03: continue
+        b['nat_share']=sh; n_=max(sh,key=sh.get); b['nation']=None if n_=='Unattributed' else n_; _mv.append(b['name'])
+    if _mv: print('coal_model: basins with new shares from today\'s borders:',_mv)
+elif not FRESH:
     raise SystemExit('coal_model: coalu_record_2026.json is missing (review Z4); set IGS_NEW_RECORD=1 to draw new deposits')
 # lore rule (AGENTS.md rule 4), the owner, 24 December 2026: Poja's coal is the 12.5 Gt proved (1P) of its request (as
 # first published, 18 December, on the Zelemkhovo and Gorlenje basins); the basins of the record that answer it are scaled to it.
@@ -244,9 +285,9 @@ LORE_COAL_P1={'Poja':12.5}
 for _n,_t in LORE_COAL_P1.items():
     _bs=[b for b in BAS if b.get('lore')==_n]; _s=sum(b['P1']*b['nat_share'].get(_n,0) for b in _bs)   # review C4: the nation's share
     if _bs and _s>0:
-        _f=_t/_s
-        if any(b['nat_share'].get(_n,0)<0.999 for b in _bs): print('coal_model: warning, a lore basin of %s is shared with another nation' % _n)
-        for b in _bs:
+        for b in _bs:                                             # review C9: only the nation's own part of a shared basin is scaled
+            _sh=b['nat_share'].get(_n,0); _f=1+_sh*(_t/_s-1)
+            if _sh<0.999: print('coal_model: %s of %s is shared; its neighbours keep their coal' % (b['name'],_n)); b['nat_share']={n:v*(_t/_s if n==_n else 1)/_f for n,v in b['nat_share'].items()}
             for k_ in ('P1','P2','P3'): b[k_]*=_f
             b['p1']={r:v*_f for r,v in b['p1'].items()}
 # ---------------------------------------------------------------- statistics by nation

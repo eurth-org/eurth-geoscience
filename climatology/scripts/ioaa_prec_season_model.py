@@ -67,7 +67,7 @@ kphys = np.clip(np.arcsinh(amp*1.2), 0, 3.0)
 # early winter (December, June) -- the physical guess, built from January and July only, cannot show the lag
 # third check S3: the seasons change hemisphere at the wandering thermal equator (the middle of the ITCZ band below),
 # not along the equator itself
-_lonr = np.radians(np.linspace(-180, 180, W, endpoint=False))[None, :]
+_lonr = np.radians(lon)[None, :]
 # review R11: the thermal equator is the model's own, the mean of the January and July ITCZ of Plate 3a (smoothed along
 # the longitudes), not a set curve
 _teq = ((_ij + _iu)/2)                                                   # (smoothed above, review V3)
@@ -86,7 +86,7 @@ is_cf = np.isin(Kc, [7, 8, 9, 16, 17, 18, 19]); is_af, is_am, is_aw = Kc == 0, K
 Qc = (QcJ + QcU)/2
 u_ann = (ns['WD']['uj'] + ns['WD']['uu'])/2
 # review A7: the band's limits wander with longitude (+-2.5 degrees), so no edge runs along 35 or 65 degrees
-_lonr = np.radians(np.linspace(-180, 180, W, endpoint=False))[None, :]
+_lonr = np.radians(lon)[None, :]
 _wob = 2.5*np.sin(3*_lonr + 0.7) + 1.5*np.sin(7*_lonr + 2.1)
 westc = is_cf & (np.abs(LAT) >= 35 + _wob) & (np.abs(LAT) <= 65 + _wob) & (u_ann > 0) & (sm(Qc, 1) > 0.35)
 peak = np.where(westc, winter_peak, peak)
@@ -266,8 +266,11 @@ if _sel.sum() > 100:
     # stay together in the ranks: each cell's rank in its own class by the physical guess opens the groups over 0.15 of the
     # threshold (review 2026-12-25-2, F3)
     _cr = np.zeros((H, W))
-    for c_ in np.unique(Kc[_sel]):
-        q_ = _sel & (Kc == c_); _cr[q_] = (np.argsort(np.argsort(_raw[q_])) + 0.5)/q_.sum()
+    # F21: the rank is taken among the cells on the threshold, class by class, so the group of each class opens over the whole
+    # 0.15 (with the ranks of the whole class, the groups of Dwa and Dwb, the largest, ended alone in a narrow band)
+    _pile = _sel & (_rr <= 1.051); _cr[_sel] = 1.0
+    for c_ in np.unique(Kc[_pile]):
+        q_ = _pile & (Kc == c_); _cr[q_] = (np.argsort(np.argsort(_raw[q_] + 1e-3*_rr[q_])) + 0.5)/q_.sum()
     _v = (np.maximum(_rr, 1.05) + 0.15*_cr)[_sel]
     _u = (np.argsort(np.argsort(_v)) + 0.5)/_v.size
     _d1 = float((_hum & (_rr >= R1_) & (_rr < R1_ + 0.3)).sum())/0.3/_v.size       # density above, per unit, of the cells to place
@@ -298,7 +301,7 @@ PMON = _arule(PMON)
 # kept, never raised)
 _R = PMON.sum(0); _sel = LAND & (Kc == 10)
 if _sel.sum() > 10:
-    _v = np.log(np.maximum(_R[_sel], 1)) + 0.03*ndi.gaussian_filter(np.random.default_rng(4711).standard_normal((H, W)).astype(np.float32), 6, mode='wrap')[_sel]
+    _v = np.log(np.maximum(_R[_sel], 1)) + 0.002*ndi.gaussian_filter(np.random.default_rng(4711).standard_normal((H, W)).astype(np.float32), 6, mode='wrap')[_sel]
     _u = (np.argsort(np.argsort(_v)) + 0.5)/_v.size
     _T = np.zeros((H, W)); _T[_sel] = np.exp(np.interp(_u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*340, 340, 560, 950, 1.25*950])))
     _dd = cv2.distanceTransform((_sel | ~LAND).astype(np.uint8), cv2.DIST_L2, 3); _tb = np.clip((_dd - 0.5)/2.0, 0, 1); _tb = _tb*_tb*(3 - 2*_tb)   # V1
@@ -326,6 +329,12 @@ exec(_tail, ns2)
 R = PMON.sum(0)
 SI = np.abs(PMON - R[None]/12).sum(0)/np.maximum(R, 1e-3)
 WET = np.argmax(PMON, 0)
+# W13, E39: over the polar seas every month has nearly the same rain (the year's range is under 5 % of its mean), and rounding
+# picked the wettest one, a different one at every run and along straight lines; these cells take the month of the nearest sea
+# that has one
+_flat = SEA & ~_TT & (PMON.max(0) - PMON.min(0) < 0.05*PMON.mean(0))
+from geodist import geodist
+_, (_fy, _fx) = geodist(SEA & ~_flat, 6000.0, indices=True); WET = np.where(_flat, WET[_fy, _fx], WET)
 dry = (PMON < 2*np.maximum(MON, 0)) | (PMON < 10)                         # Gaussen: P < 2 T (mm, C)
 NDRY = dry.sum(0)
 SIC = np.digitize(SI, [0.2, 0.4, 0.6, 0.8, 1.0, 1.2])                     # 7 Walsh-Lawler classes

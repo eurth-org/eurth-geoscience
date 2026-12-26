@@ -89,7 +89,7 @@ for x,y in _pts[:3]: SPR.append(dict(x=int(x),y=int(y),type='karst',lore='Esonic
 # review E2 (25 December 2026): the intrusion sites and the springs are those first published, kept in
 # hydro_record_2026.json; the nation of a site follows today's borders. The draws above only make a new record.
 import os
-if os.environ.get('IGS_NEW_RECORD'): pass
+if (os.environ.get('IGS_NEW_RECORD','0') not in ('','0')): pass
 elif os.path.exists('hydro_record_2026.json'):
     _rc=json.load(open('hydro_record_2026.json')); INTR=_rc['INTR']; SPR=_rc['SPR']
     for q in INTR: q['nation']=nation(q['x'],q['y'])

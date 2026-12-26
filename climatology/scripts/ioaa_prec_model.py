@@ -144,7 +144,7 @@ def koppen(P):
         if v.size < 10: return Q
         # review R1: cells of equal rain (the 15 and 25 mm floors) were ranked by their place in the array, in rows, and
         # came out in stripes along the parallels; ties are now broken by a smooth noise field, with no direction
-        v = np.log(np.maximum(v, 1)) + 0.03*_QN[sel]
+        v = np.log(np.maximum(v, 1)) + 0.002*_QN[sel]                               # V13: a tie-break, not a reordering of near values
         u = (np.argsort(np.argsort(v)) + 0.5)/v.size
         z = np.interp(u, [0, 0.05, 0.5, 0.95, 1], np.log([0.85*q5, q5, q50, q95, top]))
         if bw is not None:

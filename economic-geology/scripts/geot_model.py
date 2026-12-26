@@ -168,7 +168,7 @@ for x,y in [(706,906),(716,905),(721,914),(708,919),(727,921),(698,914),(690,880
 # geot_record_2026.json; only the nation of a field that is not a lore one follows today's borders. The draws above are
 # used only to make a new record (IGS_NEW_RECORD=1).
 import os
-if os.environ.get('IGS_NEW_RECORD'): pass
+if (os.environ.get('IGS_NEW_RECORD','0') not in ('','0')): pass
 elif os.path.exists('geot_record_2026.json'):
     _rc=json.load(open('geot_record_2026.json')); FIELDS=_rc['FIELDS']; MANI=_rc['MANI']
     for f in FIELDS:

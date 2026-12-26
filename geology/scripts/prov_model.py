@@ -42,10 +42,14 @@ cover=L_&(u('Qa')|u('Qe')|u('Qg')|(u('Ns')&(dConv>750)&(dD>=200)))
 pp('PL',cover&(dConv>750)&(dD>=200)); pp('BA',cover&(dConv<=750)); pp('RF',cover&(dD<200))
 pp('IC',ICE|(L_&u('ICE')))
 # regionalise: large mode filter on land (provinces are hundreds of km across)
+# 26 December 2026: the window goes round the globe (it stopped at the date line and left a boundary there) and is a Gaussian of
+# the same spread as the square one, which left edges along the rows and columns
 def modef(A,mask,k):
+    pad=2*k; sg=k/np.sqrt(12.0)
     best=np.zeros(A.shape,np.float32); arg=A.copy()
     for c in range(1,len(P_DEF)+1):
-        cnt=cv2.boxFilter(((A==c)&mask).astype(np.float32),-1,(k,k),normalize=False)
+        cnt=np.pad(((A==c)&mask).astype(np.float32),((0,0),(pad,pad)),mode='wrap')
+        cnt=cv2.GaussianBlur(cnt,(0,0),sg)[:,pad:-pad]
         upd=cnt>best; best[upd]=cnt[upd]; arg[upd]=c
     return np.where(mask,arg,A)
 landP=L_&(P!=PI['IC'])

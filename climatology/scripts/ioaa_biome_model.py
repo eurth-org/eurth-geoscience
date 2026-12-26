@@ -254,7 +254,7 @@ ECOS.sort(key=lambda e: -e['area_km2'])
 _bid = np.zeros(int(ECO.max()) + 1, int)
 for e in ECOS: _bid[e['id']] = e['biome']
 _taken = set()
-for r in ([] if os.environ.get('IGS_NEW_RECORD') else json.load(open('ioaa_names_2026.json'))['ecoregions']):
+for r in ([] if (os.environ.get('IGS_NEW_RECORD','0') not in ('','0')) else json.load(open('ioaa_names_2026.json'))['ecoregions']):
     # the region of the same biome nearest to the recorded point, within about 300 km
     i_, j_ = int(r['y']/f4), int(r['x']/f4); c_ = max(np.cos(np.radians(90 - (i_ + 0.5)*180/ECO.shape[0])), 0.1); n_ = int(round(300/(20015/ECO.shape[0])))
     ii = np.arange(max(i_ - n_, 0), min(i_ + n_ + 1, ECO.shape[0])); jj = np.arange(j_ - int(n_/c_), j_ + int(n_/c_) + 1)

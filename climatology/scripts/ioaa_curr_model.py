@@ -124,7 +124,7 @@ PLACES = [(re.sub(r'\(.*?\)', '', d['name']).replace('*', '').strip(), d['x']*W/
            d['x']*W/4000, d['y']*H/2000) for d in labels['nations'] if 'RESERVED' not in d['name']]
 UPS = []
 # review E20: the areas of the published issue keep their names: each recorded point names the area it lies nearest to
-REC = None if os.environ.get('IGS_NEW_RECORD') else json.load(open('ioaa_names_2026.json'))
+REC = None if (os.environ.get('IGS_NEW_RECORD','0') not in ('','0')) else json.load(open('ioaa_names_2026.json'))
 KEPT = {}
 if REC:
     _d, (_iy, _ix) = ndi.distance_transform_edt(~UPM, return_indices=True)

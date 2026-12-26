@@ -41,9 +41,9 @@ def edt_km(mask):                                                   # km from ea
     return _edt_km(mask)[:, P_:P_ + W]
 # fifth review Y7: the bands of 50 rows left steps along the parallels; the distance is now measured on the sphere. Round
 # Tavok (full weight within 150 km, none beyond 400) the published one stays (AGENTS.md rule 1)
-from geodist import geodist, geodist_exact
+from geodist import geodist_banded, geodist_exact
 from tavok_lock import touches
-_WT = np.clip(1 - (geodist(touches((H, W)), 1500.0) - 150.0)/250.0, 0, 1)
+_WT = np.clip(1 - (geodist_banded(touches((H, W)), 1500.0) - 150.0)/250.0, 0, 1)
 def _edt_km(mask):
     W_ = mask.shape[1]
     d = np.zeros((H, W_), np.float32)
@@ -134,19 +134,30 @@ UT = np.where(SEA, UD + UG, 0); VT = np.where(SEA, VD + VG, 0)
 src_land = cv2.resize((LF & (PERM | (SHEETEQ))).astype(np.uint8), (W, H), interpolation=cv2.INTER_AREA) > 0
 SRC = SEA & (ndi.binary_dilation(src_land, iterations=1))
 sy, sx = np.nonzero(SRC)
-rng = np.random.default_rng(8)
-NP = 60000; pick = rng.integers(0, len(sy), NP)
-py = sy[pick] + rng.random(NP) - 0.5; px = sx[pick] + rng.random(NP) - 0.5
+# review 2026-12-25-2, F9: the icebergs were drawn from one stream over the list of the source cells, so one cell more or less
+# at a coast drew all of them again. Now each source cell calves the same number, and every step of an iceberg takes its
+# random numbers from its own cell, number and day: a change at one coast moves only that coast's icebergs
+NC = 8; cell_ = np.repeat((sy*W + sx).astype(np.uint64), NC); num_ = np.tile(np.arange(NC, dtype=np.uint64), len(sy)); NP = len(cell_)
+def _hash(t, k):
+    with np.errstate(over='ignore'):
+        h = (cell_*np.uint64(64) + num_)*np.uint64(0x9E3779B97F4A7C15) + np.uint64(t*8 + k + 1)*np.uint64(0xD1B54A32D192ED03)
+        h = (h ^ (h >> np.uint64(30)))*np.uint64(0xBF58476D1CE4E5B9); h = (h ^ (h >> np.uint64(27)))*np.uint64(0x94D049BB133111EB)
+        h ^= h >> np.uint64(31)
+    return ((h >> np.uint64(11)).astype(np.float64) + 0.5)/2.0**53            # even over 0-1
+def _pair(t, k):                                                          # two independent normal numbers (Box and Muller)
+    r = np.sqrt(-2*np.log(_hash(t, k))); a = 2*np.pi*_hash(t, k + 1); return r*np.cos(a), r*np.sin(a)
+py = np.repeat(sy, NC) + _hash(0, 0) - 0.5; px = np.repeat(sx, NC) + _hash(0, 1) - 0.5
 mass = np.ones(NP); DEN = np.zeros((H, W))
 for t in range(720):
     iy = np.clip(py.astype(int), 0, H - 1); ix = px.astype(int) % W
     DEN += np.bincount(iy*W + ix, weights=mass, minlength=H*W).reshape(H, W)
     dd = 86400/1000                                                   # km per (m/s) per day
-    ny = py - VT[iy, ix]*dd/kmy + rng.normal(0, 0.6, NP)                 # eddies: about 12 km a day
-    nx = px + UT[iy, ix]*dd/np.maximum(kmx[iy, 0], 5.0) + rng.normal(0, 0.6, NP)*kmy/np.maximum(kmx[iy, 0], 5.0)
+    n1, n2 = _pair(t + 1, 0); n3, n4 = _pair(t + 1, 2)
+    ny = py - VT[iy, ix]*dd/kmy + 0.6*n1                                  # eddies: about 12 km a day
+    nx = px + UT[iy, ix]*dd/np.maximum(kmx[iy, 0], 5.0) + 0.6*n2*kmy/np.maximum(kmx[iy, 0], 5.0)
     jy = np.clip(ny.astype(int), 0, H - 1); jx = nx.astype(int) % W
     ok = SEA[jy, jx]
-    py = np.where(ok, ny, py + rng.normal(0, 0.3, NP)); px = np.where(ok, nx, px + rng.normal(0, 0.3, NP)) % W
+    py = np.where(ok, ny, py + 0.3*n3); px = np.where(ok, nx, px + 0.3*n4) % W
     py = np.clip(py, 0, H - 1)
     mass *= np.exp(-(0.001 + 0.002*np.maximum(SST.mean(0)[iy, ix] + 1.8, 0)))
     mass[mass < 1e-3] = 0

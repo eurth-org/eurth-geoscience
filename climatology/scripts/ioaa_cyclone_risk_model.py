@@ -156,7 +156,7 @@ for b in BB:
     b['names'] = lst; b['names_made'] = [m for m in made if m]
 # review 2026-12-25-2, F19: the lists are those published (a list changed with the nations its storms reach); a basin without a
 # recorded list takes the one made here
-if not os.environ.get('IGS_NEW_RECORD'):
+if not (os.environ.get('IGS_NEW_RECORD','0') not in ('','0')):
     _NL = json.load(open('ioaa_names_2026.json'))['cyclone_lists']
     for b in BB:
         if b['name'] in _NL: b.update(_NL[b['name']])

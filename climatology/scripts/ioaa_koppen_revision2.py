@@ -67,7 +67,7 @@ def _poly_mask(names):
         gm = f_['geometry']; polys = gm['coordinates'] if gm['type'] == 'MultiPolygon' else [gm['coordinates']]
         for poly in polys:
             for k_, ring in enumerate(poly):
-                r = np.array(ring, float); px = np.round(np.stack([(r[:, 0] + 180)/360*W, (90 - r[:, 1])/180*H], 1)*8).astype(np.int32)
+                r = np.array(ring, float); px = np.round(np.stack([(r[:, 0] + 180)/360*W, (90 - r[:, 1])/180*H], 1)*8 - 4).astype(np.int32)
                 cv2.fillPoly(m, [px], 0 if k_ else 1, shift=3)
     return m > 0
 prot = _poly_mask(set(PLAYERS)) & land

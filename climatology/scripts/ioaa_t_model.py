@@ -22,7 +22,7 @@ from ebm import run, gmean, P, LAT, NX, NY
 from ebm_inputs import earth, eurth
 from scipy import ndimage as ndi
 from geodist import geodist
-from tavok_lock import lock
+from tavok_lock import lock, lock_array, touches
 
 fit = json.load(open('ebm_fit.json')); R = json.load(open('ebm_results.json'))
 Q = dict(P, A=fit['A'], a2=fit['a2'], D=fit['D'], C_land=fit['C_land'], a_snow=fit['a_snow'])
@@ -249,6 +249,7 @@ def koppen_consistency(TM):
     c0 = (A_ + B_)/2; c1 = (B_ - A_)/2
     for m in range(12): TM[m] += c0 + c1*np.clip((TM[m] - mid)/half, -1, 1)
     return TM
+TM0P = TM.astype(np.float16)                                              # the physical field, before the map (its order is used below)
 TM = koppen_consistency(TM)
 # the corrections change the land mean a little (10.6 C against 10.8): it is kept, since the map is the record
 ann = TM.mean(0)
@@ -300,6 +301,51 @@ def exact_pass(MONR, LIM=6.0):
     return MONR, r, big & Lr & (Kr >= 0), size, Kr
 MONR0 = MONR.copy()
 MONR, _rest, _conf, _size, _Kr = exact_pass(MONR)
+# review of 22 December F1, third review W12: the pass leaves every cell that its class did not agree with on the threshold
+# itself, so a third to three quarters of the land of many classes had one value (Csc: 74 % at a coldest month of 0.3 C).
+# On the Earth the temperature leaves a threshold gradually away from the line where it is met. The cells within SPAN of a
+# threshold are placed by rank on a density that falls evenly from the threshold to that of the cells beyond, as the rain
+# is over the dryness threshold (Y9). The order is the field's own where it is not on the threshold; where it is, the
+# distance from the land on the other side of the same threshold (so an isotherm keeps to the class edge) and the
+# physical value
+def open_thresholds(MONR, MONP, big, Kr, SPAN=3.0):
+    h, w = MONR.shape[1:]
+    Lr = Kr >= 0; lo, hi, n = bound_tables(); idx = np.where(Lr, Kr, n)
+    pick = dict(c=lambda S, M: S[0], h=lambda S, M: S[11])
+    pick['4'] = lambda S, M: S[8]; pick['m'] = lambda S, M: M.mean(0)
+    THR = dict(c=(18, 0, -38), h=(22, 10, 0), m=(18,)); THR['4'] = (10,)
+    g = 0.3
+    def move(key, M):
+        S = np.sort(M, axis=0); x = pick[key](S, M); SP = np.sort(MONP, axis=0); xp = pick[key](SP, MONP); del S, SP
+        dx = np.zeros((h, w), np.float32)
+        for t in THR[key]:
+            up = Lr & (np.abs(lo[key][idx] - (t + g)) < 1e-3); dn = Lr & (np.abs(hi[key][idx] - (t - g)) < 1e-3)
+            for side, G, other in ((1, up, dn), (-1, dn, up)):
+                G = G & ~big; v = side*(x - t); sel = G & (v < SPAN)
+                if sel.sum() < 200: continue
+                d = geodist(other, 1200.0, where=sel) if other.any() else np.full((h, w), 1200.0, np.float32)
+                key_ = np.maximum(v, g)[sel] + 1.2*(1 - np.exp(-d[sel]/200.0)) + 0.6*np.tanh(side*(xp - t)[sel]/6.0)
+                u = (np.argsort(np.argsort(key_)) + 0.5)/key_.size
+                wd = SPAN - g; d1 = min(float((G & (v >= SPAN) & (v < SPAN + 1)).sum())/key_.size, 1.9/wd)
+                d0 = 2/wd - d1; k = (d1 - d0)/wd
+                y = (-d0 + np.sqrt(np.maximum(d0*d0 + 2*k*u, 0)))/k if abs(k) > 1e-6 else u*wd
+                dx[sel] = side*(g + np.clip(y, 0, wd) - v[sel])
+        return dx
+    for key in ('h', '4', 'm', 'c'):
+        dx = move(key, MONR)
+        if key in 'ch':                                                    # the other end of the year keeps its value
+            S = np.sort(MONR, axis=0); tc, th = S[0], S[11]; del S
+            mid = (th + tc)/2; half = np.maximum((th - tc)/2, 0.5)
+            for m in range(12):                                            # the cold end moves the cold half of the year alone, so the
+                q = np.clip((MONR[m] - mid)/half, -1, 1)                    # months over 10 C (Cfb, Cfc) are not touched
+                MONR[m] += dx*(np.maximum(-q, 0) if key == 'c' else (1 + q)/2)
+        else: MONR += dx[None]
+    return MONR
+MONP = np.stack([cv2.resize(TM0P[m].astype(np.float32), (2000, 1000), interpolation=cv2.INTER_AREA) for m in range(12)]).astype(np.float32); del TM0P
+MONR = open_thresholds(MONR, MONP, _conf, _Kr); del MONP
+_c0 = _conf
+MONR, _rest, _conf, _s2, _Kr = exact_pass(MONR)                             # a cell moved out of another limit comes back
+_conf |= _c0; _size = np.maximum(_size, _s2)
 # third check S8: a tundra's warmest month is over 0 C, but it need not be January or July, and the correction above
 # lifts it only to 0.3 C: on 31 % of ET land both January and July stayed under 0. On the Earth the summer month of a
 # tundra's hemisphere is its thawing month: there it is brought to 0.5 C at least, the curve lifted round its warm side
@@ -313,7 +359,8 @@ def _et_summer(MONR, Kr):
     latr = 90 - (np.arange(h) + 0.5)*180/h
     ET = np.isin(Kr, et)
     sm_ = np.where(latr[:, None] > 0, 6, 0)*np.ones((1, w), int)
-    nz_ = ndi.gaussian_filter(np.random.default_rng(812).standard_normal((h, w)).astype(np.float32), 8, mode='wrap')
+    nz_ = ndi.gaussian_filter(np.random.default_rng(812).standard_normal((1000, 2000)).astype(np.float32), 8, mode='wrap')
+    if (h, w) != nz_.shape: nz_ = cv2.resize(nz_, (w, h), interpolation=cv2.INTER_LINEAR)      # V13: one field for both grids
     tgt = 0.5 + 2.0*np.clip(0.5 + nz_/(4*nz_.std()), 0, 1)
     ts = np.take_along_axis(MONR, sm_[None], 0)[0]
     d = np.where(ET, np.maximum(tgt - ts, 0), 0).astype(np.float32); del ts, tgt, nz_
@@ -339,6 +386,9 @@ ann = TM.mean(0); warm = TM.max(0); cold = TM.min(0)
 ann = lock(ann, 't_ann'); warm = lock(warm, 't_warm'); cold = lock(cold, 't_cold')
 TM[0] = lock(TM[0], 't_jan'); TM[6] = lock(TM[6], 't_jul')
 MONR = lock(MONR, 't_mon')
+# lock() blends the cells that only touch Tavok's border; they too keep the published normals (26 December 2026), as the rain does (Y12)
+_tl = lambda F, k: lock_array(F, 'temp', k, inside=touches(F.shape[-2:]))
+ann, warm, cold = _tl(ann, 'ann'), _tl(warm, 'warm'), _tl(cold, 'cold'); TM[0] = _tl(TM[0], 'jan'); TM[6] = _tl(TM[6], 'jul'); MONR = _tl(MONR, 'mon')
 glob = float((ann*cosl).sum()/cosl.sum())
 nh = float((ann*cosl)[lat_hr > 0].sum()/cosl[lat_hr > 0].sum()); sh = float((ann*cosl)[lat_hr < 0].sum()/cosl[lat_hr < 0].sum())
 _cw = np.cos(np.radians(90 - (np.arange(1000) + 0.5)*0.18))[:, None]*np.ones((1, 2000))

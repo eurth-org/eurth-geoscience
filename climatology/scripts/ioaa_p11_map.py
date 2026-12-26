@@ -164,7 +164,7 @@ ax = small(0.531, 'E_', imgE, "E. HOLOCENE OPTIMUM (6,000 YEARS AGO)", "summer t
 plt.rcParams['hatch.color'] = '#1f5a1f'; plt.rcParams['hatch.linewidth'] = 0.8
 tag('E_green', ax.contourf(np.arange(W)+0.5, np.arange(H)+0.5, ndi.gaussian_filter(GREEN.astype(np.float32), 1), levels=[0.5, 2], colors='none', hatches=['////'], zorder=4))
 leg(0.531, SY-0.030, HCOL, ['-1 or colder', '-1 to -0.5', '-0.5 to -0.2', '-0.2 to 0.2', '0.2 to 0.5', '0.5 to 1', 'Over 1'], 4, 0.058, fs=6.4)
-fig.text(0.531, SY-0.058, f"Hatched: green deserts ({DS['hol']['green_km2']/1e6:.1f} million km²), grassland under the stronger monsoon (its cooling is not modelled).", fontsize=6.2, color='#444', va='top')
+fig.text(0.531, SY-0.058, f"Hatched: green deserts ({DS['hol']['green_km2']/1e6:.1f} million km²), grassland under the stronger monsoon, which cools their summer.", fontsize=6.2, color='#444', va='top')
 mark('legend', fig)
 # ---------- F. ice sheets ----------
 X1 = 0.045; y = 0.232

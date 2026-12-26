@@ -7,7 +7,13 @@ D=json.load(open('volc.json'))
 rng=np.random.default_rng(42)
 AGE=np.load('oceanage.npy'); OMK=np.load('oceanmask.npy')
 gh,gw=AGE.shape; S=W//gw
-AGEf=ndi.zoom(np.nan_to_num(AGE,nan=0),S,order=1)[:H,:W]; OMf=ndi.gaussian_filter(ndi.zoom(OMK.astype(np.float32),S,order=1)[:H,:W],2.0)>0.5
+# 26 December 2026: zoom() ends both ways at the date line, so the age of the floor stepped there (a boundary of the geologic
+# provinces along it); within 40 cells of the line it goes over into the field that is interpolated across it
+_dl=np.clip(1-(np.minimum(np.arange(W),W-1-np.arange(W))/40.0),0,1).astype(np.float32)[None,:]
+def _zoom(A):
+    A=A.astype(np.float32); z=ndi.zoom(A,S,order=1)[:H,:W]; q=np.concatenate([A[:,-4:],A,A[:,:4]],1)
+    y=cv2.resize(q,(W+8*S,H),interpolation=cv2.INTER_LINEAR)[:,4*S:4*S+W]; return z*(1-_dl)+y*_dl
+AGEf=_zoom(np.nan_to_num(AGE,nan=0)); OMf=ndi.gaussian_filter(_zoom(OMK),2.0,mode=('nearest','wrap'))>0.5
 LAND=landm.copy(); ICE=ice.copy()
 KM=10.0
 lat=np.repeat((90-(np.arange(H)+0.5)/H*180)[:,None],W,1); alat=np.abs(lat)
@@ -64,7 +70,8 @@ for s in out:
         cv2.polylines(BM[kind],[np.round(seg).astype(np.int32).reshape(-1,1,2)],False,1,2)
 for r_ in D['IRIFT']:
     pp=np.array(r_['pts']); cv2.polylines(BM['D'],[np.round(pp).astype(np.int32).reshape(-1,1,2)],False,1,2)
-def dist(m): return ndi.distance_transform_edt(m==0)*KM
+def dist(m):                                                    # across the date line (26 December 2026: the belts stopped at it)
+    q=W//4; return ndi.distance_transform_edt(np.concatenate([m[:,-q:],m,m[:,:q]],1)==0)[:,q:q+W]*KM
 dD=dist(BM['D']); dC=dist(BM['C']); dK=dist(BM['K']); dT=dist(BM['T'])
 dConv=np.minimum(dC,dK); dAny=np.minimum.reduce([dD,dC,dK,dT])
 # volcano proximity

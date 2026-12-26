@@ -376,6 +376,13 @@ GROUPS = {'atlas': [n for n in ORDER if n.startswith('ioaa-')],
           'igs': [n for n in ORDER if not n.startswith('ioaa-') and n != 'climate']}
 
 
+# the records a build reads back (review Z12): a missing one is a problem, not a reason to draw again
+RECORDS = ['oil_record_2026.json', 'oil_basins_2026.npy', 'oil_plays_2026.npy', 'min_record_2026.json', 'min_provinces_2026.npy',
+           'coalu_record_2026.json', 'coal_poja_2026.npz', 'coal_rank_2026.npy', 'geot_record_2026.json', 'hydro_record_2026.json',
+           'basins_record_2026.json', 'clim/ioaa_names_2026.json', 'clim/cyclone_basins_2026.npz', 'clim/storm_regions_2026.npz',
+           'clim/tavok_lock.npz', 'clim/tavok_lock_derived.npz', 'clim/cls3.npy']
+
+
 def check(build):
     """Every step of every pipeline must be a staged file (or a known built-in step)."""
     bad = []
@@ -389,7 +396,9 @@ def check(build):
             else: continue
             if not os.path.exists(f): bad.append(f'{name}: {os.path.relpath(f, build)}')
     missing = [n for n in ORDER if n not in PIPELINES] + [n for n in PIPELINES if n not in ORDER and n not in ('minerals-sheet', 'ioaa-temperature')]
-    for b in bad: print('missing step', b)
+    for r in RECORDS:
+        if not os.path.exists(os.path.join(build, r)): bad.append('record ' + r)
+    for b in bad: print('missing', b)
     for m in missing: print('not in ORDER or PIPELINES:', m)
     print(f'{len(PIPELINES)} pipelines checked: ' + ('ok' if not bad and not missing else f'{len(bad) + len(missing)} problems'))
     return not bad and not missing
