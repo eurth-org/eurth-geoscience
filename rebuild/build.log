@@ -1,0 +1,451 @@
+staged /home/runner/work/eurth-geoscience/eurth-geoscience/build
+== ioaa-koppen
+  [ioaa-koppen] nations_bootstrap.py  (20 s)
+  [ioaa-koppen] clim/ioaa_koppen_revision2.py  (17 s)
+== ioaa-plate1a
+  [ioaa-plate1a] clim/ebm_calibrate.py  (0 s)
+  [ioaa-plate1a] clim/ebm_eurth.py  (0 s)
+  [ioaa-plate1a] clim/ioaa_t_model.py  (141 s)
+  [ioaa-plate1a] clim/ioaa_p1a_map.py  (28 s)
+== ioaa-plate1b
+  [ioaa-plate1b] clim/ebm_calibrate.py  (0 s)
+  [ioaa-plate1b] clim/ebm_eurth.py  (0 s)
+  [ioaa-plate1b] clim/ioaa_t_model.py  (already run)
+  [ioaa-plate1b] clim/ioaa_p1b_map.py  (29 s)
+== ioaa-plate1c
+  [ioaa-plate1c] clim/ebm_calibrate.py  (0 s)
+  [ioaa-plate1c] clim/ebm_eurth.py  (0 s)
+  [ioaa-plate1c] clim/ioaa_t_model.py  (already run)
+  [ioaa-plate1c] clim/ioaa_p1c_map.py  (37 s)
+== ioaa-plate3a
+  [ioaa-plate3a] clim/ioaa_slp_model.py  (5 s)
+  [ioaa-plate3a] clim/ioaa_p3a_map.py  (28 s)
+== ioaa-plate3b
+  [ioaa-plate3b] clim/ioaa_wind_model.py  (34 s)
+  [ioaa-plate3b] clim/ioaa_p3b_map.py  (39 s)
+== ioaa-plate3c
+  [ioaa-plate3c] clim/ioaa_upper_model.py  (7 s)
+  [ioaa-plate3c] clim/ioaa_p3c_map.py  (40 s)
+== ioaa-plate4a
+  [ioaa-plate4a] clim/ioaa_sst_model.py  (104 s)
+  [ioaa-plate4a] clim/ioaa_p4a_map.py  (45 s)
+== ioaa-plate4b
+  [ioaa-plate4b] clim/ioaa_curr_model.py  (4 s)
+  [ioaa-plate4b] clim/ioaa_p4b_map.py  (26 s)
+== ioaa-plate2a
+  [ioaa-plate2a] clim/ioaa_prec_model.py  (8 s)
+  [ioaa-plate2a] clim/ioaa_prec_season_model.py  (131 s)
+  [ioaa-plate2a] clim/ioaa_p2a_map.py  (17 s)
+== ioaa-plate2b
+  [ioaa-plate2b] clim/ioaa_prec_season_model.py  (already run)
+  [ioaa-plate2b] clim/ioaa_p2b_map.py  (27 s)
+== ioaa-plate5a
+  [ioaa-plate5a] clim/ioaa_koppen_model.py  (4 s)
+  [ioaa-plate5a] clim/ioaa_p5a_map.py  (17 s)
+== ioaa-plate5b
+  [ioaa-plate5b] clim/ioaa_groups_model.py  (12 s)
+  [ioaa-plate5b] clim/ioaa_p5b_map.py  (36 s)
+== ioaa-plate6
+  [ioaa-plate6] clim/ioaa_biome_model.py  (133 s)
+  [ioaa-plate6] clim/ioaa_p6_map.py  (46 s)
+== ioaa-plate7b
+  [ioaa-plate7b] clim/ioaa_drought_model.py  (4 s)
+  [ioaa-plate7b] clim/ioaa_p7b_map.py  (25 s)
+== ioaa-plate8a
+  [ioaa-plate8a] clim/ioaa_snow_model.py  (34 s)
+  [ioaa-plate8a] clim/ioaa_p8a_map.py  (52 s)
+== ioaa-plate8b
+  [ioaa-plate8b] clim/ioaa_ice_model.py  (37 s)
+  [ioaa-plate8b] clim/ioaa_p8b_map.py  (51 s)
+== ioaa-plate11
+  [ioaa-plate11] clim/ioaa_lgm_model.py  (35 s)
+  [ioaa-plate11] clim/ioaa_p11_map.py  (55 s)
+== ioaa-plate9a
+  [ioaa-plate9a] clim/ioaa_tornado_model.py  (12 s)
+  [ioaa-plate9a] clim/ioaa_p9a_map.py  (55 s)
+== ioaa-plate9b
+  [ioaa-plate9b] clim/ioaa_severe_model.py  (13 s)
+  [ioaa-plate9b] clim/ioaa_p9b_map.py  (57 s)
+== ioaa-plate10a
+  [ioaa-plate10a] clim/ioaa_cyclone_model.py  (8 s)
+  [ioaa-plate10a] clim/ioaa_p10a_map.py  (58 s)
+== ioaa-plate10b
+  [ioaa-plate10b] clim/ioaa_cyclone_model.py  (already run)
+  [ioaa-plate10b] clim/ioaa_cyclone_risk_model.py  (21 s)
+  [ioaa-plate10b] clim/ioaa_p10b_map.py  (48 s)
+== ioaa-plate13
+  [ioaa-plate13] clim/ioaa_solar_model.py  (5 s)
+  [ioaa-plate13] clim/ioaa_p13_map.py  (37 s)
+== ioaa-plate18
+  [ioaa-plate18] clim/ioaa_ozone_model.py  (9 s)
+  [ioaa-plate18] clim/ioaa_p18_map.py  (46 s)
+== ioaa-plate12
+  [ioaa-plate12] clim/ioaa_soc_model.py  (7 s)
+  [ioaa-plate12] clim/ioaa_p12_map.py  (36 s)
+== ioaa-plate14
+  [ioaa-plate14] clim/ioaa_degree_model.py  (71 s)
+  [ioaa-plate14] clim/ioaa_p14_map.py  (53 s)
+== ioaa-plate20
+  [ioaa-plate20] clim/ioaa_fire_model.py  (79 s)
+  [ioaa-plate20] clim/ioaa_p20_map.py  (54 s)
+== tectonic
+  [tectonic] euler_forces.py  (0 s)
+  [tectonic] render_igs.py  (7 s)
+  [tectonic] render_igs_flat.py  (8 s)
+  [tectonic] flat_4000.py  (5 s)
+  [tectonic] overlay.py  (3 s)
+== volcanic
+== seismic
+  [volcanic] make_volc_layers.py  (0 s)
+  [tectonic] make_layered.py  (0 s)
+  [volcanic] volcano_map.py  (9 s)
+  [seismic] seismic_map.py  (13 s)
+== tsunami
+  [seismic] make_sz_layers.py  (0 s)
+  [tsunami] tsunami_map.py  (12 s)
+== heatflow
+  [volcanic] volc_sheet_layers.py  (22 s)
+  [seismic] sz_sheet_layers.py  (19 s)
+  [tectonic] sheet_layers.py  (33 s)
+  [heatflow] heatflow_model.py  (16 s)
+  [tectonic] overlay_layers.py  (11 s)
+  [heatflow] heatflow_map.py  (10 s)
+== magnetic
+  [magnetic] mag_model.py  (4 s)
+  [seismic] sz_overlay_layers.py  (24 s)
+  [volcanic] volc_overlay_layers.py  (27 s)
+  [seismic] heat overlay layers_sz_overlay
+  [magnetic] mag_map.py  (13 s)
+== oceanage
+  [oceanage] age_map.py  (42 s)
+== shaking
+  [shaking] shaking_model.py  (13 s)
+  [seismic] build_sz_psd.py  (85 s)
+  [shaking] shaking_map.py  (19 s)
+== volchazard
+  [tectonic] build_psd.py  (126 s)
+  [tsunami] make_tsu_layers.py  (0 s)
+  [volcanic] build_volc_psd.py  (115 s)
+  [seismic] eurth_seismic_hazard_overlay.png
+  [heatflow] make_hf_layers.py  (0 s)
+  [tsunami] tsu_sheet_layers.py  (23 s)
+  [heatflow] hf_sheet_layers.py  (18 s)
+  [tsunami] tsu_overlay_layers.py  (27 s)
+  [tsunami] heat overlay layers_tsu_overlay
+  [volcanic] eurth_volcanic_overlay.png
+  [magnetic] make_mag_layers.py  (0 s)
+  [heatflow] hf_overlay_layers.py  (37 s)
+  [volchazard] volchaz_model.py  (96 s)
+  [magnetic] mag_sheet_layers.py  (20 s)
+  [volchazard] volchaz_map.py  (15 s)
+== bathymetry
+  [bathymetry] bathy_model.py  (21 s)
+  [magnetic] mag_overlay_layers.py  (30 s)
+  [magnetic] heat overlay layers_mag_overlay
+  [bathymetry] bathy_map.py  (26 s)
+== climate
+  [tsunami] build_tsu_psd.py  (88 s)
+  [climate] clim/build2.py  (22 s)
+  [climate] clim/colo.py  (5 s)
+== moho
+  [heatflow] build_hf_psd.py  (102 s)
+  [tsunami] eurth_tsunami_hazard_overlay.png
+  [magnetic] build_mag_psd.py  (67 s)
+  [oceanage] make_age_layers.py  (5 s)
+  [oceanage] age_sheet_layers.py  (20 s)
+  [heatflow] eurth_heat_flow_overlay.png
+  [shaking] make_shk_layers.py  (0 s)
+  [magnetic] eurth_magnetic_anomaly_overlay.png
+  [volchazard] make_vh_layers.py  (0 s)
+  [oceanage] age_overlay_layers.py  (29 s)
+  [shaking] shk_sheet_layers.py  (30 s)
+  [volchazard] vh_sheet_layers.py  (28 s)
+  [oceanage] heat overlay layers_age_overlay
+  [volchazard] vh_overlay_layers.py  (23 s)
+  [shaking] shk_overlay_layers.py  (23 s)
+  [moho] moho_model.py  (98 s)
+  [volchazard] heat overlay layers_vh_overlay
+  [shaking] heat overlay layers_shk_overlay
+  [volchazard] vh_extra_overlays.py  (8 s)
+  [moho] moho_map.py  (13 s)
+== sediment
+  [shaking] shk_extra_overlays.py  (21 s)
+  [oceanage] build_age_psd.py  (63 s)
+  [oceanage] eurth_ocean_floor_age_overlay.png
+  [bathymetry] make_bathy_layers.py  (5 s)
+  [volchazard] build_vh_psd.py  (91 s)
+  [bathymetry] bathy_sheet_layers.py  (26 s)
+  [shaking] build_shk_psd.py  (112 s)
+  [bathymetry] bathy_overlay_layers.py  (32 s)
+  [bathymetry] heat overlay layers_bathy_overlay
+  [volchazard] eurth_volcanic_hazard_overlay.png
+  [bathymetry] bathy_extra_overlays.py  (10 s)
+  [moho] make_moho_layers.py  (10 s)
+  [shaking] eurth_expected_shaking_overlay.png
+  [moho] moho_sheet_layers.py  (19 s)
+  [moho] moho_overlay_layers.py  (21 s)
+  [moho] heat overlay layers_moho_overlay
+  [bathymetry] build_bathy_psd.py  (71 s)
+  [bathymetry] eurth_bathymetry_overlay.png
+  [moho] build_moho_psd.py  (54 s)
+  [moho] eurth_crustal_thickness_overlay.png
+  [sediment] sed_model.py  (276 s)
+  [sediment] sed_map.py  (8 s)
+== hydrogeology
+  [sediment] make_sed_layers.py  (0 s)
+  [sediment] sed_sheet_layers.py  (13 s)
+  [hydrogeology] hydro_model.py  (24 s)
+  [sediment] sed_overlay_layers.py  (13 s)
+  [sediment] heat overlay layers_sed_overlay
+  [hydrogeology] hydro_map.py  (8 s)
+== ioaa-plate2c
+  [hydrogeology] make_hydro_layers.py  (0 s)
+  [hydrogeology] hydro_sheet_layers.py  (20 s)
+  [hydrogeology] hydro_overlay_layers.py  (14 s)
+  [hydrogeology] heat overlay layers_hydro_overlay
+  [sediment] build_sed_psd.py  (60 s)
+  [sediment] eurth_sediment_thickness_overlay.png
+  [ioaa-plate2c] clim/ioaa_recharge_model.py  (92 s)
+  [hydrogeology] build_hydro_psd.py  (61 s)
+  [ioaa-plate2c] clim/ioaa_p2c_map.py  (17 s)
+== riverbasins
+  [hydrogeology] eurth_hydrogeology_overlay.png
+  [riverbasins] basins_model.py  (20 s)
+  [riverbasins] basins_map.py  (11 s)
+== geology
+  [riverbasins] make_bas_layers.py  (0 s)
+  [riverbasins] bas_sheet_layers.py  (16 s)
+  [geology] geo_model.py  (19 s)
+  [riverbasins] bas_overlay_layers.py  (15 s)
+  [riverbasins] heat overlay layers_bas_overlay
+  [riverbasins] bas_extra_overlays.py  (6 s)
+  [geology] geology_map.py  (42 s)
+== provinces
+  [geology] make_geo_layers.py  (0 s)
+  [provinces] geo_model.py  (29 s)
+  [riverbasins] build_bas_psd.py  (55 s)
+  [riverbasins] eurth_river_basins_overlay.png
+  [geology] geo_sheet_layers.py  (65 s)
+  [provinces] prov_model.py  (57 s)
+  [provinces] provinces_map.py  (7 s)
+== gravity
+  [provinces] make_prov_layers.py  (0 s)
+  [provinces] prov_sheet_layers.py  (18 s)
+  [geology] geo_overlay_layers.py  (47 s)
+  [geology] units 70% layers_geo_overlay
+  [provinces] prov_overlay_layers.py  (13 s)
+  [provinces] units 70% layers_prov_overlay
+  [provinces] build_prov_psd.py  (42 s)
+  [geology] build_geo_psd.py  (58 s)
+  [gravity] grav_model.py  (88 s)
+  [provinces] eurth_geologic_provinces_overlay.png
+  [gravity] grav_map.py  (10 s)
+== minerals
+  [gravity] make_grav_layers.py  (0 s)
+  [geology] eurth_geologic_overlay.png
+  [gravity] grav_sheet_layers.py  (12 s)
+  [gravity] grav_overlay_layers.py  (12 s)
+  [gravity] heat overlay layers_grav_overlay
+  [gravity] build_grav_psd.py  (41 s)
+  [gravity] eurth_gravity_anomaly_overlay.png
+  [minerals] min_model.py  (85 s)
+  [minerals] min_map.py  (9 s)
+== oilgas
+  [minerals] make_min_layers.py  (0 s)
+  [minerals] min_sheet_layers.py  (13 s)
+  [minerals] min_overlay_layers.py  (15 s)
+  [minerals] heat overlay layers_min_overlay
+  [oilgas] oil_model.py  (32 s)
+  [oilgas] oil_map.py  (8 s)
+== coal
+  [oilgas] make_oil_layers.py  (0 s)
+  [oilgas] oil_sheet_layers.py  (20 s)
+  [oilgas] oil_overlay_layers.py  (14 s)
+  [oilgas] heat overlay layers_oil_overlay
+  [coal] coal_model.py  (42 s)
+  [coal] coal_map.py  (12 s)
+== geothermal
+  [coal] make_coal_layers.py  (0 s)
+  [minerals] build_min_psd.py  (67 s)
+  [coal] coal_sheet_layers.py  (19 s)
+  [geothermal] geot_model.py  (36 s)
+  [minerals] eurth_mineral_resources_overlay.png
+  [coal] coal_overlay_layers.py  (21 s)
+  [coal] heat overlay layers_coal_overlay
+  [oilgas] build_oil_psd.py  (62 s)
+  [geothermal] geot_map.py  (11 s)
+== faults
+  [geothermal] make_geot_layers.py  (0 s)
+  [faults] faults_model.py  (13 s)
+  [geothermal] geot_sheet_layers.py  (20 s)
+  [oilgas] eurth_oil_gas_overlay.png
+  [faults] faults_map.py  (20 s)
+== groundfailure
+  [faults] make_flt_layers.py  (0 s)
+  [geothermal] geot_overlay_layers.py  (20 s)
+  [geothermal] heat overlay layers_geot_overlay
+  [groundfailure] ground_model.py  (16 s)
+  [faults] flt_sheet_layers.py  (21 s)
+  [coal] build_coal_psd.py  (61 s)
+  [groundfailure] ground_map.py  (16 s)
+== physiography
+  [faults] flt_overlay_layers.py  (16 s)
+  [faults] flt_extra_overlays.py  (10 s)
+  [coal] eurth_coal_uranium_overlay.png
+  [groundfailure] make_gf_layers.py  (0 s)
+  [groundfailure] gf_sheet_layers.py  (21 s)
+  [geothermal] build_geot_psd.py  (67 s)
+  [groundfailure] gf_overlay_layers.py  (18 s)
+  [groundfailure] heat overlay layers_gf_overlay
+  [groundfailure] gf_extra_overlays.py  (9 s)
+  [geothermal] eurth_geothermal_overlay.png
+  [physiography] physio_model.py  (85 s)
+  [faults] build_flt_psd.py  (74 s)
+  [physiography] physio_map.py  (16 s)
+== lithosphere
+  [physiography] make_ph_layers.py  (0 s)
+  [faults] eurth_faults_overlay.png
+  [lithosphere] lab_model.py  (14 s)
+  [physiography] ph_sheet_layers.py  (16 s)
+  [lithosphere] lab_map.py  (11 s)
+== palaeogeography
+  [groundfailure] build_gf_psd.py  (66 s)
+  [lithosphere] make_lab_layers.py  (10 s)
+  [physiography] ph_overlay_layers.py  (21 s)
+  [groundfailure] eurth_landslide_susceptibility_overlay.png
+  [palaeogeography] paleo_model.py  (34 s)
+  [lithosphere] lab_sheet_layers.py  (25 s)
+  [palaeogeography] paleo_map.py  (11 s)
+== groundwater
+  [palaeogeography] make_paleo_layers.py  (0 s)
+  [lithosphere] lab_overlay_layers.py  (20 s)
+  [groundwater] gw_model.py  (13 s)
+  [lithosphere] heat overlay layers_lab_overlay
+  [palaeogeography] paleo_sheet_layers.py  (20 s)
+  [physiography] build_ph_psd.py  (58 s)
+  [lithosphere] lab_extra_overlays.py  (10 s)
+  [groundwater] gw_map.py  (17 s)
+== ioaa-plate7a
+  [ioaa-plate7a] clim/ioaa_arid_model.py  (1 s)
+  [palaeogeography] paleo_overlay_layers.py  (19 s)
+  [palaeogeography] heat overlay layers_paleo_overlay
+  [physiography] eurth_physiographic_provinces_overlay.png
+  [groundwater] make_gw_layers.py  (0 s)
+  [palaeogeography] paleo_extra_overlays.py  (9 s)
+  [groundwater] gw_sheet_layers.py  (23 s)
+  [ioaa-plate7a] clim/ioaa_p7a_map.py  (48 s)
+== ioaa-plate17
+  [ioaa-plate17] clim/ioaa_space_model.py  (8 s)
+  [groundwater] gw_overlay_layers.py  (26 s)
+  [groundwater] heat overlay layers_gw_overlay
+  [groundwater] gw_extra_overlays.py  (9 s)
+  [lithosphere] build_lab_psd.py  (106 s)
+  [palaeogeography] build_paleo_psd.py  (83 s)
+  [palaeogeography] eurth_palaeogeography_overlay.png
+  [ioaa-plate17] clim/ioaa_p17_map.py  (71 s)
+== ioaa-plate19
+  [lithosphere] eurth_lithospheric_thickness_overlay.png
+  [groundwater] build_gw_psd.py  (73 s)
+  [groundwater] eurth_groundwater_resources_overlay.png
+  [ioaa-plate19] clim/ioaa_dust_model.py  (93 s)
+  [ioaa-plate19] clim/ioaa_p19_map.py  (56 s)
+== surficial
+  [surficial] surficial_model.py  (17 s)
+  [surficial] surficial_map.py  (10 s)
+== glacial
+  [surficial] make_sf_layers.py  (0 s)
+  [glacial] glacial_model.py  (9 s)
+  [surficial] sf_sheet_layers.py  (13 s)
+  [glacial] glacial_map.py  (10 s)
+== soils
+  [glacial] make_gl_layers.py  (0 s)
+  [surficial] sf_overlay_layers.py  (11 s)
+  [surficial] sf_extra_overlays.py  (7 s)
+  [soils] soils_model.py  (14 s)
+  [glacial] gl_sheet_layers.py  (21 s)
+  [soils] soils_map.py  (14 s)
+== lakes
+  [soils] make_so_layers.py  (0 s)
+  [glacial] gl_overlay_layers.py  (19 s)
+  [lakes] lakes_model.py  (18 s)
+  [soils] so_sheet_layers.py  (18 s)
+  [glacial] gl_extra_overlays.py  (19 s)
+  [lakes] lakes_map.py  (16 s)
+== flood
+  [soils] so_overlay_layers.py  (17 s)
+  [soils] so_extra_overlays.py  (9 s)
+  [flood] flood_model.py  (16 s)
+  [surficial] build_sf_psd.py  (70 s)
+  [flood] flood_map.py  (14 s)
+== landcover
+  [surficial] eurth_surficial_geology_overlay.png
+  [lakes] make_lw_layers.py  (0 s)
+  [landcover] landcover_model.py  (17 s)
+  [landcover] landcover_map.py  (20 s)
+== multihazard
+  [lakes] lw_sheet_layers.py  (24 s)
+  [glacial] build_gl_psd.py  (89 s)
+  [multihazard] multihazard_model.py  (21 s)
+  [lakes] lw_overlay_layers.py  (19 s)
+  [lakes] heat overlay layers_lw_overlay
+  [lakes] lw_extra_overlays.py  (9 s)
+  [soils] build_so_psd.py  (88 s)
+  [multihazard] multihazard_map.py  (14 s)
+== ioaa-plate21
+  [glacial] eurth_permafrost_glacial_overlay.png
+  [soils] eurth_soils_overlay.png
+  [landcover] make_lc_layers.py  (0 s)
+  [flood] make_fl_layers.py  (10 s)
+  [landcover] lc_sheet_layers.py  (20 s)
+  [flood] fl_sheet_layers.py  (20 s)
+  [ioaa-plate21] clim/ioaa_windpower_model.py  (43 s)
+  [flood] fl_overlay_layers.py  (17 s)
+  [flood] heat overlay layers_fl_overlay
+  [landcover] lc_overlay_layers.py  (23 s)
+  [landcover] heat overlay layers_lc_overlay
+  [flood] fl_extra_overlays.py  (10 s)
+  [landcover] lc_extra_overlays.py  (10 s)
+  [lakes] build_lw_psd.py  (84 s)
+  [lakes] eurth_lakes_wetlands_overlay.png
+  [multihazard] make_mh_layers.py  (0 s)
+  [ioaa-plate21] clim/ioaa_p21_map.py  (76 s)
+  [multihazard] mh_sheet_layers.py  (23 s)
+  [flood] build_fl_psd.py  (76 s)
+  [multihazard] mh_overlay_layers.py  (20 s)
+  [multihazard] heat overlay layers_mh_overlay
+  [landcover] build_lc_psd.py  (75 s)
+  [multihazard] mh_extra_overlays.py  (10 s)
+  [flood] eurth_flood_hazard_overlay.png
+  [landcover] eurth_land_cover_overlay.png
+  [ioaa-plate21] clim/ioaa_p3c_map.py  (59 s)
+  [multihazard] build_mh_psd.py  (56 s)
+  [ioaa-plate21] clim/ioaa_p13_map.py  (38 s)
+== hydropower
+  [multihazard] eurth_multihazard_overlay.png
+  [hydropower] hp_model.py  (17 s)
+  [hydropower] hp_map.py  (10 s)
+== ioaa-plate4c
+  [hydropower] make_hp_layers.py  (0 s)
+  [ioaa-plate4c] clim/ioaa_deep_model.py  (9 s)
+  [hydropower] hp_sheet_layers.py  (15 s)
+  [hydropower] hp_overlay_layers.py  (12 s)
+  [hydropower] heat overlay layers_hp_overlay
+  [hydropower] hp_extra_overlays.py  (4 s)
+  [ioaa-plate4c] clim/ioaa_p4c_map.py  (29 s)
+== ioaa-plate15
+  [hydropower] build_hp_psd.py  (59 s)
+  [hydropower] eurth_hydropower_overlay.png
+  [ioaa-plate15] clim/ioaa_tide_model.py  (664 s)
+  [ioaa-plate15] clim/ioaa_p15_map.py  (61 s)
+== ioaa-plate16
+  [ioaa-plate16] clim/ioaa_sealevel_model.py  (38 s)
+  [ioaa-plate16] clim/ioaa_p16_map.py  (57 s)
+== ioaa-plate22
+  [ioaa-plate22] clim/ioaa_marine_model.py  (16 s)
+  [ioaa-plate22] clim/ioaa_p22_map.py  (54 s)
+== IOAA PSDs 1a 1b 1c 3a 3b 3c 4a 4b 2a 2b 5a 5b 6 7b 8a 8b 11 9a 9b 10a 10b 13 18 12 14 20 2c 7a 17 19 21 4c 15 16 22
+  [IOAA PSDs] build_ioaa_psd.py 1c 3c 2a 5b 8a 9a 10b 12 2c 19 15  (843 s)
+  [IOAA PSDs] build_ioaa_psd.py 1b 3b 4b 5a 7b 11 10a 18 20 17 4c 22  (949 s)
+  [IOAA PSDs] build_ioaa_psd.py 1a 3a 4a 2b 6 8b 9b 13 14 7a 21 16  (1004 s)
+197 fills; 193 indexed
+nations.npy against the bootstrap: equal
