@@ -413,7 +413,7 @@ and Fold Database and the global Vs30 map:
 - Ashfall: every eruption from VEI 3 to the volcano's largest, with the areas under 1 and 10 cm
   and the ash-cloud extents of Earth's eruptions, carried by the 250 hPa winds of IOAA Plate 3c in
   January and July; annual probability of 1 cm of ash; days a year with ash at cruise altitude, in fans
-  about the mean wind (the lowest class covers 8.2 % of the globe and 54 % has no ash; F110).
+  about the mean wind (the lowest class covers 10.0 % of the globe and 43 % has no ash; F110, F127).
 - Air routes: great circles between the capitals of nations of 8 million people or more, ranked
   by a gravity model; each route's days a year with ash and the volcano that threatens it most.
 - Pyroclastic-flow zones (5 to 80 km by largest VEI) and lahar paths (steepest descent from the
@@ -748,7 +748,7 @@ reset) stopped at once:
   reconstructs it from what the published Plate 1a shows (global mean 15.14 °C, land minus ocean, annual range over
   land) and, with less weight, from the means it first gave and the Earth's normals. With it Plate 1a comes back as
   published: 99.3 % of the planet in the same 5 °C class of annual mean and 98.1 % in the same class of annual range
-  (land 98.3 and 95.9 %), no cell more than one class off, the same extremes (36.7, −58.8, range 63 °C)
+  (land 98.3 and 95.9 %), no cell more than one class off, the same extremes (then 36.7, −58.8, range 63 °C; since run 15 the warmest is 36.8 and the range 64)
   (`tools/compare_plate1a.py`); in its table four rounded means move by 0.1 °C (land 10.2, ocean 16.5, southern
   hemisphere 13.9, January 14.4). It is a fit to the normals, not a model of Eurth's climate sensitivity (review D20). Both files are kept in `climatology/data/`; the fit is
   made again only with `EBM_REFIT=1`, the results whenever the fit, the Köppen map or the elevation bands change. The
@@ -969,20 +969,20 @@ with the rules of Beck et al. 2018, 2023; C/D boundary 0 °C): main climate and 
 Outputs `ioaa_koppen.npz`, `ioaa_koppen.json`.
 
 **Plate 5b, main groups and transitions** (`ioaa_groups_model.py`, `ioaa_p5b_map.py`): map A shows the five main
-groups of the Köppen map (A 18.6 %, B 22.5 %, C 13.4 %, D 31.0 %, E 14.5 % of the land);
+groups of the Köppen map (A 19.4 %, B 21.7 %, C 14.6 %, D 29.1 %, E 15.2 % of the land);
 map B the transition belts with +2 °C of global warming (link with Plate 12). Warming pattern simplified from CMIP6 at
 the +2 °C global warming level (land +3.1 °C, sea +1.7 °C, Arctic land +4.8 °C; winters warm more at middle and
 high latitudes); precipitation +3 %/°C poleward of 50°, +2 %/°C in the deep tropics, −2.5 %/°C in the subtropics.
 Since the normals of Plate 1 sit just inside the classes of the map (smallest correction), the group boundaries are
 moved instead of reclassifying cells: each threshold moves by the change of its variable over its large-scale gradient
-(climate velocity, Loarie and others 2009); ice caps are kept. Belts: E→D 1.2 %, D→C 6.5 %,
-C→A 2.7 %, →B 4.9 % of the land (15.3 % in all). Outputs `ioaa_groups.npz`, `ioaa_groups.json`.
+(climate velocity, Loarie and others 2009); ice caps are kept. Belts: E→D 1.7 %, D→C 6.9 %,
+C→A 2.7 %, →B 6.2 % of the land (17.6 % in all). Outputs `ioaa_groups.npz`, `ioaa_groups.json`.
 
 **Plate 6, biomes and ecoregions** (`ioaa_biome_model.py`, `ioaa_p6_map.py`): the 14 terrestrial biomes of WWF (Olson
 and others 2001) from the Köppen map (the ground colour of the political map), the relief and the IOAA normals
 (precipitation, dry months and the dryness threshold refine forests, savannas and steppe; mountains above the tree
 line are montane grasslands; flooded grasslands on seasonal lowlands along rivers; mangroves on low, wet tropical coasts
-with a sea of 20 °C or more). Largest: temperate broadleaf and mixed forests 16.9 %, tropical and subtropical grasslands, savannas and shrublands 13.4 %, rock and ice 12.8 %, temperate grasslands, savannas and shrublands 12.6 %, deserts and xeric shrublands 12.0 %.
+with a sea of 20 °C or more). Largest: temperate broadleaf and mixed forests 16.9 %, tropical and subtropical grasslands, savannas and shrublands 13.4 %, rock and ice 12.8 %, temperate grasslands, savannas and shrublands 12.5 %, deserts and xeric shrublands 12.0 %.
 About 200 ecoregions of 60,000 km² or more, named after the mountain ranges, deserts and nations they contain (labels of
 the political map, `data/map_features_2026.json`); the 40 largest are listed. Marine biomes from Plate 4: coral reef
 zones (shelves with a coldest month of 20 °C or more, away from upwelling and large rivers, `data/shelf.npy.gz` from the
@@ -994,10 +994,10 @@ mangroves on the sheltered southern coasts of Aurora (south of 27 N, on its warm
 
 **Plate 7a, UNEP aridity index** (`ioaa_arid_model.py`, `ioaa_p7a_map.py`): AI = P / PET with PET by Thornthwaite (1948),
 the method of the UNEP World Atlas of Desertification (1992), from Plates 1 and 2a. Hyper-arid 0.4 %, arid 6.8 %,
-semi-arid 15.1 %, dry sub-humid 12.0 % of the land: drylands 34.4 % (Earth 41.3 %, Millennium Ecosystem
+semi-arid 15.1 %, dry sub-humid 11.9 % of the land: drylands 34.2 % (Earth 41.3 %, Millennium Ecosystem
 Assessment 2005); cold lands and ice not classified. Desertification risk, in the manner of the IDA-NRCS (Ionian Department of Agriculture, the USDA analogue)
 vulnerability map (Eswaran and Reich 1998): a score on the drylands from aridity, rain concentrated in 8 or more dry
-months, aeolian sands (SIM 2026–8) and the belts turning arid with +2 °C (Plate 5b); 16.9 % of the land at high or very
+months, aeolian sands (SIM 2026–8) and the belts turning arid with +2 °C (Plate 5b); 16.8 % of the land at high or very
 high risk. Tables of nations. Outputs `ioaa_arid.npz`, `ioaa_arid.json`.
 
 **Plate 7b, drought** (`ioaa_drought_model.py`, `ioaa_p7b_map.py`): the year-to-year variation of the rains from their
@@ -1014,7 +1014,7 @@ snow below +1 C with a day-to-day spread, melt 3 mm per degree-day), 5-day steps
 colder or warmer and wetter or drier by the year-to-year spread of the place. Maps A-B: probability of snow on the
 ground (2.5 cm, 1 inch) in January and July; C: days with snow on the ground (land mean 37); D: mean maximum depth;
 E: climatic snow line (equilibrium line), with the land above it. Ice caps (EF of Plate 5a) are permanent snow and ice
-(12.9 % of the land, Earth about 10 %). Tables of the mountain ranges and of the nations. Outputs `ioaa_snow.npz`,
+(13.1 % of the land, Earth about 10 %). Tables of the mountain ranges and of the nations. Outputs `ioaa_snow.npz`,
 `ioaa_snow.json`.
 
 **Plate 8b, ice** (`ioaa_ice_model.py`, `ioaa_p8b_map.py`): sea ice in March and September from the freezing seas of
@@ -1149,7 +1149,7 @@ assessments of NREL: the surface winds of Plate 3b raised to 100 m by a power la
 with a terrain exposure term (ridges faster, valleys slower) and a soft ceiling near 13 m/s; a Weibull law of speeds (shape 1.5–3.2 by regime)
 gives the power density and, through the power curve of the IEC turbine class each site needs (a 15 MW machine at sea), the capacity factor.
 Land 6.0 m/s and sea 8.5 m/s on average; capacity factor 31 % on land, 48 % at sea. Technical potential, after excluding ice, towns,
-wetlands, protected areas, reefs, high ground and winter sea ice: 17,563 GW onshore, 469 GW fixed-bottom and 7,471 GW floating offshore
+wetlands, protected areas, reefs, high ground and winter sea ice: 17,564 GW onshore, 469 GW fixed-bottom and 7,470 GW floating offshore
 (depths from SIM 2026–25), 81,452 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
 column of Plate 13, now read this model (the `ioaa-plate21` pipeline draws Plates 3c and 13 again after it). Also the windiest season and a table by nation
 with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
