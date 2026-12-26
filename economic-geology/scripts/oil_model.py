@@ -249,6 +249,16 @@ for _bx,_nm in [((slice(236,300),slice(3040,3080)),'Kosscow Basin'),((slice(360,
     _kid=int(lab.max())+1; lab[_m]=_kid; STAT[_m]=1; _ys,_xs=np.nonzero(_m)
     BASINS.append(dict(id=_kid,name=_nm,area=float((cosl[_m]*100).sum()),cx=int(np.median(_xs)),cy=int(np.median(_ys)),onshore=0.0,score=0.5,status=1))
     BI[_kid]=BASINS[-1]
+# Sunseong (26 Dec 2026, the owner): the Paraia Basin goes on eastward through the strait between Sunseong and Ide-Jima and down
+# the channel west of Sunseong, over 4-8 km of sediments in less than 220 m of water. Its fields Gwaseong and Gwaseong North,
+# until then on the unclaimed mainland, lie in the strait (their places are in the record, oil_record_2026.json); the island
+# itself is crystalline basement with under 1 km of cover and stays barren.
+_pid=int(lab[508,3502])
+if _pid:
+    _ext=(_lobe((3538,518),(3592,517),12)|_lobe((3538,518),(3536,551),10))&OC&(SED>3.8)&~ICE&(STAT==0)
+    _ext=ndi.binary_opening(_ext,iterations=1)
+    lab[_ext]=_pid; STAT[_ext]=1; _m=lab==_pid
+    BI[_pid].update(area=float((cosl[_m]*100).sum()),onshore=float(LANDF[_m].mean()))
 # Marchyydion (Dec 2026): the bay on its northern coast holds 5-10 km of sediments, an Arctic gas province like the
 # Barents and Kara seas; the shield inland has none. The eastern end of the Amber Lake (1-2 km, lacustrine) gets a small field.
 _MY=NATN.index('Marchyydion')+1
