@@ -647,6 +647,23 @@ if os.path.exists('oil_record_2026.json'):
     FIELDS=_rec; BEN=_R['BEN']
     print('record kept:', len(FIELDS), 'fields; deep water', sum(f['deep'] for f in FIELDS))
 elif os.environ.get('IGS_NEW_RECORD','0') in ('','0'): raise SystemExit('oil_model: oil_record_2026.json is missing (review Z12); set IGS_NEW_RECORD=1 to draw new fields')
+# ---------------------------------------------------------------- the names of Ionio's fields
+# rule of the owner (27 December 2026): they all come from Midsomer Murders. The record's names stay; a field of Ionio with
+# any other name (a new field, or fields drawn again without the record) takes the first free one, the largest field first
+_MN=json.load(open('ionio_field_names.json')); _MN=_MN['places']+_MN['characters']+_MN['episodes']
+_ionf=sorted([f for f in FIELDS if f['nation']=='Ionio'],key=lambda f:-f['p2'])
+_seen=set(); _renam={}
+for f in _ionf:                                                          # a name of the list is kept once
+    f['_ok']=f['name'] in _MN and f['name'] not in _seen
+    if f['_ok']: _seen.add(f['name'])
+_taken={f['name'] for f in FIELDS}; _free=[n for n in _MN if n not in _taken]
+for f in _ionf:
+    if f.pop('_ok'): continue
+    if not _free: raise SystemExit('oil_model: no names left for the fields of Ionio; add some to ionio_field_names.json')
+    _renam[f['name']]=_free.pop(0); f['name']=_renam[f['name']]
+for b in BEN:
+    if 'fields' in b and b['name'].startswith('Ionian'): b['fields']=[_renam.get(n,n) for n in b['fields']]
+if _renam: print("Ionio's fields named after Midsomer Murders:",_renam)
 # ---------------------------------------------------------------- totals
 tot=lambda key,fl: sum(f[key] for f in FIELDS if fl(f))
 oil=lambda k: sum(f[k]*(f['oil2']/max(f['p2'],1e-9)) for f in FIELDS)/SHOWN/1000     # Gbbl
