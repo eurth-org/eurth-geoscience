@@ -1176,7 +1176,7 @@ Plate 8b no longer gives Cats, on Antargis, to a nation (it was printed as a tow
 **People on the land-cover map (review F160, 27 December 2026).** SIM 2026–30 left out 610 million of the 4.90 billion people of the nations on the
 map: seventeen nations are spelled otherwise in the city file, two have no city in it, the smoothing put coastal people in the sea, and the densest
 cities were cut at 30,000 people a km². All are counted now, so the sheet and SIM 2026–31 say 4.90 billion; cultivated land goes from 15.2 to
-15.8 % of the land (Earth 11.7). SIM 2026–28 now counts the cities of those nations too.
+15.8 % of the land (Earth 11.7). SIM 2026–29 now counts the cities of those nations too.
 
 **Nations of 20-12-2026 (December 2026).** Every sheet that reads the nations (`nations.npy` and `nations_oil.json`,
 rasterised by `oil_model.py` from `economic-geology/data/nations.geojson`: 125 nations, with Bovad, Halare, Basahlan, Īrīvet, Kaseka,
