@@ -1171,12 +1171,16 @@ Halare dry forests and Bovad moist forests, and their old neighbours lose a dire
 With the two
 new nations 25.4 cyclones a year reach the land of a nation (24.3 before), and the potential of Sonnenland's geothermal fields is 6,400 MW
 (3,430). The deltas, caves and faults already published keep their names (F159); one fault that had none is the Reriatone Fault.
+On SIM 2026–18 the volcanoes of Sonnenland R17 and R18 go from Very low to High, with people now living near them, and R16 from High to
+Moderate (F169).
 Plate 8b no longer gives Cats, on Antargis, to a nation (it was printed as a town of Tavok).
 
-**People on the land-cover map (review F160, 27 December 2026).** SIM 2026–30 left out 610 million of the 4.90 billion people of the nations on the
-map: seventeen nations are spelled otherwise in the city file, two have no city in it, the smoothing put coastal people in the sea, and the densest
-cities were cut at 30,000 people a km². All are counted now, so the sheet and SIM 2026–31 say 4.90 billion; cultivated land goes from 15.2 to
-15.8 % of the land (Earth 11.7). SIM 2026–29 now counts the cities of those nations too.
+**People on the land-cover map (review F160, 27 December 2026).** SIM 2026–30 left out 430 million people of the nations on the map, and SIM 2026–31,
+which reads its densities, 610 million: seventeen nations are spelled otherwise in the city file, two have no city in it, the smoothing put coastal people in the sea, and the densest
+cities were cut at 30,000 people a km². All with a known population are counted now (Munyara, Westland and Rupes Nigra have none in the file),
+so both sheets say 4.90 billion; 1.46 billion of them live in the high and very high classes of the multi-hazard index; cultivated land goes from 15.2 to
+15.8 % of the land (Earth 11.7). SIM 2026–29 now counts the cities of those nations too. Open (F167): the people of a
+large city stand in one cell, so the data file has densities up to 155 thousand a km² there; the bands of the map do not show it.
 
 **Nations of 20-12-2026 (December 2026).** Every sheet that reads the nations (`nations.npy` and `nations_oil.json`,
 rasterised by `oil_model.py` from `economic-geology/data/nations.geojson`: 125 nations, with Bovad, Halare, Basahlan, Īrīvet, Kaseka,
