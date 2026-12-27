@@ -1,0 +1,6 @@
+economic-geology/data/hydro.json
+economic-geology/data/nations_oil.json
+seismology/data/shaking.json
+topography/data/basins.json
+volcanology/data/volchaz.json
+volcanology/data/volchaz.npz
