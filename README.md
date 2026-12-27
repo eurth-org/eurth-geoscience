@@ -1159,8 +1159,9 @@ with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpo
 (236 thousand km²) are new, and Sonnenland takes three more islands (268 thousand km²). Halare's polygon stands over the hand-drawn expansion
 of Aldace where they meet (some 16,100 km²; the owner, 27 December 2026: in this case only, the rest of the expansion stays). The five unclaimed Lotus fields of the oil record (one on Halare's land, four at sea within 370 km of
 it) are Halare's: 7.28 billion barrels of oil 1P. Every other field keeps its nation, so Aldace and Aldace North stay Aldace's although the
-nearest coast is now Halare's. Halare also has a thorium deposit (95 thousand tonnes 2P) and Sonnenland one more geothermal field. No population
-or city of the two new nations is known yet. The islands of Galahinda that the base map draws as sea, its capital Cascadia among them, now
+nearest coast is now Halare's. Halare also has a thorium deposit (95 thousand tonnes 2P) and Sonnenland one more geothermal field. Bovad has
+20.7 million people and four cities (Reriatone, the capital, Nona, Wenzenton and Anukalu), Halare 24.4 million
+and four (Prana, the capital, Nueva Hrvatski, Solbura and Luzduhova). The islands of Galahinda that the base map draws as sea, its capital Cascadia among them, now
 count as its land and gain it a 370 km zone (its sea grows from 502 to 864 thousand km²), or they would fall to Bovad; other nations have such
 islands too, and whether their waters should count is open (review F156). The people of a city drawn at sea now stand on the nearest land of
 its own nation, not of any nation (review F155; Cascadia and seven older cases, among them Cronulla and Hinata). The climates

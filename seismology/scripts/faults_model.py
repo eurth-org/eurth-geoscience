@@ -141,8 +141,10 @@ used = set()
 def name_of(f):
     m = f['pts'][len(f['pts'])//2]
     d = np.hypot(((CX - m[0] + W/2) % W - W/2)*np.cos(np.radians(90 - m[1]/H*180)), CY - m[1])
-    for k in np.argsort(d)[:6]:
-        if d[k] > 45: break
+    # a published fault keeps its name: the cities of the nations of 26-12-2026 name only a fault that had none
+    late = np.array([c['nation'] in ('Bovad', 'Halare') for c in CITY]); o_ = np.argsort(d)
+    for k in list(o_[~late[o_]][:6]) + list(o_[late[o_]][:6]):
+        if d[k] > 45: continue
         base = CITY[k]['name'].split(',')[0]
         if any(w in base.split() for w in ('Sea', 'Ocean', 'Gulf', 'Bay', 'coast', 'port', 'Southern', 'Northern', 'Island', 'Islands')) or base.startswith('Alharun'): continue
         nm = base + (' Thrust' if f['kind'] == 'reverse' else ' Fault Zone' if f['L'] > 300 else ' Fault')

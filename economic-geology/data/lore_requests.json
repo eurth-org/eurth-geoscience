@@ -429,6 +429,22 @@
    "status": "done",
    "sheet": "all maps that read the nations",
    "result": "the strip is Halare's; the rest of the expansion of Aldace stays (territories.json)"
+  },
+  {
+   "nation": "Bovad",
+   "place": "Reriatone, Nona, Wenzenton, Anukalu",
+   "request": "population 20.7 million and the four cities of the political map, Reriatone the capital (27 December 2026, the owner)",
+   "status": "done",
+   "sheet": "all maps that read the cities and the population",
+   "result": "positions measured on the owner's cut of the political map, laid over the base map"
+  },
+  {
+   "nation": "Halare",
+   "place": "Prana, Nueva Hrvatski, Solbura, Luzduhova",
+   "request": "population 24.4 million and the four cities of the political map, Prana the capital (27 December 2026, the owner)",
+   "status": "done",
+   "sheet": "all maps that read the cities and the population",
+   "result": "positions measured on the owner's cut of the political map, laid over the base map"
   }
  ]
 }
