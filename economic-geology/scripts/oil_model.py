@@ -38,6 +38,7 @@ for _i in sorted(range(len(_GJ)),key=lambda i:-_GJ[i]['properties']['tracedAreaK
         cv2.fillPoly(_m,_rr[:1],1,shift=4)
         for _h in _rr[1:]: cv2.fillPoly(_m,[_h],0,shift=4)
     NATL[_m>0]=_i+1
+NATP=NATL.copy()                          # the polygons as drawn, islands the base map lacks included (F138, F139)
 # nations missing from the GeoJSON: the land mass at a seed point, plus unclaimed islets within 10 cells
 _EXTRA=[(n,p) for n,p in [('Sonnenland',(1973,586))] if n not in NATN]   # island of Sonnenburg and Kronenburg (in the GeoJSON since 20-12-2026)
 _ll,_=ndi.label(LAND)
@@ -56,8 +57,8 @@ iI=NATN.index('Ionio')+1; iA=NATN.index('Aldace')+1
 ION=polymask([TER['ionio']])&LANDF
 IONX=polymask([TER['ionio_expansion']])&LANDF&~ION
 ALD=polymask(TER['aldace_expansion'])&LANDF
-# the expansion of Aldace gives way to Halare, drawn there in the GeoJSON of 26-12-2026 (some 16,000 km2)
-if 'Halare' in NATN: ALD&=NATL!=NATN.index('Halare')+1
+# the expansion of Aldace gives way to Halare, drawn there in the GeoJSON of 26-12-2026 (its polygon alone, F139)
+if 'Halare' in NATN: ALD&=NATP!=NATN.index('Halare')+1
 NATL[NATL==iI]=0; NATL[ION|IONX]=iI; NATL[ALD]=iA
 NATL[~(LAND|ICE)]=0
 _lab=NATL>0
@@ -65,6 +66,11 @@ _lab=NATL>0
 # fields keep their nations (the record, below), so the oil figures do not move with it.
 import sys as _sys; _sys.path.insert(0,'clim')
 from geodist import geodist
+# F138 (27 December 2026): Cascadia, the capital of Galahinda, stands on an island that the base map draws as sea; since Bovad
+# is beside it, Galahinda's islands keep their nation and their zone. Other nations have such islands too: giving all of them
+# their zone would move the waters of some fifty nations (Orioni 2.6 million km2), so that is left to the owner.
+_isl=OC&~_lab&np.isin(NATP,[NATN.index(n)+1 for n in ('Galahinda',) if n in NATN])
+NATL[_isl]=NATP[_isl]; _lab=NATL>0
 dkm_,(iy_,ix_)=geodist(_lab,400.0,indices=True)
 NAT=np.where(_lab,NATL,np.where((dkm_<=370)&OC,NATL[iy_,ix_],0)).astype(np.int16)
 NATW=np.where(_lab,NATL,np.where(dkm_<=370,NATL[iy_,ix_],0)).astype(np.int16)   # also unclaimed land within 370 km (staff, Dec 2026)

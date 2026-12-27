@@ -1156,11 +1156,16 @@ column of Plate 13, now read this model (the `ioaa-plate21` pipeline draws Plate
 with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
 
 **Nations of 26-12-2026 (December 2026).** The GeoJSON of the interactive map now has 125 nations: Bovad (266 thousand km²) and Halare
-(236 thousand km²) are new, and Sonnenland takes three more islands (268 thousand km²). Halare's borders stand over the hand-drawn expansion
-of Aldace where they meet (some 16,000 km²). The five unclaimed Lotus fields of the oil record (one on Halare's land, four at sea within 370 km of it) are Halare's; every other
-field keeps its nation. No population or city of the two is known yet, so the tables by inhabitant and by city leave them out. The physical
-fields, the climates and the class map do not change. The deserts of Plate 19 keep their published names (`climatology/data/desert_names_2026.json`);
-two ecoregions of Plate 6 now lie in the new nations and take their names (Halare dry forests, Bovad moist forests).
+(236 thousand km²) are new, and Sonnenland takes three more islands (268 thousand km²). Halare's polygon stands over the hand-drawn expansion
+of Aldace where they meet (some 16,100 km²). The five unclaimed Lotus fields of the oil record (one on Halare's land, four at sea within 370 km of
+it) are Halare's: 7.28 billion barrels of oil 1P. Every other field keeps its nation, so Aldace and Aldace North stay Aldace's although the
+nearest coast is now Halare's. Halare also has a thorium deposit (95 thousand tonnes 2P) and Sonnenland one more geothermal field. No population
+or city of the two new nations is known yet. The islands of Galahinda that the base map draws as sea, its capital Cascadia among them, keep
+their nation and its 370 km zone; other nations have such islands too, and whether their waters should count is open (review F138). The climates
+and the class map do not change; land cover, and with it the wind at 100 m, changes very slightly where people live. The deserts of Plate 19 keep
+their published names (`climatology/data/desert_names_2026.json`); on Plate 6 the ecoregions that now lie mostly in the new nations are
+Halare dry forests and Bovad moist forests, and their old neighbours lose a direction (Shinkaigan dry forests, West Anglia moist forests).
+Plate 8b no longer gives Cats, on Antargis, to a nation (it was printed as a town of Tavok).
 
 **Nations of 20-12-2026 (December 2026).** Every sheet that reads the nations (`nations.npy` and `nations_oil.json`,
 rasterised by `oil_model.py` from `economic-geology/data/nations.geojson`: 123 nations, with Basahlan, Īrīvet, Kaseka,

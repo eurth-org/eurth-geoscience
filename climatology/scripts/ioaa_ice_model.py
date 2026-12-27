@@ -194,7 +194,8 @@ for p in PL:
     b = BERG[win]; b = int(b[b > 0].min()) if (b > 0).any() else 0
     if not any(mon) and b == 0: continue
     n2y, n2x = y8//2, x8//2                                   # nations.npy is 2000 x 4000
-    nat = int(NAT[n2y, n2x]) if NAT[n2y, n2x] > 0 else int(np.bincount(NAT[max(n2y-6,0):n2y+7, max(n2x-6,0):n2x+7].ravel(), minlength=2)[1:].argmax() + 1)
+    near = np.bincount(NAT[max(n2y-6,0):n2y+7, max(n2x-6,0):n2x+7].ravel(), minlength=2)[1:]
+    nat = int(NAT[n2y, n2x]) if NAT[n2y, n2x] > 0 else (int(near.argmax() + 1) if near.any() else 0)      # F137: no nation near, none given
     ports.append(dict(name=p['name'], nation=NATN[nat - 1] if nat > 0 else '', lat=float(90 - (y8 + 0.5)*180/4000),
                       months=''.join(MONS[m] if mon[m] else '·' for m in range(12)), n=int(sum(mon)), berg=b))
 ports.sort(key=lambda d: (-d['n'], d['berg'] if d['berg'] else 9, d['name']))
