@@ -21,7 +21,7 @@ cosl=np.cos(np.radians(lat))
 # Land: nation outlines (GeoJSON of the interactive map), plus the territories traced from
 # screenshots (Ionio, its RP expansion, Aldace's expansion). Sea: each nation gets the waters closer to its coast than
 # to any other coast, out to 200 nautical miles (370 km), like an exclusive economic zone.
-# Nation outlines: the GeoJSON of the interactive map (eurth-map/public/nations.geojson, 123 nations of 20-12-2026 traced from the
+# Nation outlines: the GeoJSON of the interactive map (eurth-map/public/nations.geojson, 125 nations of 26-12-2026 traced from the
 # borders layer, longitude/latitude). Larger nations are drawn first so enclaves stay on top. Coastal land the tracing
 # just misses (< 3 cells from a nation) goes to the nearest one.
 _GJ=json.load(open('nations.geojson'))['features']
@@ -56,6 +56,8 @@ iI=NATN.index('Ionio')+1; iA=NATN.index('Aldace')+1
 ION=polymask([TER['ionio']])&LANDF
 IONX=polymask([TER['ionio_expansion']])&LANDF&~ION
 ALD=polymask(TER['aldace_expansion'])&LANDF
+# the expansion of Aldace gives way to Halare, drawn there in the GeoJSON of 26-12-2026 (some 16,000 km2)
+if 'Halare' in NATN: ALD&=NATL!=NATN.index('Halare')+1
 NATL[NATL==iI]=0; NATL[ION|IONX]=iI; NATL[ALD]=iA
 NATL[~(LAND|ICE)]=0
 _lab=NATL>0

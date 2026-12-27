@@ -413,6 +413,14 @@
    "status": "done",
    "sheet": "SIM 2026-14a",
    "result": "Paraia Basin extended through the strait (4-9 km of sediments, under 220 m of water; a third of the extension is in Ide-Jima's waters); Gwaseong and Gwaseong North moved there from the mainland; reserves unchanged (4.85 Gbbl 1P)"
+  },
+  {
+   "nation": "Halare",
+   "place": "Lotus Sea and its own land",
+   "request": "nations of the GeoJSON of 26 December 2026 (27 December 2026, the owner)",
+   "status": "done",
+   "sheet": "SIM 2026-14a",
+   "result": "the unclaimed fields Lotus, Lotus West, Lotus East, Lotus North and Lotus Outer West go to Halare, by the staff's rule for unclaimed fields within 370 km of a nation; places, names and sizes unchanged, and so are the fields of Aldace"
   }
  ]
 }

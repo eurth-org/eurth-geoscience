@@ -51,7 +51,7 @@ PLAYERS = ['Tavok', 'Sunseong', 'Orioni', 'Aurora', 'Tagmatium', 'Ionio', 'Balti
            'Ymutz-Mizlan', 'Denawar', 'Bamraland', 'Arneland', 'Verraine', 'Ralzawr', 'Helsium', 'Sahra', 'Mejilia', 'Ahrana', 'Marchyydion',
            'Pentium', 'Poja', 'Stedoria', 'Garindina', 'Erisoria', 'Iverica', 'Cherkessk', 'Ealis', 'Gaellicia', 'Gallambria', 'Luterna',
            'Neusrya', 'Sokhanistan', 'Suminto', 'Tabaristan', 'Zuydland', 'Breugua', 'Caliveis', 'Coedana', 'Marcendy', 'Kalei',
-           'Sonnenland', 'Shinkaigan', 'Tonkah', 'Rutenland', 'Īrīvet', 'Basahlan', 'Munyara', 'Kaseka']
+           'Sonnenland', 'Shinkaigan', 'Tonkah', 'Rutenland', 'Īrīvet', 'Basahlan', 'Munyara', 'Kaseka', 'Bovad', 'Halare']
 NAT = np.load('../nations.npy'); NN = json.load(open('../nations_oil.json'))['names']
 ids = [NN.index(n) + 1 for n in PLAYERS if n in NN]
 miss = [n for n in PLAYERS if n not in NN]

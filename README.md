@@ -310,7 +310,7 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   sea (F103); Gwaseong North now lies east of Gwaseong rather than north, and keeps its name until the owner decides (F104).
 - `data/oil_reported_2026.json`: reported reserves and production of the nations
   (Eurth wiki) and the IGS targets. `data/nations.geojson`: the outlines of all
-  116 nations from the interactive map (eurth-map/public/nations.geojson), used by
+  125 nations from the interactive map (eurth-map/public/nations.geojson), used by
   the oil sheet for land and, out to 370 km, for offshore zones; Table 2 lists the
   reporting nations and the largest holders that report nothing.
   `data/nations_2026.png` and `.json`: the older raster read off the political map of
@@ -1154,6 +1154,12 @@ wetlands, protected areas, reefs, high ground and winter sea ice: 17,564 GW onsh
 (depths from SIM 2026–25), 81,452 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
 column of Plate 13, now read this model (the `ioaa-plate21` pipeline draws Plates 3c and 13 again after it). Also the windiest season and a table by nation
 with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
+
+**Nations of 26-12-2026 (December 2026).** The GeoJSON of the interactive map now has 125 nations: Bovad (266 thousand km²) and Halare
+(236 thousand km²) are new, and Sonnenland takes three more islands (268 thousand km²). Halare's borders stand over the hand-drawn expansion
+of Aldace where they meet (some 16,000 km²). The five unclaimed Lotus fields of the oil record (one on Halare's land, four at sea within 370 km of it) are Halare's; every other
+field keeps its nation. No population or city of the two is known yet, so the tables by inhabitant and by city leave them out. The physical
+fields, the climates and the class map do not change.
 
 **Nations of 20-12-2026 (December 2026).** Every sheet that reads the nations (`nations.npy` and `nations_oil.json`,
 rasterised by `oil_model.py` from `economic-geology/data/nations.geojson`: 123 nations, with Basahlan, Īrīvet, Kaseka,
