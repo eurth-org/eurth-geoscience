@@ -1150,8 +1150,8 @@ assessments of NREL: the surface winds of Plate 3b raised to 100 m by a power la
 with a terrain exposure term (ridges faster, valleys slower) and a soft ceiling near 13 m/s; a Weibull law of speeds (shape 1.5–3.2 by regime)
 gives the power density and, through the power curve of the IEC turbine class each site needs (a 15 MW machine at sea), the capacity factor.
 Land 6.0 m/s and sea 8.5 m/s on average; capacity factor 31 % on land, 48 % at sea. Technical potential, after excluding ice, towns,
-wetlands, protected areas, reefs, high ground and winter sea ice: 17,564 GW onshore, 469 GW fixed-bottom and 7,470 GW floating offshore
-(depths from SIM 2026–25), 81,452 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
+wetlands, protected areas, reefs, high ground and winter sea ice: 17,525 GW onshore, 469 GW fixed-bottom and 7,470 GW floating offshore
+(depths from SIM 2026–25), 81,344 TWh a year; it supersedes the first estimate of Plate 3c, whose panel D and wind overlay, and the wind
 column of Plate 13, now read this model (the `ioaa-plate21` pipeline draws Plates 3c and 13 again after it). Also the windiest season and a table by nation
 with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpower.json`.
 
