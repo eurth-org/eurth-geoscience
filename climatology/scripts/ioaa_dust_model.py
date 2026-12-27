@@ -174,6 +174,17 @@ seen = {}
 for d in des:
     seen[d['name']] = seen.get(d['name'], 0) + 1
     if seen[d['name']] > 1: d['name'] = d['name'].replace(' Desert', '') + ' Desert ' + ['II', 'III', 'IV', 'V', 'VI', 'VII'][seen[d['name']] - 2]
+# the names of record (desert_names_2026.json): a new border does not rename a published desert (nations of 26-12-2026)
+_rec = json.load(open('desert_names_2026.json'))['deserts']; _pairs = sorted((np.hypot(r['x'] - d['x'], r['y'] - d['y']), i, k) for i, d in enumerate(des) for k, r in enumerate(_rec))
+_new, _used = {}, set()
+for q_, i, k in _pairs:
+    if q_ <= 20 and i not in _new and k not in _used: _new[i] = _rec[k]['name']; _used.add(k)
+_all = {r['name'] for r in _rec}
+for i, d in enumerate(des):
+    nm = _new.get(i, d['name'])
+    if i not in _new and nm in _all:                                      # a new desert does not take a name of record
+        b_ = d['sub'] + ' Desert'; nm = next(t for t in [b_] + [f'{b_} {k}' for k in range(2, 99)] if t not in _all)
+    _all.add(nm); d['name'] = nm
 for j, d in enumerate(des, 1): DES[lab == d['id']] = j; d['id'] = j
 # ---------- places and nations ----------
 PL = json.load(open('../map_places_2026.json'))['places']

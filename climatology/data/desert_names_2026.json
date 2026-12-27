@@ -1,0 +1,135 @@
+{
+ "note": "the names of the deserts of Plate 19 as published on 26 December 2026 (2000 x 1000 grid, centre of each source area). A new border does not rename a desert: the name of record nearest to its centre (within 20 cells) stands; a desert that is not here is named by the rule of ioaa_dust_model.py.",
+ "deserts": [
+  {
+   "name": "Paran Desert",
+   "x": 609.2,
+   "y": 371.1
+  },
+  {
+   "name": "Yuropa Desert",
+   "x": 1546.3,
+   "y": 370.2
+  },
+  {
+   "name": "Ide-Jima Desert",
+   "x": 1735.5,
+   "y": 200.4
+  },
+  {
+   "name": "Marchyydion Desert",
+   "x": 912.6,
+   "y": 165.0
+  },
+  {
+   "name": "Aldace Desert",
+   "x": 506.8,
+   "y": 599.6
+  },
+  {
+   "name": "Volsci Desert",
+   "x": 1611.9,
+   "y": 205.5
+  },
+  {
+   "name": "Suverina Desert",
+   "x": 1463.7,
+   "y": 281.0
+  },
+  {
+   "name": "Kolhar Desert",
+   "x": 361.6,
+   "y": 582.7
+  },
+  {
+   "name": "Verraine Desert",
+   "x": 383.0,
+   "y": 376.1
+  },
+  {
+   "name": "Azania Desert",
+   "x": 1407.1,
+   "y": 430.7
+  },
+  {
+   "name": "Sunseong Desert",
+   "x": 1794.9,
+   "y": 275.5
+  },
+  {
+   "name": "Tamurin Desert",
+   "x": 1755.6,
+   "y": 336.7
+  },
+  {
+   "name": "Gallambria Desert",
+   "x": 1094.7,
+   "y": 588.8
+  },
+  {
+   "name": "Mesothalassa Desert",
+   "x": 376.9,
+   "y": 622.0
+  },
+  {
+   "name": "Mesothalassa Desert II",
+   "x": 578.0,
+   "y": 513.7
+  },
+  {
+   "name": "Orioni Desert",
+   "x": 1799.0,
+   "y": 369.1
+  },
+  {
+   "name": "Mesothalassa Desert III",
+   "x": 711.8,
+   "y": 210.8
+  },
+  {
+   "name": "Tagmatium Desert",
+   "x": 1480.3,
+   "y": 207.7
+  },
+  {
+   "name": "Marenesia Major Desert",
+   "x": 1177.1,
+   "y": 605.5
+  },
+  {
+   "name": "Munyara Desert",
+   "x": 1491.8,
+   "y": 521.1
+  },
+  {
+   "name": "Īrīvet Desert",
+   "x": 693.1,
+   "y": 549.6
+  },
+  {
+   "name": "Piekinigaje Desert",
+   "x": 817.8,
+   "y": 112.8
+  },
+  {
+   "name": "Mesothalassa Desert IV",
+   "x": 629.7,
+   "y": 721.0
+  },
+  {
+   "name": "Baltica Desert",
+   "x": 712.3,
+   "y": 279.5
+  },
+  {
+   "name": "Garindina Desert",
+   "x": 735.0,
+   "y": 151.8
+  },
+  {
+   "name": "Mesothalassa Desert V",
+   "x": 824.3,
+   "y": 487.5
+  }
+ ]
+}
