@@ -1175,6 +1175,10 @@ On SIM 2026–18 the volcanoes of Sonnenland R17 and R18 go from Very low to Hig
 Moderate (F169).
 Plate 8b no longer gives Cats, on Antargis, to a nation (it was printed as a town of Tavok).
 
+Open from the review of 27 December 2026 (`docs/reviews/review-2026-12-27-1.md`): F156 (the undrawn islands of other nations), F157 (Galahinda, with
+19,779 km² of drawn land, is under the 20,000 km² limit of the tables of Plates 13 and 21), F163 (`faults_model.py` alone needs `shaking` built
+first), F167 (below) and F171 (Basahlan has no city in the file, so SIM 2026–29 shows 0/0).
+
 **People on the land-cover map (review F160, 27 December 2026).** SIM 2026–30 left out 430 million people of the nations on the map, and SIM 2026–31,
 which reads its densities, 610 million: seventeen nations are spelled otherwise in the city file, two have no city in it, the smoothing put coastal people in the sea, and the densest
 cities were cut at 30,000 people a km². All with a known population are counted now (Munyara, Westland and Rupes Nigra have none in the file),
