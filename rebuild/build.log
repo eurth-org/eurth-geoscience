@@ -1,0 +1,13 @@
+staged /home/runner/work/eurth-geoscience/eurth-geoscience/build
+== ioaa-koppen
+  [ioaa-koppen] nations_bootstrap.py  (15 s)
+  [ioaa-koppen] clim/ioaa_koppen_revision2.py  (9 s)
+== ioaa-plate1a
+  [ioaa-plate1a] clim/ebm_calibrate.py  (0 s)
+  [ioaa-plate1a] clim/ebm_eurth.py  (0 s)
+  [ioaa-plate1a] clim/ioaa_t_model.py  (90 s)
+  [ioaa-plate1a] clim/ioaa_p1a_map.py  (20 s)
+== ioaa-plate1b
+  [ioaa-plate1b] clim/ebm_calibrate.py  (0 s)
+  [ioaa-plate1b] clim/ebm_eurth.py  (0 s)
+  [ioaa-plate1b] clim/ioaa_t_model.py  (already run)
