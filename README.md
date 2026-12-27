@@ -1120,8 +1120,8 @@ Outputs `ioaa_degree.npz`, `ioaa_degree.json`.
 **Plate 15, tides** (`ioaa_tide_model.py` with the C solver `ioaa_tide_core.c`, `ioaa_p15_map.py`): the Mun is the Moon,
 so the forcing is the Earth's; linear shallow-water equations on a 0.5-degree grid for M2, S2, K1 and O1 (equilibrium
 tide with Love numbers, self-attraction and loading, bottom friction, internal-tide loss), on the depths of Plate 4c and
-the IGS shelf. M2 co-tidal chart with 18 amphidromic points (open-ocean M2 0.21 m), spring range at the coast (largest
-9.8 m), tide type by the form factor, tidal currents, the K1 tide, the greatest tides and tidal-stream sites, and the
+the IGS shelf. M2 co-tidal chart with 19 amphidromic points (open-ocean M2 0.21 m), spring range at the coast (largest
+9.1 m), tide type by the form factor, tidal currents, the K1 tide, the greatest tides and tidal-stream sites, and the
 tides of the ports. Outputs `ioaa_tide.npz`, `ioaa_tide.json` (raw solution `ioaa_tide_raw.npz`).
 
 **Plate 16, sea level and coastal vulnerability** (`ioaa_sealevel_model.py`, `ioaa_p16_map.py`): relative sea-level rise
