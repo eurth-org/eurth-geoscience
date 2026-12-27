@@ -1157,7 +1157,7 @@ with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpo
 
 **Nations of 26-12-2026 (December 2026).** The GeoJSON of the interactive map now has 125 nations: Bovad (266 thousand km²) and Halare
 (236 thousand km²) are new, and Sonnenland takes three more islands (268 thousand km²). Halare's polygon stands over the hand-drawn expansion
-of Aldace where they meet (some 16,100 km²). The five unclaimed Lotus fields of the oil record (one on Halare's land, four at sea within 370 km of
+of Aldace where they meet (some 16,100 km²; the owner, 27 December 2026: in this case only, the rest of the expansion stays). The five unclaimed Lotus fields of the oil record (one on Halare's land, four at sea within 370 km of
 it) are Halare's: 7.28 billion barrels of oil 1P. Every other field keeps its nation, so Aldace and Aldace North stay Aldace's although the
 nearest coast is now Halare's. Halare also has a thorium deposit (95 thousand tonnes 2P) and Sonnenland one more geothermal field. No population
 or city of the two new nations is known yet. The islands of Galahinda that the base map draws as sea, its capital Cascadia among them, now

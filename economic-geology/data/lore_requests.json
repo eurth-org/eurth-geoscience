@@ -421,6 +421,14 @@
    "status": "done",
    "sheet": "SIM 2026-14a",
    "result": "the unclaimed fields Lotus, Lotus West, Lotus East, Lotus North and Lotus Outer West go to Halare, by the staff's rule for unclaimed fields within 370 km of a nation; places, names and sizes unchanged, and so are the fields of Aldace"
+  },
+  {
+   "nation": "Halare",
+   "place": "strip along its south-west border, 16,100 km2",
+   "request": "where the GeoJSON of 26 December 2026 and the hand-drawn expansion of Aldace overlap, the GeoJSON wins, in this case only (27 December 2026, the owner)",
+   "status": "done",
+   "sheet": "all maps that read the nations",
+   "result": "the strip is Halare's; the rest of the expansion of Aldace stays (territories.json)"
   }
  ]
 }
