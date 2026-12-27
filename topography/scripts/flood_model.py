@@ -26,6 +26,7 @@ CVP = up2(np.load('clim/ioaa_drought.npz')['cv']); AI = up2(np.load('clim/ioaa_p
 CY = np.load('clim/ioaa_cyclone_risk.npz'); CZ = up2(CY['zone'].astype(np.float32), 0) > 0.5; SURGE = up2(CY['surge'])
 TDEN = up2(np.load('clim/ioaa_cyclone.npz')['tden'])
 NAT = np.load('nations.npy'); NATN = json.load(open('nations_oil.json'))['names']
+import sys as _s; _s.path.insert(0, '.'); from nation_pop import key   # staged beside it in build/ (review F160)
 CITY = json.load(open('cities_2026.json'))['cities']
 # ---------- river floods ----------
 import os
@@ -88,7 +89,7 @@ for i, nm in enumerate(NATN, 1):
     m = (NAT == i) & LANDN
     if m.sum() < 30: continue
     a = float(area[m].sum()); fr = float(area[m & F100].sum()); co = float(area[m & C100].sum())
-    nc = int(sum(1 for c, f in zip(CITY, cin100) if f and c['nation'] == nm)); tc = sum(1 for c in CITY if c['nation'] == nm)
+    nc = int(sum(1 for c, f in zip(CITY, cin100) if f and key(c['nation']) == key(nm))); tc = sum(1 for c in CITY if key(c['nation']) == key(nm))
     tys = np.bincount(TY[m & (F500 | C500)], minlength=7)[1:]
     NT.append(dict(name=nm, river=fr, coast=co, share=(fr + co)/a, cities=nc, ncity=tc, type=TYN[int(np.argmax(tys))] if tys.sum() else None))
 TOT = dict(f100=float(area[F100].sum()), f500=float(area[F500].sum()), c100=float(area[C100].sum()), c500=float(area[C500].sum()), land=float(area[LANDN].sum()),

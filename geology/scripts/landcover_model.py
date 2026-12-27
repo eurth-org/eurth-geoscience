@@ -27,7 +27,7 @@ NAT = np.load('nations.npy'); NATN = json.load(open('nations_oil.json'))['names'
 POP = json.load(open('population_2026.json'))['population']
 CITY = json.load(open('cities_2026.json'))['cities']
 GLC = np.load('glacial.npz')['glaciers']
-import sys as _s; _s.path.insert(0, '.'); from nation_pop import pop   # staged beside it in build/
+import sys as _s; _s.path.insert(0, '.'); from nation_pop import pop, key   # staged beside it in build/
 # ---------- 1. people ----------
 cm = np.zeros((H, W), np.uint8)
 for c in CITY: cv2.circle(cm, (int(c['x']) % W, int(np.clip(c['y'], 0, H - 1))), 0, 1, -1)
@@ -45,7 +45,8 @@ for i, nm in enumerate(NATN, 1):
 # ---------- 2. cities ----------
 URB = np.zeros((H, W), bool); CP = []
 _, (_ly, _lx) = ndi.distance_transform_edt(~LANDN, return_indices=True)
-for nm in set(c['nation'] for c in CITY):
+_IDX = {key(n_): i for i, n_ in enumerate(NATN, 1)}                             # review F160: the cities file spells some nations otherwise
+for nm in dict.fromkeys(c['nation'] for c in CITY):
     cs = [c for c in CITY if c['nation'] == nm]; p = pop(nm)
     if not p: continue
     wts = np.array([3.0 if c.get('capital') else 1.0 for c in cs]); wts = wts/wts.sum()
@@ -59,7 +60,7 @@ for nm in set(c['nation'] for c in CITY):
         x, y = int(c['x']) % W, int(np.clip(c['y'], 0, H - 1))
         if not LANDN[y, x]:                                                       # review O4: a city drawn on a sea pixel
             # puts its people on the nearest land of its own nation (F155), else on the nearest land (the city is not moved)
-            _oy, _ox = np.nonzero((NAT == NATN.index(nm) + 1) & LANDN) if nm in NATN else ((), ())
+            _oy, _ox = np.nonzero((NAT == _IDX[key(nm)]) & LANDN) if key(nm) in _IDX else ((), ())
             if len(_oy):
                 _k = int(np.argmin((_oy - y)**2 + (((_ox - x + W/2) % W - W/2)*np.cos(np.radians(90 - (y + 0.5)*180/H)))**2)); y, x = int(_oy[_k]), int(_ox[_k])
             else: y, x = int(_ly[y, x]), int(_lx[y, x])
@@ -67,12 +68,17 @@ for nm in set(c['nation'] for c in CITY):
             ri = max(1, int(round(r))); cv2.circle(URB.view(np.uint8), (x, y), ri - 1 if ri > 1 else 0, 1, -1)
         cell = (np.arange(H)[:, None] - y)**2 + (np.arange(W)[None, :] - x)**2 if False else None
         DENS[y, x] += cp/area[y, x]                                                # the city's people
-    if left > 0 and nm in NATN:
-        m = (NAT == NATN.index(nm) + 1) & LANDN
+    if left > 0 and key(nm) in _IDX:
+        m = (NAT == _IDX[key(nm)]) & LANDN
         if m.any():
             w = Wt[m]*area[m]; DENS[m] += left*w/w.sum()/area[m]
+_WITH = {key(c['nation']) for c in CITY}
+for i, nm in enumerate(NATN, 1):                                                # F160: a nation without a city in the file: its town people over its land
+    p = pop(nm); m = (NAT == i) & LANDN
+    if p and key(nm) not in _WITH and m.any(): w = Wt[m]*area[m]; DENS[m] += p*0.6*w/w.sum()/area[m]
 URB &= LANDN
-DENS = ndi.gaussian_filter(DENS, 0.7)*LANDN
+_g = lambda q_: ndi.gaussian_filter(q_, 0.7, mode=('nearest', 'wrap'))
+DENS = _g(DENS*area/np.maximum(_g(LANDN.astype(np.float32)), 1e-6)*LANDN)*LANDN/area       # F160: nobody is smoothed into the sea
 TOTPOP = float((DENS*area).sum())
 print('population', round(TOTPOP/1e9, 2), 'billion', f'{time.time()-t0:.0f} s')
 # ---------- 3. land cover ----------
@@ -123,7 +129,7 @@ for i, nm in enumerate(NATN, 1):
     a = float(area[m].sum()); ba = np.bincount(LC[m], weights=area[m], minlength=15)
     NT.append(dict(name=nm, land=a, crop=float(ba[12]), pasture=float(ba[11]), forest=float(ba[5:9].sum()), urban=float(ba[3]),
                    pop=pop(nm), dens=(pop(nm) or 0)/a, hf=float((HF[m]*area[m]).sum()/a)))
-np.savez_compressed('landcover.npz', cover=LC, density=np.round(np.clip(DENS, 0, 30000)).astype(np.int16), footprint=np.round(HF*10).astype(np.int16), treecover=TC.astype(np.float32))
+np.savez_compressed('landcover.npz', cover=LC, density=np.round(DENS).astype(np.int32), footprint=np.round(HF*10).astype(np.int16), treecover=TC.astype(np.float32))
 json.dump(dict(classes=LCN, km2=LA, earth=EARTH, land_km2=TOT, pop=TOTPOP, nations=NT, cities=sorted(CP, key=lambda c: -c['pop'])[:30],
                hf_mean=float((HF*area)[LANDN].sum()/area[LANDN].sum()), wild=float(area[LANDN & (HF < 1)].sum())), open('landcover.json', 'w'), ensure_ascii=False)
 for n in sorted(NT, key=lambda n: -n['crop'])[:10]: print(n['name'], round(n['crop']/1e3), round(100*n['crop']/n['land']), round(100*n['forest']/n['land']), round(n['dens']))

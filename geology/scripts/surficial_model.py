@@ -103,7 +103,8 @@ for li in order:
         if kind == 3: L *= 0.35; depth = min(depth, 220)
     dd = np.hypot(((CX - x + W/2) % W - W/2)*np.cos(np.radians(90 - y/H*180)), CY - y)
     nm = None
-    for k in np.argsort(dd)[:6]:
+    late = np.array([c['nation'] in ('Bovad', 'Halare') for c in CITY]); o_ = np.argsort(dd)     # review F159: a published cave keeps its name
+    for k in list(o_[~late[o_]][:6]) + list(o_[late[o_]][:6]):
         base = CITY[k]['name'].split(',')[0]
         if any(w in base.split() for w in ('Sea', 'Ocean', 'Gulf', 'Bay', 'coast', 'port', 'Southern', 'Northern')): continue
         suf = 'Lava Tube' if kind == 4 else ('Abyss' if depth > 1200 else 'Caverns' if L > 150 else 'Cave')

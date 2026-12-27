@@ -1076,7 +1076,7 @@ the atmosphere by month (FAO-56, the orbit of the energy-balance model); relativ
 temperature (warm showers leave sunny spells; dull frontal skies poleward of 30 degrees); irradiation by Angstrom and
 Prescott (land mean 1,629 kWh/m2 a year); sunshine hours (land mean 2,605); photovoltaic output at the best
 tilt with the heat loss of the cells (PVOUT, as the Global Solar Atlas); June and December daily irradiation; solar
-potential by nation (1 % of open land at 50 MWp/km2, 16,760 TWh a year) beside the wind of Plate 21; the sunniest and
+potential by nation (1 % of open land at 50 MWp/km2, 16,860 TWh a year) beside the wind of Plate 21; the sunniest and
 dullest places. Outputs `ioaa_solar.npz`, `ioaa_solar.json`.
 
 **Plate 17, space weather and aurorae** (`ioaa_space_model.py`, `ioaa_p17_map.py`): the San is the Sun, so the NOAA
@@ -1168,10 +1168,18 @@ its own nation, not of any nation (review F155; Cascadia and seven older cases, 
 and the class map do not change; land cover, and with it the wind at 100 m, changes very slightly where people live. The deserts of Plate 19 keep
 their published names (`climatology/data/desert_names_2026.json`); on Plate 6 the ecoregions that now lie mostly in the new nations are
 Halare dry forests and Bovad moist forests, and their old neighbours lose a direction (Shinkaigan dry forests, West Anglia moist forests).
+With the two
+new nations 25.4 cyclones a year reach the land of a nation (24.3 before), and the potential of Sonnenland's geothermal fields is 6,400 MW
+(3,430). The deltas, caves and faults already published keep their names (F159); one fault that had none is the Reriatone Fault.
 Plate 8b no longer gives Cats, on Antargis, to a nation (it was printed as a town of Tavok).
 
+**People on the land-cover map (review F160, 27 December 2026).** SIM 2026–30 left out 610 million of the 4.90 billion people of the nations on the
+map: seventeen nations are spelled otherwise in the city file, two have no city in it, the smoothing put coastal people in the sea, and the densest
+cities were cut at 30,000 people a km². All are counted now, so the sheet and SIM 2026–31 say 4.90 billion; cultivated land goes from 15.2 to
+15.8 % of the land (Earth 11.7). SIM 2026–28 now counts the cities of those nations too.
+
 **Nations of 20-12-2026 (December 2026).** Every sheet that reads the nations (`nations.npy` and `nations_oil.json`,
-rasterised by `oil_model.py` from `economic-geology/data/nations.geojson`: 123 nations, with Basahlan, Īrīvet, Kaseka,
+rasterised by `oil_model.py` from `economic-geology/data/nations.geojson`: 125 nations, with Bovad, Halare, Basahlan, Īrīvet, Kaseka,
 Munyara, Rutenland, Shinkaigan, Sonnenland and Tonkah, Eemsmerschen removed) was rebuilt with them: SIM 2026–14b, –15
 and –16 and IOAA Plates 2c, 3c, 4c, 6, 7a, 7b, 8a, 8b, 9a, 9b, 10b, 11, 12, 13, 14, 15, 16, 18, 19 and 20 (the later
 sheets were made with them). The physical fields did not change; the tables, the ecoregion names and the nations

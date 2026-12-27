@@ -78,6 +78,7 @@ for i in range(1, n + 1):
 sink = [0.0]
 for d in deltas:                                                        # the published rate; a new delta draws its own, from its place alone
     q_ = d['rec'] or min(REC, key=lambda r_: (r_['x'] - d['x'])**2 + (r_['y'] - d['y'])**2)
+    if d['rec'] or np.hypot(q_['x'] - d['x'], q_['y'] - d['y']) <= 12: d['name'] = q_['name']    # and the published name (review F159)
     sink.append(q_['sink_mm'] if d.pop('rec') or np.hypot(q_['x'] - d['x'], q_['y'] - d['y']) <= 12
                 else 3 + 5*np.random.default_rng([16, int(d['y'])//25, int(d['x'])//25]).random())
 rng.random(50)                                                          # keeps the ocean's pattern below as published (49 deltas were drawn before it)
