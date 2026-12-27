@@ -58,7 +58,11 @@ for nm in set(c['nation'] for c in CITY):
         a_km = cp/2800.0; r = np.sqrt(a_km/np.pi)/KM
         x, y = int(c['x']) % W, int(np.clip(c['y'], 0, H - 1))
         if not LANDN[y, x]:                                                       # review O4: a city drawn on a sea pixel
-            y, x = int(_ly[y, x]), int(_lx[y, x])                                 # puts its people on the nearest land (the city is not moved)
+            # puts its people on the nearest land of its own nation (F155), else on the nearest land (the city is not moved)
+            _oy, _ox = np.nonzero((NAT == NATN.index(nm) + 1) & LANDN) if nm in NATN else ((), ())
+            if len(_oy):
+                _k = int(np.argmin((_oy - y)**2 + (((_ox - x + W/2) % W - W/2)*np.cos(np.radians(90 - (y + 0.5)*180/H)))**2)); y, x = int(_oy[_k]), int(_ox[_k])
+            else: y, x = int(_ly[y, x]), int(_lx[y, x])
         if r >= 0.45:
             ri = max(1, int(round(r))); cv2.circle(URB.view(np.uint8), (x, y), ri - 1 if ri > 1 else 0, 1, -1)
         cell = (np.arange(H)[:, None] - y)**2 + (np.arange(W)[None, :] - x)**2 if False else None

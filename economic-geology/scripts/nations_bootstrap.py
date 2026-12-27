@@ -5,7 +5,7 @@
 # geo_model.py run without the glacial deposits (they do not change land, ice or lakes, which are all the raster reads).
 # oil_model.py writes it again later in the build; the runner compares the two (nations_bootstrap.npy is kept).
 import os, json, numpy as np
-if os.path.exists('nations.npy') and os.path.getmtime('nations.npy')>=os.path.getmtime('nations.geojson'): raise SystemExit(0)   # F144: made again when the borders are newer
+if os.path.exists('nations.npy') and os.path.getmtime('nations.npy')>=max(os.path.getmtime(f) for f in ('nations.geojson','oil_model.py','territories.json')): raise SystemExit(0)   # F144: made again when the borders or their rules are newer
 g=open('geo_model.py').read().split("np.save('geounits.npy'")[0]
 g=g.replace("_LG=cv2.resize(np.load('clim/ioaa_lgm.npz')['ice'].astype(np.uint8),(W,H),interpolation=cv2.INTER_NEAREST)>0",
             "_LG=np.zeros((H,W),bool)")

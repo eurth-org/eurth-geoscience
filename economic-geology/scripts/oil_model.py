@@ -67,7 +67,7 @@ _lab=NATL>0
 import sys as _sys; _sys.path.insert(0,'clim')
 from geodist import geodist
 # F138 (27 December 2026): Cascadia, the capital of Galahinda, stands on an island that the base map draws as sea; since Bovad
-# is beside it, Galahinda's islands keep their nation and their zone. Other nations have such islands too: giving all of them
+# is beside it, Galahinda's islands count as its land and have their zone (its sea grows from 502 to 864 thousand km2). Other nations have such islands too: giving all of them
 # their zone would move the waters of some fifty nations (Orioni 2.6 million km2), so that is left to the owner.
 _isl=OC&~_lab&np.isin(NATP,[NATN.index(n)+1 for n in ('Galahinda',) if n in NATN])
 NATL[_isl]=NATP[_isl]; _lab=NATL>0

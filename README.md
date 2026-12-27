@@ -1160,8 +1160,10 @@ with the solar potential of Plate 13. Outputs `ioaa_windpower.npz`, `ioaa_windpo
 of Aldace where they meet (some 16,100 km²). The five unclaimed Lotus fields of the oil record (one on Halare's land, four at sea within 370 km of
 it) are Halare's: 7.28 billion barrels of oil 1P. Every other field keeps its nation, so Aldace and Aldace North stay Aldace's although the
 nearest coast is now Halare's. Halare also has a thorium deposit (95 thousand tonnes 2P) and Sonnenland one more geothermal field. No population
-or city of the two new nations is known yet. The islands of Galahinda that the base map draws as sea, its capital Cascadia among them, keep
-their nation and its 370 km zone; other nations have such islands too, and whether their waters should count is open (review F138). The climates
+or city of the two new nations is known yet. The islands of Galahinda that the base map draws as sea, its capital Cascadia among them, now
+count as its land and gain it a 370 km zone (its sea grows from 502 to 864 thousand km²), or they would fall to Bovad; other nations have such
+islands too, and whether their waters should count is open (review F156). The people of a city drawn at sea now stand on the nearest land of
+its own nation, not of any nation (review F155; Cascadia and seven older cases, among them Cronulla and Hinata). The climates
 and the class map do not change; land cover, and with it the wind at 100 m, changes very slightly where people live. The deserts of Plate 19 keep
 their published names (`climatology/data/desert_names_2026.json`); on Plate 6 the ecoregions that now lie mostly in the new nations are
 Halare dry forests and Bovad moist forests, and their old neighbours lose a direction (Shinkaigan dry forests, West Anglia moist forests).

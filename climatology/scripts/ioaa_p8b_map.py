@@ -233,7 +233,7 @@ for c in range(ncol):
     fig.text(x_+0.137, yy_, "J F M A M J J A S O N D", fontsize=5.6, fontweight='bold', color=INK, va='center', ha='right', family='DejaVu Sans Mono')
     yy_ -= 0.0095
     for p in seas[c*per:(c+1)*per]:
-        nm = f"{p['name']} ({p['nation']})"
+        nm = f"{p['name']} ({p['nation']})" if p['nation'] else p['name']      # F154
         if len(nm) > 28: nm = nm[:27] + '…'
         fig.text(x_, yy_, nm, fontsize=6.0, color=INK, va='center')
         fig.text(x_+0.137, yy_, ' '.join(p['months']), fontsize=5.6, color='#1e4f86', va='center', ha='right', family='DejaVu Sans Mono')
