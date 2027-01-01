@@ -328,12 +328,12 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   Mesozoic cover, bituminous and anthracite in the Paleozoic cover. Peatlands of cold
   lowlands are shown but not counted.
 - Reserves in 1P / 2P / 3P, calibrated on the Earth: 1 074 Gt proved, 70% hard coal; with Poja's lore figure (12.5 Gt
-  proved, set on 24 December 2026 after the calibration) the world's total is 1 085 Gt, 69% hard coal.
+  proved, set on 24 December 2026 after the calibration) the world's total is 1 084 Gt, 69% hard coal.
   Lore coal basins (`LORE_COAL`: Poja, Tagmatium, Aurora with its northern Cashari
   mountains, Garindina with the Black Mountains Coalfield) are major producers.
 - Uranium deposits after the IAEA types (unconformity, sandstone roll-front,
   granite-related, calcrete, IOCG by-product from SIM 2026–13), 6.08 Mt U identified
-  below 130 USD/kg; lore deposits in `LORE_U` (Sunseong, Poja, Ionio, Tazuaq, Pentium, Tagmatium).
+  below 130 USD/kg, as on the Earth, plus Kalei's lore figure (724 kt, 1 January 2027): 6.72 Mt; lore deposits in `LORE_U` (Sunseong, Poja, Ionio, Tazuaq, Pentium, Tagmatium).
 - Thorium, with its own symbol: monazite placers (from the heavy-mineral sands of
   SIM 2026–13 and river sands below shields), carbonatites (from SIM 2026–13) and
   veins in old orogenic belts, 6.4 Mt Th; lore deposits in `LORE_TH` (Ionio).
@@ -1179,6 +1179,10 @@ Open from the review of 27 December 2026 (`docs/reviews/review-2026-12-27-1.md`)
 19,779 km² of drawn land, is under the 20,000 km² limit of the tables of Plates 13 and 21), F163 (`faults_model.py` alone needs `shaking` built
 first), F167 (below) and F171 (Basahlan has no city in the file, so SIM 2026–29 shows 0/0).
 
+**Kalei's coal and uranium (1 January 2027, the owner).** Kalei has again the figures of the issue of 19 December 2026 on SIM 2026–14b: coal 9.0 / 14.6 /
+31.4 Gt (1P / 2P / 3P, 93 % hard), uranium 724 kt and thorium 41 kt (2P), with its three uranium deposits where they stood then (the largest, 696 kt,
+at 30.6° N, 83.2° W). They are written in the record (`coalu_record_2026.json`). No other nation loses anything, so the world's uranium rises from 6.08 to 6.72 Mt.
+
 **People on the land-cover map (review F160, 27 December 2026).** SIM 2026–30 left out 430 million people of the nations on the map, and SIM 2026–31,
 which reads its densities, 610 million: seventeen nations are spelled otherwise in the city file, two have no city in it, the smoothing put coastal people in the sea, and the densest
 cities were cut at 30,000 people a km². All with a known population are counted now (Munyara, Westland and Rupes Nigra have none in the file),
@@ -1385,7 +1389,7 @@ Fifth review of 24 December (`docs/reviews/review-2026-12-24-3.md`, Y1–Y14): Y
 those two alone). The uranium and thorium deposits (`coalu_record_2026.json`) and the mineral deposits, seafloor sulphides
 and cobalt crusts (`min_record_2026.json`) are records, as the oil fields are: those published on 24 December (Map-Archive
 3ed9902) are read back, so the climate no longer redraws them, and the national figures of SIM 2026-14b and 2026-13 are
-again the published ones (uranium 2P: Kalei 85 kt, Marchyydion 281, Suverina 129, Westland 105, Tagmatium 29, Poja 11, since 45 with its Kezanoi deposit moved into it).
+again the published ones (uranium 2P: Kalei 85 kt, since 1 January 2027 724, Marchyydion 281, Suverina 129, Westland 105, Tagmatium 29, Poja 11, since 45 with its Kezanoi deposit moved into it).
 Poja's coal (24 December, the owner; review C2, path B): Poja's coal basins are again those first published on 18
 December, the Zelemkhovo Coal Basin (40,900 km², two thirds sub-bituminous) and the Gorlenje Coalfield (17,400 km², two
 thirds lignite), whose outlines the geology of later runs no longer gave (the lore circle now lies mostly on the Cenozoic
