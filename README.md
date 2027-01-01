@@ -1183,7 +1183,7 @@ first), F167 (below) and F171 (Basahlan has no city in the file, so SIM 2026–2
 31.4 Gt (1P / 2P / 3P, 93 % hard), uranium 724 kt and thorium 41 kt (2P), with its three uranium deposits where they stood then (the largest, 696 kt,
 at 30.6° N, 83.2° W). They are written in the record (`coalu_record_2026.json`). No other nation changes, so the world's uranium rises from 6.08 to 6.72 Mt; the unclaimed part of the Běimén Coal Basin III,
 which Kalei shares, loses 0.3 Gt (F172). The unclaimed sandstone deposit of 136 kt that stood beside Kalei in that issue is not brought back.
-**Ionio's uranium (the same day, the owner):** its three deposits are raised in proportion from 427 to 750 kt (2P), so that Ionio is second after
+**Ionio's uranium (the same day, the owner):** its three deposits are raised in proportion from 427 to 750 kt (2P; the amount is the author's choice), so that Ionio is second after
 Welkija (1,147 kt) and before Kalei; nothing is taken from others, and the world's uranium is 7.04 Mt.
 
 **People on the land-cover map (review F160, 27 December 2026).** SIM 2026–30 left out 430 million people of the nations on the map, and SIM 2026–31,
