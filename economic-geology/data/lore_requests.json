@@ -449,7 +449,7 @@
   {
    "nation": "Kalei",
    "place": "Kalei",
-   "request": "coal 9.0 / 14.6 / 31.4 Gt (1P / 2P / 3P, 93 % hard), uranium 724 kt and thorium 41 kt (2P), as on the sheet of 19 December 2026, without taking uranium from other nations (1 January 2027, the owner)",
+   "request": "coal 9.0 / 14.6 / 31.4 Gt (1P / 2P / 3P, 93 % hard), uranium 724 kt and thorium 41 kt (2P), as on the first sheet of 19 December 2026, without taking uranium from other nations (1 January 2027, the owner)",
    "status": "done",
    "sheet": "SIM 2026-14b",
    "result": "the three uranium deposits, the thorium carbonatite and the coal of that issue are in coalu_record_2026.json; the world's uranium rises to 6.72 Mt"

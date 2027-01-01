@@ -281,7 +281,8 @@ elif not FRESH:
     raise SystemExit('coal_model: coalu_record_2026.json is missing (review Z4); set IGS_NEW_RECORD=1 to draw new deposits')
 # lore rule (AGENTS.md rule 4), the owner, 24 December 2026: Poja's coal is the 12.5 Gt proved (1P) of its request (as
 # first published, 18 December, on the Zelemkhovo and Gorlenje basins); the basins of the record that answer it are scaled to it.
-# The other nations keep their figures, so the world's 1P is the Earth's 1,074 Gt plus Poja's difference.
+# The other nations keep their figures, so the world's 1P is the Earth's 1,074 Gt plus Poja's difference, less Kalei's
+# (its coal in the record is the lore figure of 1 January 2027).
 LORE_COAL_P1={'Poja':12.5}
 for _n,_t in LORE_COAL_P1.items():
     _bs=[b for b in BAS if b.get('lore')==_n]; _s=sum(b['P1']*b['nat_share'].get(_n,0) for b in _bs)   # review C4: the nation's share

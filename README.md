@@ -328,7 +328,7 @@ scale (`igpts.json`) combined with crustal age, and continental anomalies.
   Mesozoic cover, bituminous and anthracite in the Paleozoic cover. Peatlands of cold
   lowlands are shown but not counted.
 - Reserves in 1P / 2P / 3P, calibrated on the Earth: 1 074 Gt proved, 70% hard coal; with Poja's lore figure (12.5 Gt
-  proved, set on 24 December 2026 after the calibration) the world's total is 1 084 Gt, 69% hard coal.
+  proved, set on 24 December 2026 after the calibration) the world's total was 1 085 Gt, and it is 1 084 Gt, 69% hard coal, since Kalei's coal went back to its lore figure (1 January 2027).
   Lore coal basins (`LORE_COAL`: Poja, Tagmatium, Aurora with its northern Cashari
   mountains, Garindina with the Black Mountains Coalfield) are major producers.
 - Uranium deposits after the IAEA types (unconformity, sandstone roll-front,
@@ -1179,9 +1179,10 @@ Open from the review of 27 December 2026 (`docs/reviews/review-2026-12-27-1.md`)
 19,779 km² of drawn land, is under the 20,000 km² limit of the tables of Plates 13 and 21), F163 (`faults_model.py` alone needs `shaking` built
 first), F167 (below) and F171 (Basahlan has no city in the file, so SIM 2026–29 shows 0/0).
 
-**Kalei's coal and uranium (1 January 2027, the owner).** Kalei has again the figures of the issue of 19 December 2026 on SIM 2026–14b: coal 9.0 / 14.6 /
+**Kalei's coal and uranium (1 January 2027, the owner).** Kalei has again the figures of the first issue of 19 December 2026 on SIM 2026–14b: coal 9.0 / 14.6 /
 31.4 Gt (1P / 2P / 3P, 93 % hard), uranium 724 kt and thorium 41 kt (2P), with its three uranium deposits where they stood then (the largest, 696 kt,
-at 30.6° N, 83.2° W). They are written in the record (`coalu_record_2026.json`). No other nation loses anything, so the world's uranium rises from 6.08 to 6.72 Mt.
+at 30.6° N, 83.2° W). They are written in the record (`coalu_record_2026.json`). No other nation changes, so the world's uranium rises from 6.08 to 6.72 Mt; the unclaimed part of the Běimén Coal Basin III,
+which Kalei shares, loses 0.3 Gt (F172). The unclaimed sandstone deposit of 136 kt that stood beside Kalei in that issue is not brought back.
 
 **People on the land-cover map (review F160, 27 December 2026).** SIM 2026–30 left out 430 million people of the nations on the map, and SIM 2026–31,
 which reads its densities, 610 million: seventeen nations are spelled otherwise in the city file, two have no city in it, the smoothing put coastal people in the sea, and the densest
