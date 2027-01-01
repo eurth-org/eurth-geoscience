@@ -453,6 +453,14 @@
    "status": "done",
    "sheet": "SIM 2026-14b",
    "result": "the three uranium deposits, the thorium carbonatite and the coal of that issue are in coalu_record_2026.json; the world's uranium rises to 6.72 Mt"
+  },
+  {
+   "nation": "Ionio",
+   "place": "Ionio",
+   "request": "second of the nations for uranium, by larger deposits and without taking uranium from others (1 January 2027, the owner)",
+   "status": "done",
+   "sheet": "SIM 2026-14b",
+   "result": "the three deposits raised in proportion from 427 to 750 kt (2P); the amount is the author's choice, above Kalei's 724; places and classes unchanged; the world's uranium rises to 7.04 Mt"
   }
  ]
 }
