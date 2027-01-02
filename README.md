@@ -1190,7 +1190,8 @@ Welkija (1,147 kt) and before Kalei; nothing is taken from others, and the world
 **Rutenland's geothermal field (2 January 2027, the owner).** The rebuild of 23 December 2026 had drawn a small hot aquifer (260 MW) in place of the
 volcanic field of Moritzhafen on SIM 2026–15, beside an active volcano (A22) that never changed. The field of the issue of 19 December is back in
 `geot_record_2026.json`: 222 °C, 2,950 MW of potential, 1,645 MW installed, the largest producing field of Eurth. No other field changes; in Table 1 the
-others go down a place and Seachlainn (400 MW) leaves it.
+others go down a place and Seachlainn (400 MW) leaves it, and Adaptus (95 MW) leaves the rows of Table 2 (F180). The fumarole that stood near it in
+that issue is not brought back (F179).
 
 **People on the land-cover map (review F160, 27 December 2026).** SIM 2026–30 left out 430 million people of the nations on the map, and SIM 2026–31,
 which reads its densities, 610 million: seventeen nations are spelled otherwise in the city file, two have no city in it, the smoothing put coastal people in the sea, and the densest
