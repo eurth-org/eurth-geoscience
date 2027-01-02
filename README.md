@@ -350,7 +350,8 @@ of the International Geothermal Association:
   near the uranium and thorium of SIM 2026–14b, geopressured zones of deep basins.
 - Fields from land volcanoes, young volcanic rocks, rifts, hot fault zones and hot
   aquifers: producing, under exploration or prospective; installed capacity calibrated
-  on the Earth (16 GW), potential of the identified fields 120 GW; lithium brines flagged.
+  on the Earth (16 GW), potential of the identified fields 120 GW; lithium brines flagged. With Moritzhafen back
+  (2 January 2027) the totals are 17.6 and 123 GW.
 - Surface manifestations: geysers, fumaroles, hot springs, mud pools.
 - Lore fields in `LORE_GEO` (Baltica's Visagris, Kíziáuke's islands, Aurora near
   Florentia and the Arcadian Keys, Esonice's Nanzan) and Esonice's hot springs. `data/geothermal.json`: fields, manifestations and statistics.
@@ -1185,6 +1186,11 @@ at 30.6° N, 83.2° W). They are written in the record (`coalu_record_2026.json`
 which Kalei shares, loses 0.3 Gt (F172). The unclaimed sandstone deposit of 136 kt that stood beside Kalei in that issue is not brought back.
 **Ionio's uranium (the same day, the owner):** its three deposits are raised in proportion from 427 to 750 kt (2P; the amount is the author's choice), so that Ionio is second after
 Welkija (1,147 kt) and before Kalei; nothing is taken from others, and the world's uranium is 7.04 Mt.
+
+**Rutenland's geothermal field (2 January 2027, the owner).** The rebuild of 23 December 2026 had drawn a small hot aquifer (260 MW) in place of the
+volcanic field of Moritzhafen on SIM 2026–15, beside an active volcano (A22) that never changed. The field of the issue of 19 December is back in
+`geot_record_2026.json`: 222 °C, 2,950 MW of potential, 1,645 MW installed, the largest producing field of Eurth. No other field changes; in Table 1 the
+others go down a place and Seachlainn (400 MW) leaves it.
 
 **People on the land-cover map (review F160, 27 December 2026).** SIM 2026–30 left out 430 million people of the nations on the map, and SIM 2026–31,
 which reads its densities, 610 million: seventeen nations are spelled otherwise in the city file, two have no city in it, the smoothing put coastal people in the sea, and the densest

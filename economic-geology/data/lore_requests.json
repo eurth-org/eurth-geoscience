@@ -461,6 +461,14 @@
    "status": "done",
    "sheet": "SIM 2026-14b",
    "result": "the three deposits raised in proportion from 427 to 750 kt (2P); the amount is the author's choice, above Kalei's 724; places and classes unchanged; the world's uranium rises to 7.04 Mt"
+  },
+  {
+   "nation": "Rutenland",
+   "place": "Moritzhafen",
+   "request": "the large volcanic geothermal field of the issue of 19 December 2026, lost in the rebuild of 23 December (2 January 2027, the owner)",
+   "status": "done",
+   "sheet": "SIM 2026-15",
+   "result": "the field is back in geot_record_2026.json (222 °C, 2,950 MW of potential, 1,645 MW installed) in place of the small aquifer of 260 MW; no other field changes, so the world's installed capacity is 17,645 MW"
   }
  ]
 }
